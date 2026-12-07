@@ -3854,10 +3854,10 @@
                         </div>
                         <div class="bg-slate-950/80 border border-slate-800/80 p-3 rounded-2xl space-y-1">
                             <div class="flex items-center gap-1.5 font-black text-sky-400">
-                                <span>🛡️</span><span>Kupon Single (Równa stawka)</span>
+                                <span>🛡️</span><span>Kupon Single (Bilans zysku)</span>
                             </div>
                             <p class="text-slate-300 text-[11px] leading-relaxed">
-                                Stawka <span class="font-mono font-bold text-white">1.00 j.</span> dzieli się równo na wybrane typy (np. 4 typy = po <span class="font-mono font-bold text-sky-300">0.25 j.</span>). Każde trafienie punktuje niezależnie!
+                                Każdy typ grany osobno za <span class="font-mono font-bold text-white">1.00 j.</span>: trafienie daje czysty zysk <span class="font-mono font-bold text-emerald-400">+(kurs − 1)</span>, pudło odejmuje <span class="font-mono font-bold text-rose-400">−1.00 pkt</span>. Bilans kolejki to min. <span class="font-mono font-bold text-sky-300">0.00 pkt</span> (nigdy na minus).
                             </p>
                         </div>
                         <div class="bg-slate-950/80 border border-slate-800/80 p-3 rounded-2xl space-y-1">
@@ -10621,7 +10621,7 @@
             };
         }
 
-        // ================= KUPON: ITEMS, OPCJA A (STAWKA 1.00 J.) & ANTI-CONFLICT 2.0 =================
+        // ================= KUPON: ITEMS, BILANS SINGLE (OPCJA B) & ANTI-CONFLICT 2.1 =================
         function getTyperBetItems(state = typerBetState) {
             const items = [];
             if (!state) return items;
@@ -10672,9 +10672,9 @@
             const akoBoostApplied = (mode === 'ako' && count >= TYPER_AKO_BOOST_MIN_LEGS);
             const akoBoostMult = akoBoostApplied ? TYPER_AKO_BOOST_MULT : 1.0;
             const finalAko = count > 0 ? Number((rawAko * correlationMult * akoBoostMult).toFixed(2)) : 1.00;
-            const sumOdds = items.reduce((acc, it) => acc + Number(it.odds || 0), 0.0);
-            const singleStakePerPick = count > 0 ? (1.0 / count) : 1.0;
-            const singleMaxPayout = count > 0 ? Number((sumOdds / count).toFixed(2)) : 0.00;
+            const singleNetMax = items.reduce((acc, it) => acc + Math.max(0, Number(it.odds || 1) - 1.0), 0.0);
+            const singleStakePerPick = 1.0;
+            const singleMaxPayout = count > 0 ? Number(singleNetMax.toFixed(2)) : 0.00;
 
             return {
                 count,
@@ -10689,19 +10689,80 @@
             };
         }
 
-        function isPointHandicapBlockedByScore(scoreId, team, line) {
+        function isPointHandicapBlockedByMatchPick(matchPick, team, line) {
+            if (!matchPick || !team) return null;
             const numLine = Number(line);
-            if (isNaN(numLine)) return false;
-            if (scoreId === '3:0') {
-                // Ciemni wygrywają min. +6 pkt (3x 25:23): Ciemni > -6 są pewne, Jaśni < +6 niemożliwe
-                if (team === 'dark' && numLine > -6) return true;
-                if (team === 'light' && numLine < 6) return true;
-            } else if (scoreId === '0:3') {
-                // Jaśni wygrywają min. +6 pkt (3x 23:25): Jaśni > -6 są pewne, Ciemni < +6 niemożliwe
-                if (team === 'light' && numLine > -6) return true;
-                if (team === 'dark' && numLine < 6) return true;
+            if (isNaN(numLine)) return null;
+            const mpType = matchPick.type;
+            const mpTeam = matchPick.team || (mpType === 'winner' ? matchPick.id : null);
+            if (!mpTeam) return null;
+            const mpTeamLabel = mpTeam === 'dark' ? 'Ciemni' : 'Jaśni';
+
+            // 1. Ta sama drużyna w Rynku 1 i Handicap pkt: dublowanie kierunku / pewniak (np. Jaśni -1.5 + Jaśni +14.5)
+            if (team === mpTeam) {
+                if (mpType === 'score') {
+                    return `Wynik ${matchPick.id} dubluje handicap dla ekipy ${mpTeamLabel}`;
+                }
+                if (mpType === 'set_handicap') {
+                    const setLine = Number(matchPick.line);
+                    const setStr = `${setLine > 0 ? '+' : ''}${setLine.toFixed(1)}`;
+                    return `Handicap sety ${mpTeamLabel} ${setStr} wyklucza handicap pkt dla tej samej ekipy`;
+                }
+                if (mpType === 'winner') {
+                    return `Typ na ${mpTeamLabel} (1/2) dubluje handicap pkt dla ${mpTeamLabel}`;
+                }
             }
-            return false;
+
+            // 2. Drużyna przeciwna (team !== mpTeam)
+            // 2A. Ujemny handicap punktowy dla przegranego z Rynku 1 = sprzeczność (np. Jaśni -1.5 + Ciemni -14.5)
+            if (numLine < 0) {
+                if (mpType === 'score') {
+                    return `Wynik ${matchPick.id} wyklucza ujemny handicap rywala`;
+                }
+                if (mpType === 'set_handicap') {
+                    const setLine = Number(matchPick.line);
+                    const setStr = `${setLine > 0 ? '+' : ''}${setLine.toFixed(1)}`;
+                    return `Handicap sety ${mpTeamLabel} ${setStr} wyklucza ujemny handicap rywala`;
+                }
+                if (mpType === 'winner') {
+                    return `Zwycięstwo ${mpTeamLabel} wyklucza ujemny handicap rywala`;
+                }
+            }
+
+            // 2B. Dodatni handicap punktowy dla rywala (numLine > 0) — progi matematyczne/setowe
+            if (mpType === 'score') {
+                if (matchPick.id === '3:0' || matchPick.id === '0:3') {
+                    // 3:0 daje zwycięzcy min. +6 pkt (3x 25:23), więc rywal < +6 jest matematycznie niemożliwy
+                    if (numLine < 6) {
+                        return `Wynik ${matchPick.id} (min. +6 pkt) wyklucza linię +${numLine.toFixed(1)}`;
+                    }
+                } else if (matchPick.id === '3:2' || matchPick.id === '2:3') {
+                    // W tie-breaku (3:2 / 2:3) wysoki dodatni handicap rywala (+8.5+) to niemal pewniak
+                    if (numLine >= 8.5) {
+                        return `Wynik ${matchPick.id} wyklucza wysoki handicap +${numLine.toFixed(1)}`;
+                    }
+                }
+            } else if (mpType === 'set_handicap' && Number(matchPick.line) < 0) {
+                // Handicap setowy -1.5 (3:0 lub 3:1) i niska linia rywala (< +6) niemal się wykluczają
+                if (numLine < 6) {
+                    return `Handicap sety ${mpTeamLabel} -1.5 wyklucza linię +${numLine.toFixed(1)}`;
+                }
+            }
+
+            return null;
+        }
+
+        function getPointHandicapOptionBlockReason(blocked, team, line) {
+            if (!blocked) return null;
+            if (blocked.pointHandicapAll) return blocked.pointHandicapAll;
+            const numLine = Number(line);
+            if (blocked.pointHandicapTiebreak && !isNaN(numLine) && Math.abs(numLine) >= 8.5) {
+                return 'Tie-break wyklucza wysoki handicap małych pkt (±8.5+)';
+            }
+            if (blocked.pointHandicapMatchPick) {
+                return isPointHandicapBlockedByMatchPick(blocked.pointHandicapMatchPick, team, numLine);
+            }
+            return null;
         }
 
         function getTyperBlockedMarkets(state = typerBetState) {
@@ -10734,7 +10795,8 @@
                 totalPoints: null,
                 teamPoints: null,
                 pointHandicapAll: null,
-                pointHandicapSweepScore: isSweepScore ? scoreId : null,
+                pointHandicapMatchPick: state.matchPick || null,
+                pointHandicapTiebreak: isYesTb,
                 deuce: null,
                 specialBlocked: {} // { [marketId]: reason }
             };
@@ -10872,7 +10934,7 @@
             }
             if (typerBetState.pointHandicap) {
                 const ph = typerBetState.pointHandicap;
-                if (b.pointHandicapAll || (b.pointHandicapSweepScore && isPointHandicapBlockedByScore(b.pointHandicapSweepScore, ph.team, ph.line))) {
+                if (getPointHandicapOptionBlockReason(b, ph.team, ph.line)) {
                     typerBetState.pointHandicap = null;
                     removed.push('Handicap pkt');
                     b = getTyperBlockedMarkets(typerBetState);
@@ -11110,8 +11172,7 @@
             if (!getCurrentActiveMatchForBetting()) return;
             const numLine = Number(line);
             const blocked = getTyperBlockedMarkets(typerBetState);
-            if (blocked.pointHandicapAll) return;
-            if (blocked.pointHandicapSweepScore && isPointHandicapBlockedByScore(blocked.pointHandicapSweepScore, team, numLine)) {
+            if (getPointHandicapOptionBlockReason(blocked, team, numLine)) {
                 return;
             }
             const id = `${team}_${numLine > 0 ? '+' : ''}${numLine.toFixed(1)}`;
@@ -11570,16 +11631,20 @@
             });
 
             // 5. Małe punkty: Handicap pkt
-            let anyPtHcpBlocked = false;
+            const ptHcpBlockReasons = [];
+            let blockedPtHcpCount = 0;
+            let totalPtHcpBtns = 0;
             document.querySelectorAll('[id^="btn-pthcp-"]').forEach(btn => {
+                totalPtHcpBtns++;
                 const pickId = btn.getAttribute('data-pick-id');
                 const pickTeam = btn.getAttribute('data-pick-team');
                 const pickLine = parseFloat(btn.getAttribute('data-pick-line') || '0');
-                const isBlocked = Boolean(
-                    blocked.pointHandicapAll ||
-                    (blocked.pointHandicapSweepScore && isPointHandicapBlockedByScore(blocked.pointHandicapSweepScore, pickTeam, pickLine))
-                );
-                if (isBlocked) anyPtHcpBlocked = true;
+                const blockReason = getPointHandicapOptionBlockReason(blocked, pickTeam, pickLine);
+                const isBlocked = Boolean(blockReason);
+                if (isBlocked) {
+                    blockedPtHcpCount++;
+                    if (!ptHcpBlockReasons.includes(blockReason)) ptHcpBlockReasons.push(blockReason);
+                }
                 btn.disabled = isBlocked;
                 btn.classList.toggle('bet-btn-disabled', isBlocked);
                 btn.classList.toggle('bet-btn-active', Boolean(typerBetState.pointHandicap && typerBetState.pointHandicap.id === pickId));
@@ -11589,8 +11654,11 @@
                 if (blocked.pointHandicapAll) {
                     ptHcpNotice.innerText = `🔒 ${blocked.pointHandicapAll}`;
                     ptHcpNotice.classList.remove('hidden');
-                } else if (anyPtHcpBlocked && blocked.pointHandicapSweepScore) {
-                    ptHcpNotice.innerText = `🔒 Wynik ${blocked.pointHandicapSweepScore} (min. +6 pkt) wyznacza już tę linię handicapu`;
+                } else if (blockedPtHcpCount > 0) {
+                    const noticeText = (blockedPtHcpCount === totalPtHcpBtns && ptHcpBlockReasons.length > 1)
+                        ? '🔒 Wybrany typ z Rynku 1 wyklucza obie linie handicapu pkt'
+                        : `🔒 ${ptHcpBlockReasons[0]}`;
+                    ptHcpNotice.innerText = noticeText;
                     ptHcpNotice.classList.remove('hidden');
                 } else {
                     ptHcpNotice.classList.add('hidden');
@@ -11755,8 +11823,13 @@
                     }
                     boostInfoText = parts.join(' • ');
                 } else {
-                    boostInfoText = `🛡️ Stawka 1.00 j. dzielona po równo: ${preview.singleStakePerPick.toFixed(2)} j. / typ`;
-                    boostInfoClass = 'bg-sky-950/50 border-sky-500/30 text-sky-300';
+                    if (count === 1) {
+                        boostInfoText = `💡 Przy 1 typie lepiej wybrać AKO (${preview.finalAko.toFixed(2)} pkt zamiast +${preview.singleMaxPayout.toFixed(2)} pkt)`;
+                        boostInfoClass = 'bg-amber-950/40 border-amber-500/30 text-amber-300';
+                    } else {
+                        boostInfoText = '🛡️ Bilans Single: trafienie +(kurs − 1) • pudło −1.00 pkt (min. 0)';
+                        boostInfoClass = 'bg-sky-950/50 border-sky-500/30 text-sky-300';
+                    }
                 }
             }
 
@@ -11784,15 +11857,16 @@
                     liveBoostInfo.classList.add('hidden');
                 }
             }
+            const singleSign = preview.singleMaxPayout > 0 ? '+' : '';
             if (liveOddsLabel) {
                 liveOddsLabel.innerText = typerSlipMode === 'ako'
                     ? (preview.akoBoostApplied ? 'WYGRANA AKO (+10% BOOST):' : 'KURS AKO (STAWKA 1.00 J.):')
-                    : 'MAKS. WYGRANA SINGLE (1.00 J.):';
+                    : 'MAKS. ZYSK SINGLE (100% TRAFIEŃ):';
             }
             if (liveOddsVal) {
                 liveOddsVal.innerText = typerSlipMode === 'ako'
                     ? `${preview.finalAko.toFixed(2)} pkt`
-                    : `${preview.singleMaxPayout.toFixed(2)} pkt`;
+                    : `${singleSign}${preview.singleMaxPayout.toFixed(2)} pkt`;
             }
             if (liveStatusBadge) {
                 if (count === 0) {
@@ -11815,7 +11889,7 @@
                 } else if (typerSlipMode === 'ako') {
                     liveSubmitBtn.innerHTML = `<span>Postaw AKO (${preview.finalAko.toFixed(2)} pkt)</span><span class="text-base leading-none">➔</span>`;
                 } else {
-                    liveSubmitBtn.innerHTML = `<span>Postaw Single (maks. ${preview.singleMaxPayout.toFixed(2)} pkt)</span><span class="text-base leading-none">➔</span>`;
+                    liveSubmitBtn.innerHTML = `<span>Postaw Single (maks. ${singleSign}${preview.singleMaxPayout.toFixed(2)} pkt)</span><span class="text-base leading-none">➔</span>`;
                 }
             }
             const slipItemsMarkup = items.map(it => `
@@ -11861,7 +11935,7 @@
             if (miniOddsText) {
                 miniOddsText.innerText = typerSlipMode === 'ako'
                     ? `AKO: ${preview.finalAko.toFixed(2)} pkt`
-                    : `Single: ${preview.singleMaxPayout.toFixed(2)} pkt`;
+                    : `Single: ${singleSign}${preview.singleMaxPayout.toFixed(2)} pkt`;
             }
 
             // 3. SZUFLADA (Bottom Sheet)
@@ -11885,10 +11959,12 @@
             if (drawerOddsLabel) {
                 drawerOddsLabel.innerText = typerSlipMode === 'ako'
                     ? (preview.akoBoostApplied ? 'WYGRANA AKO (+10% BOOST):' : 'KURS AKO (STAWKA 1.00 J.):')
-                    : 'MAKS. WYGRANA SINGLE (1.00 J.):';
+                    : 'MAKS. ZYSK SINGLE (100% TRAFIEŃ):';
             }
             if (drawerOddsVal) {
-                drawerOddsVal.innerText = (typerSlipMode === 'ako' ? preview.finalAko : preview.singleMaxPayout).toFixed(2) + ' pkt';
+                drawerOddsVal.innerText = typerSlipMode === 'ako'
+                    ? `${preview.finalAko.toFixed(2)} pkt`
+                    : `${singleSign}${preview.singleMaxPayout.toFixed(2)} pkt`;
             }
             if (drawerStatusBadge) {
                 if (typerSlipMode === 'ako') {
@@ -12073,9 +12149,9 @@
 
             const newPrediction = stripUndefinedForFirebase({
                 version: TYPER_V2_VERSION,
-                scoringModel: 'equal_stake_v2',
+                scoringModel: typerSlipMode === 'single' ? 'net_balance_v2' : 'ako_v2',
                 mode: typerSlipMode,
-                stake: 1.00,
+                stake: typerSlipMode === 'single' ? items.length : 1.00,
                 items: items,
                 rawAkoOdds: preview.rawAko,
                 akoBoostApplied: preview.akoBoostApplied,
@@ -12091,6 +12167,9 @@
                 ? (preview.akoBoostApplied ? '🔥 AKO +10%' : '⚡ Tasiemkę AKO')
                 : '🛡️ Kupon Single';
             const itemsCountLabel = `${items.length} ${pluralizeTyperPl(items.length, 'typ', 'typy', 'typów')}`;
+            const payoutToastStr = typerSlipMode === 'single'
+                ? `maks. ${finalPayout > 0 ? '+' : ''}${finalPayout.toFixed(2)} pkt`
+                : `${finalPayout.toFixed(2)} pkt`;
             const finishUi = () => {
                 typerIsChanging = false;
                 typerBetState = createEmptyTyperBetState();
@@ -12100,9 +12179,9 @@
                 renderTyperTab();
                 renderMatchesTab();
                 if (isModifying) {
-                    showToast(`🎯 Zaktualizowano kupon (${itemsCountLabel}, ${finalPayout.toFixed(2)} pkt)!`);
+                    showToast(`🎯 Zaktualizowano kupon (${itemsCountLabel}, ${payoutToastStr})!`);
                 } else {
-                    showToast(`🎯 Postawiono ${modeLabel} dla ${voter} (${itemsCountLabel}, ${finalPayout.toFixed(2)} pkt)!`);
+                    showToast(`🎯 Postawiono ${modeLabel} dla ${voter} (${itemsCountLabel}, ${payoutToastStr})!`);
                 }
             };
 
@@ -12632,14 +12711,29 @@
             });
 
             if (mode === 'single') {
-                const n = itemResults.length || 1;
-                const stakePerPick = isV2 ? (1.0 / n) : 1.0;
-                const confirmedPts = itemResults.reduce((acc, r) => {
-                    if (r.status === 'won') return acc + stakePerPick * (Number(r.item.odds) || 1.0);
-                    if (r.status === 'push') return acc + stakePerPick * 1.0;
-                    return acc;
-                }, 0.0);
-                const roundedPts = Number(confirmedPts.toFixed(2));
+                const isEqualStakeV2 = isV2 && pred.scoringModel === 'equal_stake_v2';
+                const isNetBalanceV2 = isV2 && !isEqualStakeV2;
+                let roundedPts = 0;
+
+                if (isNetBalanceV2) {
+                    // Opcja B (net_balance_v2): każdy typ za 1.00 j. — trafienie +(kurs - 1), pudło -1.00, zwrot 0.00 (min. 0.00 pkt za mecz)
+                    const rawNet = itemResults.reduce((acc, r) => {
+                        if (r.status === 'won') return acc + Math.max(0, (Number(r.item.odds) || 1.0) - 1.0);
+                        if (r.status === 'lost') return acc - 1.0;
+                        return acc;
+                    }, 0.0);
+                    roundedPts = Math.max(0, Number(rawNet.toFixed(2)));
+                } else {
+                    // Wsteczna kompatybilność: legacy v1 (1.00 j. / typ) oraz zapisane wcześniej equal_stake_v2 (1.00 / n)
+                    const n = itemResults.length || 1;
+                    const stakePerPick = isEqualStakeV2 ? (1.0 / n) : 1.0;
+                    const confirmedPts = itemResults.reduce((acc, r) => {
+                        if (r.status === 'won') return acc + stakePerPick * (Number(r.item.odds) || 1.0);
+                        if (r.status === 'push') return acc + stakePerPick * 1.0;
+                        return acc;
+                    }, 0.0);
+                    roundedPts = Number(confirmedPts.toFixed(2));
+                }
 
                 if (pendingCount > 0) {
                     return {
@@ -12647,6 +12741,7 @@
                         isSettled: false,
                         isLegacyV0: false,
                         isV2,
+                        isNetBalanceSingle: isNetBalanceV2,
                         mode,
                         earnedPoints: roundedPts,
                         potentialPoints: Number(pred.totalOdds || pred.odds || 0),
@@ -12657,12 +12752,25 @@
                     };
                 }
 
-                const finalStatus = wonCount > 0 ? 'won' : (pushCount > 0 ? 'push' : 'lost');
+                let finalStatus;
+                if (isNetBalanceV2) {
+                    if (wonCount === 0 && lostCount === 0 && pushCount > 0) {
+                        finalStatus = 'push';
+                    } else if (roundedPts > 0) {
+                        finalStatus = 'won';
+                    } else {
+                        finalStatus = 'lost';
+                    }
+                } else {
+                    finalStatus = wonCount > 0 ? 'won' : (pushCount > 0 ? 'push' : 'lost');
+                }
+
                 return {
                     status: finalStatus,
                     isSettled: true,
                     isLegacyV0: false,
                     isV2,
+                    isNetBalanceSingle: isNetBalanceV2,
                     mode,
                     earnedPoints: roundedPts,
                     potentialPoints: Number(pred.totalOdds || pred.odds || 0),
@@ -13834,9 +13942,13 @@
                     `).join('')
                     : `<div class="themed-slip-item p-2 px-2.5 rounded-xl border text-xs font-bold text-white">Zwycięzca: ${bet.team === 'dark' ? 'Ciemni' : 'Jaśni'}${bet.sets ? ` (${escapeHtml(bet.sets)})` : ''}</div>`;
 
+                const isEqualStakeSingle = isSingle && isV2Slip && bet.scoringModel === 'equal_stake_v2';
+                const isNetBalanceSingle = isSingle && isV2Slip && !isEqualStakeSingle;
                 const metaNotes = [];
-                if (isSingle && isV2Slip) {
+                if (isEqualStakeSingle) {
                     metaNotes.push(`🛡️ Stawka 1.00 j. (po ${(1 / count).toFixed(2)} j. / typ)`);
+                } else if (isNetBalanceSingle) {
+                    metaNotes.push('🛡️ Bilans Single: trafienie +(kurs − 1) • pudło −1.00 pkt (min. 0)');
                 }
                 if (!isSingle && bet.akoBoostApplied) {
                     metaNotes.push('🔥 AKO Boost +10% aktywny');
@@ -13845,10 +13957,13 @@
                     metaNotes.push(`⚖️ Korelacja Mecz+MVP: ×${Number(bet.correlationFactor).toFixed(2)}`);
                 }
 
-                const payoutVal = Number(bet.totalOdds || bet.odds || 1.85).toFixed(2);
-                const payoutLbl = isSingle
-                    ? 'Maks. wygrana:'
-                    : (bet.akoBoostApplied ? 'Wygrana AKO (+10%):' : 'Kurs całkowity AKO:');
+                const payoutNum = Number(bet.totalOdds ?? bet.odds ?? 1.85);
+                const payoutVal = (isNetBalanceSingle && payoutNum > 0 ? '+' : '') + payoutNum.toFixed(2);
+                const payoutLbl = isNetBalanceSingle
+                    ? 'Maks. zysk (100% trafień):'
+                    : (isSingle
+                        ? 'Maks. wygrana:'
+                        : (bet.akoBoostApplied ? 'Wygrana AKO (+10%):' : 'Kurs całkowity AKO:'));
 
                 return `
                     <div class="bg-slate-900/90 border ${canEdit ? 'border-emerald-500/30' : 'border-slate-800/80'} rounded-3xl p-4 sm:p-5 space-y-3 shadow-xl">
@@ -14705,13 +14820,18 @@
                         } else {
                             itemsPillsHtml = (settled.itemResults || []).map(res => {
                                 const it = res.item || {};
-                                const origOdds = Number(it.odds || 1).toFixed(2);
+                                const origOddsNum = Number(it.odds || 1);
+                                const origOdds = origOddsNum.toFixed(2);
+                                const netWinStr = Math.max(0, origOddsNum - 1).toFixed(2);
                                 if (res.status === 'won') {
+                                    const oddsNote = settled.isNetBalanceSingle
+                                        ? `${it.isSuperkurs ? '🔥 ' : ''}${origOdds} → +${netWinStr}`
+                                        : `${it.isSuperkurs ? '🔥 ' : ''}${origOdds}`;
                                     return `
                                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10.5px] font-bold whitespace-normal break-words leading-tight bg-emerald-950/60 text-emerald-400 border-emerald-800/60">
                                             <span class="shrink-0">✓</span>
                                             <span>${escapeHtml(it.label || '')}</span>
-                                            <span class="font-mono text-[9.5px] shrink-0">(${it.isSuperkurs ? '🔥 ' : ''}${origOdds})</span>
+                                            <span class="font-mono text-[9.5px] shrink-0">(${oddsNote})</span>
                                         </span>
                                     `;
                                 }
@@ -14725,19 +14845,23 @@
                                     `;
                                 }
                                 if (res.status === 'push') {
+                                    const pushNote = settled.isNetBalanceSingle ? 'Zwrot 0.00' : 'Zwrot 1.00';
                                     return `
                                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10.5px] font-bold whitespace-normal break-words leading-tight bg-sky-950/50 text-sky-300 border-sky-700/50">
                                             <span class="shrink-0">↩️</span>
                                             <span>${escapeHtml(it.label || '')}</span>
-                                            <span class="font-mono text-[9.5px] shrink-0">(Zwrot 1.00)</span>
+                                            <span class="font-mono text-[9.5px] shrink-0">(${pushNote})</span>
                                         </span>
                                     `;
                                 }
+                                const lostNote = settled.isNetBalanceSingle
+                                    ? `${it.isSuperkurs ? '🔥 ' : ''}${origOdds} • -1.00`
+                                    : `${it.isSuperkurs ? '🔥 ' : ''}${origOdds}`;
                                 return `
                                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10.5px] font-bold whitespace-normal break-words leading-tight bg-slate-900 text-slate-400 border-slate-800 line-through">
                                         <span class="shrink-0">✕</span>
                                         <span>${escapeHtml(it.label || '')}</span>
-                                        <span class="font-mono text-[9.5px] shrink-0">(${it.isSuperkurs ? '🔥 ' : ''}${origOdds})</span>
+                                        <span class="font-mono text-[9.5px] shrink-0">(${lostNote})</span>
                                     </span>
                                 `;
                             }).join(' ');
@@ -14759,10 +14883,11 @@
                         if (settled.status === 'won') {
                             payoutHtml = `<span class="font-mono text-xs font-black shrink-0 whitespace-nowrap text-emerald-400">+${settled.earnedPoints.toFixed(2)} pkt</span>`;
                         } else if (settled.status === 'pending_mvp') {
-                            const partial = (settled.mode === 'single' && settled.earnedPoints > 0) ? `+${settled.earnedPoints.toFixed(2)} + ` : '';
+                            const partial = (settled.mode === 'single' && !settled.isNetBalanceSingle && settled.earnedPoints > 0) ? `+${settled.earnedPoints.toFixed(2)} + ` : '';
                             payoutHtml = `<span class="font-mono text-[11px] font-black shrink-0 whitespace-nowrap text-amber-300">${partial}⏳ MVP</span>`;
                         } else if (settled.status === 'push') {
-                            payoutHtml = `<span class="font-mono text-[11px] font-black shrink-0 whitespace-nowrap text-sky-300">↩️ ${settled.earnedPoints.toFixed(2)} pkt</span>`;
+                            const pushLabel = settled.earnedPoints > 0 ? `↩️ ${settled.earnedPoints.toFixed(2)} pkt` : '↩️ Zwrot';
+                            payoutHtml = `<span class="font-mono text-[11px] font-black shrink-0 whitespace-nowrap text-sky-300">${pushLabel}</span>`;
                         } else {
                             payoutHtml = `<span class="font-mono text-xs font-black shrink-0 whitespace-nowrap text-slate-500">0.00 pkt</span>`;
                         }
