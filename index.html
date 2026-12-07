@@ -8653,8 +8653,12 @@
                     delete m.votes[name];
                 }
                 if (m.teams) {
+                    const wasInTeams = (Array.isArray(m.teams.dark) && m.teams.dark.includes(name)) || (Array.isArray(m.teams.light) && m.teams.light.includes(name));
                     if (Array.isArray(m.teams.dark)) m.teams.dark = m.teams.dark.filter(p => p !== name);
                     if (Array.isArray(m.teams.light)) m.teams.light = m.teams.light.filter(p => p !== name);
+                    if (wasInTeams && typeof invalidateMatchPreLockOddsCache === 'function') {
+                        invalidateMatchPreLockOddsCache(m);
+                    }
                 }
                 return state;
             }, (success) => {
@@ -8682,6 +8686,9 @@
                 currentMatch.votes = {};
                 currentMatch.mvpClosed = false;
                 currentMatch.teams = null;
+                if (typeof invalidateMatchPreLockOddsCache === 'function') {
+                    invalidateMatchPreLockOddsCache(currentMatch);
+                }
                 syncState();
                 renderCurrentView();
                 showToast("Wyczyszczono listę obecności na ten mecz! 🧹");
@@ -8897,6 +8904,9 @@
             if (otherIdx !== -1) otherList.splice(otherIdx, 1);
 
             targetList.push(playerName);
+            if (typeof invalidateMatchPreLockOddsCache === 'function') {
+                invalidateMatchPreLockOddsCache(currentMatch);
+            }
             syncState();
             renderTeamsTab();
             showToast(`Przypisano ${playerName} ➔ ${teamTitle} ✅`);
@@ -8929,6 +8939,9 @@
             const lIdx = light.indexOf(playerName);
             if (lIdx !== -1) light.splice(lIdx, 1);
 
+            if (typeof invalidateMatchPreLockOddsCache === 'function') {
+                invalidateMatchPreLockOddsCache(currentMatch);
+            }
             syncState();
             renderTeamsTab();
             showToast(`Przeniesiono ${playerName} do graczy nieprzypisanych.`);
@@ -9184,6 +9197,9 @@
                 lightName: existingLightName
             };
 
+            if (typeof invalidateMatchPreLockOddsCache === 'function') {
+                invalidateMatchPreLockOddsCache(currentMatch);
+            }
             syncState();
             renderTeamsTab();
 
@@ -9210,6 +9226,9 @@
 
             if (!confirm("Czy na pewno zresetować podział na drużyny? Wszyscy gracze wrócą do puli nieprzypisanych.")) return;
             currentMatch.teams = null;
+            if (typeof invalidateMatchPreLockOddsCache === 'function') {
+                invalidateMatchPreLockOddsCache(currentMatch);
+            }
             syncState();
             renderTeamsTab();
             showToast("Zresetowano podział na drużyny. Wszyscy gracze są w puli wyboru.");
@@ -9513,14 +9532,19 @@
                 };
             }
 
-            // 1. Średni Win Impact składów (waga 60%)
+            // 1. Średni Win Impact składów z wygładzaniem bayesowskim (prior: 3 mecze przy 50% — 1 mecz nie daje skrajnego 100%/0%)
             const getTeamWinImpact = (team) => {
                 let total = 0;
                 let count = 0;
                 team.forEach(p => {
                     const st = pAdv[p]?.winImpact;
                     if (st && st.played >= 1) {
-                        total += st.winPct;
+                        const won = Number(st.won);
+                        const played = Number(st.played);
+                        const smoothedPct = (!isNaN(won) && played > 0)
+                            ? ((won + 1.5) / (played + 3.0)) * 100
+                            : Number(st.winPct ?? 50);
+                        total += smoothedPct;
                         count++;
                     } else {
                         total += 50;
@@ -9530,18 +9554,18 @@
                 return count > 0 ? (total / count) : 50;
             };
 
-            // 2. Średni bilans małych punktów na seta
+            // 2. Średni bilans małych punktów na seta (wygładzony dla małej liczby setów)
             const getTeamPointDiffAvg = (team) => {
                 let totalDiff = 0;
                 let totalSets = 0;
                 team.forEach(p => {
                     const st = pAdv[p]?.pointBalance;
                     if (st && st.sets >= 1) {
-                        totalDiff += st.diff;
-                        totalSets += st.sets;
+                        totalDiff += Number(st.diff) || 0;
+                        totalSets += Number(st.sets) || 0;
                     }
                 });
-                return totalSets > 0 ? (totalDiff / totalSets) : 0;
+                return totalSets > 0 ? (totalDiff / (totalSets + 12)) : 0;
             };
 
             // 3. Bonus zgrania duetów (synergia par na parkiecie)
@@ -9572,9 +9596,17 @@
             const darkSynergy = getTeamSynergyBonus(cleanDark);
             const lightSynergy = getTeamSynergyBonus(cleanLight);
 
-            // Baza ratingu: 1000
-            const darkRating = 1000 + (darkWI - 50) * 10 + (darkPtDiff * 20) + darkSynergy;
-            const lightRating = 1000 + (lightWI - 50) * 10 + (lightPtDiff * 20) + lightSynergy;
+            // 4. Przewaga liczebna na boisku (np. 6 na 5 to realny handicap +75 Elo; ławka 7 na 6 to lekkie +12 Elo)
+            const darkOnCourt = Math.min(cleanDark.length, 6);
+            const lightOnCourt = Math.min(cleanLight.length, 6);
+            const darkBench = Math.max(0, cleanDark.length - 6);
+            const lightBench = Math.max(0, cleanLight.length - 6);
+            const headcountBonus = Math.max(-150, Math.min(150, (darkOnCourt - lightOnCourt) * 75))
+                + Math.max(-24, Math.min(24, (darkBench - lightBench) * 12));
+
+            // Baza ratingu: 1000 (skalibrowane wagi, żeby umiarkowane różnice nie dobijały od razu do sufitu 80/20)
+            const darkRating = 1000 + (darkWI - 50) * 7 + (darkPtDiff * 14) + darkSynergy + headcountBonus;
+            const lightRating = 1000 + (lightWI - 50) * 7 + (lightPtDiff * 14) + lightSynergy;
 
             const expDiff = (lightRating - darkRating) / 400;
             const rawDarkProb = 1 / (1 + Math.pow(10, expDiff));
@@ -9607,25 +9639,74 @@
             };
         }
 
+        function getMatchTeamsSignature(match, sorted = false) {
+            const dark = (match?.teams?.dark || []).filter(Boolean);
+            const light = (match?.teams?.light || []).filter(Boolean);
+            if (sorted) {
+                return `${dark.slice().sort().join('|')}||${light.slice().sort().join('|')}`;
+            }
+            return `${dark.join('|')}||${light.join('|')}`;
+        }
+
+        function doesSnapshotMatchCurrentTeams(match, snap) {
+            if (!match || !snap || !snap.teamsSig) return false;
+            const rawSig = getMatchTeamsSignature(match, false);
+            const sortedSig = getMatchTeamsSignature(match, true);
+            if (snap.teamsSig === rawSig || snap.teamsSig === sortedSig) return true;
+            const parts = String(snap.teamsSig).split('||');
+            if (parts.length === 2) {
+                const sDark = parts[0].split('|').filter(Boolean).sort().join('|');
+                const sLight = parts[1].split('|').filter(Boolean).sort().join('|');
+                return `${sDark}||${sLight}` === sortedSig;
+            }
+            return false;
+        }
+
+        function invalidateMatchPreLockOddsCache(match) {
+            if (!match || match.score) return;
+            if (typeof isMatchBettingLocked === 'function' && isMatchBettingLocked(match)) return;
+            delete match.typerSnapshot;
+            delete match.odds;
+            delete match.specialMarkets;
+        }
+
         function getMatchOdds(match) {
             if (!match) return { darkProb: 50, lightProb: 50, darkOdds: 1.85, lightOdds: 1.85, isBalanced: true, favourite: 'even' };
             const isLocked = (typeof isMatchBettingLocked === 'function') ? isMatchBettingLocked(match) : false;
+            const hasScore = Boolean(match.score);
             const hasPredictions = Boolean(match.predictions && Object.keys(match.predictions).length > 0);
-            if ((isLocked || match.score || hasPredictions) && match.typerSnapshot?.odds?.darkOdds && match.typerSnapshot?.odds?.lightOdds) {
-                return match.typerSnapshot.odds;
+            const snapMatchesTeams = doesSnapshotMatchCurrentTeams(match, match.typerSnapshot);
+
+            // 1. Mecz już zablokowany lub rozegrany — kursy są trwale zamrożone
+            if (isLocked || hasScore) {
+                if (match.typerSnapshot?.odds?.darkOdds && match.typerSnapshot?.odds?.lightOdds) {
+                    return match.typerSnapshot.odds;
+                }
+                if (match.odds && match.odds.darkOdds && match.odds.lightOdds) {
+                    return match.odds;
+                }
             }
-            // Zamrożone kursy z bazy stosujemy dla meczów już zablokowanych, zakończonych lub z postawionymi kuponami
-            if ((isLocked || match.score || hasPredictions) && match.odds && match.odds.darkOdds && match.odds.lightOdds) {
-                return match.odds;
+
+            // 2. Mecz otwarty z postawionymi kuponami — używaj zamrożonego snapshotu TYLKO gdy składy się nie zmieniły!
+            if (hasPredictions) {
+                if (snapMatchesTeams && match.typerSnapshot?.odds?.darkOdds && match.typerSnapshot?.odds?.lightOdds) {
+                    return match.typerSnapshot.odds;
+                }
+                const currentSortedSig = getMatchTeamsSignature(match, true);
+                const oddsMatchTeams = Boolean(match.odds?.teamsSig && match.odds.teamsSig === currentSortedSig);
+                if (!match.typerSnapshot && match.odds && match.odds.darkOdds && match.odds.lightOdds && (!match.odds.teamsSig || oddsMatchTeams)) {
+                    return match.odds;
+                }
             }
+
             const darkPlayers = (match.teams?.dark || []).filter(Boolean);
             const lightPlayers = (match.teams?.light || []).filter(Boolean);
             if (darkPlayers.length > 0 && lightPlayers.length > 0 && typeof calculateMatchOdds === 'function') {
                 // Wyliczamy statystyki historyczne ściśle sprzed tego meczu, by wynik nie wpływał wstecznie na kursy przedmeczowe!
                 const advStats = (typeof calculateAdvancedMatchStats === 'function') ? calculateAdvancedMatchStats(AppState, match, true) : null;
                 const fresh = calculateMatchOdds(darkPlayers, lightPlayers, advStats);
-                if (isLocked || match.score) {
-                    match.odds = fresh;
+                if (isLocked || hasScore) {
+                    match.odds = { ...fresh, teamsSig: getMatchTeamsSignature(match, true) };
                 }
                 return fresh;
             }
@@ -12199,13 +12280,14 @@
                     }
                     if (!m.predictions || typeof m.predictions !== 'object') m.predictions = {};
                     const remoteHasPreds = Boolean(m.predictions && Object.keys(m.predictions).length > 0);
-                    if (snapSafe && (!m.typerSnapshot || (!remoteHasPreds && (m.typerSnapshot.teamsSig !== snapSafe.teamsSig || m.typerSnapshot.schema !== snapSafe.schema)))) {
+                    const remoteSnapValid = doesSnapshotMatchCurrentTeams(m, m.typerSnapshot);
+                    if (snapSafe && (!m.typerSnapshot || !remoteSnapValid || (!remoteHasPreds && m.typerSnapshot.schema !== snapSafe.schema))) {
                         m.typerSnapshot = snapSafe;
                         if (Array.isArray(snapSafe.specialMarkets) && snapSafe.specialMarkets.length > 0) {
                             m.specialMarkets = snapSafe.specialMarkets;
                         }
                     }
-                    if (oddsSafe && (!m.odds || !remoteHasPreds)) m.odds = oddsSafe;
+                    if (oddsSafe && (!m.odds || !remoteHasPreds || !remoteSnapValid)) m.odds = oddsSafe;
                     m.predictions[voter] = newPrediction;
                     return remoteState;
                 }, (success) => {
@@ -12255,18 +12337,27 @@
                     const m = remoteState.months?.[targetMonth]?.matches?.[targetMatchIdx];
                     if (!m || !m.predictions) return false;
                     delete m.predictions[playerName];
+                    if (Object.keys(m.predictions).length === 0 && typeof invalidateMatchPreLockOddsCache === 'function') {
+                        invalidateMatchPreLockOddsCache(m);
+                    }
                     return remoteState;
                 }, (success) => {
                     if (success) {
                         finishRemove();
                     } else {
                         delete currentMatch.predictions[playerName];
+                        if (Object.keys(currentMatch.predictions).length === 0 && typeof invalidateMatchPreLockOddsCache === 'function') {
+                            invalidateMatchPreLockOddsCache(currentMatch);
+                        }
                         syncState();
                         finishRemove();
                     }
                 });
             } else {
                 delete currentMatch.predictions[playerName];
+                if (Object.keys(currentMatch.predictions).length === 0 && typeof invalidateMatchPreLockOddsCache === 'function') {
+                    invalidateMatchPreLockOddsCache(currentMatch);
+                }
                 syncState();
                 finishRemove();
             }
@@ -13695,10 +13786,11 @@
             const darkPlayers = (match.teams?.dark || []).filter(Boolean);
             const lightPlayers = (match.teams?.light || []).filter(Boolean);
             const hasSquads = (darkPlayers.length > 0 && lightPlayers.length > 0);
-            const teamsSig = `${darkPlayers.join('|')}||${lightPlayers.join('|')}`;
+            const teamsSig = getMatchTeamsSignature(match, true);
             const isLocked = isMatchBettingLocked(match);
             const hasScore = Boolean(match.score);
             const hasPredictions = Boolean(match.predictions && Object.keys(match.predictions).length > 0);
+            const snapMatchesTeams = doesSnapshotMatchCurrentTeams(match, match.typerSnapshot);
 
             if (match.typerSnapshot && match.typerSnapshot.version === TYPER_V2_VERSION && match.typerSnapshot.marketOdds?.setHandicap && match.typerSnapshot.marketOdds?.pointHandicap) {
                 const isSchema21 = Boolean(
@@ -13707,7 +13799,7 @@
                     match.typerSnapshot.marketOdds?.teamPoints &&
                     match.typerSnapshot.marketOdds?.totalPoints?.altLines
                 );
-                if (isLocked || hasScore || hasPredictions) {
+                if (isLocked || hasScore || (hasPredictions && snapMatchesTeams)) {
                     if (isSchema21) return match.typerSnapshot;
                     // Zachowaj 100% zamrożonych kursów z v2, dograj bezpieczne fallbacki 2.1 tylko do wyświetlenia bez mutacji
                     const snapOdds = match.typerSnapshot.odds || { darkOdds: 1.85, lightOdds: 1.85 };
@@ -13743,7 +13835,7 @@
                         }
                     };
                 }
-                if (isSchema21 && match.typerSnapshot.teamsSig === teamsSig) {
+                if (isSchema21 && snapMatchesTeams) {
                     return match.typerSnapshot;
                 }
             }
@@ -13780,11 +13872,12 @@
             const lightPlayers = (match.teams?.light || []).filter(Boolean);
             if (darkPlayers.length === 0 || lightPlayers.length === 0) return null;
 
+            const isLocked = (typeof isMatchBettingLocked === 'function') ? isMatchBettingLocked(match) : false;
             const hasPredictions = Boolean(match.predictions && Object.keys(match.predictions).length > 0);
-            const teamsSig = `${darkPlayers.join('|')}||${lightPlayers.join('|')}`;
+            const snapMatchesTeams = doesSnapshotMatchCurrentTeams(match, match.typerSnapshot);
             if (match.typerSnapshot && match.typerSnapshot.version === TYPER_V2_VERSION) {
                 const isSchema21 = match.typerSnapshot.schema === TYPER_SNAPSHOT_SCHEMA;
-                if (hasPredictions || match.score || (isSchema21 && match.typerSnapshot.teamsSig === teamsSig)) {
+                if (isLocked || match.score || (snapMatchesTeams && (hasPredictions || isSchema21))) {
                     if (!match.odds && match.typerSnapshot.odds) match.odds = match.typerSnapshot.odds;
                     return match.typerSnapshot;
                 }
@@ -13793,6 +13886,9 @@
             const snap = getMatchTyperMarkets(match);
             if (snap) {
                 snap.frozenAt = getAuthoritativeNow().toISOString();
+                if (snap.odds) {
+                    snap.odds = { ...snap.odds, teamsSig: snap.teamsSig || getMatchTeamsSignature(match, true) };
+                }
                 const cleanSnap = stripUndefinedForFirebase(snap);
                 match.typerSnapshot = cleanSnap;
                 if (cleanSnap.odds) {
