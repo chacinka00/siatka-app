@@ -3715,15 +3715,15 @@
 
                         <!-- 4b. Kursy i Przycisk Typera na Karcie Meczowej -->
                         <div id="matchdayTyperOddsStrip" class="matchday-odds-strip mt-2.5 px-3 py-2 rounded-xl flex items-center justify-between gap-2 shadow-sm">
-                            <div class="flex items-center gap-1.5 min-w-0">
-                                <span class="text-xs shrink-0">🎲</span>
-                                <div id="matchdayTyperOddsValues" class="text-xs font-mono flex items-center gap-1.5 min-w-0">
+                            <div class="flex items-center gap-2 min-w-0 flex-1">
+                                <span class="text-sm sm:text-xs shrink-0">🎲</span>
+                                <div id="matchdayTyperOddsValues" class="text-[11.5px] sm:text-xs font-mono flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-0.5 sm:gap-x-1.5 min-w-0 leading-tight">
                                     <span class="text-slate-300">Ciemni <strong class="text-white font-bold">-</strong></span>
-                                    <span class="text-slate-500 text-[10px] mx-0.5">vs</span>
+                                    <span class="hidden sm:inline text-slate-500 text-[10px] mx-0.5">vs</span>
                                     <span class="text-slate-300">Jaśni <strong class="text-white font-bold">-</strong></span>
                                 </div>
                             </div>
-                            <button type="button" onclick="switchTab('typer')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-[11px] font-bold shadow-sm flex items-center gap-1 active:scale-95 transition shrink-0 whitespace-nowrap">
+                            <button type="button" onclick="switchTab('typer')" class="px-2.5 py-1.5 sm:py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-[11px] font-bold shadow-sm flex items-center gap-1 active:scale-95 transition shrink-0 whitespace-nowrap">
                                 <span>🎯</span>
                                 <span>Typuj</span>
                             </button>
@@ -10355,11 +10355,11 @@
                             : calculateMatchOdds(darkNames, lightNames, (typeof calculateAdvancedMatchStats === 'function') ? calculateAdvancedMatchStats(AppState, currentMatch, true) : null);
                         oddsValues.innerHTML = `
                             <span class="text-slate-300 whitespace-nowrap">Ciemni <strong class="text-white font-mono font-bold">${oddsObj.darkOdds.toFixed(2)}</strong> <span class="text-slate-400 font-normal text-[10px]">(${oddsObj.darkProb || 50}%)</span></span>
-                            <span class="text-slate-500 font-bold text-[10px] mx-0.5">vs</span>
+                            <span class="hidden sm:inline text-slate-500 font-bold text-[10px] mx-0.5">vs</span>
                             <span class="text-slate-300 whitespace-nowrap">Jaśni <strong class="text-white font-mono font-bold">${oddsObj.lightOdds.toFixed(2)}</strong> <span class="text-slate-400 font-normal text-[10px]">(${oddsObj.lightProb || 50}%)</span></span>
                         `;
                     } else {
-                        oddsValues.innerHTML = `<span class="text-slate-400 text-[11px] italic">Ustal składy, aby wyliczyć kursy meczowe</span>`;
+                        oddsValues.innerHTML = `<span class="text-slate-400 text-[11px] italic whitespace-normal break-words leading-snug">Ustal składy, aby wyliczyć kursy meczowe</span>`;
                     }
                 }
             }
