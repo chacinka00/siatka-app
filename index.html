@@ -7632,7 +7632,11 @@
             loadLocalState();
             autoSelectUpcomingMatchOnLoad();
             handleUrlNavigationParams();
-            renderCurrentView(true);
+            try {
+                renderCurrentView(true);
+            } catch (renderErr) {
+                console.error("Błąd wstępnego renderowania widoku:", renderErr);
+            }
             setSyncStatus('connecting');
 
             // Fallback timeout na wypadek braku odpowiedzi z sieci (np. słaby zasięg / offline)
@@ -8663,6 +8667,7 @@
             const reservePlayers = attendees.slice(playingLimit);
             const extraCount = playingLimit - 12;
 
+            const defaultCost = getDefaultHallCost();
             const matchConfiguredCost = getMatchCost(currentMatch);
             const cost = isCancelled ? 0 : matchConfiguredCost;
             const costPerPerson = (isCancelled || mainPlayers.length === 0 || cost === 0) ? "0.00" : (cost / mainPlayers.length).toFixed(2);
@@ -19525,7 +19530,7 @@
                     kryptoniteRanking: [],
                     clutchRanking: [],
                     setBalanceRanking: [],
-                    pointBalanceRanking,
+                    pointBalanceRanking: [],
                     playerAdvMap: {},
                     h2hStats: {},
                     duoStats: {}
