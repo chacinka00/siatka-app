@@ -8325,20 +8325,6 @@
             if (AppState.currentMatchIndex >= matchCount) {
                 AppState.currentMatchIndex = Math.max(0, matchCount - 1);
             }
-
-            // Automatyczna korekta kursów przedmeczowych dla rozegranego meczu 2026-11-20 (jeśli omyłkowo przeliczyły się po wpisaniu wyniku)
-            const novMatches = AppState.months?.['Listopad']?.matches || [];
-            const mNov20 = novMatches.find(m => m.date === '2026-11-20');
-            if (mNov20 && mNov20.odds && mNov20.odds.darkOdds === 1.45 && mNov20.odds.lightOdds === 2.70) {
-                mNov20.odds = {
-                    darkProb: 35,
-                    lightProb: 65,
-                    darkOdds: 2.70,
-                    lightOdds: 1.45,
-                    isBalanced: false,
-                    favourite: 'light'
-                };
-            }
         }
 
         function syncState() {
@@ -10521,15 +10507,45 @@
                 candidates.push({ teamA, teamB });
             }
 
-            // Obliczenie różnicy umiejętności (gwiazdek) i kary powtórzeń (Pomysł B)
+            // Prekalkulacja zaawansowanych statystyk przedmeczowych (raz dla całej puli kandydatów)
+            const advStatsForDraw = (typeof calculateAdvancedMatchStats === 'function')
+                ? calculateAdvancedMatchStats(AppState, currentMatch, true)
+                : null;
+            const currentDarkSig = (currentMatch.teams?.dark || []).filter(Boolean).slice().sort().join('|');
+            const currentLightSig = (currentMatch.teams?.light || []).filter(Boolean).slice().sort().join('|');
+            const equalTeamSizes = (targetA === targetB);
+
+            const getSkillVal = (p) => {
+                const raw = Number(skills[p]);
+                return (!isNaN(raw) && raw >= 1 && raw <= 5) ? raw : 3;
+            };
+
+            // 1. Wstępna ocena gwiazdek, rozkładu liderów (5★ / 4–5★ / 1–2★) i powtórzeń par
             candidates.forEach(c => {
-                let sumA = 0;
-                let sumB = 0;
-                c.teamA.forEach(p => { sumA += (typeof skills[p] === 'number' ? skills[p] : (parseInt(skills[p], 10) || 3)); });
-                c.teamB.forEach(p => { sumB += (typeof skills[p] === 'number' ? skills[p] : (parseInt(skills[p], 10) || 3)); });
+                let sumA = 0, sumB = 0;
+                let top5A = 0, top5B = 0;
+                let top45A = 0, top45B = 0;
+                let low12A = 0, low12B = 0;
+
+                c.teamA.forEach(p => {
+                    const s = getSkillVal(p);
+                    sumA += s;
+                    if (s >= 5) top5A++;
+                    if (s >= 4) top45A++;
+                    if (s <= 2) low12A++;
+                });
+                c.teamB.forEach(p => {
+                    const s = getSkillVal(p);
+                    sumB += s;
+                    if (s >= 5) top5B++;
+                    if (s >= 4) top45B++;
+                    if (s <= 2) low12B++;
+                });
+
                 c.sumA = sumA;
                 c.sumB = sumB;
-                c.skillDiff = Math.abs(sumA - sumB);
+                c.skillDiff = equalTeamSizes ? Math.abs(sumA - sumB) : Math.abs((sumA / (c.teamA.length || 1)) - (sumB / (c.teamB.length || 1)));
+                c.tierDiff = (Math.abs(top5A - top5B) * 3) + (Math.abs(top45A - top45B) * 2) + (Math.abs(low12A - low12B) * 1.5);
 
                 let repPenalty = 0;
                 for (let i = 0; i < c.teamA.length; i++) {
@@ -10543,19 +10559,48 @@
                     }
                 }
                 c.repPenalty = repPenalty;
+
+                const sigA = c.teamA.slice().sort().join('|');
+                const sigB = c.teamB.slice().sort().join('|');
+                c.isSameAsCurrent = Boolean(
+                    currentDarkSig && currentLightSig &&
+                    ((sigA === currentDarkSig && sigB === currentLightSig) || (sigA === currentLightSig && sigB === currentDarkSig))
+                );
             });
 
-            // Selekcja kandydatów o optymalnym lub zbliżonym do optymalnego balansie (różnica <= minDiff + 1.0)
-            const minDiff = Math.min(...candidates.map(c => c.skillDiff));
-            const balancedCandidates = candidates.filter(c => c.skillDiff <= minDiff + 1.0);
+            // 2. Dla równych składów (np. 6v6) zawężamy ocenę kursów do najlepszej puli gwiazdkowej;
+            //    dla nierównych (np. 6v5) oceniamy wszystkich kandydatów, by gwiazdki zbalansowały przewagę liczebną.
+            let evalPool = candidates;
+            if (equalTeamSizes && candidates.length > 1) {
+                const minSkillDiff = Math.min(...candidates.map(c => c.skillDiff));
+                const tightSkillPool = candidates.filter(c => c.skillDiff <= minSkillDiff + 1.0);
+                if (tightSkillPool.length > 0) evalPool = tightSkillPool;
+            }
 
-            // Połączenie anty-powtórzeń (Pomysł B) oraz losowej różnorodności (Pomysł A)
-            balancedCandidates.forEach(c => {
-                c.score = c.repPenalty + (c.skillDiff * 5) + (Math.random() * 14);
+            // 3. Ocena realnego balansu meczu przez calculateMatchOdds (cel: jak najbliżej 50% vs 50%)
+            evalPool.forEach(c => {
+                const odds = (typeof calculateMatchOdds === 'function')
+                    ? calculateMatchOdds(c.teamA, c.teamB, advStatsForDraw)
+                    : { darkProb: 50, lightProb: 50, darkOdds: 1.89, lightOdds: 1.89 };
+                c.oddsGap = Math.abs((odds.darkProb ?? 50) - 50);
+                c.balanceErr = (equalTeamSizes ? (c.skillDiff * 10) : 0) + (c.oddsGap * 6) + (c.tierDiff * 4);
             });
 
-            balancedCandidates.sort((a, b) => a.score - b.score);
-            const chosen = balancedCandidates[0] || candidates[0];
+            // 4. Wybór ścisłej czołówki najbardziej zaciętych zestawień (blisko 50/50)
+            const bestBalanceErr = Math.min(...evalPool.map(c => c.balanceErr));
+            let elitePool = evalPool.filter(c => c.balanceErr <= bestBalanceErr + 12);
+            const razorClosePool = elitePool.filter(c => c.oddsGap <= 2);
+            if (razorClosePool.length >= 3) {
+                elitePool = razorClosePool;
+            }
+
+            // 5. W obrębie wyrównanej czołówki: balans + świeżość par + lekka losowość dla różnorodności
+            elitePool.forEach(c => {
+                c.score = (c.balanceErr * 2.5) + (c.repPenalty * 1.4) + (c.isSameAsCurrent ? 25 : 0) + (Math.random() * 6);
+            });
+
+            elitePool.sort((a, b) => a.score - b.score);
+            const chosen = elitePool[0] || evalPool[0] || candidates[0];
 
             // Losowe przetasowanie kolejności w drużynach (Fisher-Yates) ukrywające ranking gwiazdek
             const shuffledTeamA = shuffleArray(chosen.teamA);
@@ -10565,6 +10610,9 @@
             const flip = Math.random() > 0.5;
             const drawnDark = flip ? shuffledTeamA : shuffledTeamB;
             const drawnLight = flip ? shuffledTeamB : shuffledTeamA;
+            const drawnOdds = (typeof calculateMatchOdds === 'function')
+                ? calculateMatchOdds(drawnDark, drawnLight, advStatsForDraw)
+                : { darkProb: 50, lightProb: 50, darkOdds: 1.89, lightOdds: 1.89 };
             const targetMonth = AppState.currentMonth;
             const targetMatchIndex = AppState.currentMatchIndex;
 
@@ -10589,10 +10637,11 @@
                     renderTeamsTab();
                     const countFemDark = drawnDark.filter(detectFemalePlayer).length;
                     const countFemLight = drawnLight.filter(detectFemalePlayer).length;
+                    const oddsSummary = `${drawnOdds.darkProb}% vs ${drawnOdds.lightProb}% • ${Number(drawnOdds.darkOdds).toFixed(2)} / ${Number(drawnOdds.lightOdds).toFixed(2)}`;
                     if (females.length > 0) {
-                        showToast(`Wylosowano zbalansowane składy! 🎲 (Dziewczyny: ${countFemDark} w Ciemnych, ${countFemLight} w Jasnych)`);
+                        showToast(`Zacięte składy! 🎲 (${oddsSummary} • dziewczyny ${countFemDark}v${countFemLight})`);
                     } else {
-                        showToast("Wylosowano zróżnicowane i zbalansowane składy! 🎲");
+                        showToast(`Zacięte składy! 🎲 (${oddsSummary})`);
                     }
                 }
             });
@@ -10884,6 +10933,8 @@
             return parts[0].slice(0, 2).toUpperCase();
         }
 
+        const MATCH_ODDS_ALGO_VERSION = 'skills_elo_v2';
+
         function calculateMatchOdds(darkPlayers, lightPlayers, advStats) {
             const adv = advStats || ((typeof calculateAdvancedMatchStats === 'function') ? calculateAdvancedMatchStats() : null);
             const pAdv = adv?.playerAdvMap || {};
@@ -10901,18 +10952,33 @@
 
             if (cleanDark.length === 0 || cleanLight.length === 0) {
                 return {
+                    algoVersion: MATCH_ODDS_ALGO_VERSION,
                     darkProb: 50,
                     lightProb: 50,
                     darkOdds: 1.89,
                     lightOdds: 1.89,
                     isBalanced: true,
                     favourite: 'even',
+                    darkSkillAvg: 3,
+                    lightSkillAvg: 3,
                     darkWinImpactAvg: 50,
                     lightWinImpactAvg: 50,
                     darkPointDiffAvg: 0,
                     lightPointDiffAvg: 0
                 };
             }
+
+            // 0. Średni poziom gwiazdek składu (AppState.player_skills: 1–5★, domyślnie 3★) — główny filar siły sportowej
+            const skillsMap = (typeof AppState !== 'undefined' && AppState?.player_skills) ? AppState.player_skills : {};
+            const getTeamSkillAvg = (team) => {
+                if (!team.length) return 3;
+                let sum = 0;
+                team.forEach(p => {
+                    const raw = Number(skillsMap[p]);
+                    sum += (!isNaN(raw) && raw >= 1 && raw <= 5) ? raw : 3;
+                });
+                return sum / team.length;
+            };
 
             // 1. Średni Win Impact składów z wygładzaniem bayesowskim (prior: 3 mecze przy 50% — 1 mecz nie daje skrajnego 100%/0%)
             const getTeamWinImpact = (team) => {
@@ -10966,8 +11032,11 @@
                         }
                     }
                 }
-                return Math.max(-25, Math.min(25, bonus));
+                return Math.max(-18, Math.min(18, bonus));
             };
+
+            const darkSkillAvg = getTeamSkillAvg(cleanDark);
+            const lightSkillAvg = getTeamSkillAvg(cleanLight);
 
             const darkWI = getTeamWinImpact(cleanDark);
             const lightWI = getTeamWinImpact(cleanLight);
@@ -10986,9 +11055,10 @@
             const headcountBonus = Math.max(-150, Math.min(150, (darkOnCourt - lightOnCourt) * 75))
                 + Math.max(-24, Math.min(24, (darkBench - lightBench) * 12));
 
-            // Baza ratingu: 1000 (skalibrowane wagi, żeby umiarkowane różnice nie dobijały od razu do sufitu 80/20)
-            const darkRating = 1000 + (darkWI - 50) * 7 + (darkPtDiff * 14) + darkSynergy + headcountBonus;
-            const lightRating = 1000 + (lightWI - 50) * 7 + (lightPtDiff * 14) + lightSynergy;
+            // Baza ratingu: 1000 — gwiazdki (siła składu: +165 Elo za 1.0★ różnicy średniej) jako główny filar,
+            // a historyczny bilans wygranych, małe punkty i zgranie par jako realistyczne korekty formy.
+            const darkRating = 1000 + (darkSkillAvg - 3) * 165 + (darkWI - 50) * 3.5 + (darkPtDiff * 8) + darkSynergy + headcountBonus;
+            const lightRating = 1000 + (lightSkillAvg - 3) * 165 + (lightWI - 50) * 3.5 + (lightPtDiff * 8) + lightSynergy;
 
             const expDiff = (lightRating - darkRating) / 400;
             const rawDarkProb = 1 / (1 + Math.pow(10, expDiff));
@@ -11008,12 +11078,15 @@
             else if (lightProb >= 54) favourite = 'light';
 
             return {
+                algoVersion: MATCH_ODDS_ALGO_VERSION,
                 darkProb,
                 lightProb,
                 darkOdds,
                 lightOdds,
                 isBalanced: Math.abs(darkProb - lightProb) <= 6,
                 favourite,
+                darkSkillAvg: Number(darkSkillAvg.toFixed(2)),
+                lightSkillAvg: Number(lightSkillAvg.toFixed(2)),
                 darkWinImpactAvg: Math.round(darkWI),
                 lightWinImpactAvg: Math.round(lightWI),
                 darkPointDiffAvg: darkPtDiff,
@@ -11059,18 +11132,19 @@
             const hasPredictions = Boolean(match.predictions && Object.keys(match.predictions).length > 0);
             const snapMatchesTeams = doesSnapshotMatchCurrentTeams(match, match.typerSnapshot);
 
-            // 1. Mecz już zablokowany lub rozegrany — kursy są trwale zamrożone
+            // 1. Mecz już zablokowany lub rozegrany — używaj trwale zamrożonych kursów, jeśli zostały policzone aktualnym algorytmem (skills_elo_v2).
+            //    Starsze mecze z archiwum (sprzed skills_elo_v2 lub skażone starym błędem po wpisaniu wyniku) przeliczają się uczciwie ściśle sprzed daty meczu.
             if (isLocked || hasScore) {
-                if (match.typerSnapshot?.odds?.darkOdds && match.typerSnapshot?.odds?.lightOdds) {
+                if (match.typerSnapshot?.odds?.algoVersion === MATCH_ODDS_ALGO_VERSION && match.typerSnapshot.odds.darkOdds && match.typerSnapshot.odds.lightOdds) {
                     return match.typerSnapshot.odds;
                 }
-                if (match.odds && match.odds.darkOdds && match.odds.lightOdds) {
+                if (match.odds?.algoVersion === MATCH_ODDS_ALGO_VERSION && match.odds.darkOdds && match.odds.lightOdds) {
                     return match.odds;
                 }
             }
 
             // 2. Mecz otwarty z postawionymi kuponami — używaj zamrożonego snapshotu TYLKO gdy składy się nie zmieniły!
-            if (hasPredictions) {
+            if (!isLocked && !hasScore && hasPredictions) {
                 if (snapMatchesTeams && match.typerSnapshot?.odds?.darkOdds && match.typerSnapshot?.odds?.lightOdds) {
                     return match.typerSnapshot.odds;
                 }
@@ -12367,6 +12441,8 @@
             } else if (isNegSetHcp) {
                 blocked.bothWinSet = 'Przy handicapie -1.5 użyj dokładnego wyniku 3:0 lub 3:1';
                 blocked.tiebreak = 'Handicap -1.5 wyklucza tie-break';
+            } else if (hasSetHandicap) {
+                blocked.tiebreak = 'Tie-break (3:2 / 2:3) automatycznie pokrywa handicap +1.5';
             } else if (hasAfter2Sets) {
                 blocked.bothWinSet = 'Obie wygrają seta: wybrano już stan po 2 setach (Tie-break dostępny)';
             }
@@ -12479,6 +12555,11 @@
                     removed.push('Handicap pkt');
                     b = getTyperBlockedMarkets(typerBetState);
                 }
+            }
+            if (b.deuce && typerBetState.deuce) {
+                typerBetState.deuce = null;
+                removed.push('Przewagi');
+                b = getTyperBlockedMarkets(typerBetState);
             }
             Object.keys(b.specialBlocked).forEach(mId => {
                 if (typerBetState.specials && typerBetState.specials[mId]) {
@@ -13786,14 +13867,22 @@
             if (db && isOnlineSync && hasLoadedRemoteState && typeof atomicStateTransaction === 'function') {
                 const snapSafe = snapshot ? stripUndefinedForFirebase(snapshot) : null;
                 const oddsSafe = frozenOdds ? stripUndefinedForFirebase(frozenOdds) : null;
+                const expectedTeamsSig = currentRenderedTyperMarkets?.teamsSig || getMatchTeamsSignature(currentMatch, true);
                 let betRejectedLocked = false;
+                let betRejectedTeamsChanged = false;
                 isTyperActionPending = true;
                 atomicStateTransaction((remoteState) => {
                     betRejectedLocked = false;
+                    betRejectedTeamsChanged = false;
                     const m = remoteState.months?.[targetMonth]?.matches?.[targetMatchIdx];
                     if (!m) return false;
                     if (isMatchBettingLocked(m)) {
                         betRejectedLocked = true;
+                        return false;
+                    }
+                    const remoteTeamsSig = getMatchTeamsSignature(m, true);
+                    if (expectedTeamsSig && remoteTeamsSig !== expectedTeamsSig) {
+                        betRejectedTeamsChanged = true;
                         return false;
                     }
                     if (!m.predictions || typeof m.predictions !== 'object') m.predictions = {};
@@ -13817,6 +13906,12 @@
                         if (typerIsDrawerOpen) toggleTyperSlipDrawer(false);
                         renderTyperTab();
                         showToast(`⏰ Typowanie na ten mecz zostało już zablokowane (${getMatchBettingLockTimeLabel()})!`);
+                    } else if (betRejectedTeamsChanged) {
+                        typerIsChanging = false;
+                        typerBetState = createEmptyTyperBetState();
+                        if (typerIsDrawerOpen) toggleTyperSlipDrawer(false);
+                        renderTyperTab();
+                        showToast("Składy właśnie się zmieniły — kursy zostały odświeżone! Wybierz typy ponownie 🔄");
                     } else {
                         showToast("Nie udało się zapisać kuponu w chmurze. Sprawdź połączenie i spróbuj ponownie.");
                     }
@@ -14295,9 +14390,11 @@
             if (!hasItems) {
                 const isWinnerCorrect = (pred.team === ctx.outcome.winner);
                 const isSetsCorrect = (pred.sets === ctx.outcome.setsStr);
-                const finalOdds = (match?.odds && (pred.team === 'dark' ? match.odds.darkOdds : match.odds.lightOdds))
-                    ? Number(pred.team === 'dark' ? match.odds.darkOdds : match.odds.lightOdds)
-                    : Number(pred.odds || 1.85);
+                const finalOdds = (Number(pred.odds) > 0)
+                    ? Number(pred.odds)
+                    : ((match?.odds && (pred.team === 'dark' ? match.odds.darkOdds : match.odds.lightOdds))
+                        ? Number(pred.team === 'dark' ? match.odds.darkOdds : match.odds.lightOdds)
+                        : 1.85);
                 const pts = isWinnerCorrect ? Number((finalOdds + (isSetsCorrect ? 2.0 : 0)).toFixed(2)) : 0;
                 return {
                     status: isWinnerCorrect ? 'won' : 'lost',
@@ -14752,11 +14849,13 @@
             const disparity = Math.abs(pDark - pLight);
             const baseline = calculateLeaguePointsBaseline(match);
 
-            // 1. Dokładny wynik w setach
+            // 1. Dokładny wynik w setach (realistyczny rozkład: mocny faworyt częściej 3:0/3:1, duży underdog częściej 3:2 niż 3:1/3:0)
             const getScoreMultipliers = (winOdds) => {
-                if (winOdds <= 1.55) return { m31: 1.95, m30: 2.25, m32: 2.80 };
-                if (winOdds >= 2.20) return { m31: 1.85, m30: 2.60, m32: 2.15 };
-                return { m31: 1.80, m30: 2.35, m32: 2.35 };
+                if (winOdds <= 1.35) return { m30: 1.90, m31: 2.05, m32: 3.30 };
+                if (winOdds <= 1.60) return { m30: 2.20, m31: 1.95, m32: 2.75 };
+                if (winOdds >= 2.60) return { m30: 3.10, m31: 2.25, m32: 1.95 };
+                if (winOdds >= 2.15) return { m30: 2.75, m31: 2.10, m32: 2.00 };
+                return { m30: 2.40, m31: 1.85, m32: 2.25 };
             };
             const dMult = getScoreMultipliers(d);
             const lMult = getScoreMultipliers(l);
@@ -15363,7 +15462,7 @@
                         }
                     };
                 }
-                if (isSchema21 && snapMatchesTeams) {
+                if (hasPredictions && isSchema21 && snapMatchesTeams) {
                     return match.typerSnapshot;
                 }
             }
@@ -25217,6 +25316,16 @@
 
             commitProfileCloudMutation((stateObj) => {
                 stateObj.player_skills[playerName] = newRating;
+                // Unieważnij przedmeczowy cache kursów na otwartych meczach bez kuponów (by nowe gwiazdki od razu weszły w kursy)
+                Object.values(stateObj.months || {}).forEach(mObj => {
+                    (mObj?.matches || []).forEach(m => {
+                        if (!m || m.score || m.isCancelled) return;
+                        const hasPreds = Boolean(m.predictions && Object.keys(m.predictions).length > 0);
+                        if (!hasPreds && typeof invalidateMatchPreLockOddsCache === 'function') {
+                            invalidateMatchPreLockOddsCache(m);
+                        }
+                    });
+                });
                 return stateObj;
             }, { requireCloud: false });
 
