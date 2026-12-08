@@ -3917,6 +3917,45 @@
         [data-theme="mercurial-light"] #accountEditModal label {
             color: #334155 !important;
         }
+
+        /* ================= TYPER: SUBTABY, CTA KUPONU I FILTR LAT (JASNE MOTYWY) ================= */
+        [data-theme="haaland-light"] #tab-typer button[id^="typerSubtabBtn-"].bg-gradient-to-r,
+        [data-theme="haaland-light"] #tab-typer button[id^="typerSubtabBtn-"].bg-gradient-to-r span,
+        [data-theme="haaland-light"] #stickyMiniSlip button[class*="from-emerald-"],
+        [data-theme="haaland-light"] #stickyMiniSlip button[class*="from-emerald-"] span,
+        [data-theme="haaland-light"] #fullSlipDrawer button[class*="from-emerald-"],
+        [data-theme="haaland-light"] #fullSlipDrawer button[class*="from-emerald-"] span,
+        [data-theme="haaland-light"] #btnLiveSubmitSlip,
+        [data-theme="haaland-light"] #btnLiveSubmitSlip span,
+        [data-theme="haaland-light"] #typerYearFilterBar .typer-year-active,
+        [data-theme="mercurial-light"] #tab-typer button[id^="typerSubtabBtn-"].bg-gradient-to-r,
+        [data-theme="mercurial-light"] #tab-typer button[id^="typerSubtabBtn-"].bg-gradient-to-r span,
+        [data-theme="mercurial-light"] #stickyMiniSlip button[class*="from-emerald-"],
+        [data-theme="mercurial-light"] #stickyMiniSlip button[class*="from-emerald-"] span,
+        [data-theme="mercurial-light"] #fullSlipDrawer button[class*="from-emerald-"],
+        [data-theme="mercurial-light"] #fullSlipDrawer button[class*="from-emerald-"] span,
+        [data-theme="mercurial-light"] #btnLiveSubmitSlip,
+        [data-theme="mercurial-light"] #btnLiveSubmitSlip span,
+        [data-theme="mercurial-light"] #typerYearFilterBar .typer-year-active {
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] #btn-mode-ako.bg-gradient-to-r,
+        [data-theme="haaland-light"] #live-btn-mode-ako.bg-gradient-to-r,
+        [data-theme="mercurial-light"] #btn-mode-ako.bg-gradient-to-r,
+        [data-theme="mercurial-light"] #live-btn-mode-ako.bg-gradient-to-r {
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] #tab-typer label,
+        [data-theme="mercurial-light"] #tab-typer label {
+            color: #334155 !important;
+        }
+        [data-theme="haaland-light"] .typer-podium-first,
+        [data-theme="mercurial-light"] .typer-podium-first {
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+            background-image: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.16) !important;
+        }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-slate-950 pb-28">
@@ -4616,20 +4655,23 @@
         <!-- ================= TAB: LIGA TYPERÓW & ZAKŁADY ================= -->
         <section id="tab-typer" class="space-y-3.5 hidden animate-fade-in pb-40">
             <!-- Section Header -->
-            <div class="px-1 py-0.5 flex items-center justify-between gap-2">
+            <div class="px-1 py-0.5 flex items-center justify-between gap-2 flex-wrap">
                 <div class="min-w-0">
                     <h2 class="text-base sm:text-xl font-black text-white flex items-center gap-1.5 leading-tight">
-                        <span>🎯</span> Liga Typerów 2026
+                        <span>🎯</span> Liga Typerów
                     </h2>
                     <p class="text-[10.5px] text-slate-400 mt-0.5 leading-tight">AKO Boost +10%, Superkurs +15%, małe pkt, MVP i smaczki</p>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
+                <div id="typerHeaderActions" class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="copyTyperShareLink()" title="Kopiuj link do typowania" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white active:scale-95 transition shadow-sm flex items-center gap-1 text-[11px] font-bold">
                         <span>📋</span><span class="whitespace-nowrap">Link</span>
                     </button>
                     <button type="button" onclick="renderTyperTab()" title="Odśwież Typera" class="p-1.5 sm:p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white active:scale-95 transition shrink-0 shadow-sm text-xs">
                         🔄
                     </button>
+                </div>
+                <div id="typerYearFilterBar" class="hidden items-center gap-1 bg-slate-900/90 border border-slate-800/80 p-0.5 rounded-xl text-[10.5px] font-bold shadow-sm shrink-0">
+                    <!-- Dynamic year pills (Wszystkie | 2027 | 2026) — taka sama pozycja jak w Rankingu -->
                 </div>
             </div>
 
@@ -8410,6 +8452,23 @@
             return false;
         }
 
+        function isTyperUserInteracting() {
+            const tabEl = document.getElementById('tab-typer');
+            if (!tabEl || tabEl.classList.contains('hidden')) return false;
+            if (typeof typerIsDrawerOpen !== 'undefined' && typerIsDrawerOpen) return true;
+            const activeEl = document.activeElement;
+            if (activeEl && tabEl.contains(activeEl) && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT')) {
+                return true;
+            }
+            const pinEl = document.getElementById('typerGuestPinInput');
+            if (pinEl && pinEl.value && pinEl.value.trim() !== '') return true;
+            if (typeof typerIsChanging !== 'undefined' && typerIsChanging) return true;
+            if (typeof getTyperBetItems === 'function' && typeof typerBetState !== 'undefined') {
+                if (getTyperBetItems(typerBetState).length > 0) return true;
+            }
+            return false;
+        }
+
         function renderCurrentView(forceAll = false) {
             updateAdminUI();
             if (forceAll) {
@@ -8429,7 +8488,12 @@
                 } else if (currentActiveTab === 'teams') {
                     renderTeamsTab();
                 } else if (currentActiveTab === 'typer') {
-                    renderTyperTab();
+                    const curTyperMatch = AppState.months?.[AppState.currentMonth]?.matches?.[AppState.currentMatchIndex];
+                    const typerMustRefresh = !curTyperMatch || Boolean(curTyperMatch.isCancelled) || Boolean(curTyperMatch.score) || (typeof isMatchBettingLocked === 'function' && isMatchBettingLocked(curTyperMatch));
+                    const typerTeamsChanged = Boolean(curTyperMatch && typeof currentRenderedTyperMarkets !== 'undefined' && currentRenderedTyperMarkets && typeof doesSnapshotMatchCurrentTeams === 'function' && !doesSnapshotMatchCurrentTeams(curTyperMatch, currentRenderedTyperMarkets));
+                    if (typerMustRefresh || typerTeamsChanged || !isTyperUserInteracting()) {
+                        renderTyperTab();
+                    }
                 } else if (currentActiveTab === 'billing') {
                     renderBilling();
                 } else if (currentActiveTab === 'halloffame') {
@@ -11498,15 +11562,16 @@
 
         function getSeasonMatchNumber(targetMatch) {
             if (!targetMatch || !targetMatch.date) return null;
-            const sortedMonths = (typeof getSortedMonths === 'function') 
-                ? getSortedMonths() 
+            const targetYear = String(targetMatch.date).slice(0, 4);
+            const sortedMonths = (typeof getSortedMonths === 'function')
+                ? getSortedMonths()
                 : Object.keys(AppState.months || {});
-            
+
             let allMatches = [];
             sortedMonths.forEach(mName => {
                 const matches = AppState.months[mName]?.matches || [];
                 matches.forEach(m => {
-                    if (m && m.date && !m.isCancelled) {
+                    if (m && m.date && !m.isCancelled && (!targetYear || String(m.date).startsWith(`${targetYear}-`))) {
                         allMatches.push(m);
                     }
                 });
@@ -11715,7 +11780,14 @@
         let typerLastSyncedMatchId = null;
         let typerLastSyncedVoter = null;
         let typerIsChanging = false;
+        let isTyperActionPending = false;
+        let typerLeaderboardYearFilter = 'all';
         let currentRenderedTyperMarkets = null;
+
+        function setTyperLeaderboardYearFilter(yearKey) {
+            typerLeaderboardYearFilter = String(yearKey || 'all');
+            renderTyperTab();
+        }
 
         function pluralizeTyperPl(n, one, few, many) {
             const abs = Math.abs(Number(n) || 0);
@@ -11774,6 +11846,43 @@
             return getMatchBettingLockTime().label;
         }
 
+        function renderTyperYearFilterBar() {
+            const bar = document.getElementById('typerYearFilterBar');
+            const actions = document.getElementById('typerHeaderActions');
+            const years = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(AppState) : [];
+            const showYearBar = (currentTyperSubtab === 'leaderboard' && years.length >= 2);
+            if (!bar) return;
+            if (!showYearBar) {
+                bar.classList.add('hidden');
+                bar.classList.remove('inline-flex');
+                bar.innerHTML = '';
+                if (actions) {
+                    actions.classList.remove('hidden');
+                    actions.classList.add('flex');
+                }
+                return;
+            }
+            if (typerLeaderboardYearFilter !== 'all' && !years.includes(typerLeaderboardYearFilter)) {
+                typerLeaderboardYearFilter = 'all';
+            }
+            const options = [{ key: 'all', label: 'Wszystkie' }, ...years.map(y => ({ key: y, label: y }))];
+            bar.innerHTML = options.map(opt => {
+                const active = typerLeaderboardYearFilter === opt.key;
+                return `
+                    <button type="button" onclick="setTyperLeaderboardYearFilter(${toInlineArgument(opt.key)})"
+                            class="px-2 py-1 rounded-lg transition active:scale-95 whitespace-nowrap cursor-pointer ${active ? 'typer-year-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white font-bold'}">
+                        ${escapeHtml(opt.label)}
+                    </button>
+                `;
+            }).join('');
+            bar.classList.remove('hidden');
+            bar.classList.add('inline-flex');
+            if (actions) {
+                actions.classList.add('hidden');
+                actions.classList.remove('flex');
+            }
+        }
+
         function setTyperSubtab(subtab) {
             currentTyperSubtab = subtab;
             const subtabs = ['bet', 'leaderboard', 'rules'];
@@ -11792,6 +11901,7 @@
             });
             const rulesLockEl = document.getElementById('typerRulesLockTime');
             if (rulesLockEl) rulesLockEl.innerText = getMatchBettingLockTimeLabel();
+            renderTyperYearFilterBar();
             if (subtab !== 'bet') {
                 const miniSlip = document.getElementById('stickyMiniSlip');
                 if (miniSlip) miniSlip.classList.add('hidden', 'translate-y-36');
@@ -11904,12 +12014,16 @@
         }
 
         // ================= STATYSTYKI PRZEDMECZOWE (TIME-INVARIANT) I KURSY MVP =================
-        function getPlayerSeasonMvpCount(playerName, beforeMatch = null) {
+        function getPlayerSeasonMvpCount(playerName, beforeMatch = null, sameYearOnly = false) {
             let count = 0;
+            const targetYear = (sameYearOnly && beforeMatch && typeof beforeMatch.date === 'string' && beforeMatch.date.length >= 4)
+                ? beforeMatch.date.slice(0, 4)
+                : null;
             const months = AppState.months || {};
             Object.values(months).forEach(mObj => {
                 (mObj?.matches || []).forEach(m => {
                     if (!m || m.isCancelled) return;
+                    if (targetYear && (!m.date || !String(m.date).startsWith(`${targetYear}-`))) return;
                     if (beforeMatch) {
                         if (m === beforeMatch) return;
                         if (beforeMatch.date && m.date && m.date >= beforeMatch.date) return;
@@ -13404,7 +13518,61 @@
             renderTyperTab();
         }
 
+        function verifyTyperGuestPinIfNeeded(voter) {
+            if (!voter) return false;
+            if (loggedPlayer && loggedPlayer === voter) return true;
+            if (isAdmin) return true;
+            const pinHash = AppState.player_pins?.[voter];
+            if (!pinHash) return true;
+            const pinEl = document.getElementById('typerGuestPinInput');
+            const pinVal = pinEl?.value?.trim() || '';
+            if (!pinVal) {
+                setInlineAuthError('typerGuestPinError', `Profil ${voter} ma PIN — wpisz 4–6 cyfr powyżej.`);
+                showToast(`🔐 Profil ${voter} wymaga kodu PIN!`);
+                if (typerIsDrawerOpen) toggleTyperSlipDrawer(false);
+                pinEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => pinEl?.focus(), 180);
+                return false;
+            }
+            if (!verifyPin(pinVal, pinHash) && !verifyAdminPin(pinVal)) {
+                setInlineAuthError('typerGuestPinError', `Nieprawidłowy kod PIN dla gracza ${voter}.`);
+                showToast(`🔒 Nieprawidłowy kod PIN dla ${voter}!`);
+                if (typerIsDrawerOpen) toggleTyperSlipDrawer(false);
+                pinEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => pinEl?.focus(), 180);
+                return false;
+            }
+            setInlineAuthError('typerGuestPinError', '');
+            loggedPlayer = voter;
+            localStorage.setItem('siatka_active_player', voter);
+            if (voter === ORGANIZER_NAME || verifyAdminPin(pinVal)) {
+                isAdmin = true;
+                localStorage.setItem('siatka_is_admin', 'true');
+            }
+            sessionStorage.removeItem('siatka_guest_mode');
+            checkUserAuthSession();
+            return true;
+        }
+
+        function unlockTyperGuestWithPin() {
+            const voter = loggedPlayer || typerSelectedVoter;
+            if (!voter) {
+                showToast('Wybierz swoje nazwisko z listy.');
+                return;
+            }
+            if (verifyTyperGuestPinIfNeeded(voter)) {
+                showToast(`Zalogowano jako ${voter}! 🔓`);
+                renderTyperTab();
+            }
+        }
+
         function startTyperChange() {
+            const voterCheck = loggedPlayer || typerSelectedVoter;
+            if (!voterCheck) {
+                showToast("Wybierz swoje nazwisko lub zaloguj się!");
+                return;
+            }
+            if (!verifyTyperGuestPinIfNeeded(voterCheck)) return;
             typerIsChanging = true;
             const monthData = AppState.months[AppState.currentMonth];
             const currentMatch = monthData?.matches[AppState.currentMatchIndex];
@@ -13512,6 +13680,7 @@
         }
 
         function submitTyperBet() {
+            if (isTyperActionPending) return;
             const targetMonth = AppState.currentMonth;
             const targetMatchIdx = AppState.currentMatchIndex;
             const monthData = AppState.months[targetMonth];
@@ -13523,6 +13692,7 @@
 
             if (isMatchBettingLocked(currentMatch)) {
                 showToast(`⏰ Typowanie na ten mecz zostało zablokowane o ${getMatchBettingLockTimeLabel()}!`);
+                renderTyperTab();
                 return;
             }
 
@@ -13531,6 +13701,7 @@
                 showToast("Wybierz swoje nazwisko lub zaloguj się przed zapisaniem kuponu!");
                 return;
             }
+            if (!verifyTyperGuestPinIfNeeded(voter)) return;
             try { localStorage.setItem('siatka_typer_voter', voter); } catch(e) {}
 
             enforceTyperAntiConflict();
@@ -13555,7 +13726,7 @@
                 : null;
             const frozenOdds = snapshot?.odds || currentMatch.odds || ((typeof getMatchOdds === 'function') ? getMatchOdds(currentMatch) : null);
 
-            // Zapis team/sets wyłącznie gdy kupon faktycznie zawiera typ na zwycięzcę/wynik (naprawa Bug #5!)
+            // Zapis team/sets wyłącznie gdy kupon faktycznie zawiera typ na zwycięzcę/wynik
             const winnerTeam = getMatchPickWinnerTeamFromItem(typerBetState.matchPick);
             const exactScoreStr = (typerBetState.matchPick?.type === 'score') ? typerBetState.matchPick.id : null;
 
@@ -13590,6 +13761,7 @@
                 if (typerIsDrawerOpen) toggleTyperSlipDrawer(false);
                 renderTyperTab();
                 renderMatchesTab();
+                if (typeof renderProfileTab === 'function') renderProfileTab();
                 if (isModifying) {
                     showToast(`🎯 Zaktualizowano kupon (${itemsCountLabel}, ${payoutToastStr})!`);
                 } else {
@@ -13601,6 +13773,7 @@
                 const snapSafe = snapshot ? stripUndefinedForFirebase(snapshot) : null;
                 const oddsSafe = frozenOdds ? stripUndefinedForFirebase(frozenOdds) : null;
                 let betRejectedLocked = false;
+                isTyperActionPending = true;
                 atomicStateTransaction((remoteState) => {
                     betRejectedLocked = false;
                     const m = remoteState.months?.[targetMonth]?.matches?.[targetMatchIdx];
@@ -13622,17 +13795,16 @@
                     m.predictions[voter] = newPrediction;
                     return remoteState;
                 }, (success) => {
+                    isTyperActionPending = false;
                     if (success) {
                         finishUi();
                     } else if (betRejectedLocked) {
+                        typerIsChanging = false;
+                        if (typerIsDrawerOpen) toggleTyperSlipDrawer(false);
                         renderTyperTab();
                         showToast(`⏰ Typowanie na ten mecz zostało już zablokowane (${getMatchBettingLockTimeLabel()})!`);
                     } else {
-                        // Bezpieczny fallback lokalny w razie chwilowego zerwania transakcji
-                        if (!currentMatch.predictions) currentMatch.predictions = {};
-                        currentMatch.predictions[voter] = newPrediction;
-                        syncState();
-                        finishUi();
+                        showToast("Nie udało się zapisać kuponu w chmurze. Sprawdź połączenie i spróbuj ponownie.");
                     }
                 });
             } else {
@@ -13644,44 +13816,55 @@
         }
 
         function removeTyperBet(playerName) {
+            if (isTyperActionPending) return;
             const targetMonth = AppState.currentMonth;
             const targetMatchIdx = AppState.currentMatchIndex;
             const monthData = AppState.months[targetMonth];
             const currentMatch = monthData?.matches[targetMatchIdx];
-            if (!currentMatch || !currentMatch.predictions) return;
+            if (!currentMatch || !currentMatch.predictions || !currentMatch.predictions[playerName]) return;
 
             if (isMatchBettingLocked(currentMatch)) {
                 showToast(`⏰ Nie można wycofać kuponu — typowanie zamknięte o ${getMatchBettingLockTimeLabel()}.`);
+                renderTyperTab();
                 return;
             }
+            if (!verifyTyperGuestPinIfNeeded(playerName)) return;
+            if (!confirm(`Czy na pewno wycofać kupon gracza ${playerName} na ten mecz?`)) return;
 
             const finishRemove = () => {
                 typerIsChanging = false;
                 typerBetState = createEmptyTyperBetState();
                 renderTyperTab();
                 renderMatchesTab();
+                if (typeof renderProfileTab === 'function') renderProfileTab();
                 showToast(`Wycofano kupon dla ${playerName}.`);
             };
 
             if (db && isOnlineSync && hasLoadedRemoteState && typeof atomicStateTransaction === 'function') {
+                let removeRejectedLocked = false;
+                isTyperActionPending = true;
                 atomicStateTransaction((remoteState) => {
+                    removeRejectedLocked = false;
                     const m = remoteState.months?.[targetMonth]?.matches?.[targetMatchIdx];
                     if (!m || !m.predictions) return false;
+                    if (isMatchBettingLocked(m)) {
+                        removeRejectedLocked = true;
+                        return false;
+                    }
                     delete m.predictions[playerName];
                     if (Object.keys(m.predictions).length === 0 && typeof invalidateMatchPreLockOddsCache === 'function') {
                         invalidateMatchPreLockOddsCache(m);
                     }
                     return remoteState;
                 }, (success) => {
+                    isTyperActionPending = false;
                     if (success) {
                         finishRemove();
+                    } else if (removeRejectedLocked) {
+                        renderTyperTab();
+                        showToast(`⏰ Nie można wycofać kuponu — typowanie zamknięte o ${getMatchBettingLockTimeLabel()}.`);
                     } else {
-                        delete currentMatch.predictions[playerName];
-                        if (Object.keys(currentMatch.predictions).length === 0 && typeof invalidateMatchPreLockOddsCache === 'function') {
-                            invalidateMatchPreLockOddsCache(currentMatch);
-                        }
-                        syncState();
-                        finishRemove();
+                        showToast("Nie udało się wycofać kuponu w chmurze. Sprawdź połączenie i spróbuj ponownie.");
                     }
                 });
             } else {
@@ -13997,7 +14180,7 @@
                 if (mId === 'spec_rookie_mvp' || item.specialType === 'rookie_mvp' || t === 'rookie_mvp' || (!mId && lbl.includes('👑'))) {
                     if (!ctx.mvpFinished) return makeRes('pending');
                     if (ctx.mvpWinners.length === 0) return makeRes('push', 1.00);
-                    const anyRookieWon = ctx.mvpWinners.some(p => getPlayerSeasonMvpCount(p, match) === 0);
+                    const anyRookieWon = ctx.mvpWinners.some(p => getPlayerSeasonMvpCount(p, match, true) === 0);
                     return makeRes((item.choiceId === 'yes') === anyRookieWon ? 'won' : 'lost');
                 }
 
@@ -14954,8 +15137,8 @@
             });
 
             // 4. 👑 NOWY KRÓL MVP (Naprawiony Bug #2 — liczy MVP ściśle sprzed meczu!)
-            const rookies = allPlayers.filter(p => getPlayerSeasonMvpCount(p, match) === 0);
-            const veterans = allPlayers.filter(p => getPlayerSeasonMvpCount(p, match) > 0);
+            const rookies = allPlayers.filter(p => getPlayerSeasonMvpCount(p, match, true) === 0);
+            const veterans = allPlayers.filter(p => getPlayerSeasonMvpCount(p, match, true) > 0);
             if (rookies.length >= 2 && veterans.length >= 1) {
                 const rookieRatio = rookies.length / allPlayers.length;
                 const pRookie = Math.max(0.32, Math.min(0.65, rookieRatio * 0.85));
@@ -15573,7 +15756,17 @@
                 `;
             } else if (isLocked) {
                 // FAZA C: MECZ W TOKU — KUPONY TAJNE DO WYNIKU
-                const myBetHtml = userBet ? buildMySlipCardHtml(userBet, false) : '';
+                const guestNeedsPinLocked = Boolean(!loggedPlayer && !isAdmin && voter && AppState.player_pins?.[voter]);
+                const myBetHtml = userBet
+                    ? (guestNeedsPinLocked
+                        ? `
+                            <div class="bg-slate-900/90 border border-amber-500/30 rounded-3xl p-4 text-center space-y-2 shadow-xl">
+                                <div class="text-xs font-bold text-amber-300">🔐 Kupon gracza ${escapeHtml(voter)} jest zabezpieczony kodem PIN</div>
+                                <button type="button" onclick="openWelcomeGateModal()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs transition active:scale-95">Zaloguj się, aby podejrzeć</button>
+                            </div>
+                        `
+                        : buildMySlipCardHtml(userBet, false))
+                    : '';
 
                 activeHtml = `
                     ${heroCardHtml}
@@ -15592,6 +15785,7 @@
                 `;
             } else {
                 // FAZA B: TYPOWANIE OTWARTE (STS / BETCLIC 2.0)
+                const guestNeedsPinForVoter = Boolean(!loggedPlayer && !isAdmin && voter && AppState.player_pins?.[voter]);
                 let voterSelectorHtml = '';
                 if (!loggedPlayer) {
                     voterSelectorHtml = `
@@ -15613,11 +15807,37 @@
                                     ▼
                                 </div>
                             </div>
+                            ${guestNeedsPinForVoter ? `
+                                <div class="p-2.5 bg-slate-950/90 border border-amber-500/40 rounded-xl space-y-2">
+                                    <label for="typerGuestPinInput" class="block text-[11px] text-amber-300 font-semibold leading-snug">
+                                        🔐 Profil ${escapeHtml(voter)} ma PIN — wpisz 4–6 cyfr:
+                                    </label>
+                                    <div class="flex items-center gap-2">
+                                        <input type="password" id="typerGuestPinInput" inputmode="numeric" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockTyperGuestWithPin();}" class="flex-1 min-w-0 bg-slate-900 border border-amber-500/60 rounded-xl px-3 py-2 text-xs text-white text-center tracking-widest font-mono focus:outline-none focus:border-amber-400">
+                                        <button type="button" onclick="unlockTyperGuestWithPin()" class="px-3 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs transition active:scale-95 shrink-0 whitespace-nowrap">
+                                            Odblokuj 🔓
+                                        </button>
+                                    </div>
+                                    <p id="typerGuestPinError" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-2.5 py-1.5 text-center leading-snug"></p>
+                                </div>
+                            ` : ''}
                         </div>
                     `;
                 }
 
-                const userBetViewHtml = (userBet && !typerIsChanging) ? buildMySlipCardHtml(userBet, true) : '';
+                const userBetViewHtml = (userBet && !typerIsChanging)
+                    ? (guestNeedsPinForVoter
+                        ? `
+                            <div class="bg-slate-900/90 border border-amber-500/40 rounded-3xl p-4 sm:p-5 text-center space-y-2 shadow-xl">
+                                <span class="text-2xl block">🔐</span>
+                                <div class="text-xs font-black text-amber-300 uppercase tracking-wider">Kupon zabezpieczony PIN-em</div>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Gracz <strong class="text-white">${escapeHtml(voter)}</strong> ma już postawiony kupon. Wpisz PIN powyżej i kliknij <strong>Odblokuj</strong>, aby go podejrzeć, zmienić lub wycofać.
+                                </p>
+                            </div>
+                        `
+                        : buildMySlipCardHtml(userBet, true))
+                    : '';
 
                 let bettingMarketsHtml = '';
                 if (!userBet || typerIsChanging) {
@@ -16323,8 +16543,10 @@
                             <div class="bg-slate-950/80 border ${settled.status === 'won' ? 'border-emerald-800/50' : (settled.status === 'pending_mvp' ? 'border-amber-700/40' : 'border-slate-800/80')} rounded-2xl p-3 space-y-2">
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-2 min-w-0">
-                                        <div class="shrink-0">${getPlayerAvatarHtml(pName, 'xs')}</div>
-                                        <span class="font-bold text-xs text-white whitespace-normal break-words leading-tight">${escapeHtml(pName)}</span>
+                                        <button type="button" onclick="openPlayerCardModal(${toInlineArgument(pName)})" class="flex items-center gap-2 min-w-0 text-left hover:opacity-85 transition cursor-pointer">
+                                            <span class="shrink-0">${getPlayerAvatarHtml(pName, 'xs')}</span>
+                                            <span class="font-bold text-xs text-white whitespace-normal break-words leading-tight underline-offset-2 hover:underline">${escapeHtml(pName)}</span>
+                                        </button>
                                         ${modeChip}${corrChip}
                                     </div>
                                     ${payoutHtml}
@@ -16365,10 +16587,10 @@
                         const modeIcon = pBet.mode === 'single' ? '🛡️' : (pBet.akoBoostApplied ? '🔥' : '⚡');
                         return `
                             <div class="flex items-center justify-between p-2.5 px-3 rounded-2xl bg-slate-950/70 border border-slate-800/80">
-                                <div class="flex items-center gap-2 min-w-0 pr-2">
-                                    <div class="shrink-0">${getPlayerAvatarHtml(pName, 'xs')}</div>
-                                    <span class="text-xs font-bold text-white whitespace-normal break-words leading-tight">${escapeHtml(pName)}</span>
-                                </div>
+                                <button type="button" onclick="openPlayerCardModal(${toInlineArgument(pName)})" class="flex items-center gap-2 min-w-0 pr-2 text-left hover:opacity-85 transition cursor-pointer">
+                                    <span class="shrink-0">${getPlayerAvatarHtml(pName, 'xs')}</span>
+                                    <span class="text-xs font-bold text-white whitespace-normal break-words leading-tight underline-offset-2 hover:underline">${escapeHtml(pName)}</span>
+                                </button>
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-800/40 text-emerald-400 font-bold whitespace-nowrap">
                                         ${modeIcon} ${countStr} 🔒
@@ -16446,15 +16668,28 @@
                 `;
             }
 
-            // ================= 3. TABELA SEZONOWA TYPERA =================
-            const leaderboard = calculateTyperLeaderboard();
+            // ================= 3. TABELA SEZONOWA TYPERA (WIELOLETNIA) =================
+            const availableTyperYears = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(AppState) : [];
+            if (typerLeaderboardYearFilter !== 'all' && !availableTyperYears.includes(typerLeaderboardYearFilter)) {
+                typerLeaderboardYearFilter = 'all';
+            }
+            const typerLbState = (typeof buildFilteredStateForYear === 'function')
+                ? buildFilteredStateForYear(typerLeaderboardYearFilter, AppState)
+                : AppState;
+            const leaderboard = calculateTyperLeaderboard(typerLbState);
+            const typerPeriodBadge = typerLeaderboardYearFilter !== 'all'
+                ? `Rok ${typerLeaderboardYearFilter}`
+                : (availableTyperYears.length === 1
+                    ? `Sezon ${availableTyperYears[0]}`
+                    : (availableTyperYears.length >= 2 ? `${availableTyperYears[availableTyperYears.length - 1]}–${availableTyperYears[0]}` : `Sezon ${new Date().getFullYear()}`));
+
             let leaderboardHtml = '';
             const anyPendingInSeason = leaderboard.some(r => r.pendingBets > 0);
 
             if (leaderboard.length === 0) {
                 leaderboardHtml = `
                     <div class="p-6 text-center text-slate-400 text-xs italic bg-slate-950/60 rounded-2xl border border-dashed border-slate-800">
-                        Klasyfikacja generalna wystartuje po rozegraniu pierwszych meczów z typami! 🏐
+                        Klasyfikacja wystartuje po rozegraniu pierwszych meczów z typami${typerLeaderboardYearFilter !== 'all' ? ` w roku ${escapeHtml(typerLeaderboardYearFilter)}` : ''}! 🏐
                     </div>
                 `;
             } else {
@@ -16468,30 +16703,30 @@
                         <div class="grid grid-cols-3 gap-2 pt-2 pb-1">
                             <!-- 2. Miejsce -->
                             ${top2 ? `
-                                <div class="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-2 sm:p-2.5 text-center flex flex-col items-center justify-end relative shadow-inner">
+                                <button type="button" onclick="openPlayerCardModal(${toInlineArgument(top2.playerName)})" class="bg-slate-950/80 hover:border-slate-600 border border-slate-800/90 rounded-2xl p-2 sm:p-2.5 text-center flex flex-col items-center justify-end relative shadow-inner transition active:scale-95 cursor-pointer">
                                     <span class="text-lg mb-1">🥈</span>
                                     <span class="text-[10px] font-black text-slate-400 uppercase">2. Miejsce</span>
                                     <span class="text-xs font-extrabold text-white leading-tight whitespace-normal break-words max-w-full block">${escapeHtml(top2.playerName)}</span>
                                     <span class="font-mono text-xs font-black text-amber-300 mt-0.5 whitespace-nowrap">${top2.totalPoints.toFixed(2)} pkt</span>
-                                </div>
+                                </button>
                             ` : '<div class="opacity-0"></div>'}
 
                             <!-- 1. Miejsce -->
-                            <div class="bg-gradient-to-b from-amber-500/15 to-slate-950 border border-amber-500/40 rounded-2xl p-2.5 sm:p-3 text-center flex flex-col items-center justify-end relative shadow-lg shadow-amber-500/5 -mt-2">
+                            <button type="button" onclick="openPlayerCardModal(${toInlineArgument(top1.playerName)})" class="typer-podium-first bg-gradient-to-b from-amber-500/15 to-slate-950 hover:border-amber-400/70 border border-amber-500/40 rounded-2xl p-2.5 sm:p-3 text-center flex flex-col items-center justify-end relative shadow-lg shadow-amber-500/5 -mt-2 transition active:scale-95 cursor-pointer">
                                 <span class="text-2xl mb-1 drop-shadow">👑</span>
                                 <span class="text-[10px] font-black text-amber-400 uppercase">Lider</span>
                                 <span class="text-xs sm:text-sm font-black text-white leading-tight whitespace-normal break-words max-w-full block">${escapeHtml(top1.playerName)}</span>
                                 <span class="font-mono text-sm font-black text-amber-400 mt-0.5 whitespace-nowrap">${top1.totalPoints.toFixed(2)} pkt</span>
-                            </div>
+                            </button>
 
                             <!-- 3. Miejsce -->
                             ${top3 ? `
-                                <div class="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-2 sm:p-2.5 text-center flex flex-col items-center justify-end relative shadow-inner">
+                                <button type="button" onclick="openPlayerCardModal(${toInlineArgument(top3.playerName)})" class="bg-slate-950/80 hover:border-slate-600 border border-slate-800/90 rounded-2xl p-2 sm:p-2.5 text-center flex flex-col items-center justify-end relative shadow-inner transition active:scale-95 cursor-pointer">
                                     <span class="text-lg mb-1">🥉</span>
                                     <span class="text-[10px] font-black text-amber-700 uppercase">3. Miejsce</span>
                                     <span class="text-xs font-extrabold text-white leading-tight whitespace-normal break-words max-w-full block">${escapeHtml(top3.playerName)}</span>
                                     <span class="font-mono text-xs font-black text-amber-300 mt-0.5 whitespace-nowrap">${top3.totalPoints.toFixed(2)} pkt</span>
-                                </div>
+                                </button>
                             ` : '<div class="opacity-0"></div>'}
                         </div>
                     `;
@@ -16511,9 +16746,9 @@
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="text-lg shrink-0">🏆</span>
                             <div class="min-w-0">
-                                <div class="typer-ako-record-title text-[10px] font-black uppercase tracking-wider text-amber-400 leading-tight">Rekord Tasiemki Sezonu</div>
+                                <div class="typer-ako-record-title text-[10px] font-black uppercase tracking-wider text-amber-400 leading-tight">Rekord Tasiemki</div>
                                 <div class="text-xs font-extrabold text-white whitespace-normal break-words leading-tight mt-0.5">
-                                    ${escapeHtml(seasonBestAko.playerName)}
+                                    <button type="button" onclick="openPlayerCardModal(${toInlineArgument(seasonBestAko.playerName)})" class="font-extrabold text-white hover:underline underline-offset-2 cursor-pointer text-left">${escapeHtml(seasonBestAko.playerName)}</button>
                                     <span class="text-[10px] font-normal text-slate-400 whitespace-nowrap"> • ${escapeHtml((seasonBestAko.date || '').slice(5))}${seasonBestAko.legs ? ` (${seasonBestAko.legs} ${pluralizeTyperPl(seasonBestAko.legs, 'typ', 'typy', 'typów')})` : ''}</span>
                                 </div>
                             </div>
@@ -16536,12 +16771,12 @@
                             <td class="py-2 px-1 text-center font-mono font-bold text-xs text-slate-400">${idx + 1}</td>
                             <td class="py-2 px-1 min-w-0">
                                 <div class="flex items-center gap-1.5 min-w-0 pr-1">
-                                    <div class="shrink-0">${getPlayerAvatarHtml(row.playerName, 'xs')}</div>
-                                    <div class="flex items-center flex-wrap gap-1 min-w-0">
-                                        <span class="font-bold text-xs text-white whitespace-normal break-words leading-tight">${escapeHtml(row.playerName)}</span>
-                                        ${streakPill}
-                                        ${row.pendingBets > 0 ? '<span class="text-[10px] text-amber-400 font-mono shrink-0" title="Kupon oczekuje na wynik lub MVP">⏳</span>' : ''}
-                                    </div>
+                                    <button type="button" onclick="openPlayerCardModal(${toInlineArgument(row.playerName)})" class="flex items-center gap-1.5 min-w-0 text-left hover:opacity-85 transition cursor-pointer">
+                                        <span class="shrink-0">${getPlayerAvatarHtml(row.playerName, 'xs')}</span>
+                                        <span class="font-bold text-xs text-white whitespace-normal break-words leading-tight hover:underline underline-offset-2">${escapeHtml(row.playerName)}</span>
+                                    </button>
+                                    ${streakPill}
+                                    ${row.pendingBets > 0 ? '<span class="text-[10px] text-amber-400 font-mono shrink-0" title="Kupon oczekuje na wynik lub MVP">⏳</span>' : ''}
                                 </div>
                             </td>
                             <td class="py-2 px-1 text-right font-mono font-black text-xs text-amber-400 whitespace-nowrap">${row.totalPoints.toFixed(2)}</td>
@@ -16588,10 +16823,10 @@
                     <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="text-lg shrink-0">🏆</span>
-                            <h3 class="font-black text-sm text-white uppercase tracking-wider leading-tight">Tabela Ligi Typerów 2026</h3>
+                            <h3 class="font-black text-sm text-white uppercase tracking-wider leading-tight">Tabela Ligi Typerów</h3>
                         </div>
                         <span class="text-[11px] font-mono font-bold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-800/40 shrink-0 whitespace-nowrap">
-                            Sezon 2026
+                            ${escapeHtml(typerPeriodBadge)}
                         </span>
                     </div>
                     ${leaderboardHtml}
@@ -22536,7 +22771,10 @@
 
             const subEl = document.getElementById('playerCardSubtext');
             if (subEl) {
-                subEl.innerText = (typeof getHofPeriodBadgeText === 'function') ? getHofPeriodBadgeText() : 'Statystyki kariery';
+                const availYears = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(AppState) : [];
+                subEl.innerText = availYears.length >= 2
+                    ? `Statystyki kariery • ${availYears[availYears.length - 1]}–${availYears[0]}`
+                    : (availYears.length === 1 ? `Statystyki kariery • Sezon ${availYears[0]}` : 'Statystyki kariery');
             }
 
             const bodyEl = document.getElementById('playerCardBodyContainer');
@@ -25128,12 +25366,9 @@
             try {
                 const parsed = JSON.parse(raw);
                 const playersCount = Array.isArray(parsed.all_players) ? parsed.all_players.length : 0;
-                const monthOrder = (typeof POLISH_MONTHS !== 'undefined') ? POLISH_MONTHS : [];
-                const parsedMonths = Object.keys(parsed.months || {}).sort((a, b) => {
-                    const ia = monthOrder.indexOf(a);
-                    const ib = monthOrder.indexOf(b);
-                    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-                });
+                const parsedMonths = (typeof getSortedMonths === 'function')
+                    ? getSortedMonths(parsed)
+                    : Object.keys(parsed.months || {});
 
                 let totalMatchesWithData = 0;
                 const monthSummaries = [];
@@ -25671,14 +25906,11 @@
                 stateObj.settings.hallCost = hallCost;
                 stateObj.settings.blikPhone = blikPhone;
 
-                // Zaktualizuj mecze od bieżącego miesiąca w przód (z pominięciem meczów bezkosztowych 0 zł)
+                // Zaktualizuj mecze od bieżącego miesiąca w przód (chronologicznie przez lata, z pominięciem meczów bezkosztowych 0 zł)
                 if (stateObj.months && typeof stateObj.months === 'object') {
-                    const monthOrder = (typeof POLISH_MONTHS !== 'undefined') ? POLISH_MONTHS : [];
-                    const monthKeys = Object.keys(stateObj.months).sort((a, b) => {
-                        const ia = monthOrder.indexOf(a);
-                        const ib = monthOrder.indexOf(b);
-                        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-                    });
+                    const monthKeys = (typeof getSortedMonths === 'function')
+                        ? getSortedMonths(stateObj)
+                        : Object.keys(stateObj.months);
                     const curIdx = monthKeys.indexOf(activeMonthAtSave);
                     const targetMonths = curIdx >= 0 ? monthKeys.slice(curIdx) : [activeMonthAtSave];
                     targetMonths.forEach(mName => {
