@@ -191,9 +191,9 @@
         }
 
         /* Wyłączenie ciemnych gradientów Tailwind na wszystkich kontenerach i kartach */
-        [data-theme="haaland-light"] div[class*="from-slate-"],
+        [data-theme="haaland-light"] div[class*="from-slate-"]:not(.app-progress-fill),
         [data-theme="haaland-light"] section[class*="from-slate-"],
-        [data-theme="haaland-light"] [class*="bg-gradient-to"]:not(button):not(.tab-active):not([class*="from-emerald"]):not([class*="from-indigo"]):not(.match-card-mvp-banner):not(.match-modal-mvp-banner):not(.match-modal-women-mvp-banner):not(.typer-ako-record-banner) {
+        [data-theme="haaland-light"] [class*="bg-gradient-to"]:not(button):not(.tab-active):not(.app-progress-fill):not([class*="from-emerald"]):not([class*="from-indigo"]):not(.match-card-mvp-banner):not(.match-modal-mvp-banner):not(.match-modal-women-mvp-banner):not(.typer-ako-record-banner) {
             background-image: none !important;
         }
 
@@ -201,7 +201,7 @@
         [data-theme="haaland-light"] header,
         [data-theme="haaland-light"] nav,
         [data-theme="haaland-light"] [class*="bg-slate-900"],
-        [data-theme="haaland-light"] div[class*="from-slate-"]:not(button),
+        [data-theme="haaland-light"] div[class*="from-slate-"]:not(button):not(.app-progress-fill),
         [data-theme="haaland-light"] section[class*="from-slate-"],
         [data-theme="haaland-light"] [role="dialog"] > div,
         [data-theme="haaland-light"] [class*="bg-slate-950"]:not(.tab-active):not([class*="bg-emerald"]):not(.fixed):not([role="dialog"]):not(.typer-superkurs-card):not(.signup-scheduled-card) {
@@ -211,8 +211,8 @@
         }
 
         /* Wewnętrzne boksy, kafelki informacyjne i kapsułki (subtelne podbicie kontrastu #f8fafc) */
-        [data-theme="haaland-light"] [class*="bg-slate-900"] [class*="bg-slate-950"]:not(.typer-superkurs-card):not(.signup-scheduled-card),
-        [data-theme="haaland-light"] div[class*="from-slate-"] [class*="bg-slate-950"]:not(.typer-superkurs-card):not(.signup-scheduled-card),
+        [data-theme="haaland-light"] [class*="bg-slate-900"] [class*="bg-slate-950"]:not(.typer-superkurs-card):not(.signup-scheduled-card):not(.app-progress-track),
+        [data-theme="haaland-light"] div[class*="from-slate-"] [class*="bg-slate-950"]:not(.typer-superkurs-card):not(.signup-scheduled-card):not(.app-progress-track),
         [data-theme="haaland-light"] [class*="bg-slate-850"],
         [data-theme="haaland-light"] [class*="bg-slate-800"] {
             background-color: #f8fafc !important;
@@ -534,9 +534,9 @@
         }
 
         /* Wyłączenie ciemnych gradientów Tailwind na wszystkich kontenerach i kartach */
-        [data-theme="mercurial-light"] div[class*="from-slate-"],
+        [data-theme="mercurial-light"] div[class*="from-slate-"]:not(.app-progress-fill),
         [data-theme="mercurial-light"] section[class*="from-slate-"],
-        [data-theme="mercurial-light"] [class*="bg-gradient-to"]:not(button):not(.tab-active):not([class*="from-emerald"]):not([class*="from-indigo"]):not(.match-card-mvp-banner):not(.match-modal-mvp-banner):not(.match-modal-women-mvp-banner):not(.typer-ako-record-banner) {
+        [data-theme="mercurial-light"] [class*="bg-gradient-to"]:not(button):not(.tab-active):not(.app-progress-fill):not([class*="from-emerald"]):not([class*="from-indigo"]):not(.match-card-mvp-banner):not(.match-modal-mvp-banner):not(.match-modal-women-mvp-banner):not(.typer-ako-record-banner) {
             background-image: none !important;
         }
 
@@ -544,7 +544,7 @@
         [data-theme="mercurial-light"] header,
         [data-theme="mercurial-light"] nav,
         [data-theme="mercurial-light"] [class*="bg-slate-900"],
-        [data-theme="mercurial-light"] div[class*="from-slate-"]:not(button),
+        [data-theme="mercurial-light"] div[class*="from-slate-"]:not(button):not(.app-progress-fill),
         [data-theme="mercurial-light"] section[class*="from-slate-"],
         [data-theme="mercurial-light"] [role="dialog"] > div,
         [data-theme="mercurial-light"] [class*="bg-slate-950"]:not(.tab-active):not([class*="bg-emerald"]):not(.fixed):not([role="dialog"]):not(.typer-superkurs-card):not(.signup-scheduled-card) {
@@ -554,8 +554,8 @@
         }
 
         /* Wewnętrzne boksy, kafelki informacyjne i kapsułki (#fff1f5 z pudrową ramką) */
-        [data-theme="mercurial-light"] [class*="bg-slate-900"] [class*="bg-slate-950"]:not(.typer-superkurs-card):not(.signup-scheduled-card),
-        [data-theme="mercurial-light"] div[class*="from-slate-"] [class*="bg-slate-950"]:not(.typer-superkurs-card):not(.signup-scheduled-card),
+        [data-theme="mercurial-light"] [class*="bg-slate-900"] [class*="bg-slate-950"]:not(.typer-superkurs-card):not(.signup-scheduled-card):not(.app-progress-track),
+        [data-theme="mercurial-light"] div[class*="from-slate-"] [class*="bg-slate-950"]:not(.typer-superkurs-card):not(.signup-scheduled-card):not(.app-progress-track),
         [data-theme="mercurial-light"] [class*="bg-slate-850"],
         [data-theme="mercurial-light"] [class*="bg-slate-800"] {
             background-color: #fff1f5 !important;
@@ -2342,39 +2342,39 @@
         /* Base styles for matchday cards and chips (also protects html2canvas export from font clipping) */
         .player-chip-dark,
         .player-chip-light {
-            min-height: 44px !important;
+            min-height: 36px !important;
             display: flex !important;
             align-items: center !important;
         }
         .player-chip-dark .player-first-name {
             color: #ffffff !important;
             font-weight: 900 !important;
-            font-size: 11.5px !important;
-            line-height: 1.2 !important;
+            font-size: 11px !important;
+            line-height: 1.15 !important;
             word-break: break-word !important;
             overflow-wrap: break-word !important;
         }
         .player-chip-dark .player-last-name {
             color: #93c5fd !important;
             font-weight: 700 !important;
-            font-size: 10px !important;
-            line-height: 1.2 !important;
+            font-size: 9.5px !important;
+            line-height: 1.15 !important;
             word-break: break-word !important;
             overflow-wrap: break-word !important;
         }
         .player-chip-light .player-first-name {
             color: #090d16 !important;
             font-weight: 900 !important;
-            font-size: 11.5px !important;
-            line-height: 1.2 !important;
+            font-size: 11px !important;
+            line-height: 1.15 !important;
             word-break: break-word !important;
             overflow-wrap: break-word !important;
         }
         .player-chip-light .player-last-name {
             color: #334155 !important;
             font-weight: 700 !important;
-            font-size: 10px !important;
-            line-height: 1.2 !important;
+            font-size: 9.5px !important;
+            line-height: 1.15 !important;
             word-break: break-word !important;
             overflow-wrap: break-word !important;
         }
@@ -2514,8 +2514,8 @@
         html.dark #teamsCourtView #matchdayFactText {
             color: #ffffff !important;
             font-weight: 700 !important;
-            font-size: 12.5px !important;
-            line-height: 1.4 !important;
+            font-size: 11.5px !important;
+            line-height: 1.35 !important;
         }
         [data-theme="haaland-dark"] #teamsCourtView .matchday-progress-bg,
         [data-theme="mercurial-dark"] #teamsCourtView .matchday-progress-bg,
@@ -2800,8 +2800,8 @@
         html.light #teamsCourtView #matchdayFactText {
             color: #0f172a !important;
             font-weight: 700 !important;
-            font-size: 12.5px !important;
-            line-height: 1.4 !important;
+            font-size: 11.5px !important;
+            line-height: 1.35 !important;
         }
 
         [data-theme="haaland-light"] #teamsCourtView .matchday-progress-bg,
@@ -3962,6 +3962,12 @@
             border-color: #f59e0b !important;
             box-shadow: 0 4px 16px rgba(217, 119, 6, 0.16) !important;
         }
+        [data-theme="haaland-light"] .app-progress-track[class*="bg-slate-"],
+        [data-theme="mercurial-light"] .app-progress-track[class*="bg-slate-"] {
+            background-color: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+        }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-slate-950 pb-28">
@@ -4511,128 +4517,126 @@
                 </div>
 
                 <!-- WIDOK 2: NOWOCZESNA KARTA MECZOWA PRZEDMECZOWA (ZAPOWIEDŹ NA MESSENGERA) -->
-                <div id="teamsCourtView" class="hidden space-y-3">
-                    <!-- Pasek akcji karty meczowej -->
-                    <div class="flex items-center justify-end gap-1.5">
-                        <button type="button" onclick="cycleMatchdayStatFact()" class="matchday-action-btn py-1.5 px-3.5 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 transition active:scale-95 shadow-sm">
-                            <span>📊</span>
-                            <span>Inna statystyka</span>
-                        </button>
-                    </div>
-
-                    <!-- GŁÓWNA KARTA MECZOWA (Czysty styl sportowy) -->
-                    <div id="matchdayCard" class="matchday-card-container w-full max-w-[420px] mx-auto rounded-[24px] p-4 relative overflow-hidden flex flex-col justify-between shadow-2xl select-none">
+                <div id="teamsCourtView" class="hidden space-y-2">
+                    <!-- GŁÓWNA KARTA MECZOWA (Kompaktowy styl sportowy — mieści się na 1 ekranie smartfona) -->
+                    <div id="matchdayCard" class="matchday-card-container w-full max-w-[420px] mx-auto rounded-[22px] p-3 relative overflow-hidden flex flex-col justify-between shadow-2xl select-none">
                         
                         <!-- 1. Header (używa div.matchday-header, aby uniknąć resetu tła tagu header) -->
-                        <div class="matchday-header space-y-1.5 pb-3 border-b matchday-divider">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-7 h-7 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sm shrink-0">
+                        <div class="matchday-header space-y-1 pb-2 border-b matchday-divider">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <div class="w-6 h-6 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-xs shrink-0">
                                         🏐
                                     </div>
-                                    <div>
-                                        <h3 class="text-sm font-black tracking-tight leading-none matchday-title">Siatkówka Piątek</h3>
-                                        <span id="matchdayMatchNumberText" class="text-[10px] font-medium matchday-subtitle">Mecz • Zbiórka</span>
+                                    <div class="min-w-0">
+                                        <h3 class="text-[13px] font-black tracking-tight leading-none matchday-title">Siatkówka Piątek</h3>
+                                        <span id="matchdayMatchNumberText" class="text-[9.5px] font-medium matchday-subtitle block mt-0.5 leading-none">Mecz • Sezon</span>
                                     </div>
                                 </div>
 
                                 <div class="text-right shrink-0">
-                                    <span id="matchdayTimeBadge" class="text-[11px] font-mono font-black matchday-time-badge px-2 py-0.5 rounded-lg inline-block">
-                                        20:00 - 21:45
+                                    <span id="matchdayTimeBadge" class="text-[10.5px] font-mono font-black matchday-time-badge px-2 py-0.5 rounded-lg inline-block">
+                                        20:00 – 21:45
                                     </span>
-                                    <span id="matchdayWarmupText" class="text-[9.5px] matchday-subtitle block mt-0.5">Zbiórka 19:45</span>
+                                    <span id="matchdayWarmupText" class="hidden"></span>
                                 </div>
                             </div>
 
-                            <div class="flex items-center justify-between gap-2 flex-wrap text-xs pt-1">
-                                <span class="font-bold text-[11px] matchday-date" id="matchdayDateText">Piątek</span>
-                                <span class="text-[10.5px] matchday-location flex items-center gap-1">
+                            <div class="flex items-center justify-between gap-2 flex-wrap text-[10.5px] pt-0.5 leading-tight">
+                                <span class="font-bold matchday-date" id="matchdayDateText">Piątek</span>
+                                <span class="matchday-location flex items-center gap-1">
                                     <span>📍</span> <span id="matchdayHallAddress">ul. Myśliborska 25</span>
                                 </span>
                             </div>
                         </div>
 
                         <!-- 2. Drużyna Ciemna -->
-                        <div class="space-y-2 pt-3">
-                            <div class="matchday-dark-header flex items-center justify-between px-3 py-1.5 rounded-xl border shadow-sm">
-                                <div class="flex items-center gap-2">
-                                    <span class="w-3 h-3 rounded-full bg-slate-900 border border-slate-500"></span>
-                                    <span id="matchdayDarkTitle" class="text-xs font-black tracking-wide">DRUŻYNA CIEMNA</span>
+                        <div class="space-y-1.5 pt-2">
+                            <div class="matchday-dark-header flex items-center justify-between px-2.5 py-1 rounded-xl border shadow-sm">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-500 shrink-0"></span>
+                                    <span id="matchdayDarkTitle" class="text-[11px] font-black tracking-wide whitespace-normal break-words leading-tight">DRUŻYNA CIEMNA</span>
                                 </div>
-                                <span class="matchday-dark-badge text-[10.5px] font-black px-2.5 py-1 rounded-lg border shadow-sm">
+                                <span class="matchday-dark-badge text-[9.5px] font-black px-2 py-0.5 rounded-lg border shadow-sm shrink-0 whitespace-nowrap">
                                     👕 Ciemna
                                 </span>
                             </div>
 
-                            <div id="matchdayDarkGrid" class="grid grid-cols-2 gap-1.5">
+                            <div id="matchdayDarkGrid" class="grid grid-cols-2 gap-1">
                                 <!-- Renderowane w JS -->
                             </div>
                         </div>
 
                         <!-- 3. Separator VS -->
-                        <div class="relative flex items-center justify-center my-2.5">
+                        <div class="relative flex items-center justify-center my-1.5">
                             <div class="absolute inset-0 flex items-center">
                                 <div class="w-full border-t matchday-divider"></div>
                             </div>
-                            <div class="matchday-vs-badge relative px-3 py-0.5 rounded-full border text-[9.5px] font-black tracking-widest uppercase">
+                            <div class="matchday-vs-badge relative px-2.5 py-0.5 rounded-full border text-[9px] font-black tracking-widest uppercase leading-none">
                                 VS
                             </div>
                         </div>
 
                         <!-- 4. Drużyna Jasna -->
-                        <div class="space-y-2">
-                            <div class="matchday-light-header flex items-center justify-between px-3 py-1.5 rounded-xl border shadow-sm">
-                                <div class="flex items-center gap-2">
-                                    <span class="w-3 h-3 rounded-full bg-white border border-slate-400"></span>
-                                    <span id="matchdayLightTitle" class="text-xs font-black tracking-wide">DRUŻYNA JASNA</span>
+                        <div class="space-y-1.5">
+                            <div class="matchday-light-header flex items-center justify-between px-2.5 py-1 rounded-xl border shadow-sm">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400 shrink-0"></span>
+                                    <span id="matchdayLightTitle" class="text-[11px] font-black tracking-wide whitespace-normal break-words leading-tight">DRUŻYNA JASNA</span>
                                 </div>
-                                <span class="matchday-light-badge text-[10.5px] font-black px-2.5 py-1 rounded-lg border shadow-sm">
+                                <span class="matchday-light-badge text-[9.5px] font-black px-2 py-0.5 rounded-lg border shadow-sm shrink-0 whitespace-nowrap">
                                     🎽 Jasna
                                 </span>
                             </div>
 
-                            <div id="matchdayLightGrid" class="grid grid-cols-2 gap-1.5">
+                            <div id="matchdayLightGrid" class="grid grid-cols-2 gap-1">
                                 <!-- Renderowane w JS -->
                             </div>
                         </div>
 
                         <!-- 4b. Kursy i Przycisk Typera na Karcie Meczowej -->
-                        <div id="matchdayTyperOddsStrip" class="matchday-odds-strip mt-2.5 px-3 py-2 rounded-xl flex items-center justify-between gap-2 shadow-sm">
-                            <div class="flex items-center gap-2 min-w-0 flex-1">
-                                <span class="text-sm sm:text-xs shrink-0">🎲</span>
-                                <div id="matchdayTyperOddsValues" class="text-[11.5px] sm:text-xs font-mono flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-0.5 sm:gap-x-1.5 min-w-0 leading-tight">
+                        <div id="matchdayTyperOddsStrip" class="matchday-odds-strip mt-2 px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 shadow-sm">
+                            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                                <span class="text-xs shrink-0">🎲</span>
+                                <div id="matchdayTyperOddsValues" class="text-[11px] font-mono flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0 leading-tight">
                                     <span class="text-slate-300">Ciemni <strong class="text-white font-bold">-</strong></span>
-                                    <span class="hidden sm:inline text-slate-500 text-[10px] mx-0.5">vs</span>
+                                    <span class="text-slate-500 text-[10px]">vs</span>
                                     <span class="text-slate-300">Jaśni <strong class="text-white font-bold">-</strong></span>
                                 </div>
                             </div>
-                            <button type="button" onclick="switchTab('typer')" class="px-2.5 py-1.5 sm:py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-[11px] font-bold shadow-sm flex items-center gap-1 active:scale-95 transition shrink-0 whitespace-nowrap">
+                            <button type="button" onclick="switchTab('typer')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-[10.5px] font-bold shadow-sm flex items-center gap-1 active:scale-95 transition shrink-0 whitespace-nowrap">
                                 <span>🎯</span>
                                 <span>Typuj</span>
                             </button>
                         </div>
 
-                        <!-- 5. Ciekawostka Statystyczna -->
-                        <div class="matchday-stat-box mt-3 p-3.5 rounded-2xl border space-y-2">
-                            <div class="flex items-center justify-between pb-1 border-b border-slate-800/80">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-sm">📊</span>
-                                    <span id="matchdayFactCategory" class="text-[11px] font-black uppercase tracking-wider text-sky-400">CIEKAWOSTKA STATYSTYCZNA</span>
+                        <!-- 5. Ciekawostka Statystyczna (klikalna + strzałki ‹ ›) -->
+                        <div class="matchday-stat-box mt-2 p-2.5 rounded-2xl border space-y-1.5">
+                            <div class="flex items-center justify-between gap-1.5 pb-1 border-b border-slate-800/80">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="text-xs shrink-0">📊</span>
+                                    <span id="matchdayFactCategory" class="text-[10.5px] font-black uppercase tracking-wider text-sky-400 whitespace-normal break-words leading-tight">CIEKAWOSTKA STATYSTYCZNA</span>
                                 </div>
-                                <span id="matchdayFactBadge" class="text-[9.5px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">1 / 4</span>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button type="button" onclick="event.stopPropagation(); cycleMatchdayStatFact(-1);" aria-label="Poprzednia statystyka" class="matchday-action-btn w-6 h-6 rounded-lg border text-[11px] font-black flex items-center justify-center transition active:scale-90 cursor-pointer">‹</button>
+                                    <span id="matchdayFactBadge" class="text-[9.5px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 whitespace-nowrap">1 / 1</span>
+                                    <button type="button" onclick="event.stopPropagation(); cycleMatchdayStatFact(1);" aria-label="Następna statystyka" class="matchday-action-btn w-6 h-6 rounded-lg border text-[11px] font-black flex items-center justify-center transition active:scale-90 cursor-pointer">›</button>
+                                </div>
                             </div>
 
-                            <p id="matchdayFactText" class="text-[12.5px] font-bold text-slate-100 leading-snug">
-                                <!-- Wypełniane w JS -->
-                            </p>
+                            <div onclick="cycleMatchdayStatFact(1)" class="cursor-pointer space-y-1.5 active:opacity-80 transition" title="Dotknij, aby przełączyć statystykę">
+                                <p id="matchdayFactText" class="text-[11.5px] font-bold text-slate-100 leading-snug whitespace-normal break-words">
+                                    <!-- Wypełniane w JS -->
+                                </p>
 
-                            <div id="matchdayFactVisual" class="pt-0.5">
-                                <!-- Wypełniane w JS -->
+                                <div id="matchdayFactVisual" class="pt-0.5">
+                                    <!-- Wypełniane w JS -->
+                                </div>
                             </div>
                         </div>
 
                         <!-- 6. Stopka -->
-                        <div class="matchday-footer mt-2.5 pt-2 border-t matchday-divider flex items-center justify-between text-[10.5px]">
+                        <div class="matchday-footer mt-2 pt-1.5 border-t matchday-divider flex items-center justify-between text-[10px]">
                             <span class="matchday-footer-left text-slate-300 font-bold flex items-center gap-1">
                                 <span>⏰</span><span id="matchdayFooterWarmup">Zbiórka 19:45</span>
                             </span>
@@ -10923,6 +10927,7 @@
 
                 // ================= MATCHDAY CARD (ZAPOWIEDŹ MECZOWA) =================
         let matchdayFactIdx = 0;
+        let lastMatchdayFactsSig = '';
 
         function getMatchdayInitials(name) {
             if (!name || typeof name !== 'string') return "?";
@@ -11169,7 +11174,34 @@
             return { darkProb: 50, lightProb: 50, darkOdds: 1.85, lightOdds: 1.85, isBalanced: true, favourite: 'even' };
         }
 
-        function getMatchdayFactsList(dark, light, currentMatch) {
+        function getMatchdayShortTeamLabel(rawName, fallbackShort) {
+            const clean = String(rawName || '').trim();
+            if (!clean || /^drużyna\s+ciemna$/i.test(clean)) return fallbackShort === 'dark' ? 'Ciemni' : clean;
+            if (/^drużyna\s+jasna$/i.test(clean)) return fallbackShort === 'light' ? 'Jaśni' : clean;
+            return clean;
+        }
+
+        function resolveMatchdayOddsForSquads(dark, light, currentMatch) {
+            const darkNames = (dark || []).filter(Boolean);
+            const lightNames = (light || []).filter(Boolean);
+            if (darkNames.length === 0 || lightNames.length === 0) return null;
+            const savedDarkSig = (currentMatch?.teams?.dark || []).filter(Boolean).slice().sort().join('|');
+            const savedLightSig = (currentMatch?.teams?.light || []).filter(Boolean).slice().sort().join('|');
+            const curDarkSig = darkNames.slice().sort().join('|');
+            const curLightSig = lightNames.slice().sort().join('|');
+            const matchesSavedSquads = Boolean(currentMatch && curDarkSig === savedDarkSig && curLightSig === savedLightSig);
+            if (matchesSavedSquads && typeof getMatchOdds === 'function') {
+                return getMatchOdds(currentMatch);
+            }
+            const adv = (typeof calculateAdvancedMatchStats === 'function')
+                ? calculateAdvancedMatchStats(AppState, currentMatch, true)
+                : null;
+            return (typeof calculateMatchOdds === 'function')
+                ? calculateMatchOdds(darkNames, lightNames, adv)
+                : { darkProb: 50, lightProb: 50, darkOdds: 1.85, lightOdds: 1.85, isBalanced: true, favourite: 'even' };
+        }
+
+        function getMatchdayFactsList(dark, light, currentMatch, precomputedOdds = null) {
             const cleanPlayerName = (name) => {
                 if (!name || typeof name !== 'string') return '';
                 const clean = name.trim();
@@ -11177,21 +11209,22 @@
                 return clean;
             };
 
-            // Wyciągamy graczy z aktualnego meczu
-            const mainSquad = currentMatch ? (typeof getMatchPlayingSquad === 'function' ? getMatchPlayingSquad(currentMatch) : (currentMatch.attendees || []).slice(0, 14)) : [];
             const rawTeams = currentMatch ? ensureMatchTeamsObject(currentMatch) : { dark: [], light: [] };
+            const effectiveDark = Array.from(new Set(
+                ((Array.isArray(dark) && dark.length > 0) ? dark : (rawTeams.dark || []))
+                    .map(cleanPlayerName).filter(Boolean)
+            ));
+            const effectiveLight = Array.from(new Set(
+                ((Array.isArray(light) && light.length > 0) ? light : (rawTeams.light || []))
+                    .map(cleanPlayerName).filter(Boolean)
+            ));
+            const allOnCourt = [...effectiveDark, ...effectiveLight];
 
-            let effectiveDark = (Array.isArray(dark) && dark.length > 0)
-                ? dark.map(cleanPlayerName).filter(Boolean)
-                : (rawTeams.dark || []).map(cleanPlayerName).filter(Boolean);
-            let effectiveLight = (Array.isArray(light) && light.length > 0)
-                ? light.map(cleanPlayerName).filter(Boolean)
-                : (rawTeams.light || []).map(cleanPlayerName).filter(Boolean);
-
-            if (mainSquad.length > 0) {
-                effectiveDark = effectiveDark.filter(p => mainSquad.includes(p));
-                effectiveLight = effectiveLight.filter(p => mainSquad.includes(p));
-            }
+            const darkLabel = getMatchdayShortTeamLabel(rawTeams.darkName, 'dark') || 'Ciemni';
+            const lightLabel = getMatchdayShortTeamLabel(rawTeams.lightName, 'light') || 'Jaśni';
+            const shortName = (p) => (typeof getShortUniquePlayerLabel === 'function')
+                ? getShortUniquePlayerLabel(p, allOnCourt)
+                : String(p || '').split(/\s+/)[0];
 
             const pluralizeMatches = (n) => {
                 if (n === 1) return "1 mecz";
@@ -11199,46 +11232,56 @@
                 return `${n} meczów`;
             };
             const pluralizeGames = (n) => {
-                if (n === 1) return "1 spotkanie";
-                if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return `${n} spotkania`;
+                if (n === 1) return "1 spotkania";
+                if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return `${n} spotkań`;
                 return `${n} spotkań`;
             };
+            const pluralizeStatuetki = (n) => {
+                if (n === 1) return '1 statuetka';
+                if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return `${n} statuetki`;
+                return `${n} statuetek`;
+            };
 
+            // Ściśle wcześniejsze mecze (przed datą currentMatch) — zero przecieków z wyniku lub przyszłości!
             const months = AppState.months || {};
             let darkWinsSeason = 0, lightWinsSeason = 0;
             let totalFinishedMatches = 0;
             let tieBreakMatches = 0;
+            const mvpCounts = {};
+            const awardCounts = {};      // player -> total special awards
+            const awardByCat = {};       // player -> { block, spike, defense, serve }
 
             for (const mName of Object.keys(months)) {
                 const matches = months[mName]?.matches || [];
                 for (const m of matches) {
-                    if (!m || m.isCancelled || !m.score) continue;
-                    let darkWon = false, lightWon = false, isScoreValid = false;
-
-                    if (typeof m.score === 'object' && m.score.dark !== undefined && m.score.light !== undefined) {
-                        isScoreValid = true;
-                        if (m.score.dark > m.score.light) darkWon = true;
-                        else if (m.score.light > m.score.dark) lightWon = true;
-                    } else if (typeof m.score === 'string') {
-                        const matchScoreMatch = m.score.match(/\s(\d+)\s*:\s*(\d+)\s/);
-                        if (matchScoreMatch) {
-                            const sA = parseInt(matchScoreMatch[1], 10);
-                            const sB = parseInt(matchScoreMatch[2], 10);
-                            if (!isNaN(sA) && !isNaN(sB) && sA !== sB) {
-                                isScoreValid = true;
-                                if (sA > sB) darkWon = true;
-                                else if (sB > sA) lightWon = true;
-                                if ((sA === 2 && sB === 1) || (sA === 1 && sB === 2) || (sA === 3 && sB === 2) || (sA === 2 && sB === 3)) {
-                                    tieBreakMatches++;
-                                }
+                    if (!m || m.isCancelled) continue;
+                    if (currentMatch) {
+                        if (m === currentMatch || (currentMatch.date && m.date && m.date >= currentMatch.date)) continue;
+                    }
+                    if (m.score) {
+                        const out = (typeof parseMatchOutcome === 'function') ? parseMatchOutcome(m.score) : null;
+                        if (out && out.winner) {
+                            totalFinishedMatches++;
+                            if (out.winner === 'dark') darkWinsSeason++;
+                            else if (out.winner === 'light') lightWinsSeason++;
+                            if ((out.sDark === 3 && out.sLight === 2) || (out.sDark === 2 && out.sLight === 3)) {
+                                tieBreakMatches++;
                             }
                         }
                     }
-
-                    if (isScoreValid) {
-                        totalFinishedMatches++;
-                        if (darkWon) darkWinsSeason++;
-                        else if (lightWon) lightWinsSeason++;
+                    if (typeof isMvpVotingFinished === 'function' && isMvpVotingFinished(m)) {
+                        const mvps = (typeof getMatchMvpWinners === 'function') ? getMatchMvpWinners(m) : [];
+                        mvps.forEach(w => { mvpCounts[w] = (mvpCounts[w] || 0) + 1; });
+                        if (typeof getMatchSpecialAwardWinners === 'function') {
+                            const aw = getMatchSpecialAwardWinners(m);
+                            ['block', 'spike', 'defense', 'serve'].forEach(cat => {
+                                (aw?.[cat]?.winners || []).forEach(w => {
+                                    awardCounts[w] = (awardCounts[w] || 0) + 1;
+                                    if (!awardByCat[w]) awardByCat[w] = { block: 0, spike: 0, defense: 0, serve: 0 };
+                                    awardByCat[w][cat]++;
+                                });
+                            });
+                        }
                     }
                 }
             }
@@ -11246,40 +11289,44 @@
             const seasonTotal = darkWinsSeason + lightWinsSeason || 1;
             const seasonDarkPct = Math.round((darkWinsSeason / seasonTotal) * 100);
 
-            const adv = (typeof calculateAdvancedMatchStats === 'function') ? calculateAdvancedMatchStats() : null;
+            const adv = (typeof calculateAdvancedMatchStats === 'function')
+                ? calculateAdvancedMatchStats(AppState, currentMatch, true)
+                : null;
             const pAdv = adv?.playerAdvMap || {};
             const duoStats = adv?.duoStats || {};
             const h2hStats = adv?.h2hStats || {};
 
             const facts = [];
 
-            // A. Jeśli brak przydzielonych składów (0 graczy) - fallback do ogólnych statystyk ligi
+            // A. Brak przydzielonych składów -> ogólne, prawdziwe fakty ligi sprzed tego meczu
             if (effectiveDark.length === 0 || effectiveLight.length === 0) {
                 facts.push({
-                    category: `⚔️ KLASYK LIGI`,
-                    text: `Dotychczasowy bilans ligi: Ciemni wygrali ${pluralizeMatches(darkWinsSeason)} (${seasonDarkPct}%), a Jaśni ${pluralizeMatches(lightWinsSeason)} (${100 - seasonDarkPct}%).`,
-                    darkLabel: `Ciemni: ${darkWinsSeason}W (${seasonDarkPct}%)`,
-                    lightLabel: `Jaśni: ${lightWinsSeason}W (${100 - seasonDarkPct}%)`,
-                    pct: seasonDarkPct,
-                    theme: 'season'
-                });
-
-                facts.push({
                     category: `👥 OCZEKIWANIE NA SKŁADY`,
-                    text: `Przydziel zawodników do Ciemnych i Jasnych, aby odblokować kursy meczowe, pojedynki H2H, siłę ognia i analizę faworyta!`,
-                    darkLabel: `⬛ Drużyna Ciemna`,
-                    lightLabel: `⬜ Drużyna Jasna`,
+                    text: `Przydziel graczy do ${darkLabel} i ${lightLabel}, aby odblokować kursy, bilans H2H składów i statystyki na żywo.`,
+                    darkLabel: `⬛ ${darkLabel}`,
+                    lightLabel: `⬜ ${lightLabel}`,
                     pct: 50,
                     theme: 'odds'
                 });
 
+                if (totalFinishedMatches > 0) {
+                    facts.push({
+                        category: `⚔️ BILANS KOLORÓW`,
+                        text: `Dotychczas w lidze: ${darkLabel} ${darkWinsSeason}W (${seasonDarkPct}%) vs ${lightLabel} ${lightWinsSeason}W (${100 - seasonDarkPct}%).`,
+                        darkLabel: `${darkLabel}: ${darkWinsSeason}W (${seasonDarkPct}%)`,
+                        lightLabel: `${lightLabel}: ${lightWinsSeason}W (${100 - seasonDarkPct}%)`,
+                        pct: seasonDarkPct,
+                        theme: 'season'
+                    });
+                }
+
                 if (totalFinishedMatches >= 3 && tieBreakMatches > 0) {
                     const tbPct = Math.round((tieBreakMatches / totalFinishedMatches) * 100);
                     facts.push({
-                        category: `WALKA DO SAMEGO KOŃCA`,
-                        text: `Aż ${tieBreakMatches} z dotychczasowych ${totalFinishedMatches} meczów sezonu (${tbPct}%) rozstrzygało się w decydującym secie!`,
+                        category: `🔥 WALKA DO 5. SETA`,
+                        text: `${tieBreakMatches} z ${totalFinishedMatches} dotychczasowych meczów (${tbPct}%) kończyło się tie-breakiem!`,
                         darkLabel: `Tie-breaki: ${tieBreakMatches} (${tbPct}%)`,
-                        lightLabel: `Pozostałe: ${totalFinishedMatches - tieBreakMatches}`,
+                        lightLabel: `Krótsze: ${totalFinishedMatches - tieBreakMatches}`,
                         pct: tbPct,
                         theme: 'month'
                     });
@@ -11287,203 +11334,222 @@
                 return facts;
             }
 
-            // B. MAMY SKŁADY NA MECZ -> Pełna dynamiczna analityka obecnych graczy!
+            // B. SKŁADY SĄ USTALONE -> 100% spójne ze składami i ściśle sprzed tego meczu!
 
-            // 1. KURSY & PROGNOZA MECZU (Win Probability & Odds)
-            const odds = calculateMatchOdds(effectiveDark, effectiveLight, adv);
+            // 1. KURSY & PROGNOZA MECZU (zawsze ten sam obiekt odds co pasek nad kartą!)
+            const odds = precomputedOdds || resolveMatchdayOddsForSquads(effectiveDark, effectiveLight, currentMatch);
+            const darkOnCourt = Math.min(effectiveDark.length, 6);
+            const lightOnCourt = Math.min(effectiveLight.length, 6);
+
+            let darkSetsSum = 0, darkDiffSum = 0, lightSetsSum = 0, lightDiffSum = 0;
+            effectiveDark.forEach(p => {
+                const pt = pAdv[p]?.pointBalance;
+                if (pt && pt.sets > 0) { darkSetsSum += pt.sets; darkDiffSum += (pt.diff || 0); }
+            });
+            effectiveLight.forEach(p => {
+                const pt = pAdv[p]?.pointBalance;
+                if (pt && pt.sets > 0) { lightSetsSum += pt.sets; lightDiffSum += (pt.diff || 0); }
+            });
+            const darkPtPerSet = darkSetsSum > 0 ? (darkDiffSum / darkSetsSum) : null;
+            const lightPtPerSet = lightSetsSum > 0 ? (lightDiffSum / lightSetsSum) : null;
+
             let oddsNarrative = "";
             if (odds.isBalanced) {
-                oddsNarrative = `Algorytm szacuje niezwykle wyrównane starcie: Ciemni mają ${odds.darkProb}% szans (kurs ${odds.darkOdds.toFixed(2)}), a Jaśni ${odds.lightProb}% (kurs ${odds.lightOdds.toFixed(2)}). Szykuje się walka do samego końca!`;
-            } else if (odds.favourite === 'dark') {
-                oddsNarrative = `Algorytm stawia na Ciemnych (${odds.darkProb}% szans, kurs ${odds.darkOdds.toFixed(2)}) w starciu z Jasnymi (${odds.lightProb}%, kurs ${odds.lightOdds.toFixed(2)}). Średni Win Impact Ciemnych to ${odds.darkWinImpactAvg}%!`;
+                oddsNarrative = `Wyrównane składy — szanse niemal 50/50. O wyniku mogą zadecydować końcówki setów!`;
             } else {
-                oddsNarrative = `Algorytm stawia na Jasnych (${odds.lightProb}% szans, kurs ${odds.lightOdds.toFixed(2)}) w starciu z Ciemnymi (${odds.darkProb}%, kurs ${odds.darkOdds.toFixed(2)}). Średni Win Impact Jasnych to ${odds.lightWinImpactAvg}%!`;
+                const favIsDark = odds.favourite === 'dark';
+                const favName = favIsDark ? darkLabel : lightLabel;
+                const favProb = favIsDark ? odds.darkProb : odds.lightProb;
+                const leadTag = favProb >= 62 ? `Wyraźny faworyt: ${favName}` : `Lekki faworyt: ${favName}`;
+                const extraReasons = [];
+                if (darkOnCourt !== lightOnCourt && ((favIsDark && darkOnCourt > lightOnCourt) || (!favIsDark && lightOnCourt > darkOnCourt))) {
+                    extraReasons.push(`przewaga na boisku ${Math.max(darkOnCourt, lightOnCourt)}v${Math.min(darkOnCourt, lightOnCourt)}`);
+                } else if (darkPtPerSet !== null && lightPtPerSet !== null) {
+                    const favPerSet = favIsDark ? darkPtPerSet : lightPtPerSet;
+                    const dogPerSet = favIsDark ? lightPtPerSet : darkPtPerSet;
+                    if (favPerSet - dogPerSet >= 0.5) {
+                        extraReasons.push(`lepszy bilans małych pkt/set (${favPerSet > 0 ? '+' : ''}${favPerSet.toFixed(1)} vs ${dogPerSet > 0 ? '+' : ''}${dogPerSet.toFixed(1)})`);
+                    }
+                }
+                oddsNarrative = extraReasons.length > 0
+                    ? `${leadTag} (${favProb}% szans) — ${extraReasons[0]}.`
+                    : `${leadTag} (${favProb}% szans) na bazie siły składów i formy w lidze.`;
             }
 
             facts.push({
-                category: `🎲 KURSY & PROGNOZA MECZU`,
+                category: `🎲 PROGNOZA & KURSY`,
                 text: oddsNarrative,
-                darkLabel: `Ciemni: ${odds.darkOdds.toFixed(2)} (${odds.darkProb}%)`,
-                lightLabel: `Jaśni: ${odds.lightOdds.toFixed(2)} (${odds.lightProb}%)`,
+                darkLabel: `${darkLabel}: ${Number(odds.darkOdds).toFixed(2)} (${odds.darkProb}%)`,
+                lightLabel: `${lightLabel}: ${Number(odds.lightOdds).toFixed(2)} (${odds.lightProb}%)`,
                 pct: odds.darkProb,
                 theme: 'odds'
             });
 
-            // 2. POJEDYNEK DNIA / KRYPTONIT (H2H obecnych graczy)
-            let bestKryptonite = null;
-            let mostFrequentH2H = null;
+            // 2. STARCIE SKŁADÓW — ŁĄCZNE H2H WSZYSTKICH PAR (Ciemni vs Jaśni)
+            let crossDarkWins = 0, crossLightWins = 0, crossTotal = 0;
+            effectiveDark.forEach(pD => {
+                effectiveLight.forEach(pL => {
+                    const st = h2hStats[pD]?.[pL];
+                    if (st && st.against > 0) {
+                        crossDarkWins += st.wins;
+                        crossLightWins += st.losses;
+                        crossTotal += st.against;
+                    }
+                });
+            });
+            if (crossTotal >= 6) {
+                const crossDarkPct = Math.round((crossDarkWins / crossTotal) * 100);
+                const crossLightPct = 100 - crossDarkPct;
+                let crossText = '';
+                if (Math.abs(crossDarkPct - 50) <= 2) {
+                    crossText = `W ${crossTotal} bezpośrednich starciach graczy obecnych składów niemal idealny remis!`;
+                } else if (crossDarkPct > 50) {
+                    crossText = `W ${crossTotal} bezpośrednich starciach graczy obecnych ekip częściej górą: ${darkLabel} (${crossDarkPct}%).`;
+                } else {
+                    crossText = `W ${crossTotal} bezpośrednich starciach graczy obecnych ekip częściej górą: ${lightLabel} (${crossLightPct}%).`;
+                }
+                facts.push({
+                    category: `⚔️ H2H OBECNYCH SKŁADÓW`,
+                    text: crossText,
+                    darkLabel: `${darkLabel}: ${crossDarkWins}W (${crossDarkPct}%)`,
+                    lightLabel: `${lightLabel}: ${crossLightWins}W (${crossLightPct}%)`,
+                    pct: crossDarkPct,
+                    theme: 'kryptonite'
+                });
+            }
 
+            // 3. GORĄCA FORMA (OSTATNIE 5 MECZÓW + SERIA ZWYCIĘSTW)
+            let darkRecW = 0, darkRecN = 0, lightRecW = 0, lightRecN = 0;
+            let topStreak = null;
+            const scanForm = (teamArr, teamKey) => {
+                teamArr.forEach(p => {
+                    const career = (typeof calculatePlayerCareerOutcomes === 'function')
+                        ? calculatePlayerCareerOutcomes(p, currentMatch)
+                        : { all: [], recent: [] };
+                    const rec = career.recent || [];
+                    const rw = rec.filter(o => o === 'W').length;
+                    if (teamKey === 'dark') { darkRecW += rw; darkRecN += rec.length; }
+                    else { lightRecW += rw; lightRecN += rec.length; }
+
+                    const allO = career.all || [];
+                    let cur = 0;
+                    for (let i = allO.length - 1; i >= 0; i--) {
+                        if (allO[i] === 'W') cur++;
+                        else break;
+                    }
+                    if (cur >= 2 && (!topStreak || cur > topStreak.streak)) {
+                        topStreak = { name: p, streak: cur, team: teamKey };
+                    }
+                });
+            };
+            scanForm(effectiveDark, 'dark');
+            scanForm(effectiveLight, 'light');
+
+            if (darkRecN >= 4 && lightRecN >= 4) {
+                const dFormPct = Math.round((darkRecW / darkRecN) * 100);
+                const lFormPct = Math.round((lightRecW / lightRecN) * 100);
+                const barPct = (dFormPct + lFormPct) > 0 ? Math.round((dFormPct / (dFormPct + lFormPct)) * 100) : 50;
+                const streakNote = topStreak
+                    ? ` W gazie: ${shortName(topStreak.name)} (${topStreak.streak}W z rzędu 🔥).`
+                    : '';
+                const formLead = dFormPct > lFormPct
+                    ? `Lepsza świeża forma (ost. 5 meczów) po stronie ${darkLabel}.${streakNote}`
+                    : (lFormPct > dFormPct
+                        ? `Lepsza świeża forma (ost. 5 meczów) po stronie ${lightLabel}.${streakNote}`
+                        : `Obie ekipy wchodzą w mecz w identycznej formie (${dFormPct}%).${streakNote}`);
+                facts.push({
+                    category: `🔥 FORMA (OST. 5 MECZÓW)`,
+                    text: formLead,
+                    darkLabel: `${darkLabel}: ${darkRecW}W-${darkRecN - darkRecW}L (${dFormPct}%)`,
+                    lightLabel: `${lightLabel}: ${lightRecW}W-${lightRecN - lightRecW}L (${lFormPct}%)`,
+                    pct: barPct,
+                    theme: 'streak'
+                });
+            } else if (topStreak) {
+                const pShort = shortName(topStreak.name);
+                const tName = topStreak.team === 'dark' ? darkLabel : lightLabel;
+                facts.push({
+                    category: `⚡ ZAWODNIK W GAZIE`,
+                    text: `${pShort} (${tName}) ma aktywną serię ${topStreak.streak} wygranych z rzędu!`,
+                    darkLabel: topStreak.team === 'dark' ? `${pShort}: ${topStreak.streak}W 🔥` : `${darkLabel}: przerwać serię`,
+                    lightLabel: topStreak.team === 'light' ? `${pShort}: ${topStreak.streak}W 🔥` : `${lightLabel}: przerwać serię`,
+                    pct: topStreak.team === 'dark' ? 72 : 28,
+                    theme: 'streak'
+                });
+            }
+
+            // 4. STARCIE KRÓLÓW MVP (statuetki sprzed tego meczu)
+            let darkMvpSum = 0, lightMvpSum = 0;
+            let topDarkMvp = null, topLightMvp = null;
+            effectiveDark.forEach(p => {
+                const c = mvpCounts[p] || 0;
+                darkMvpSum += c;
+                if (c > 0 && (!topDarkMvp || c > topDarkMvp.cnt)) topDarkMvp = { name: p, cnt: c };
+            });
+            effectiveLight.forEach(p => {
+                const c = mvpCounts[p] || 0;
+                lightMvpSum += c;
+                if (c > 0 && (!topLightMvp || c > topLightMvp.cnt)) topLightMvp = { name: p, cnt: c };
+            });
+            const totalMvpOnCourt = darkMvpSum + lightMvpSum;
+            if (totalMvpOnCourt >= 2) {
+                const dLeadStr = topDarkMvp ? `${shortName(topDarkMvp.name)} (${topDarkMvp.cnt})` : 'brak';
+                const lLeadStr = topLightMvp ? `${shortName(topLightMvp.name)} (${topLightMvp.cnt})` : 'brak';
+                const mvpPct = Math.round((darkMvpSum / totalMvpOnCourt) * 100);
+                facts.push({
+                    category: `👑 STARCIE KRÓLÓW MVP`,
+                    text: `Na boisku ${pluralizeStatuetki(totalMvpOnCourt)} MVP! Liderzy ekip: ${dLeadStr} vs ${lLeadStr}.`,
+                    darkLabel: `${darkLabel}: ${darkMvpSum} MVP`,
+                    lightLabel: `${lightLabel}: ${lightMvpSum} MVP`,
+                    pct: mvpPct,
+                    theme: 'badges'
+                });
+            }
+
+            // 5. KRYPTONIT (PRAWDZIWA DOMINACJA 1v1: against >= 3, diff >= 2, >= 65% — nigdy remis 2-2!)
+            let bestKryptonite = null;
             effectiveDark.forEach(pDark => {
                 effectiveLight.forEach(pLight => {
                     const st = h2hStats[pDark]?.[pLight];
-                    if (st && st.against >= 2) {
-                        const darkWinRate = (st.wins / st.against) * 100;
-                        const isKrypto = (st.against >= 3 && (st.losses >= 2 || st.wins >= 2));
-                        const severity = Math.abs(st.wins - st.losses) * 10 + st.against;
-
-                        if (isKrypto) {
-                            if (!bestKryptonite || severity > bestKryptonite.severity) {
-                                bestKryptonite = {
-                                    darkPlayer: pDark,
-                                    lightPlayer: pLight,
-                                    darkWins: st.wins,
-                                    lightWins: st.losses,
-                                    against: st.against,
-                                    darkWinRate,
-                                    severity
-                                };
-                            }
-                        }
-
-                        if (!mostFrequentH2H || st.against > mostFrequentH2H.against) {
-                            mostFrequentH2H = {
+                    if (!st || st.against < 3) return;
+                    const diff = Math.abs(st.wins - st.losses);
+                    const domPct = Math.round((Math.max(st.wins, st.losses) / st.against) * 100);
+                    if (diff >= 2 && domPct >= 65) {
+                        const severity = diff * 15 + st.against * 3 + domPct * 0.2;
+                        if (!bestKryptonite || severity > bestKryptonite.severity) {
+                            bestKryptonite = {
                                 darkPlayer: pDark,
                                 lightPlayer: pLight,
                                 darkWins: st.wins,
                                 lightWins: st.losses,
                                 against: st.against,
-                                darkWinRate
+                                domPct,
+                                severity
                             };
                         }
                     }
                 });
             });
-
             if (bestKryptonite) {
                 const isDarkNemesis = bestKryptonite.darkWins > bestKryptonite.lightWins;
-                const dShort = bestKryptonite.darkPlayer.split(' ')[0];
-                const lShort = bestKryptonite.lightPlayer.split(' ')[0];
-                const pct = Math.round((bestKryptonite.darkWins / (bestKryptonite.against || 1)) * 100);
-
-                let kText = "";
-                if (isDarkNemesis) {
-                    kText = `${bestKryptonite.darkPlayer} to koszmar dla ${bestKryptonite.lightPlayer} (bilans ${bestKryptonite.darkWins}-${bestKryptonite.lightWins} w bezpośrednich starciach). Czy ${lShort} dziś przełamie tę passę?`;
-                } else {
-                    kText = `${bestKryptonite.lightPlayer} to koszmar dla ${bestKryptonite.darkPlayer} (bilans ${bestKryptonite.lightWins}-${bestKryptonite.darkWins} w bezpośrednich starciach). Czy ${dShort} znajdzie dziś na niego sposób?`;
-                }
-
+                const dShort = shortName(bestKryptonite.darkPlayer);
+                const lShort = shortName(bestKryptonite.lightPlayer);
+                const nemesis = isDarkNemesis ? dShort : lShort;
+                const victim = isDarkNemesis ? lShort : dShort;
+                const nemWins = Math.max(bestKryptonite.darkWins, bestKryptonite.lightWins);
+                const vicWins = Math.min(bestKryptonite.darkWins, bestKryptonite.lightWins);
+                const pct = Math.round((bestKryptonite.darkWins / bestKryptonite.against) * 100);
                 facts.push({
-                    category: `🥊 POJEDYNEK DNIA (KRYPTONIT)`,
-                    text: kText,
+                    category: `🥊 KRYPTONIT (1v1)`,
+                    text: `Dominacja ${nemesis} vs ${victim}: ${nemWins}–${vicWins} (${bestKryptonite.domPct}%) w ${bestKryptonite.against} bezpośrednich starciach!`,
                     darkLabel: `${dShort}: ${bestKryptonite.darkWins}W`,
                     lightLabel: `${lShort}: ${bestKryptonite.lightWins}W`,
-                    pct: Math.max(10, Math.min(90, pct)),
-                    theme: 'kryptonite'
-                });
-            } else if (mostFrequentH2H && mostFrequentH2H.against >= 3) {
-                const dShort = mostFrequentH2H.darkPlayer.split(' ')[0];
-                const lShort = mostFrequentH2H.lightPlayer.split(' ')[0];
-                const pct = Math.round((mostFrequentH2H.darkWins / (mostFrequentH2H.against || 1)) * 100);
-                facts.push({
-                    category: `⚔️ STARCIE WIECZORU (H2H)`,
-                    text: `Najczęstszy pojedynek pod siatką: ${mostFrequentH2H.darkPlayer} vs ${mostFrequentH2H.lightPlayer}! Grali przeciwko sobie już ${mostFrequentH2H.against} razy (bilans ${mostFrequentH2H.darkWins}-${mostFrequentH2H.lightWins}).`,
-                    darkLabel: `${dShort}: ${mostFrequentH2H.darkWins}W`,
-                    lightLabel: `${lShort}: ${mostFrequentH2H.lightWins}W`,
-                    pct: Math.max(10, Math.min(90, pct)),
+                    pct: pct,
                     theme: 'kryptonite'
                 });
             }
 
-            // 3. SIŁA OGNIA (ŁĄCZNY BILANS MAŁYCH PUNKTÓW)
-            let darkPtsDiff = 0, lightPtsDiff = 0;
-            let darkPtsWon = 0, lightPtsWon = 0;
-            effectiveDark.forEach(p => {
-                const pt = pAdv[p]?.pointBalance;
-                if (pt) {
-                    darkPtsDiff += (pt.diff || 0);
-                    darkPtsWon += (pt.won || 0);
-                }
-            });
-            effectiveLight.forEach(p => {
-                const pt = pAdv[p]?.pointBalance;
-                if (pt) {
-                    lightPtsDiff += (pt.diff || 0);
-                    lightPtsWon += (pt.won || 0);
-                }
-            });
-
-            if (darkPtsWon > 0 || lightPtsWon > 0) {
-                const totalPts = darkPtsWon + lightPtsWon || 1;
-                const ptsPct = Math.round((darkPtsWon / totalPts) * 100);
-                facts.push({
-                    category: `💥 SIŁA OGNIA (MAŁE PUNKTY)`,
-                    text: `Łączny sezonowy bilans małych punktów dzisiejszych składów: Ciemni wypracowali ${darkPtsDiff > 0 ? '+' : ''}${darkPtsDiff} pkt, a Jaśni ${lightPtsDiff > 0 ? '+' : ''}${lightPtsDiff} pkt. Kto dziś narzuci wyższy rytm?`,
-                    darkLabel: `Ciemni: ${darkPtsDiff > 0 ? '+' : ''}${darkPtsDiff} pkt`,
-                    lightLabel: `Jaśni: ${lightPtsDiff > 0 ? '+' : ''}${lightPtsDiff} pkt`,
-                    pct: Math.max(15, Math.min(85, ptsPct)),
-                    theme: 'small_points'
-                });
-            }
-
-            // 4. ZAWODNIK W GAZIE (AKTYWNA SERIA ZWYCIĘSTW)
-            let topStreakPlayer = null;
-            const checkPlayerStreak = (name, team) => {
-                const outcomes = (typeof calculatePlayerCareerOutcomes === 'function') ? calculatePlayerCareerOutcomes(name)?.all || [] : [];
-                let cur = 0;
-                for (let i = outcomes.length - 1; i >= 0; i--) {
-                    if (outcomes[i] === 'W') cur++;
-                    else break;
-                }
-                if (cur >= 2) {
-                    if (!topStreakPlayer || cur > topStreakPlayer.streak) {
-                        topStreakPlayer = { name, streak: cur, team };
-                    }
-                }
-            };
-            effectiveDark.forEach(p => checkPlayerStreak(p, 'dark'));
-            effectiveLight.forEach(p => checkPlayerStreak(p, 'light'));
-
-            if (topStreakPlayer) {
-                const isDark = (topStreakPlayer.team === 'dark');
-                const pShort = topStreakPlayer.name.split(' ')[0];
-                const teamName = isDark ? "Ciemnych" : "Jasnych";
-                const oppName = isDark ? "Jaśni" : "Ciemni";
-                facts.push({
-                    category: `⚡ ZAWODNIK W GAZIE`,
-                    text: `${topStreakPlayer.name} przystępuje do meczu w barwach ${teamName} z gorącą passą ${topStreakPlayer.streak} wygranych z rzędu! Czy ${oppName} znajdą dziś na niego sposób?`,
-                    darkLabel: isDark ? `${pShort}: ${topStreakPlayer.streak}W z rzędu 🔥` : `Ciemni: Przerwać passę!`,
-                    lightLabel: !isDark ? `${pShort}: ${topStreakPlayer.streak}W z rzędu 🔥` : `Jaśni: Przerwać passę!`,
-                    pct: isDark ? 75 : 25,
-                    theme: 'streak'
-                });
-            }
-
-            // 5. MISTRZOWIE TIE-BREAKÓW (5. SETY)
-            let bestDarkClutch = null, bestLightClutch = null;
-            effectiveDark.forEach(p => {
-                const cl = pAdv[p]?.clutch;
-                if (cl && cl.clutchTotal >= 2 && cl.clutchPct > 0) {
-                    if (!bestDarkClutch || cl.clutchPct > bestDarkClutch.pct || (cl.clutchPct === bestDarkClutch.pct && cl.clutchWon > bestDarkClutch.won)) {
-                        bestDarkClutch = { name: p, won: cl.clutchWon, total: cl.clutchTotal, pct: cl.clutchPct };
-                    }
-                }
-            });
-            effectiveLight.forEach(p => {
-                const cl = pAdv[p]?.clutch;
-                if (cl && cl.clutchTotal >= 2 && cl.clutchPct > 0) {
-                    if (!bestLightClutch || cl.clutchPct > bestLightClutch.pct || (cl.clutchPct === bestLightClutch.pct && cl.clutchWon > bestLightClutch.won)) {
-                        bestLightClutch = { name: p, won: cl.clutchWon, total: cl.clutchTotal, pct: cl.clutchPct };
-                    }
-                }
-            });
-
-            if (bestDarkClutch && bestLightClutch) {
-                const dShort = bestDarkClutch.name.split(' ')[0];
-                const lShort = bestLightClutch.name.split(' ')[0];
-                const totalPct = bestDarkClutch.pct + bestLightClutch.pct || 1;
-                const clutchBarPct = Math.round((bestDarkClutch.pct / totalPct) * 100);
-
-                facts.push({
-                    category: `🔥 MISTRZOWIE TIE-BREAKÓW`,
-                    text: `W razie 5. seta o wyniku mogą decydować nerwy ze stali: ${bestDarkClutch.name} (${bestDarkClutch.pct}% W w tie-breakach) staje naprzeciw ${bestLightClutch.name} (${bestLightClutch.pct}% W)!`,
-                    darkLabel: `${dShort}: ${bestDarkClutch.pct}% TB (${bestDarkClutch.won}/${bestDarkClutch.total})`,
-                    lightLabel: `${lShort}: ${bestLightClutch.pct}% TB (${bestLightClutch.won}/${bestLightClutch.total})`,
-                    pct: Math.max(15, Math.min(85, clutchBarPct)),
-                    theme: 'clutch'
-                });
-            }
-
-            // 6. SYNERGIA W ZESPOLE (NAJLEPSZY DUET W TEJ SAMEJ DRUŻYNIE)
+            // 6. ZGRANY DUET (TYLKO prawdziwa synergia >= 60% W, sortowane NAJPIERW po skuteczności!)
             let topDuo = null;
             const findBestTeamDuo = (teamArr, teamName) => {
                 if (!teamArr || teamArr.length < 2) return;
@@ -11495,21 +11561,23 @@
                         const st = duoStats[key];
                         if (st && st.together >= 2) {
                             const winPct = Math.round((st.wins / st.together) * 100);
-                            if (!topDuo || st.together > topDuo.together || (st.together === topDuo.together && winPct > topDuo.winPct)) {
-                                topDuo = { p1: st.p1, p2: st.p2, together: st.together, wins: st.wins, winPct, teamName };
+                            if (winPct < 60) continue;
+                            const score = winPct * 10 + Math.min(st.together, 6) * 25 + st.wins * 5;
+                            if (!topDuo || score > topDuo.score) {
+                                topDuo = { p1: st.p1, p2: st.p2, together: st.together, wins: st.wins, winPct, teamName, score };
                             }
                         }
                     }
                 }
             };
-            findBestTeamDuo(effectiveDark, "Ciemnych");
-            findBestTeamDuo(effectiveLight, "Jasnych");
+            findBestTeamDuo(effectiveDark, darkLabel);
+            findBestTeamDuo(effectiveLight, lightLabel);
 
-            if (topDuo && topDuo.together >= 2) {
+            if (topDuo) {
                 const duoLosses = Math.max(0, topDuo.together - topDuo.wins);
                 facts.push({
-                    category: `🤝 SYNERGIA W ZESPOLE (DUET)`,
-                    text: `Najbardziej zgrany duet po stronie ${topDuo.teamName}: ${topDuo.p1} i ${topDuo.p2} rozegrali razem już ${pluralizeGames(topDuo.together)}, notując ${topDuo.winPct}% zwycięstw!`,
+                    category: `🤝 ZGRANY DUET`,
+                    text: `${shortName(topDuo.p1)} & ${shortName(topDuo.p2)} (${topDuo.teamName}) mają razem ${topDuo.wins}/${topDuo.together} wygranych (${topDuo.winPct}%).`,
                     darkLabel: `Wygrane: ${topDuo.wins} (${topDuo.winPct}%)`,
                     lightLabel: `Porażki: ${duoLosses}`,
                     pct: topDuo.winPct,
@@ -11517,97 +11585,212 @@
                 });
             }
 
-            // 7. BITWA KOLEKCJONERÓW (ODZNAKI LIGOWE)
-            let darkBadges = 0, lightBadges = 0;
-            if (typeof calculatePlayerBadges === 'function') {
-                effectiveDark.forEach(p => {
-                    darkBadges += (calculatePlayerBadges(p)?.badges || []).length;
+            // 7. SPECJALIŚCI OD AKCJI (Czapa / Gwóźdź / Ryba / Serwis sprzed meczu)
+            let darkAwSum = 0, lightAwSum = 0;
+            let topSpec = null;
+            const catLabels = { block: '🧱 Czapa', spike: '🔨 Gwóźdź', defense: '🐟 Obrona', serve: '🚀 Serwis' };
+            const scanAwards = (teamArr, teamKey) => {
+                teamArr.forEach(p => {
+                    const tot = awardCounts[p] || 0;
+                    if (teamKey === 'dark') darkAwSum += tot;
+                    else lightAwSum += tot;
+                    if (tot > 0) {
+                        const bc = awardByCat[p] || {};
+                        const bestCatEntry = Object.entries(bc).sort((a, b) => b[1] - a[1])[0];
+                        if (!topSpec || tot > topSpec.tot) {
+                            topSpec = {
+                                name: p,
+                                tot,
+                                bestCat: bestCatEntry?.[0] || 'spike',
+                                bestCatCnt: bestCatEntry?.[1] || tot
+                            };
+                        }
+                    }
                 });
-                effectiveLight.forEach(p => {
-                    lightBadges += (calculatePlayerBadges(p)?.badges || []).length;
-                });
-            }
-
-            if (darkBadges + lightBadges > 0) {
-                const totalB = darkBadges + lightBadges;
-                const bPct = Math.round((darkBadges / totalB) * 100);
+            };
+            scanAwards(effectiveDark, 'dark');
+            scanAwards(effectiveLight, 'light');
+            const totalAwOnCourt = darkAwSum + lightAwSum;
+            if (totalAwOnCourt >= 2 && topSpec) {
+                const awPct = Math.round((darkAwSum / totalAwOnCourt) * 100);
+                const topSpecSummary = topSpec.bestCatCnt === topSpec.tot
+                    ? `${topSpec.tot}× ${catLabels[topSpec.bestCat]}`
+                    : `${pluralizeStatuetki(topSpec.tot)}, m.in. ${topSpec.bestCatCnt}× ${catLabels[topSpec.bestCat]}`;
                 facts.push({
-                    category: `🏅 BITWA KOLEKCJONERÓW`,
-                    text: `Na parkiecie spotyka się dziś aż ${totalB} zdobytych odznak ligowych (${darkBadges} po stronie Ciemnych vs ${lightBadges} u Jasnych). Czy trofea przełożą się na wygraną?`,
-                    darkLabel: `Ciemni: ${darkBadges} 🏅 (${bPct}%)`,
-                    lightLabel: `Jaśni: ${lightBadges} 🏅 (${100 - bPct}%)`,
-                    pct: Math.max(10, Math.min(90, bPct)),
+                    category: `🏅 SPECJALIŚCI OD AKCJI`,
+                    text: `Wyróżnia się ${shortName(topSpec.name)} (${topSpecSummary}).`,
+                    darkLabel: `${darkLabel}: ${darkAwSum} 🏅`,
+                    lightLabel: `${lightLabel}: ${lightAwSum} 🏅`,
+                    pct: awPct,
                     theme: 'badges'
                 });
             }
 
-            // 8. KLASYK LIGI
-            facts.push({
-                category: `⚔️ KLASYK LIGI`,
-                text: `Dotychczasowy bilans ligi: Ciemni wygrali ${pluralizeMatches(darkWinsSeason)} (${seasonDarkPct}%), a Jaśni ${pluralizeMatches(lightWinsSeason)} (${100 - seasonDarkPct}%).`,
-                darkLabel: `Ciemni: ${darkWinsSeason}W (${seasonDarkPct}%)`,
-                lightLabel: `Jaśni: ${lightWinsSeason}W (${100 - seasonDarkPct}%)`,
-                pct: seasonDarkPct,
-                theme: 'season'
+            // 8. MAŁE PUNKTY NA SETA (niezależne od frekwencji + uczciwy pasek z różnicy bilansu!)
+            if (darkSetsSum >= 6 && lightSetsSum >= 6 && darkPtPerSet !== null && lightPtPerSet !== null) {
+                const fmtPerSet = (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
+                const diffEdge = darkPtPerSet - lightPtPerSet;
+                const honestBarPct = Math.max(14, Math.min(86, Math.round(50 + diffEdge * 12)));
+                const leadMsg = Math.abs(diffEdge) < 0.3
+                    ? `Prawie identyczny średni bilans małych punktów na seta w obu szóstkach.`
+                    : `${diffEdge > 0 ? darkLabel : lightLabel} mają lepszy średni bilans małych pkt/set.`;
+                facts.push({
+                    category: `💥 MAŁE PUNKTY / SET`,
+                    text: leadMsg,
+                    darkLabel: `${darkLabel}: ${fmtPerSet(darkPtPerSet)} pkt/set`,
+                    lightLabel: `${lightLabel}: ${fmtPerSet(lightPtPerSet)} pkt/set`,
+                    pct: honestBarPct,
+                    theme: 'small_points'
+                });
+            }
+
+            // 9. MISTRZOWIE TIE-BREAKÓW (obie strony mają gracza z min. 2 TB i min. 1 wygranym TB)
+            let bestDarkClutch = null, bestLightClutch = null;
+            effectiveDark.forEach(p => {
+                const cl = pAdv[p]?.clutch;
+                if (cl && cl.clutchTotal >= 2 && cl.clutchWon > 0) {
+                    if (!bestDarkClutch || cl.clutchPct > bestDarkClutch.pct || (cl.clutchPct === bestDarkClutch.pct && cl.clutchWon > bestDarkClutch.won)) {
+                        bestDarkClutch = { name: p, won: cl.clutchWon, total: cl.clutchTotal, pct: cl.clutchPct };
+                    }
+                }
             });
+            effectiveLight.forEach(p => {
+                const cl = pAdv[p]?.clutch;
+                if (cl && cl.clutchTotal >= 2 && cl.clutchWon > 0) {
+                    if (!bestLightClutch || cl.clutchPct > bestLightClutch.pct || (cl.clutchPct === bestLightClutch.pct && cl.clutchWon > bestLightClutch.won)) {
+                        bestLightClutch = { name: p, won: cl.clutchWon, total: cl.clutchTotal, pct: cl.clutchPct };
+                    }
+                }
+            });
+            if (bestDarkClutch && bestLightClutch) {
+                const dShort = shortName(bestDarkClutch.name);
+                const lShort = shortName(bestLightClutch.name);
+                const totalPct = bestDarkClutch.pct + bestLightClutch.pct || 1;
+                const clutchBarPct = Math.round((bestDarkClutch.pct / totalPct) * 100);
+                facts.push({
+                    category: `🔥 MISTRZOWIE 5. SETA`,
+                    text: `W razie tie-breaka nerwy ze stali mają ${dShort} (${bestDarkClutch.pct}%) i ${lShort} (${bestLightClutch.pct}%).`,
+                    darkLabel: `${dShort}: ${bestDarkClutch.won}/${bestDarkClutch.total} TB (${bestDarkClutch.pct}%)`,
+                    lightLabel: `${lShort}: ${bestLightClutch.won}/${bestLightClutch.total} TB (${bestLightClutch.pct}%)`,
+                    pct: clutchBarPct,
+                    theme: 'clutch'
+                });
+            }
+
+            // 10. DOŚWIADCZENIE NA PARKIECIE (łączne mecze w lidze + ewentualni debiutanci)
+            let darkGames = 0, lightGames = 0;
+            const debutants = [];
+            effectiveDark.forEach(p => {
+                const pl = pAdv[p]?.winImpact?.played || 0;
+                darkGames += pl;
+                if (pl === 0) debutants.push(shortName(p));
+            });
+            effectiveLight.forEach(p => {
+                const pl = pAdv[p]?.winImpact?.played || 0;
+                lightGames += pl;
+                if (pl === 0) debutants.push(shortName(p));
+            });
+            if (darkGames + lightGames >= 6) {
+                const expPct = Math.round((darkGames / (darkGames + lightGames)) * 100);
+                const debNote = debutants.length > 0 && debutants.length <= 2
+                    ? ` Debiut: ${debutants.join(', ')}!`
+                    : (debutants.length > 2 ? ` Na parkiecie ${debutants.length} debiutantów!` : '');
+                const expMsg = Math.abs(darkGames - lightGames) <= 3
+                    ? `Zbliżone doświadczenie obu szóstek w lidze.${debNote}`
+                    : `Większe ogranie ligowe po stronie ${darkGames > lightGames ? darkLabel : lightLabel}.${debNote}`;
+                facts.push({
+                    category: `🎯 DOŚWIADCZENIE SKŁADÓW`,
+                    text: expMsg,
+                    darkLabel: `${darkLabel}: ${pluralizeMatches(darkGames)}`,
+                    lightLabel: `${lightLabel}: ${pluralizeMatches(lightGames)}`,
+                    pct: expPct,
+                    theme: 'season'
+                });
+            }
+
+            // 11. BILANS KOLORÓW W LIDZE (ściśle przed tym meczem)
+            if (totalFinishedMatches >= 2) {
+                const tbSuffix = tieBreakMatches === 1
+                    ? ''
+                    : ((tieBreakMatches % 10 >= 2 && tieBreakMatches % 10 <= 4 && (tieBreakMatches % 100 < 10 || tieBreakMatches % 100 >= 20)) ? 'i' : 'ów');
+                const tbNote = tieBreakMatches > 0 ? ` (${tieBreakMatches} tie-break${tbSuffix})` : '';
+                facts.push({
+                    category: `🏐 BILANS KOLORÓW`,
+                    text: `Historia ligi przed tym meczem (${pluralizeMatches(totalFinishedMatches)}${tbNote}): ${darkLabel} vs ${lightLabel}.`,
+                    darkLabel: `${darkLabel}: ${darkWinsSeason}W (${seasonDarkPct}%)`,
+                    lightLabel: `${lightLabel}: ${lightWinsSeason}W (${100 - seasonDarkPct}%)`,
+                    pct: seasonDarkPct,
+                    theme: 'season'
+                });
+            }
 
             return facts;
         }
 
-        function renderMatchdayFact(dark, light, currentMatch) {
+        function renderMatchdayFact(dark, light, currentMatch, precomputedOdds = null) {
             const factCat = document.getElementById('matchdayFactCategory');
             const factBadge = document.getElementById('matchdayFactBadge');
             const factText = document.getElementById('matchdayFactText');
             const factVisual = document.getElementById('matchdayFactVisual');
             if (!factText || !factVisual) return;
 
-            const facts = getMatchdayFactsList(dark, light, currentMatch);
+            const sig = `${currentMatch?.date || ''}|${(dark || []).filter(Boolean).join(',')}|${(light || []).filter(Boolean).join(',')}`;
+            if (sig !== lastMatchdayFactsSig) {
+                lastMatchdayFactsSig = sig;
+                matchdayFactIdx = 0;
+            }
+
+            const facts = getMatchdayFactsList(dark, light, currentMatch, precomputedOdds);
             if (!facts || facts.length === 0) return;
 
-            const idx = matchdayFactIdx % facts.length;
+            const idx = ((matchdayFactIdx % facts.length) + facts.length) % facts.length;
             const f = facts[idx];
 
             if (factCat) factCat.textContent = f.category;
             if (factBadge) factBadge.textContent = `${idx + 1} / ${facts.length}`;
             factText.textContent = f.text;
 
-            const leftPct = Math.max(8, Math.min(92, f.pct));
+            const rawPct = Number(f.pct);
+            const exactPct = Number.isFinite(rawPct) ? Math.max(0, Math.min(100, rawPct)) : 50;
+            // 0% i 100% wyświetlamy uczciwie po całości (bez fałszywego paska dla 0); wartości >0 i <100 mają min. 4% widoczności
+            const leftPct = (exactPct <= 0) ? 0 : (exactPct >= 100 ? 100 : Math.max(4, Math.min(96, exactPct)));
             const rightPct = 100 - leftPct;
 
             if (f.theme === 'duo') {
                 factVisual.innerHTML = `
-                    <div class="matchday-progress-bg h-2.5 w-full rounded-full overflow-hidden flex bg-slate-800 border border-slate-700/80 shadow-inner">
-                        <div class="matchday-progress-emerald bg-gradient-to-r from-emerald-500 to-emerald-400 h-full transition-all duration-300" style="width: ${leftPct}%"></div>
-                        <div class="matchday-progress-slate bg-slate-600 h-full transition-all duration-300" style="width: ${rightPct}%"></div>
+                    <div class="matchday-progress-bg h-2 w-full rounded-full overflow-hidden flex bg-slate-800 border border-slate-700/80 shadow-inner">
+                        ${leftPct > 0 ? `<div class="matchday-progress-emerald app-progress-fill bg-gradient-to-r from-emerald-500 to-emerald-400 h-full transition-all duration-300" style="width: ${leftPct}%"></div>` : ''}
+                        ${rightPct > 0 ? `<div class="matchday-progress-slate app-progress-fill bg-slate-600 h-full transition-all duration-300" style="width: ${rightPct}%"></div>` : ''}
                     </div>
-                    <div class="flex justify-between items-center text-[11px] font-black font-mono mt-1.5">
-                        <span class="matchday-stat-left-emerald text-emerald-400 drop-shadow-sm">${escapeHtml(f.darkLabel)}</span>
-                        <span class="matchday-stat-right-slate text-slate-300">${escapeHtml(f.lightLabel)}</span>
+                    <div class="flex justify-between items-center gap-2 text-[10.5px] font-black font-mono mt-1 leading-tight">
+                        <span class="matchday-stat-left-emerald text-emerald-400 drop-shadow-sm whitespace-normal break-words">${escapeHtml(f.darkLabel)}</span>
+                        <span class="matchday-stat-right-slate text-slate-300 text-right whitespace-normal break-words">${escapeHtml(f.lightLabel)}</span>
                     </div>
                 `;
             } else {
                 factVisual.innerHTML = `
-                    <div class="matchday-progress-bg h-2.5 w-full rounded-full overflow-hidden flex bg-slate-800 border border-slate-700/80 shadow-inner">
-                        <div class="matchday-progress-sky bg-gradient-to-r from-sky-500 to-sky-400 h-full transition-all duration-300" style="width: ${leftPct}%"></div>
-                        <div class="matchday-progress-amber bg-gradient-to-r from-amber-400 to-amber-500 h-full transition-all duration-300" style="width: ${rightPct}%"></div>
+                    <div class="matchday-progress-bg h-2 w-full rounded-full overflow-hidden flex bg-slate-800 border border-slate-700/80 shadow-inner">
+                        ${leftPct > 0 ? `<div class="matchday-progress-sky app-progress-fill bg-gradient-to-r from-sky-500 to-sky-400 h-full transition-all duration-300" style="width: ${leftPct}%"></div>` : ''}
+                        ${rightPct > 0 ? `<div class="matchday-progress-amber app-progress-fill bg-gradient-to-r from-amber-400 to-amber-500 h-full transition-all duration-300" style="width: ${rightPct}%"></div>` : ''}
                     </div>
-                    <div class="flex justify-between items-center text-[11px] font-black font-mono mt-1.5">
-                        <span class="matchday-stat-left-sky text-sky-300 drop-shadow-sm">${escapeHtml(f.darkLabel)}</span>
-                        <span class="matchday-stat-right-amber text-amber-300 drop-shadow-sm">${escapeHtml(f.lightLabel)}</span>
+                    <div class="flex justify-between items-center gap-2 text-[10.5px] font-black font-mono mt-1 leading-tight">
+                        <span class="matchday-stat-left-sky text-sky-300 drop-shadow-sm whitespace-normal break-words">${escapeHtml(f.darkLabel)}</span>
+                        <span class="matchday-stat-right-amber text-amber-300 drop-shadow-sm text-right whitespace-normal break-words">${escapeHtml(f.lightLabel)}</span>
                     </div>
                 `;
             }
         }
 
-        function cycleMatchdayStatFact() {
-            matchdayFactIdx++;
+        function cycleMatchdayStatFact(step = 1) {
+            matchdayFactIdx += (Number(step) || 1);
             const monthData = AppState.months[AppState.currentMonth];
             const currentMatch = monthData?.matches[AppState.currentMatchIndex];
             const mainSquad = currentMatch ? (typeof getMatchPlayingSquad === 'function' ? getMatchPlayingSquad(currentMatch) : (currentMatch.attendees || []).slice(0, 14)) : [];
-            const rawTeams = currentMatch ? ensureMatchTeamsObject(currentMatch) : { dark: [], light: [] };
+            const rawTeams = currentMatch?.teams || { dark: [], light: [] };
             const dark = (rawTeams.dark || []).filter(p => mainSquad.length ? mainSquad.includes(p) : Boolean(p));
             const light = (rawTeams.light || []).filter(p => mainSquad.length ? mainSquad.includes(p) : Boolean(p));
-            renderMatchdayFact(dark, light, currentMatch);
+            const oddsObj = resolveMatchdayOddsForSquads(dark, light, currentMatch);
+            renderMatchdayFact(dark, light, currentMatch, oddsObj);
         }
 
         function swapMatchTeamsColors() {
@@ -11733,7 +11916,7 @@
             if (darkTitleEl) darkTitleEl.textContent = darkName.toUpperCase();
             if (lightTitleEl) lightTitleEl.textContent = lightName.toUpperCase();
 
-            // Render Dark Team Chips (2 kolumny) - CIEMNE kafelki z białym tekstem
+            // Render Dark Team Chips (2 kolumny, kompaktowe) - CIEMNE kafelki z białym tekstem
             if (darkGrid) {
                 let darkHtml = "";
                 const displaySlots = Math.max(6, dark.length);
@@ -11743,19 +11926,19 @@
                         const isMe = (p === loggedPlayer);
                         const nameInfo = formatMatchdayPlayerName(p);
                         const nameContent = nameInfo.isTwoLine ? `
-                            <div class="player-name-container min-w-0 flex-1 flex flex-col justify-center leading-tight py-0.5">
-                                <span class="player-first-name font-black text-[11px] sm:text-[11.5px] leading-tight text-white tracking-tight break-words" title="${escapeHtml(p)}">${escapeHtml(nameInfo.first)}</span>
-                                <span class="player-last-name font-bold text-[9.5px] sm:text-[10px] leading-tight text-sky-200/90 tracking-tight break-words" title="${escapeHtml(p)}">${escapeHtml(nameInfo.last)}</span>
+                            <div class="player-name-container min-w-0 flex-1 flex flex-col justify-center leading-[1.1] py-0.5">
+                                <span class="player-first-name font-black text-[11px] leading-[1.1] text-white tracking-tight break-words" title="${escapeHtml(p)}">${escapeHtml(nameInfo.first)}</span>
+                                <span class="player-last-name font-bold text-[9px] leading-[1.1] text-sky-200/90 tracking-tight break-words" title="${escapeHtml(p)}">${escapeHtml(nameInfo.last)}</span>
                             </div>
                         ` : `
                             <div class="player-name-container min-w-0 flex-1 flex items-center leading-tight py-0.5">
-                                <span class="player-first-name font-black text-[11.5px] sm:text-[12px] leading-tight text-white tracking-tight break-words" title="${escapeHtml(p)}">${escapeHtml(nameInfo.first)}</span>
+                                <span class="player-first-name font-black text-[11px] leading-tight text-white tracking-tight break-words" title="${escapeHtml(p)}">${escapeHtml(nameInfo.first)}</span>
                             </div>
                         `;
 
                         darkHtml += `
-                            <div class="player-chip-dark rounded-xl px-2.5 py-1.5 min-h-[44px] flex items-center gap-2 ${isMe ? 'ring-2 ring-sky-400' : ''}">
-                                <div class="player-avatar w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-black shrink-0">
+                            <div class="player-chip-dark rounded-xl px-2 py-1 min-h-[36px] flex items-center gap-1.5 ${isMe ? 'ring-2 ring-sky-400' : ''}">
+                                <div class="player-avatar w-5 h-5 rounded-full flex items-center justify-center text-[8.5px] font-black shrink-0">
                                     ${getMatchdayInitials(p)}
                                 </div>
                                 ${nameContent}
@@ -11763,11 +11946,11 @@
                         `;
                     } else {
                         darkHtml += `
-                            <div class="player-chip-dark-empty rounded-xl px-2.5 py-1.5 min-h-[44px] flex items-center gap-2 border border-dashed border-slate-700/60 bg-slate-950/40">
-                                <div class="w-6 h-6 rounded-full border border-dashed border-slate-700 flex items-center justify-center text-[9px] font-mono text-slate-500 shrink-0">
+                            <div class="player-chip-dark-empty rounded-xl px-2 py-1 min-h-[36px] flex items-center gap-1.5 border border-dashed border-slate-700/60 bg-slate-950/40">
+                                <div class="w-5 h-5 rounded-full border border-dashed border-slate-700 flex items-center justify-center text-[8.5px] font-mono text-slate-500 shrink-0">
                                     #${i+1}
                                 </div>
-                                <span class="text-[10.5px] italic text-slate-500">Wolne miejsce</span>
+                                <span class="text-[10px] italic text-slate-500">Wolne</span>
                             </div>
                         `;
                     }
@@ -11775,7 +11958,7 @@
                 darkGrid.innerHTML = darkHtml;
             }
 
-            // Render Light Team Chips (2 kolumny) - BIAŁE kafelki z ciemnym tekstem
+            // Render Light Team Chips (2 kolumny, kompaktowe) - BIAŁE kafelki z ciemnym tekstem
             if (lightGrid) {
                 let lightHtml = "";
                 const displaySlots = Math.max(6, light.length);
@@ -11785,19 +11968,19 @@
                         const isMe = (p === loggedPlayer);
                         const nameInfo = formatMatchdayPlayerName(p);
                         const nameContent = nameInfo.isTwoLine ? `
-                            <div class="player-name-container min-w-0 flex-1 flex flex-col justify-center leading-tight py-0.5">
-                                <span class="player-first-name font-black text-[11px] sm:text-[11.5px] leading-tight text-slate-950 tracking-tight break-words" title="${escapeHtml(p)}">${escapeHtml(nameInfo.first)}</span>
-                                <span class="player-last-name font-bold text-[9.5px] sm:text-[10px] leading-tight text-slate-700 tracking-tight break-words" title="${escapeHtml(p)}">${escapeHtml(nameInfo.last)}</span>
+                            <div class="player-name-container min-w-0 flex-1 flex flex-col justify-center leading-[1.1] py-0.5">
+                                <span class="player-first-name font-black text-[11px] leading-[1.1] text-slate-950 tracking-tight break-words" title="${escapeHtml(p)}">${escapeHtml(nameInfo.first)}</span>
+                                <span class="player-last-name font-bold text-[9px] leading-[1.1] text-slate-700 tracking-tight break-words" title="${escapeHtml(p)}">${escapeHtml(nameInfo.last)}</span>
                             </div>
                         ` : `
                             <div class="player-name-container min-w-0 flex-1 flex items-center leading-tight py-0.5">
-                                <span class="player-first-name font-black text-[11.5px] sm:text-[12px] leading-tight text-slate-950 tracking-tight break-words" title="${escapeHtml(p)}">${escapeHtml(nameInfo.first)}</span>
+                                <span class="player-first-name font-black text-[11px] leading-tight text-slate-950 tracking-tight break-words" title="${escapeHtml(p)}">${escapeHtml(nameInfo.first)}</span>
                             </div>
                         `;
 
                         lightHtml += `
-                            <div class="player-chip-light rounded-xl px-2.5 py-1.5 min-h-[44px] flex items-center gap-2 ${isMe ? 'ring-2 ring-sky-500' : ''}">
-                                <div class="player-avatar w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-black shrink-0">
+                            <div class="player-chip-light rounded-xl px-2 py-1 min-h-[36px] flex items-center gap-1.5 ${isMe ? 'ring-2 ring-sky-500' : ''}">
+                                <div class="player-avatar w-5 h-5 rounded-full flex items-center justify-center text-[8.5px] font-black shrink-0">
                                     ${getMatchdayInitials(p)}
                                 </div>
                                 ${nameContent}
@@ -11805,11 +11988,11 @@
                         `;
                     } else {
                         lightHtml += `
-                            <div class="player-chip-light-empty rounded-xl px-2.5 py-1.5 min-h-[44px] flex items-center gap-2 border border-dashed border-slate-300 bg-white/70">
-                                <div class="w-6 h-6 rounded-full border border-dashed border-slate-400 flex items-center justify-center text-[9px] font-mono text-slate-400 shrink-0">
+                            <div class="player-chip-light-empty rounded-xl px-2 py-1 min-h-[36px] flex items-center gap-1.5 border border-dashed border-slate-300 bg-white/70">
+                                <div class="w-5 h-5 rounded-full border border-dashed border-slate-400 flex items-center justify-center text-[8.5px] font-mono text-slate-400 shrink-0">
                                     #${i+1}
                                 </div>
-                                <span class="text-[10.5px] italic text-slate-400">Wolne miejsce</span>
+                                <span class="text-[10px] italic text-slate-400">Wolne</span>
                             </div>
                         `;
                     }
@@ -11817,8 +12000,11 @@
                 lightGrid.innerHTML = lightHtml;
             }
 
+            // Wspólny obiekt kursów (1 źródło prawdy dla paska kursów i karty statystyk!)
+            const sharedOddsObj = resolveMatchdayOddsForSquads(dark, light, currentMatch);
+
             // Render Ciekawostka Statystyczna
-            renderMatchdayFact(dark, light, currentMatch);
+            renderMatchdayFact(dark, light, currentMatch, sharedOddsObj);
 
             // Render Kursy i Przycisk Typera na Karcie Meczowej
             const oddsStrip = document.getElementById('matchdayTyperOddsStrip');
@@ -11828,19 +12014,13 @@
                     oddsStrip.classList.add('hidden');
                 } else {
                     oddsStrip.classList.remove('hidden');
-                    const darkNames = (dark || []).filter(Boolean);
-                    const lightNames = (light || []).filter(Boolean);
-                    if (darkNames.length > 0 && lightNames.length > 0) {
-                        const savedDarkSig = (currentMatch.teams?.dark || []).filter(Boolean).join('|');
-                        const savedLightSig = (currentMatch.teams?.light || []).filter(Boolean).join('|');
-                        const matchesSavedSquads = (darkNames.join('|') === savedDarkSig && lightNames.join('|') === savedLightSig);
-                        const oddsObj = (matchesSavedSquads && typeof getMatchOdds === 'function')
-                            ? getMatchOdds(currentMatch)
-                            : calculateMatchOdds(darkNames, lightNames, (typeof calculateAdvancedMatchStats === 'function') ? calculateAdvancedMatchStats(AppState, currentMatch, true) : null);
+                    if (sharedOddsObj) {
+                        const dShortTeam = getMatchdayShortTeamLabel(teams.darkName, 'dark') || 'Ciemni';
+                        const lShortTeam = getMatchdayShortTeamLabel(teams.lightName, 'light') || 'Jaśni';
                         oddsValues.innerHTML = `
-                            <span class="text-slate-300 whitespace-nowrap">Ciemni <strong class="text-white font-mono font-bold">${oddsObj.darkOdds.toFixed(2)}</strong> <span class="text-slate-400 font-normal text-[10px]">(${oddsObj.darkProb || 50}%)</span></span>
-                            <span class="hidden sm:inline text-slate-500 font-bold text-[10px] mx-0.5">vs</span>
-                            <span class="text-slate-300 whitespace-nowrap">Jaśni <strong class="text-white font-mono font-bold">${oddsObj.lightOdds.toFixed(2)}</strong> <span class="text-slate-400 font-normal text-[10px]">(${oddsObj.lightProb || 50}%)</span></span>
+                            <span class="text-slate-300 whitespace-nowrap">${escapeHtml(dShortTeam)} <strong class="text-white font-mono font-bold">${sharedOddsObj.darkOdds.toFixed(2)}</strong> <span class="text-slate-400 font-normal text-[10px]">(${sharedOddsObj.darkProb || 50}%)</span></span>
+                            <span class="text-slate-500 font-bold text-[10px]">vs</span>
+                            <span class="text-slate-300 whitespace-nowrap">${escapeHtml(lShortTeam)} <strong class="text-white font-mono font-bold">${sharedOddsObj.lightOdds.toFixed(2)}</strong> <span class="text-slate-400 font-normal text-[10px]">(${sharedOddsObj.lightProb || 50}%)</span></span>
                         `;
                     } else {
                         oddsValues.innerHTML = `<span class="text-slate-400 text-[11px] italic whitespace-normal break-words leading-snug">Ustal składy, aby wyliczyć kursy meczowe</span>`;
@@ -12262,6 +12442,12 @@
             return items;
         }
 
+        function getTyperOppositeTeam(team) {
+            if (team === 'dark') return 'light';
+            if (team === 'light') return 'dark';
+            return null;
+        }
+
         function getMatchPickWinnerTeamFromItem(item) {
             if (!item) return null;
             if (item.type === 'winner' || item.type === 'score') return item.team || null;
@@ -12269,12 +12455,37 @@
             return null;
         }
 
+        function getEffectiveSet1WinnerTeamFromItems(items) {
+            if (!Array.isArray(items)) return null;
+            const set1It = items.find(it => it.type === 'set1');
+            if (set1It) return set1It.team || set1It.id || null;
+            const streakIt = items.find(it => it.marketId === 'spec_streak_set1' || it.specialType === 'streak_set1');
+            if (streakIt && streakIt.targetTeam) {
+                return streakIt.choiceId === 'no' ? getTyperOppositeTeam(streakIt.targetTeam) : streakIt.targetTeam;
+            }
+            return null;
+        }
+
+        function getDerivedWinnerFromSet1AndComebackItems(items) {
+            if (!Array.isArray(items)) return null;
+            const s1Team = getEffectiveSet1WinnerTeamFromItems(items);
+            if (!s1Team) return null;
+            const cbIt = items.find(it => it.marketId === 'spec_comeback' || it.specialType === 'match_comeback');
+            if (cbIt) {
+                return cbIt.choiceId === 'yes' ? getTyperOppositeTeam(s1Team) : s1Team;
+            }
+            const a2It = items.find(it => it.type === 'after_2_sets' && it.id === '2:0');
+            const tbNoIt = items.find(it => it.type === 'tiebreak' && it.id === 'no');
+            if (a2It && tbNoIt) return s1Team;
+            return null;
+        }
+
         function hasMatchAndMvpCorrelation(items) {
             if (!Array.isArray(items) || items.length < 2) return false;
             const matchIt = items.find(it => it.type === 'winner' || it.type === 'score' || (it.type === 'set_handicap' && Number(it.line) < 0));
             const mvpIt = items.find(it => it.type === 'mvp' || it.type === 'mvp_team');
-            if (!matchIt || !mvpIt || !mvpIt.team) return false;
-            const matchTeam = getMatchPickWinnerTeamFromItem(matchIt);
+            if (!mvpIt || !mvpIt.team) return false;
+            const matchTeam = getMatchPickWinnerTeamFromItem(matchIt) || getDerivedWinnerFromSet1AndComebackItems(items);
             return Boolean(matchTeam && matchTeam === mvpIt.team);
         }
 
@@ -12329,11 +12540,12 @@
 
             // 2. Drużyna przeciwna (team !== mpTeam)
             // 2A. Ujemny handicap punktowy dla przegranego z Rynku 1 = sprzeczność (np. Jaśni -1.5 + Ciemni -14.5)
+            //     Uwaga: przy handicapie dodatnim +1.5 rywal może wygrać 3:2 i pokryć swój ujemny handicap punktowy!
             if (numLine < 0) {
                 if (mpType === 'score') {
                     return `Wynik ${matchPick.id} wyklucza ujemny handicap rywala`;
                 }
-                if (mpType === 'set_handicap') {
+                if (mpType === 'set_handicap' && Number(matchPick.line) < 0) {
                     const setLine = Number(matchPick.line);
                     const setStr = `${setLine > 0 ? '+' : ''}${setLine.toFixed(1)}`;
                     return `Handicap sety ${mpTeamLabel} ${setStr} wyklucza ujemny handicap rywala`;
@@ -12374,142 +12586,620 @@
                 return 'Tie-break wyklucza wysoki handicap małych pkt (±8.5+)';
             }
             if (blocked.pointHandicapMatchPick) {
-                return isPointHandicapBlockedByMatchPick(blocked.pointHandicapMatchPick, team, numLine);
+                const reason = isPointHandicapBlockedByMatchPick(blocked.pointHandicapMatchPick, team, numLine);
+                if (reason) return reason;
+            }
+            if (blocked.pointHandicapDerivedWinner) {
+                const reason = isPointHandicapBlockedByMatchPick(blocked.pointHandicapDerivedWinner, team, numLine);
+                if (reason) return reason;
+            }
+            if (blocked.pointHandicapSweepBounds && !isNaN(numLine) && team && team !== blocked.pointHandicapSweepBounds.winner && numLine > 0) {
+                const sb = blocked.pointHandicapSweepBounds;
+                if (sb.minDiff && numLine < sb.minDiff) {
+                    return `Przy 3:0 z wybranymi typami przewaga to min. +${sb.minDiff} pkt`;
+                }
+                if (sb.maxDiff && numLine > sb.maxDiff) {
+                    return `Przy 3:0 bez wysokich setów przewaga to maks. +${sb.maxDiff} pkt`;
+                }
+            }
+            if (blocked.pointHandicapDuoNoMax && !isNaN(numLine) && team) {
+                const dm = blocked.pointHandicapDuoNoMax;
+                if ((team === dm.duoTeam && numLine <= -(dm.maxDiff + 0.5)) || (team !== dm.duoTeam && numLine >= (dm.maxDiff + 0.5))) {
+                    return dm.reason;
+                }
             }
             return null;
         }
 
-        function getTyperBlockedMarkets(state = typerBetState) {
+        function getTotalPointsOptionBlockReason(blocked, tier, side, line) {
+            if (!blocked) return null;
+            if (blocked.totalPoints) return blocked.totalPoints;
+            if (tier === 'low' && blocked.totalPointsLow) return blocked.totalPointsLow;
+            if (tier === 'low' && side === 'under' && blocked.totalPointsLowUnder) return blocked.totalPointsLowUnder;
+            if (side === 'over' && blocked.totalPointsOver) return blocked.totalPointsOver;
+            const numLine = Number(line);
+            if (side === 'under' && blocked.totalPointsUnderMaxLine && !isNaN(numLine) && numLine <= blocked.totalPointsUnderMaxLine) {
+                return blocked.totalPointsUnderReason || 'Niska suma pkt wyklucza już tie-break';
+            }
+            return null;
+        }
+
+        function getTeamPointsOptionBlockReason(blocked, team, side, line) {
+            if (!blocked) return null;
+            if (blocked.teamPoints) return blocked.teamPoints;
+            if (blocked.teamPointsTeam?.[team]) return blocked.teamPointsTeam[team];
+            if (blocked.teamPointsOption?.[team]?.[side]) return blocked.teamPointsOption[team][side];
+            return null;
+        }
+
+        function getActiveTyperMatchForRules() {
+            const monthData = AppState?.months?.[AppState?.currentMonth];
+            return monthData?.matches?.[AppState?.currentMatchIndex] || null;
+        }
+
+        function getEffectiveSet1WinnerTeam(state) {
+            if (!state) return null;
+            if (state.set1) return state.set1.team || state.set1.id || null;
+            const streak = state.specials?.spec_streak_set1;
+            if (streak && streak.targetTeam) {
+                return streak.choiceId === 'no' ? getTyperOppositeTeam(streak.targetTeam) : streak.targetTeam;
+            }
+            return null;
+        }
+
+        function getTyperBlockedMarkets(state = typerBetState, marketsCtx = null, matchCtx = null) {
+            const mCtx = marketsCtx || currentRenderedTyperMarkets || null;
+            const activeMatch = matchCtx || getActiveTyperMatchForRules();
             const hasScore = Boolean(state.matchPick && state.matchPick.type === 'score');
             const scoreId = hasScore ? state.matchPick.id : null;
             const isSweepScore = (scoreId === '3:0' || scoreId === '0:3');
+            const isScoreTiebreak = (scoreId === '3:2' || scoreId === '2:3');
             const hasSetHandicap = Boolean(state.matchPick && state.matchPick.type === 'set_handicap');
             const isNegSetHcp = Boolean(hasSetHandicap && Number(state.matchPick.line) < 0);
-            const hasMatchWinner = Boolean(getMatchPickWinnerTeamFromItem(state.matchPick));
+            const isPosSetHcp = Boolean(hasSetHandicap && Number(state.matchPick.line) > 0);
+            const posSetHcpTeam = isPosSetHcp ? state.matchPick.team : null;
+            const hasWinnerPick = Boolean(state.matchPick && state.matchPick.type === 'winner');
+            const directWinner = getMatchPickWinnerTeamFromItem(state.matchPick);
+
             const isNoBothWin = Boolean(state.setCount && state.setCount.type === 'both_win_set' && state.setCount.id === 'no');
             const isYesBothWin = Boolean(state.setCount && state.setCount.type === 'both_win_set' && state.setCount.id === 'yes');
             const isYesTb = Boolean(state.setCount && state.setCount.type === 'tiebreak' && state.setCount.id === 'yes');
-            const hasAfter2Sets = Boolean(state.after2Sets);
+            const isNoTb = Boolean(state.setCount && state.setCount.type === 'tiebreak' && state.setCount.id === 'no');
+            const after2Id = state.after2Sets ? state.after2Sets.id : null;
             const hasTotalPoints = Boolean(state.totalPoints);
+            const isLowTotalPoints = Boolean(state.totalPoints && state.totalPoints.tier === 'low');
             const hasTeamPoints = Boolean(state.teamPoints);
             const hasPointHandicap = Boolean(state.pointHandicap);
-            const hasDeuce = Boolean(state.deuce);
             const hasMvpPlayer = Boolean(state.mvpPick && state.mvpPick.type === 'mvp');
             const hasAnyMvpPick = Boolean(state.mvpPick && (state.mvpPick.type === 'mvp' || state.mvpPick.type === 'mvp_team'));
-            const hasStreakSet1 = Boolean(state.specials && state.specials.spec_streak_set1);
-            const hasComeback = Boolean(state.specials && state.specials.spec_comeback);
-            const hasCloseSets = Boolean(state.specials && state.specials.spec_close_sets);
+            const mvpTeam = state.mvpPick?.team || null;
+
+            const streakPick = state.specials?.spec_streak_set1 || null;
+            const comebackPick = state.specials?.spec_comeback || null;
+            const loserMvpPick = state.specials?.spec_loser_mvp || null;
+            const closeSetsPick = state.specials?.spec_close_sets || null;
+            const hasStreakSet1 = Boolean(streakPick);
+            const hasComeback = Boolean(comebackPick);
             const hasAnySet1 = Boolean(state.set1 || hasStreakSet1);
+            const set1Team = getEffectiveSet1WinnerTeam(state);
+            const isLowTotalUnder = Boolean(state.totalPoints && state.totalPoints.tier === 'low' && state.totalPoints.id === 'under');
+
+            // Wnioskowany zwycięzca meczu z innych par/trójek (deterministyczne zależności)
+            const set1ComebackWinner = (set1Team && comebackPick)
+                ? (comebackPick.choiceId === 'yes' ? getTyperOppositeTeam(set1Team) : set1Team)
+                : null;
+            const set1After2NoTbWinner = (set1Team && after2Id === '2:0' && isNoTb) ? set1Team : null;
+            const mvpLoserWinner = (mvpTeam && loserMvpPick)
+                ? (loserMvpPick.choiceId === 'yes' ? getTyperOppositeTeam(mvpTeam) : mvpTeam)
+                : null;
+            const winnerWithoutSet1Comeback = directWinner || mvpLoserWinner;
+            const winnerWithoutMvpLoser = directWinner || set1ComebackWinner || set1After2NoTbWinner;
+            const effectiveWinner = directWinner || set1ComebackWinner || set1After2NoTbWinner || mvpLoserWinner;
+
+            // Czy zachodzi łamak (zwycięzca meczu przegrał 1. seta)
+            const isEffectiveComebackYes = Boolean(
+                comebackPick?.choiceId === 'yes' ||
+                (set1Team && winnerWithoutSet1Comeback && set1Team !== winnerWithoutSet1Comeback)
+            );
+
+            // Czy wynik to gwarantowane 3:0 / 0:3 konkretnej drużyny
+            const effectiveSweepWinner = isSweepScore
+                ? (scoreId === '3:0' ? 'dark' : 'light')
+                : (isNoBothWin ? (effectiveWinner || posSetHcpTeam || set1Team || null) : null);
+
+            // Oferta smaczków (potrzebna m.in. do duoTeam i H2H)
+            const specialsOffer = mCtx?.specialMarkets || [];
+            const findSpecialOffer = (mId) => specialsOffer.find(m => m.id === mId) || null;
+            const duoOffer = findSpecialOffer('spec_golden_duo');
+            const duoTeam = duoOffer?.options?.[0]?.duoTeam || state.specials?.spec_golden_duo?.duoTeam || null;
+            const duoPick = state.specials?.spec_golden_duo || null;
+            const hasDuoYes = Boolean(duoPick?.choiceId === 'yes' && duoTeam);
+            const hasDuoNo = Boolean(duoPick?.choiceId === 'no' && duoTeam);
+            const s1PtsLineRaw = mCtx?.marketOdds?.set1Points?.line !== undefined
+                ? Number(mCtx.marketOdds.set1Points.line)
+                : (state.set1Points?.line !== undefined ? Number(state.set1Points.line) : NaN);
+            const hasS1PtsUnder = Boolean(state.set1Points && state.set1Points.id === 'under');
+            const s1PtsLineActive = state.set1Points?.line !== undefined ? Number(state.set1Points.line) : s1PtsLineRaw;
+            const isS1BlowoutImplied = Boolean(hasS1PtsUnder && !isNaN(s1PtsLineActive) && s1PtsLineActive <= 42.5);
+            const isS1Margin6Implied = Boolean(hasS1PtsUnder && !isNaN(s1PtsLineActive) && s1PtsLineActive <= 44.5);
+            const effSet1ForDuo = set1Team || effectiveSweepWinner;
+
+            // Granice arytmetyczne różnicy małych pkt przy 3:0 oraz przy Duet: NIE
+            let pointHandicapSweepBounds = null;
+            if (effectiveSweepWinner) {
+                let minDiff = 6;
+                let maxDiff = null;
+                if (state.blowout?.id === 'yes') minDiff = 12;
+                else if (hasDuoYes && duoTeam === effectiveSweepWinner) minDiff = 10;
+                if (closeSetsPick?.choiceId === 'yes') {
+                    if (hasDuoNo && duoTeam === effectiveSweepWinner) maxDiff = 9;
+                    else if (state.blowout?.id === 'no') maxDiff = 11;
+                }
+                if (minDiff > 6 || maxDiff !== null) {
+                    pointHandicapSweepBounds = { winner: effectiveSweepWinner, minDiff, maxDiff };
+                }
+            }
+            let pointHandicapDuoNoMax = null;
+            if (hasDuoNo && duoTeam) {
+                if (state.blowout?.id === 'yes') {
+                    pointHandicapDuoNoMax = { duoTeam, maxDiff: 7, reason: 'Bez seta +6 dla tej ekipy przy pogromie rywala maks. przewaga to +7 pkt' };
+                } else if (closeSetsPick?.choiceId === 'yes') {
+                    pointHandicapDuoNoMax = { duoTeam, maxDiff: 11, reason: 'Bez seta +6 przy min. 2 setach na styku maks. przewaga to +11 pkt' };
+                }
+            }
+
+            // Gwarantowany min. 1 wygrany set dla każdej drużyny (zamyka ukryte implikacje Obie wygrają seta!)
+            const darkWinSetNoSet1 = Boolean(effectiveWinner === 'dark' || posSetHcpTeam === 'dark' || (hasDuoYes && duoTeam === 'dark'));
+            const lightWinSetNoSet1 = Boolean(effectiveWinner === 'light' || posSetHcpTeam === 'light' || (hasDuoYes && duoTeam === 'light'));
+            const darkWinSetNoDuo = Boolean(effectiveWinner === 'dark' || posSetHcpTeam === 'dark' || set1Team === 'dark');
+            const lightWinSetNoDuo = Boolean(effectiveWinner === 'light' || posSetHcpTeam === 'light' || set1Team === 'light');
+            const darkWinsSetGuaranteed = Boolean(darkWinSetNoSet1 || set1Team === 'dark');
+            const lightWinsSetGuaranteed = Boolean(lightWinSetNoSet1 || set1Team === 'light');
+            const bothTeamsWinSetGuaranteed = Boolean(darkWinsSetGuaranteed && lightWinsSetGuaranteed);
+
+            // Czy gwarantowany jest tie-break (5 setów)
+            const isHiddenPosHcpTiebreak = Boolean(posSetHcpTeam && effectiveWinner && effectiveWinner !== posSetHcpTeam);
+            const isEffectiveTiebreak = Boolean(
+                isYesTb ||
+                isScoreTiebreak ||
+                (after2Id === '2:0' && isEffectiveComebackYes) ||
+                isHiddenPosHcpTiebreak
+            );
+
+            // Czy gwarantowane są co najmniej 4 sety (3:1, 1:3, 3:2, 2:3)
+            const isMinFourSetsGuaranteed = Boolean(
+                (hasScore && !isSweepScore) ||
+                isYesBothWin ||
+                isEffectiveTiebreak ||
+                after2Id === '1:1' ||
+                isEffectiveComebackYes ||
+                bothTeamsWinSetGuaranteed
+            );
 
             const blocked = {
                 set1: null,
+                set1Option: { dark: null, light: null },
                 after2Sets: null,
+                after2SetsOption: { '1:1': null, '2:0': null },
                 bothWinSet: null,
+                bothWinSetOption: { yes: null, no: null },
                 tiebreak: null,
+                tiebreakOption: { yes: null, no: null },
                 totalPoints: null,
+                totalPointsLow: null,
+                totalPointsLowUnder: null,
+                totalPointsOver: null,
+                totalPointsUnderMaxLine: null,
+                totalPointsUnderReason: null,
                 teamPoints: null,
+                teamPointsTeam: { dark: null, light: null },
+                teamPointsOption: { dark: { under: null, over: null }, light: { under: null, over: null } },
                 pointHandicapAll: null,
                 pointHandicapMatchPick: state.matchPick || null,
-                pointHandicapTiebreak: isYesTb,
+                pointHandicapDerivedWinner: (!directWinner && effectiveWinner)
+                    ? (effectiveSweepWinner
+                        ? { type: 'score', id: effectiveSweepWinner === 'dark' ? '3:0' : '0:3', team: effectiveSweepWinner }
+                        : (set1After2NoTbWinner
+                            ? { type: 'set_handicap', id: `${set1After2NoTbWinner}_-1.5`, team: set1After2NoTbWinner, line: -1.5 }
+                            : { type: 'winner', id: effectiveWinner, team: effectiveWinner }))
+                    : null,
+                pointHandicapTiebreak: isEffectiveTiebreak,
+                pointHandicapSweepBounds,
+                pointHandicapDuoNoMax,
+                set1Points: null,
+                set1PointsOption: { under: null, over: null },
                 deuce: null,
-                specialBlocked: {} // { [marketId]: reason }
+                blowout: null,
+                blowoutOption: { yes: null, no: null },
+                specialBlocked: {},        // { [marketId]: reason }
+                specialOptionBlocked: {}   // { [marketId]: { [choiceId]: reason } }
             };
 
+            const blockSpecialOpt = (mId, cId, reason) => {
+                if (!blocked.specialOptionBlocked[mId]) blocked.specialOptionBlocked[mId] = {};
+                if (!blocked.specialOptionBlocked[mId][cId]) blocked.specialOptionBlocked[mId][cId] = reason;
+            };
+
+            // === 1. 1. SET ===
             if (isSweepScore) {
                 blocked.set1 = `Zawarte w wyniku ${scoreId}`;
             } else if (isNoBothWin) {
-                blocked.set1 = 'Zablokowane przy typie 3:0';
+                blocked.set1 = 'Dla 3:0 użyj dokładnego wyniku 3:0 / 0:3';
             } else if (hasStreakSet1) {
                 blocked.set1 = 'Wybrano już 1. seta w Smaczkach';
-            } else if (hasMatchWinner && hasComeback && !state.set1) {
+            } else if (winnerWithoutSet1Comeback && hasComeback && !state.set1) {
                 blocked.set1 = 'Zwycięzca i Łamak wyznaczają już 1. seta';
+            } else if (after2Id === '2:0' && isNoTb && winnerWithoutSet1Comeback && !state.set1) {
+                blocked.set1 = 'Po 2:0 bez tie-breaka 1. set należy do zwycięzcy';
+            } else if (!state.set1) {
+                if (posSetHcpTeam && comebackPick) {
+                    ['dark', 'light'].forEach(t => {
+                        const impliedW = comebackPick.choiceId === 'yes' ? getTyperOppositeTeam(t) : t;
+                        if (impliedW === posSetHcpTeam) {
+                            blocked.set1Option[t] = 'Z Łamakiem pokrywa już handicap +1.5';
+                        }
+                    });
+                }
+                if (isYesBothWin) {
+                    if (lightWinSetNoSet1 && !blocked.set1Option.dark) {
+                        blocked.set1Option.dark = 'Z wybranymi typami pokrywa już „Obie wygrają seta”';
+                    }
+                    if (darkWinSetNoSet1 && !blocked.set1Option.light) {
+                        blocked.set1Option.light = 'Z wybranymi typami pokrywa już „Obie wygrają seta”';
+                    }
+                }
+                if (hasDuoNo && duoTeam && isS1Margin6Implied && !blocked.set1Option[duoTeam]) {
+                    blocked.set1Option[duoTeam] = '1. set poniżej 44.5 daje różnicę ≥ 6 pkt — sprzeczne z brakiem seta +6';
+                }
             }
 
+            // === 2. STAN PO 2 SETACH ===
+            const isComebackOnlyFromSpecial = Boolean(
+                comebackPick?.choiceId === 'yes' &&
+                !(set1Team && winnerWithoutSet1Comeback && set1Team !== winnerWithoutSet1Comeback)
+            );
             if (hasScore) {
                 blocked.after2Sets = `Dokładny wynik ${scoreId} ogranicza stan po 2 setach`;
             } else if (hasSetHandicap) {
                 blocked.after2Sets = 'Handicap setowy koliduje ze stanem po 2 setach';
             } else if (isNoBothWin) {
                 blocked.after2Sets = 'Typ 3:0 wymusza prowadzenie 2:0';
-            } else if (isYesBothWin) {
-                blocked.after2Sets = 'Wybrano już „Obie wygrają seta”';
+            } else if (isLowTotalUnder && !state.after2Sets) {
+                blocked.after2Sets = 'Niska suma pkt (Poniżej) sugeruje 3:0 (prowadzenie 2:0)';
+            } else if (isNoTb && isEffectiveComebackYes && !(after2Id === '1:1' && isComebackOnlyFromSpecial)) {
+                blocked.after2Sets = 'Łamak bez tie-breaka wymusza 1:1 po 2 setach';
+            } else {
+                if (isYesBothWin) {
+                    blocked.after2SetsOption['1:1'] = '1:1 automatycznie pokrywa „Obie wygrają seta” (2:0 dostępne)';
+                }
+                if (winnerWithoutSet1Comeback && hasAnySet1 && isNoTb && !state.after2Sets) {
+                    blocked.after2SetsOption['2:0'] = 'Zwycięzca, 1. set i brak TB z 2:0 dublują się (1:1 dostępne)';
+                }
             }
 
+            // === 3. LICZBA SETÓW (Obie wygrają seta + Tie-break) ===
             if (hasScore) {
                 blocked.bothWinSet = `Zawarte w wyniku ${scoreId}`;
                 blocked.tiebreak = `Zawarte w wyniku ${scoreId}`;
             } else if (isNegSetHcp) {
                 blocked.bothWinSet = 'Przy handicapie -1.5 użyj dokładnego wyniku 3:0 lub 3:1';
                 blocked.tiebreak = 'Handicap -1.5 wyklucza tie-break';
-            } else if (hasSetHandicap) {
-                blocked.tiebreak = 'Tie-break (3:2 / 2:3) automatycznie pokrywa handicap +1.5';
-            } else if (hasAfter2Sets) {
-                blocked.bothWinSet = 'Obie wygrają seta: wybrano już stan po 2 setach (Tie-break dostępny)';
+            } else {
+                if (hasSetHandicap) {
+                    blocked.tiebreak = 'Tie-break (3:2 / 2:3) automatycznie pokrywa handicap +1.5';
+                } else if (after2Id === '2:0' && isEffectiveComebackYes) {
+                    blocked.tiebreak = 'Powrót z 0:2 wymusza tie-break';
+                } else if (after2Id === '2:0' && winnerWithoutSet1Comeback && hasAnySet1) {
+                    blocked.tiebreakOption.no = 'Zwycięzca, 1. set i 2:0 bez tie-breaka dublują się (Tie-break TAK dostępny)';
+                }
+
+                if (after2Id === '1:1') {
+                    blocked.bothWinSet = 'Po 2 setach 1:1 obie ekipy już wygrały seta';
+                } else if (isEffectiveComebackYes) {
+                    blocked.bothWinSet = 'Łamak wymusza wygraną seta przez obie ekipy';
+                } else if (bothTeamsWinSetGuaranteed) {
+                    blocked.bothWinSet = 'Wybrane typy wymuszają wygraną seta przez obie ekipy';
+                } else {
+                    if (hasWinnerPick || hasSetHandicap || hasAnySet1) {
+                        blocked.bothWinSetOption.no = 'Dla 3:0 użyj dokładnego wyniku 3:0 / 0:3';
+                    } else if (after2Id === '2:0') {
+                        blocked.bothWinSetOption.no = 'Typ 3:0 automatycznie pokrywa prowadzenie 2:0';
+                    } else if (hasComeback) {
+                        blocked.bothWinSetOption.no = 'Typ 3:0 wyklucza zakład na łamaka';
+                    }
+                }
             }
 
+            // === 4. SUMA MAŁYCH PUNKTÓW ===
             if (hasScore) {
                 blocked.totalPoints = `Dokładny wynik ${scoreId} wyznacza sumę pkt`;
             } else if (isNoBothWin) {
                 blocked.totalPoints = 'Typ 3:0 wyznacza niską sumę pkt';
-            } else if (isYesTb) {
+            } else if (isEffectiveTiebreak) {
                 blocked.totalPoints = 'Tie-break wyznacza wysoką sumę pkt';
             } else if (hasTeamPoints) {
                 blocked.totalPoints = 'Wybrano już małe punkty drużyny';
+            } else {
+                if (isMinFourSetsGuaranteed) {
+                    blocked.totalPointsLow = 'Min. 4 sety wykluczają niski próg sumy pkt (Bezpieczny)';
+                } else if (after2Id === '2:0' || hasComeback) {
+                    blocked.totalPointsLowUnder = 'Niska suma „Poniżej” (Bezpieczny) niemal pokrywa już wybrany typ';
+                }
+                if (isYesBothWin) {
+                    blocked.totalPointsOver = 'Suma „Powyżej” pokrywa już „Obie wygrają seta” (Poniżej dostępne)';
+                }
+                if (isNoTb) {
+                    blocked.totalPointsUnderMaxLine = 182;
+                    blocked.totalPointsUnderReason = 'Niska suma pkt automatycznie wyklucza tie-break';
+                }
             }
 
+            // === 5. MAŁE PUNKTY DRUŻYNY ===
             if (hasScore) {
                 blocked.teamPoints = `Dokładny wynik ${scoreId} ogranicza pkt drużyny`;
             } else if (isNoBothWin) {
                 blocked.teamPoints = 'Typ 3:0 ogranicza małe pkt drużyny';
-            } else if (isYesTb) {
+            } else if (isEffectiveTiebreak) {
                 blocked.teamPoints = 'Tie-break wyznacza wysokie pkt drużyny';
             } else if (hasTotalPoints) {
                 blocked.teamPoints = 'Wybrano już sumę małych pkt';
             } else if (hasPointHandicap) {
                 blocked.teamPoints = 'Wybrano już handicap małych pkt';
+            } else {
+                const tpOdds = mCtx?.marketOdds?.teamPoints;
+                ['dark', 'light'].forEach(t => {
+                    const tLine = tpOdds?.[t]?.line !== undefined
+                        ? Number(tpOdds[t].line)
+                        : (state.teamPoints?.team === t ? Number(state.teamPoints.line) : NaN);
+                    const tLabel = t === 'dark' ? 'Ciemni' : 'Jaśni';
+                    const tWinsSet = (t === 'dark') ? darkWinsSetGuaranteed : lightWinsSetGuaranteed;
+                    const oppT = getTyperOppositeTeam(t);
+                    const oppWinsSet = (oppT === 'dark') ? darkWinsSetGuaranteed : lightWinsSetGuaranteed;
+
+                    if (!isNaN(tLine) && tLine < 75) {
+                        if (tWinsSet || isMinFourSetsGuaranteed) {
+                            blocked.teamPointsTeam[t] = `${tLabel} (${tLine.toFixed(1)}): przy wygranym secie niemal zawsze ≥ 75 pkt`;
+                        } else if (oppWinsSet || after2Id === '2:0' || hasComeback) {
+                            blocked.teamPointsOption[t].under = `${tLabel} poniżej ${tLine.toFixed(1)} niemal pokrywa już wybrany typ`;
+                        }
+                    }
+                    if (!blocked.teamPointsTeam[t]) {
+                        if (isYesBothWin && (!isNaN(tLine) ? tLine >= 78 : true)) {
+                            blocked.teamPointsOption[t].over = `Pkt „Powyżej” pokrywa już „Obie wygrają seta”`;
+                        }
+                        if (isNoTb && (!isNaN(tLine) ? tLine <= 84 : true)) {
+                            blocked.teamPointsOption[t].under = `Niskie pkt drużyny wykluczają już tie-break`;
+                        }
+                    }
+                });
             }
 
+            // === 6. HANDICAP MAŁYCH PUNKTÓW & TEMPERATURA SETÓW ===
             if (hasTeamPoints) {
                 blocked.pointHandicapAll = 'Wybrano już małe punkty drużyny';
             }
 
-            if (hasCloseSets) {
-                blocked.deuce = 'Wybrano już Mecz na żyletki w Smaczkach';
+            // 6A. 1. Set — Suma punktów (<= 42.5 oznacza różnicę >= 8 pkt; <= 44.5 oznacza >= 6 pkt)
+            if (!isNaN(s1PtsLineRaw)) {
+                if (s1PtsLineRaw <= 42.5) {
+                    if (state.blowout?.id === 'no') {
+                        blocked.set1Points = 'Brak pogromu (8+) wyklucza 1. set poniżej 42.5';
+                    } else if (state.blowout?.id === 'yes') {
+                        blocked.set1PointsOption.under = '1. set poniżej 42.5 automatycznie pokrywa pogrom (8+)';
+                    }
+                }
+                if (s1PtsLineRaw <= 44.5 && hasDuoNo && duoTeam && effSet1ForDuo === duoTeam) {
+                    blocked.set1Points = 'Brak seta +6 pkt dla tej ekipy wyklucza 1. set poniżej 44.5';
+                }
             }
 
+            // 6B. Pogrom w secie (8+)
+            if (isS1BlowoutImplied) {
+                blocked.blowout = '1. set poniżej 42.5 oznacza już pogrom (≥ 8 pkt)';
+            } else {
+                const ph = state.pointHandicap;
+                if (effectiveSweepWinner && ph && ph.team !== effectiveSweepWinner && Number(ph.line) > 0) {
+                    const phLine = Number(ph.line);
+                    if (phLine < 12) {
+                        blocked.blowoutOption.yes = `Przy 3:0 i handicapie +${phLine.toFixed(1)} pogrom (8+) jest niemożliwy`;
+                    }
+                    if (phLine > 11 && closeSetsPick?.choiceId === 'yes') {
+                        blocked.blowoutOption.no = `Przy 3:0 i 2 setach na styku brak pogromu pokrywa już +${phLine.toFixed(1)}`;
+                    }
+                }
+                if (hasDuoNo && duoTeam && ph) {
+                    const phLine = Number(ph.line);
+                    if ((ph.team === duoTeam && phLine <= -7.5) || (ph.team !== duoTeam && phLine >= 7.5)) {
+                        blocked.blowoutOption.yes = 'Z brakiem seta +6 i wybranym handicapem pogrom rywala jest sprzeczny/pewny';
+                    }
+                }
+                if (blocked.blowoutOption.yes && blocked.blowoutOption.no) {
+                    blocked.blowout = blocked.blowoutOption.yes;
+                }
+            }
+
+            // === 7. SMACZKI DNIA ===
+            // (Przewagi ↔ Mecz na żyletki nie wykluczają się — obie opcje są dostępne!)
+
+            // 7A. Łamak & 1. Set (Smaczek)
             if (isSweepScore || isNoBothWin) {
                 blocked.specialBlocked.spec_comeback = 'Niemożliwy przy wyniku 3:0';
                 blocked.specialBlocked.spec_streak_set1 = 'Zawarte w wyniku 3:0';
             } else {
-                if (hasMatchWinner && hasAnySet1) {
+                if (after2Id === '2:0' && isNoTb) {
+                    blocked.specialBlocked.spec_comeback = 'Po 2:0 bez tie-breaka łamak jest niemożliwy';
+                } else if (isLowTotalUnder) {
+                    blocked.specialBlocked.spec_comeback = 'Niska suma pkt (Poniżej) sugeruje 3:0 — bez łamaka';
+                } else if (winnerWithoutSet1Comeback && hasAnySet1) {
                     blocked.specialBlocked.spec_comeback = 'Zwycięzca i 1. set wyznaczają już łamaka';
+                } else {
+                    if (isYesBothWin) {
+                        blockSpecialOpt('spec_comeback', 'yes', 'Łamak (TAK) automatycznie pokrywa „Obie wygrają seta”');
+                    }
+                    if (after2Id === '1:1' && isNoTb) {
+                        blockSpecialOpt('spec_comeback', 'yes', 'Z Tie-break NIE pokrywa już stan 1:1 po 2 setach');
+                    }
+                    if (isLowTotalPoints && !comebackPick) {
+                        blockSpecialOpt('spec_comeback', 'yes', 'Łamak (min. 4 sety) koliduje z niskim progiem sumy pkt');
+                    }
+                    if (posSetHcpTeam && set1Team) {
+                        if (set1Team === posSetHcpTeam) {
+                            blockSpecialOpt('spec_comeback', 'no', 'Z 1. setem pokrywa już handicap +1.5');
+                        } else {
+                            blockSpecialOpt('spec_comeback', 'yes', 'Z 1. setem pokrywa już handicap +1.5');
+                        }
+                    }
+                    if (blocked.specialOptionBlocked.spec_comeback?.yes && blocked.specialOptionBlocked.spec_comeback?.no) {
+                        blocked.specialBlocked.spec_comeback = blocked.specialOptionBlocked.spec_comeback.yes;
+                    }
                 }
+
                 if (state.set1) {
                     blocked.specialBlocked.spec_streak_set1 = 'Wybrano już zwycięzcę 1. seta';
-                } else if (hasMatchWinner && hasComeback && !hasStreakSet1) {
+                } else if (winnerWithoutSet1Comeback && hasComeback && !hasStreakSet1) {
                     blocked.specialBlocked.spec_streak_set1 = 'Zwycięzca i Łamak wyznaczają już 1. seta';
+                } else if (after2Id === '2:0' && isNoTb && winnerWithoutSet1Comeback && !hasStreakSet1) {
+                    blocked.specialBlocked.spec_streak_set1 = 'Po 2:0 bez tie-breaka 1. set należy do zwycięzcy';
+                } else if (!hasStreakSet1) {
+                    const stOffer = findSpecialOffer('spec_streak_set1');
+                    const targetTeam = stOffer?.options?.[0]?.targetTeam || streakPick?.targetTeam || null;
+                    if (targetTeam) {
+                        if (posSetHcpTeam && comebackPick) {
+                            ['yes', 'no'].forEach(cId => {
+                                const s1T = cId === 'yes' ? targetTeam : getTyperOppositeTeam(targetTeam);
+                                const impliedW = comebackPick.choiceId === 'yes' ? getTyperOppositeTeam(s1T) : s1T;
+                                if (impliedW === posSetHcpTeam) {
+                                    blockSpecialOpt('spec_streak_set1', cId, 'Z Łamakiem pokrywa już handicap +1.5');
+                                }
+                            });
+                        }
+                        if (isYesBothWin) {
+                            ['yes', 'no'].forEach(cId => {
+                                const s1T = cId === 'yes' ? targetTeam : getTyperOppositeTeam(targetTeam);
+                                const oppHasSet = s1T === 'dark' ? lightWinSetNoSet1 : darkWinSetNoSet1;
+                                if (oppHasSet) {
+                                    blockSpecialOpt('spec_streak_set1', cId, 'Z wybranymi typami pokrywa już „Obie wygrają seta”');
+                                }
+                            });
+                        }
+                        if (hasDuoNo && duoTeam && isS1Margin6Implied) {
+                            ['yes', 'no'].forEach(cId => {
+                                const s1T = cId === 'yes' ? targetTeam : getTyperOppositeTeam(targetTeam);
+                                if (s1T === duoTeam) {
+                                    blockSpecialOpt('spec_streak_set1', cId, '1. set poniżej 44.5 daje różnicę ≥ 6 pkt — sprzeczne z brakiem seta +6');
+                                }
+                            });
+                        }
+                    }
                 }
             }
 
+            // 7B. Nowy Król MVP
             if (hasMvpPlayer) {
                 blocked.specialBlocked.spec_rookie_mvp = 'Wybrano już konkretnego MVP';
+            } else if (state.mvpPick?.type === 'mvp_team' && mvpTeam) {
+                const squadFromMatch = (activeMatch?.teams?.[mvpTeam] || []).filter(Boolean);
+                const squadFromCtx = (mCtx?.mvpSquads?.[mvpTeam] || []).map(p => p.name).filter(Boolean);
+                const teamPlayers = squadFromMatch.length > 0 ? squadFromMatch : squadFromCtx;
+                if (teamPlayers.length > 0 && typeof getPlayerSeasonMvpCount === 'function') {
+                    const rookieCnt = teamPlayers.filter(p => getPlayerSeasonMvpCount(p, activeMatch, true) === 0).length;
+                    if (rookieCnt === teamPlayers.length) {
+                        blocked.specialBlocked.spec_rookie_mvp = 'Wszyscy w tej drużynie to debiutanci MVP';
+                    } else if (rookieCnt === 0) {
+                        blocked.specialBlocked.spec_rookie_mvp = 'Wszyscy w tej drużynie byli już MVP';
+                    }
+                }
             }
 
-            if (hasDeuce) {
-                blocked.specialBlocked.spec_close_sets = 'Wybrano już Grę na przewagi';
+            // 7C. Pojedynek o głosy MVP (H2H)
+            if (hasMvpPlayer) {
+                const h2hOffer = findSpecialOffer('spec_mvp_h2h');
+                const h2hPlayers = [];
+                if (h2hOffer && Array.isArray(h2hOffer.options)) {
+                    h2hOffer.options.forEach(o => {
+                        if (o.pickPlayer) h2hPlayers.push(o.pickPlayer);
+                        if (o.oppPlayer) h2hPlayers.push(o.oppPlayer);
+                    });
+                }
+                const savedH2h = state.specials?.spec_mvp_h2h;
+                if (savedH2h) {
+                    if (savedH2h.pickPlayer) h2hPlayers.push(savedH2h.pickPlayer);
+                    if (savedH2h.oppPlayer) h2hPlayers.push(savedH2h.oppPlayer);
+                }
+                if (h2hPlayers.includes(state.mvpPick.id)) {
+                    blocked.specialBlocked.spec_mvp_h2h = 'Wybrany MVP bierze udział w tym pojedynku H2H';
+                }
             }
 
-            const effectiveMatchWinner = hasMatchWinner || (hasAnySet1 && hasComeback);
-            if (effectiveMatchWinner && hasAnyMvpPick) {
+            // 7D. Test Złotego Duetu (+6 pkt)
+            if (duoTeam) {
+                if (isS1Margin6Implied && effSet1ForDuo === duoTeam) {
+                    blocked.specialBlocked.spec_golden_duo = '1. set poniżej 44.5 dla tej ekipy daje już różnicę ≥ 6 pkt';
+                } else if (effectiveSweepWinner) {
+                    if (effectiveSweepWinner !== duoTeam) {
+                        blocked.specialBlocked.spec_golden_duo = 'Przy 3:0 dla rywala duet nie wygrywa seta';
+                    } else if (state.blowout?.id === 'yes') {
+                        blocked.specialBlocked.spec_golden_duo = 'Wygrana 3:0 z pogromem (8+) zawiera już set +6 pkt';
+                    } else {
+                        if (state.blowout?.id === 'no') {
+                            blockSpecialOpt('spec_golden_duo', 'no', 'Bez seta +6 przy 3:0 pokrywa już „Pogrom: NIE”');
+                        }
+                        const ph = state.pointHandicap;
+                        if (ph && ph.team !== effectiveSweepWinner && Number(ph.line) > 0) {
+                            const phLine = Number(ph.line);
+                            if (phLine < 10) {
+                                blockSpecialOpt('spec_golden_duo', 'yes', `Przy 3:0 i handicapie +${phLine.toFixed(1)} set +6 pkt jest niemożliwy`);
+                            }
+                            if (phLine > 9 && closeSetsPick?.choiceId === 'yes') {
+                                blockSpecialOpt('spec_golden_duo', 'no', `Przy 3:0 i 2 setach na styku brak seta +6 pokrywa już +${phLine.toFixed(1)}`);
+                            }
+                        }
+                    }
+                } else {
+                    if (isYesBothWin) {
+                        const oppHasSet = duoTeam === 'dark' ? lightWinSetNoDuo : darkWinSetNoDuo;
+                        if (oppHasSet) {
+                            blockSpecialOpt('spec_golden_duo', 'yes', 'Z wybranymi typami pokrywa już „Obie wygrają seta”');
+                        }
+                    }
+                    const ph = state.pointHandicap;
+                    if (ph) {
+                        const phLine = Number(ph.line);
+                        if (state.blowout?.id === 'yes' && ((ph.team === duoTeam && phLine <= -7.5) || (ph.team !== duoTeam && phLine >= 7.5))) {
+                            blockSpecialOpt('spec_golden_duo', 'no', 'Bez seta +6 przy pogromie rywala maks. przewaga to +7 pkt');
+                        } else if (closeSetsPick?.choiceId === 'yes' && ((ph.team === duoTeam && phLine <= -11.5) || (ph.team !== duoTeam && phLine >= 11.5))) {
+                            blockSpecialOpt('spec_golden_duo', 'no', 'Bez seta +6 przy 2 setach na styku maks. przewaga to +11 pkt');
+                        }
+                    }
+                }
+                if (blocked.specialOptionBlocked.spec_golden_duo?.yes && blocked.specialOptionBlocked.spec_golden_duo?.no) {
+                    blocked.specialBlocked.spec_golden_duo = blocked.specialOptionBlocked.spec_golden_duo.yes;
+                }
+            }
+
+            // 7E. MVP z przegranej ekipy
+            if (winnerWithoutMvpLoser && hasAnyMvpPick) {
                 blocked.specialBlocked.spec_loser_mvp = 'Zwycięzca meczu i MVP wyznaczają już drużynę MVP';
+            } else if (posSetHcpTeam && mvpTeam) {
+                ['yes', 'no'].forEach(cId => {
+                    const impliedW = cId === 'yes' ? getTyperOppositeTeam(mvpTeam) : mvpTeam;
+                    if (impliedW === posSetHcpTeam) {
+                        blockSpecialOpt('spec_loser_mvp', cId, 'Z MVP pokrywa już handicap +1.5');
+                    }
+                });
             }
 
             return blocked;
         }
 
-        function enforceTyperAntiConflict() {
+        function enforceTyperAntiConflict(marketsCtx = null, matchCtx = null) {
             const removed = [];
+            const pushRemoved = (name) => {
+                if (name && !removed.includes(name)) removed.push(name);
+            };
             const specialNames = {
+                spec_mvp_h2h: 'Pojedynek MVP H2H',
+                spec_golden_duo: 'Test Złotego Duetu',
                 spec_comeback: 'Łamak',
                 spec_streak_set1: '1. Set (Smaczek)',
                 spec_rookie_mvp: 'Nowy Król MVP',
@@ -12517,60 +13207,121 @@
                 spec_loser_mvp: 'MVP z przegranej ekipy'
             };
 
-            let b = getTyperBlockedMarkets(typerBetState);
-            if (b.set1 && typerBetState.set1) {
-                typerBetState.set1 = null;
-                removed.push('1. Set');
-                b = getTyperBlockedMarkets(typerBetState);
-            }
-            if (b.after2Sets && typerBetState.after2Sets) {
-                typerBetState.after2Sets = null;
-                removed.push('Stan po 2 setach');
-                b = getTyperBlockedMarkets(typerBetState);
-            }
-            if (b.bothWinSet && typerBetState.setCount?.type === 'both_win_set') {
-                typerBetState.setCount = null;
-                removed.push('Obie wygrają seta');
-                b = getTyperBlockedMarkets(typerBetState);
-            }
-            if (b.tiebreak && typerBetState.setCount?.type === 'tiebreak') {
-                typerBetState.setCount = null;
-                removed.push('Tie-break');
-                b = getTyperBlockedMarkets(typerBetState);
-            }
-            if (b.teamPoints && typerBetState.teamPoints) {
-                typerBetState.teamPoints = null;
-                removed.push('Pkt drużyny');
-                b = getTyperBlockedMarkets(typerBetState);
-            }
-            if (b.totalPoints && typerBetState.totalPoints) {
-                typerBetState.totalPoints = null;
-                removed.push('Suma małych pkt');
-                b = getTyperBlockedMarkets(typerBetState);
-            }
-            if (typerBetState.pointHandicap) {
-                const ph = typerBetState.pointHandicap;
-                if (getPointHandicapOptionBlockReason(b, ph.team, ph.line)) {
-                    typerBetState.pointHandicap = null;
-                    removed.push('Handicap pkt');
-                    b = getTyperBlockedMarkets(typerBetState);
+            for (let pass = 0; pass < 4; pass++) {
+                let changed = false;
+                let b = getTyperBlockedMarkets(typerBetState, marketsCtx, matchCtx);
+
+                // 1. Tie-break (sprawdzany przed 1. Set / Stan po 2 setach, by przy powrocie z 0:2 lub 2:0+S1+Win odpadł sam Tie-break)
+                if (typerBetState.setCount?.type === 'tiebreak') {
+                    const tbId = typerBetState.setCount.id;
+                    if (b.tiebreak || b.tiebreakOption?.[tbId]) {
+                        typerBetState.setCount = null;
+                        pushRemoved('Tie-break');
+                        changed = true;
+                        b = getTyperBlockedMarkets(typerBetState, marketsCtx, matchCtx);
+                    }
                 }
-            }
-            if (b.deuce && typerBetState.deuce) {
-                typerBetState.deuce = null;
-                removed.push('Przewagi');
-                b = getTyperBlockedMarkets(typerBetState);
-            }
-            Object.keys(b.specialBlocked).forEach(mId => {
-                if (typerBetState.specials && typerBetState.specials[mId]) {
-                    delete typerBetState.specials[mId];
-                    removed.push(specialNames[mId] || 'Smaczek');
+
+                // 2. Obie wygrają seta
+                if (typerBetState.setCount?.type === 'both_win_set') {
+                    const cid = typerBetState.setCount.id;
+                    if (b.bothWinSet || b.bothWinSetOption?.[cid]) {
+                        typerBetState.setCount = null;
+                        pushRemoved('Obie wygrają seta');
+                        changed = true;
+                        b = getTyperBlockedMarkets(typerBetState, marketsCtx, matchCtx);
+                    }
                 }
-            });
-            b = getTyperBlockedMarkets(typerBetState);
-            if (b.deuce && typerBetState.deuce) {
-                typerBetState.deuce = null;
-                removed.push('Przewagi');
+
+                // 3. 1. Set
+                if (typerBetState.set1 && (b.set1 || b.set1Option?.[typerBetState.set1.id])) {
+                    typerBetState.set1 = null;
+                    pushRemoved('1. Set');
+                    changed = true;
+                    b = getTyperBlockedMarkets(typerBetState, marketsCtx, matchCtx);
+                }
+
+                // 4. Stan po 2 setach
+                if (typerBetState.after2Sets && (b.after2Sets || b.after2SetsOption?.[typerBetState.after2Sets.id])) {
+                    typerBetState.after2Sets = null;
+                    pushRemoved('Stan po 2 setach');
+                    changed = true;
+                    b = getTyperBlockedMarkets(typerBetState, marketsCtx, matchCtx);
+                }
+
+                // 5. Pkt drużyny
+                if (typerBetState.teamPoints) {
+                    const tp = typerBetState.teamPoints;
+                    if (getTeamPointsOptionBlockReason(b, tp.team, tp.side, tp.line)) {
+                        typerBetState.teamPoints = null;
+                        pushRemoved('Pkt drużyny');
+                        changed = true;
+                        b = getTyperBlockedMarkets(typerBetState, marketsCtx, matchCtx);
+                    }
+                }
+
+                // 6. Suma małych pkt
+                if (typerBetState.totalPoints) {
+                    const tot = typerBetState.totalPoints;
+                    if (getTotalPointsOptionBlockReason(b, tot.tier || 'main', tot.id, tot.line)) {
+                        typerBetState.totalPoints = null;
+                        pushRemoved('Suma małych pkt');
+                        changed = true;
+                        b = getTyperBlockedMarkets(typerBetState, marketsCtx, matchCtx);
+                    }
+                }
+
+                // 7. Handicap pkt
+                if (typerBetState.pointHandicap) {
+                    const ph = typerBetState.pointHandicap;
+                    if (getPointHandicapOptionBlockReason(b, ph.team, ph.line)) {
+                        typerBetState.pointHandicap = null;
+                        pushRemoved('Handicap pkt');
+                        changed = true;
+                        b = getTyperBlockedMarkets(typerBetState, marketsCtx, matchCtx);
+                    }
+                }
+
+                // 8. Temperatura setów (1. Set pkt, Przewagi, Pogrom)
+                if (typerBetState.set1Points && (b.set1Points || b.set1PointsOption?.[typerBetState.set1Points.id])) {
+                    typerBetState.set1Points = null;
+                    pushRemoved('1. Set pkt');
+                    changed = true;
+                    b = getTyperBlockedMarkets(typerBetState, marketsCtx, matchCtx);
+                }
+                if (b.deuce && typerBetState.deuce) {
+                    typerBetState.deuce = null;
+                    pushRemoved('Przewagi');
+                    changed = true;
+                    b = getTyperBlockedMarkets(typerBetState, marketsCtx, matchCtx);
+                }
+                if (typerBetState.blowout && (b.blowout || b.blowoutOption?.[typerBetState.blowout.id])) {
+                    typerBetState.blowout = null;
+                    pushRemoved('Pogrom');
+                    changed = true;
+                    b = getTyperBlockedMarkets(typerBetState, marketsCtx, matchCtx);
+                }
+
+                // 9. Smaczki (cały rynek lub konkretna opcja — przeliczamy blokady po każdym usunięciu, by nie kasować kaskadowo dwóch naraz)
+                if (typerBetState.specials && typeof typerBetState.specials === 'object') {
+                    const specOrder = Object.keys(typerBetState.specials).sort((a, bKey) => {
+                        if (a === 'spec_loser_mvp') return -1;
+                        if (bKey === 'spec_loser_mvp') return 1;
+                        return a.localeCompare(bKey);
+                    });
+                    for (const mId of specOrder) {
+                        const sp = typerBetState.specials[mId];
+                        if (!sp) continue;
+                        if (b.specialBlocked[mId] || b.specialOptionBlocked?.[mId]?.[sp.choiceId]) {
+                            delete typerBetState.specials[mId];
+                            pushRemoved(specialNames[mId] || 'Smaczek');
+                            changed = true;
+                            b = getTyperBlockedMarkets(typerBetState, marketsCtx, matchCtx);
+                        }
+                    }
+                }
+
+                if (!changed) break;
             }
 
             if (removed.length > 0 && typeof showToast === 'function') {
@@ -12656,7 +13407,7 @@
         function selectTyperSet1(team, odds) {
             if (!getCurrentActiveMatchForBetting()) return;
             const blocked = getTyperBlockedMarkets(typerBetState);
-            if (blocked.set1) return;
+            if (blocked.set1 || blocked.set1Option?.[team]) return;
             if (typerBetState.set1 && typerBetState.set1.id === team) {
                 typerBetState.set1 = null;
             } else {
@@ -12676,7 +13427,7 @@
         function selectTyperAfter2Sets(choice, odds) {
             if (!getCurrentActiveMatchForBetting()) return;
             const blocked = getTyperBlockedMarkets(typerBetState);
-            if (blocked.after2Sets) return;
+            if (blocked.after2Sets || blocked.after2SetsOption?.[choice]) return;
             if (typerBetState.after2Sets && typerBetState.after2Sets.id === choice) {
                 typerBetState.after2Sets = null;
             } else {
@@ -12695,7 +13446,7 @@
         function selectTyperBothWinSet(choice, odds) {
             if (!getCurrentActiveMatchForBetting()) return;
             const blocked = getTyperBlockedMarkets(typerBetState);
-            if (blocked.bothWinSet) return;
+            if (blocked.bothWinSet || blocked.bothWinSetOption?.[choice]) return;
             if (typerBetState.setCount && typerBetState.setCount.type === 'both_win_set' && typerBetState.setCount.id === choice) {
                 typerBetState.setCount = null;
             } else {
@@ -12714,7 +13465,7 @@
         function selectTyperTieBreak(choice, odds) {
             if (!getCurrentActiveMatchForBetting()) return;
             const blocked = getTyperBlockedMarkets(typerBetState);
-            if (blocked.tiebreak) return;
+            if (blocked.tiebreak || blocked.tiebreakOption?.[choice]) return;
             if (typerBetState.setCount && typerBetState.setCount.type === 'tiebreak' && typerBetState.setCount.id === choice) {
                 typerBetState.setCount = null;
             } else {
@@ -12733,7 +13484,8 @@
         function selectTyperTotalPoints(choice, line, odds, tier = 'main') {
             if (!getCurrentActiveMatchForBetting()) return;
             const blocked = getTyperBlockedMarkets(typerBetState);
-            if (blocked.totalPoints) return;
+            const resolvedTier = ['low', 'main', 'high'].includes(tier) ? tier : typerTotalPointsTier;
+            if (getTotalPointsOptionBlockReason(blocked, resolvedTier, choice, line)) return;
             const numLine = Number(line);
             const samePick = Boolean(
                 typerBetState.totalPoints &&
@@ -12743,7 +13495,7 @@
             if (samePick) {
                 typerBetState.totalPoints = null;
             } else {
-                typerTotalPointsTier = ['low', 'main', 'high'].includes(tier) ? tier : typerTotalPointsTier;
+                typerTotalPointsTier = resolvedTier;
                 typerBetState.totalPoints = {
                     type: 'total_points',
                     id: choice,
@@ -12760,10 +13512,10 @@
 
         function selectTyperTeamPoints(team, side, line, odds) {
             if (!getCurrentActiveMatchForBetting()) return;
-            const blocked = getTyperBlockedMarkets(typerBetState);
-            if (blocked.teamPoints) return;
             const cleanTeam = team === 'light' ? 'light' : 'dark';
             const cleanSide = side === 'over' ? 'over' : 'under';
+            const blocked = getTyperBlockedMarkets(typerBetState);
+            if (getTeamPointsOptionBlockReason(blocked, cleanTeam, cleanSide, line)) return;
             const numLine = Number(line);
             const id = `${cleanTeam}_${cleanSide}`;
             const teamLabel = cleanTeam === 'dark' ? 'Ciemni' : 'Jaśni';
@@ -12819,6 +13571,8 @@
 
         function selectTyperSet1Points(choice, line, odds) {
             if (!getCurrentActiveMatchForBetting()) return;
+            const blocked = getTyperBlockedMarkets(typerBetState);
+            if (blocked.set1Points || blocked.set1PointsOption?.[choice]) return;
             const numLine = Number(line);
             if (typerBetState.set1Points && typerBetState.set1Points.id === choice) {
                 typerBetState.set1Points = null;
@@ -12832,6 +13586,7 @@
                     cat: 'points'
                 };
             }
+            enforceTyperAntiConflict();
             syncTyperBetUI();
         }
 
@@ -12856,6 +13611,8 @@
 
         function selectTyperBlowout(choice, odds) {
             if (!getCurrentActiveMatchForBetting()) return;
+            const blocked = getTyperBlockedMarkets(typerBetState);
+            if (blocked.blowout || blocked.blowoutOption?.[choice]) return;
             if (typerBetState.blowout && typerBetState.blowout.id === choice) {
                 typerBetState.blowout = null;
             } else {
@@ -12867,6 +13624,7 @@
                     cat: 'points'
                 };
             }
+            enforceTyperAntiConflict();
             syncTyperBetUI();
         }
 
@@ -12957,7 +13715,7 @@
         function selectTyperSpecial(marketId, choiceId) {
             if (!getCurrentActiveMatchForBetting()) return;
             const blocked = getTyperBlockedMarkets(typerBetState);
-            if (blocked.specialBlocked[marketId]) return;
+            if (blocked.specialBlocked[marketId] || blocked.specialOptionBlocked?.[marketId]?.[choiceId]) return;
             const specials = currentRenderedTyperMarkets?.specialMarkets || [];
             const market = specials.find(m => m.id === marketId);
             if (!market) return;
@@ -12990,12 +13748,6 @@
                 if (opt.teamReq) newItem.teamReq = opt.teamReq;
                 if (opt.isSuperkurs || market.isSuperkurs) newItem.isSuperkurs = true;
 
-                if (marketId === 'spec_streak_set1' && typerBetState.set1) {
-                    typerBetState.set1 = null;
-                }
-                if (marketId === 'spec_rookie_mvp' && typerBetState.mvpPick?.type === 'mvp') {
-                    typerBetState.mvpPick = null;
-                }
                 typerBetState.specials[marketId] = newItem;
             }
             enforceTyperAntiConflict();
@@ -13104,20 +13856,25 @@
             const set1Grid = document.getElementById('set1BtnGrid');
             const set1Notice = document.getElementById('set1BlockedNotice');
             const set1Badge = document.getElementById('set1BadgeText');
-            if (blocked.set1) {
-                if (set1Grid) set1Grid.classList.add('bet-btn-disabled');
-                if (set1Notice) {
-                    set1Notice.innerText = `🔒 ${blocked.set1}`;
+            const set1OptReason = blocked.set1Option?.dark || blocked.set1Option?.light || null;
+            if (set1Grid) set1Grid.classList.toggle('bet-btn-disabled', Boolean(blocked.set1));
+            if (set1Notice) {
+                const msg = blocked.set1 || set1OptReason;
+                if (msg) {
+                    set1Notice.innerText = `🔒 ${msg}`;
                     set1Notice.classList.remove('hidden');
+                } else {
+                    set1Notice.classList.add('hidden');
                 }
-                if (set1Badge) {
+            }
+            if (set1Badge) {
+                if (blocked.set1) {
                     set1Badge.innerText = '🔒 Zablokowane';
                     set1Badge.className = 'text-[10px] font-mono font-bold text-amber-400';
-                }
-            } else {
-                if (set1Grid) set1Grid.classList.remove('bet-btn-disabled');
-                if (set1Notice) set1Notice.classList.add('hidden');
-                if (set1Badge) {
+                } else if (set1OptReason) {
+                    set1Badge.innerText = '1 opcja';
+                    set1Badge.className = 'text-[10px] font-mono font-bold text-amber-400';
+                } else {
                     set1Badge.innerText = 'Niezależny';
                     set1Badge.className = 'text-[10px] font-mono font-bold text-emerald-400';
                 }
@@ -13125,7 +13882,9 @@
             ['dark', 'light'].forEach(t => {
                 const btn = document.getElementById(`btn-set1-${t}`);
                 if (btn) {
-                    btn.disabled = Boolean(blocked.set1);
+                    const isOptBlocked = Boolean(blocked.set1 || blocked.set1Option?.[t]);
+                    btn.disabled = isOptBlocked;
+                    btn.classList.toggle('bet-btn-disabled', Boolean(!blocked.set1 && blocked.set1Option?.[t]));
                     btn.classList.toggle('bet-btn-active', Boolean(typerBetState.set1 && typerBetState.set1.id === t));
                 }
             });
@@ -13134,10 +13893,12 @@
             const after2Grid = document.getElementById('after2SetsBtnGrid');
             const after2Notice = document.getElementById('after2SetsBlockedNotice');
             const after2Badge = document.getElementById('after2SetsBadgeText');
+            const after2OptReason = blocked.after2SetsOption?.['1:1'] || blocked.after2SetsOption?.['2:0'] || null;
             if (after2Grid) after2Grid.classList.toggle('bet-btn-disabled', Boolean(blocked.after2Sets));
             if (after2Notice) {
-                if (blocked.after2Sets) {
-                    after2Notice.innerText = `🔒 ${blocked.after2Sets}`;
+                const msg = blocked.after2Sets || after2OptReason;
+                if (msg) {
+                    after2Notice.innerText = `🔒 ${msg}`;
                     after2Notice.classList.remove('hidden');
                 } else {
                     after2Notice.classList.add('hidden');
@@ -13147,6 +13908,9 @@
                 if (blocked.after2Sets) {
                     after2Badge.innerText = '🔒 Zablokowane';
                     after2Badge.className = 'text-[10px] font-mono font-bold text-amber-400 whitespace-nowrap';
+                } else if (after2OptReason) {
+                    after2Badge.innerText = '2:0 dostępne';
+                    after2Badge.className = 'text-[10px] font-mono font-bold text-amber-400 whitespace-nowrap';
                 } else {
                     after2Badge.innerText = 'Po 2. secie';
                     after2Badge.className = 'text-[10px] font-mono font-bold text-emerald-400 whitespace-nowrap';
@@ -13155,7 +13919,9 @@
             ['1:1', '2:0'].forEach(c => {
                 const btn = document.getElementById(`btn-after2-${c}`);
                 if (btn) {
-                    btn.disabled = Boolean(blocked.after2Sets);
+                    const isOptBlocked = Boolean(blocked.after2Sets || blocked.after2SetsOption?.[c]);
+                    btn.disabled = isOptBlocked;
+                    btn.classList.toggle('bet-btn-disabled', Boolean(!blocked.after2Sets && blocked.after2SetsOption?.[c]));
                     btn.classList.toggle('bet-btn-active', Boolean(typerBetState.after2Sets && typerBetState.after2Sets.id === c));
                 }
             });
@@ -13164,10 +13930,12 @@
             const bothGrid = document.getElementById('bothWinSetBtnGrid');
             const tbGrid = document.getElementById('tbBtnGrid');
             const setCountNotice = document.getElementById('setCountBlockedNotice');
+            const bothOptReason = blocked.bothWinSetOption?.yes || blocked.bothWinSetOption?.no || null;
+            const tbOptReason = blocked.tiebreakOption?.yes || blocked.tiebreakOption?.no || null;
             if (bothGrid) bothGrid.classList.toggle('bet-btn-disabled', Boolean(blocked.bothWinSet));
             if (tbGrid) tbGrid.classList.toggle('bet-btn-disabled', Boolean(blocked.tiebreak));
             if (setCountNotice) {
-                const msg = blocked.bothWinSet || blocked.tiebreak;
+                const msg = blocked.bothWinSet || blocked.tiebreak || tbOptReason || bothOptReason;
                 if (msg) {
                     setCountNotice.innerText = `🔒 ${msg}`;
                     setCountNotice.classList.remove('hidden');
@@ -13178,32 +13946,39 @@
             ['yes', 'no'].forEach(c => {
                 const btnB = document.getElementById(`btn-bothset-${c}`);
                 if (btnB) {
-                    btnB.disabled = Boolean(blocked.bothWinSet);
+                    const isOptBlocked = Boolean(blocked.bothWinSet || blocked.bothWinSetOption?.[c]);
+                    btnB.disabled = isOptBlocked;
+                    btnB.classList.toggle('bet-btn-disabled', Boolean(!blocked.bothWinSet && blocked.bothWinSetOption?.[c]));
                     btnB.classList.toggle('bet-btn-active', Boolean(typerBetState.setCount?.type === 'both_win_set' && typerBetState.setCount.id === c));
                 }
                 const btnT = document.getElementById(`btn-tb-${c}`);
                 if (btnT) {
-                    btnT.disabled = Boolean(blocked.tiebreak);
+                    const isTbOptBlocked = Boolean(blocked.tiebreak || blocked.tiebreakOption?.[c]);
+                    btnT.disabled = isTbOptBlocked;
+                    btnT.classList.toggle('bet-btn-disabled', Boolean(!blocked.tiebreak && blocked.tiebreakOption?.[c]));
                     btnT.classList.toggle('bet-btn-active', Boolean(typerBetState.setCount?.type === 'tiebreak' && typerBetState.setCount.id === c));
                 }
             });
 
             // 4. Małe punkty: Suma U/O (3 progi linii: Bezpieczny / Główny / Ryzykowny)
+            if (blocked.totalPointsLow && typerTotalPointsTier === 'low') {
+                typerTotalPointsTier = 'main';
+            }
             setTyperTotalPointsTier(typerTotalPointsTier);
             const tpWrap = document.getElementById('totalPointsBtnWrap');
             const tpNotice = document.getElementById('totalPointsBlockedNotice');
             if (tpWrap) tpWrap.classList.toggle('bet-btn-disabled', Boolean(blocked.totalPoints));
-            if (tpNotice) {
-                if (blocked.totalPoints) {
-                    tpNotice.innerText = `🔒 ${blocked.totalPoints}`;
-                    tpNotice.classList.remove('hidden');
-                } else {
-                    tpNotice.classList.add('hidden');
-                }
-            }
+            let tpFirstOptReason = null;
             ['low', 'main', 'high'].forEach(tier => {
                 const tabBtn = document.getElementById(`typerTpTab-${tier}`);
                 const tabLine = tabBtn ? parseFloat(tabBtn.getAttribute('data-line') || 'NaN') : NaN;
+                const underReason = getTotalPointsOptionBlockReason(blocked, tier, 'under', tabLine);
+                const overReason = getTotalPointsOptionBlockReason(blocked, tier, 'over', tabLine);
+                const isWholeTierBlocked = Boolean(underReason && overReason);
+                if (tabBtn) {
+                    tabBtn.disabled = isWholeTierBlocked;
+                    tabBtn.classList.toggle('bet-btn-disabled', Boolean(!blocked.totalPoints && isWholeTierBlocked));
+                }
                 const tierSelected = Boolean(
                     typerBetState.totalPoints &&
                     ((typerBetState.totalPoints.tier && typerBetState.totalPoints.tier === tier) ||
@@ -13215,41 +13990,61 @@
                     const btn = document.getElementById(`btn-tpts-${tier}-${c}`);
                     if (btn) {
                         const btnLine = parseFloat(btn.getAttribute('data-line') || 'NaN');
+                        const optReason = getTotalPointsOptionBlockReason(blocked, tier, c, isNaN(btnLine) ? tabLine : btnLine);
+                        if (optReason && !tpFirstOptReason) tpFirstOptReason = optReason;
                         const isActive = Boolean(
                             typerBetState.totalPoints &&
                             typerBetState.totalPoints.id === c &&
                             (!isNaN(btnLine) ? Math.abs(Number(typerBetState.totalPoints.line) - btnLine) < 0.01 : tier === 'main')
                         );
-                        btn.disabled = Boolean(blocked.totalPoints);
+                        btn.disabled = Boolean(optReason);
+                        btn.classList.toggle('bet-btn-disabled', Boolean(!blocked.totalPoints && optReason));
                         btn.classList.toggle('bet-btn-active', isActive);
                     }
                 });
             });
+            if (tpNotice) {
+                const msg = blocked.totalPoints || blocked.totalPointsOver || blocked.totalPointsLow || tpFirstOptReason;
+                if (msg) {
+                    tpNotice.innerText = `🔒 ${msg}`;
+                    tpNotice.classList.remove('hidden');
+                } else {
+                    tpNotice.classList.add('hidden');
+                }
+            }
 
             // 4B. Małe punkty drużyny (Team Total U/O)
             setTyperTeamPointsTab(typerTeamPointsTab);
             const teamPtsWrap = document.getElementById('teamPointsBtnWrap');
             const teamPtsNotice = document.getElementById('teamPointsBlockedNotice');
             if (teamPtsWrap) teamPtsWrap.classList.toggle('bet-btn-disabled', Boolean(blocked.teamPoints));
+            let teamPtsFirstReason = null;
+            ['dark', 'light'].forEach(team => {
+                const dot = document.getElementById(`typerTeamPtsDot-${team}`);
+                if (dot) dot.classList.toggle('hidden', !(typerBetState.teamPoints && typerBetState.teamPoints.team === team));
+                const teamLine = currentRenderedTyperMarkets?.marketOdds?.teamPoints?.[team]?.line;
+                ['under', 'over'].forEach(side => {
+                    const btn = document.getElementById(`btn-teampts-${team}-${side}`);
+                    const optReason = getTeamPointsOptionBlockReason(blocked, team, side, teamLine);
+                    if (optReason && (!teamPtsFirstReason || team === typerTeamPointsTab)) {
+                        teamPtsFirstReason = optReason;
+                    }
+                    if (btn) {
+                        btn.disabled = Boolean(optReason);
+                        btn.classList.toggle('bet-btn-disabled', Boolean(!blocked.teamPoints && optReason));
+                        btn.classList.toggle('bet-btn-active', Boolean(typerBetState.teamPoints && typerBetState.teamPoints.id === `${team}_${side}`));
+                    }
+                });
+            });
             if (teamPtsNotice) {
-                if (blocked.teamPoints) {
-                    teamPtsNotice.innerText = `🔒 ${blocked.teamPoints}`;
+                const msg = blocked.teamPoints || teamPtsFirstReason;
+                if (msg) {
+                    teamPtsNotice.innerText = `🔒 ${msg}`;
                     teamPtsNotice.classList.remove('hidden');
                 } else {
                     teamPtsNotice.classList.add('hidden');
                 }
             }
-            ['dark', 'light'].forEach(team => {
-                const dot = document.getElementById(`typerTeamPtsDot-${team}`);
-                if (dot) dot.classList.toggle('hidden', !(typerBetState.teamPoints && typerBetState.teamPoints.team === team));
-                ['under', 'over'].forEach(side => {
-                    const btn = document.getElementById(`btn-teampts-${team}-${side}`);
-                    if (btn) {
-                        btn.disabled = Boolean(blocked.teamPoints);
-                        btn.classList.toggle('bet-btn-active', Boolean(typerBetState.teamPoints && typerBetState.teamPoints.id === `${team}_${side}`));
-                    }
-                });
-            });
 
             // 5. Małe punkty: Handicap pkt
             const ptHcpBlockReasons = [];
@@ -13287,9 +14082,27 @@
             }
 
             // 6. Temperatura setów (1. set U/O, Przewagi, Pogrom)
+            const s1PtsGrid = document.getElementById('set1PointsBtnGrid');
+            const s1PtsNotice = document.getElementById('set1PointsBlockedNotice');
+            const s1PtsOptReason = blocked.set1PointsOption?.under || blocked.set1PointsOption?.over || null;
+            if (s1PtsGrid) s1PtsGrid.classList.toggle('bet-btn-disabled', Boolean(blocked.set1Points));
+            if (s1PtsNotice) {
+                const msg = blocked.set1Points || s1PtsOptReason;
+                if (msg) {
+                    s1PtsNotice.innerText = `🔒 ${msg}`;
+                    s1PtsNotice.classList.remove('hidden');
+                } else {
+                    s1PtsNotice.classList.add('hidden');
+                }
+            }
             ['under', 'over'].forEach(c => {
                 const btn = document.getElementById(`btn-s1pts-${c}`);
-                if (btn) btn.classList.toggle('bet-btn-active', Boolean(typerBetState.set1Points && typerBetState.set1Points.id === c));
+                if (btn) {
+                    const isOptBlocked = Boolean(blocked.set1Points || blocked.set1PointsOption?.[c]);
+                    btn.disabled = isOptBlocked;
+                    btn.classList.toggle('bet-btn-disabled', Boolean(!blocked.set1Points && blocked.set1PointsOption?.[c]));
+                    btn.classList.toggle('bet-btn-active', Boolean(typerBetState.set1Points && typerBetState.set1Points.id === c));
+                }
             });
             const deuceGrid = document.getElementById('deuceBtnGrid');
             const deuceNotice = document.getElementById('deuceBlockedNotice');
@@ -13302,6 +14115,19 @@
                     deuceNotice.classList.add('hidden');
                 }
             }
+            const blowoutGrid = document.getElementById('blowoutBtnGrid');
+            const blowoutNotice = document.getElementById('blowoutBlockedNotice');
+            const blowoutOptReason = blocked.blowoutOption?.yes || blocked.blowoutOption?.no || null;
+            if (blowoutGrid) blowoutGrid.classList.toggle('bet-btn-disabled', Boolean(blocked.blowout));
+            if (blowoutNotice) {
+                const msg = blocked.blowout || blowoutOptReason;
+                if (msg) {
+                    blowoutNotice.innerText = `🔒 ${msg}`;
+                    blowoutNotice.classList.remove('hidden');
+                } else {
+                    blowoutNotice.classList.add('hidden');
+                }
+            }
             ['yes', 'no'].forEach(c => {
                 const btnD = document.getElementById(`btn-deuce-${c}`);
                 if (btnD) {
@@ -13309,7 +14135,12 @@
                     btnD.classList.toggle('bet-btn-active', Boolean(typerBetState.deuce && typerBetState.deuce.id === c));
                 }
                 const btnB = document.getElementById(`btn-blowout-${c}`);
-                if (btnB) btnB.classList.toggle('bet-btn-active', Boolean(typerBetState.blowout && typerBetState.blowout.id === c));
+                if (btnB) {
+                    const isBBlocked = Boolean(blocked.blowout || blocked.blowoutOption?.[c]);
+                    btnB.disabled = isBBlocked;
+                    btnB.classList.toggle('bet-btn-disabled', Boolean(!blocked.blowout && blocked.blowoutOption?.[c]));
+                    btnB.classList.toggle('bet-btn-active', Boolean(typerBetState.blowout && typerBetState.blowout.id === c));
+                }
             });
 
             // 7. MVP (Gracz + Drużyna MVP)
@@ -13345,17 +14176,20 @@
                 if (btn) btn.classList.toggle('bet-btn-active', Boolean(typerBetState.awardDomination && typerBetState.awardDomination.id === c));
             });
 
-            // 9. Smaczki (wiele jednocześnie + blokady logiczne)
+            // 9. Smaczki (wiele jednocześnie + blokady logiczne całego rynku lub opcji)
             const specialsState = typerBetState.specials || {};
             document.querySelectorAll('[id^="spec-card-"]').forEach(card => {
                 const mId = card.getAttribute('data-market-id');
                 const blockReason = blocked.specialBlocked[mId];
+                const optReasonsMap = blocked.specialOptionBlocked?.[mId] || null;
+                const firstOptReason = optReasonsMap ? Object.values(optReasonsMap).find(Boolean) : null;
                 const grid = document.getElementById(`spec-grid-${mId}`);
                 const notice = document.getElementById(`spec-notice-${mId}`);
                 if (grid) grid.classList.toggle('bet-btn-disabled', Boolean(blockReason));
                 if (notice) {
-                    if (blockReason) {
-                        notice.innerText = `🔒 ${blockReason}`;
+                    const msg = blockReason || firstOptReason;
+                    if (msg) {
+                        notice.innerText = `🔒 ${msg}`;
                         notice.classList.remove('hidden');
                     } else {
                         notice.classList.add('hidden');
@@ -13365,9 +14199,12 @@
             document.querySelectorAll('[id^="btn-spec-"]').forEach(btn => {
                 const mId = btn.getAttribute('data-market-id');
                 const cId = btn.getAttribute('data-choice-id');
-                const isBlocked = Boolean(blocked.specialBlocked[mId]);
+                const isCardBlocked = Boolean(blocked.specialBlocked[mId]);
+                const isOptBlocked = Boolean(blocked.specialOptionBlocked?.[mId]?.[cId]);
+                const isBlocked = isCardBlocked || isOptBlocked;
                 const isActive = Boolean(specialsState[mId] && specialsState[mId].choiceId === cId);
                 btn.disabled = isBlocked;
+                btn.classList.toggle('bet-btn-disabled', Boolean(!isCardBlocked && isOptBlocked));
                 btn.classList.toggle('bet-btn-active', isActive);
             });
 
@@ -14555,7 +15392,12 @@
                 let mult = 1.0;
                 const savedCorr = Number(pred.correlationFactor || 1.0);
                 if (savedCorr > 0 && savedCorr < 1) {
-                    const matchWon = itemResults.some(r => r.status === 'won' && (r.item.type === 'winner' || r.item.type === 'score' || (r.item.type === 'set_handicap' && Number(r.item.line) < 0)));
+                    const directMatchWon = itemResults.some(r => r.status === 'won' && (r.item.type === 'winner' || r.item.type === 'score' || (r.item.type === 'set_handicap' && Number(r.item.line) < 0)));
+                    const set1Won = itemResults.some(r => r.status === 'won' && (r.item.type === 'set1' || r.item.marketId === 'spec_streak_set1'));
+                    const comebackWon = itemResults.some(r => r.status === 'won' && r.item.marketId === 'spec_comeback');
+                    const after2LeadWon = itemResults.some(r => r.status === 'won' && r.item.type === 'after_2_sets' && r.item.id === '2:0');
+                    const tbNoWon = itemResults.some(r => r.status === 'won' && r.item.type === 'tiebreak' && r.item.id === 'no');
+                    const matchWon = directMatchWon || (set1Won && comebackWon) || (set1Won && after2LeadWon && tbNoWon);
                     const mvpWon = itemResults.some(r => r.status === 'won' && (r.item.type === 'mvp' || r.item.type === 'mvp_team'));
                     if (matchWon && mvpWon) {
                         mult *= savedCorr;
@@ -15781,9 +16623,9 @@
                                 <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Sonda</span>
                                 <span class="text-slate-300 whitespace-nowrap"><span class="text-[10px] text-slate-400 font-normal">(${lightVotes})</span> <span class="text-sky-400 font-mono font-black">${pctLight}%</span> Jaśni</span>
                             </div>
-                            <div class="h-2 w-full bg-slate-900 rounded-full overflow-hidden flex gap-0.5 border border-slate-800 shadow-inner">
-                                <div class="h-full bg-gradient-to-r from-slate-600 to-indigo-600 rounded-l-full transition-all duration-500" style="width: ${pctDark}%"></div>
-                                <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-r-full transition-all duration-500" style="width: ${pctLight}%"></div>
+                            <div class="app-progress-track h-2 w-full bg-slate-900 rounded-full overflow-hidden flex ${pctDark > 0 && pctLight > 0 ? 'gap-0.5' : ''} border border-slate-800 shadow-inner">
+                                ${pctDark > 0 ? `<div class="app-progress-fill h-full bg-gradient-to-r from-slate-600 to-indigo-600 ${pctLight > 0 ? 'rounded-l-full' : 'rounded-full'} transition-all duration-500" style="width: ${pctDark}%"></div>` : ''}
+                                ${pctLight > 0 ? `<div class="app-progress-fill h-full bg-gradient-to-r from-sky-500 to-cyan-400 ${pctDark > 0 ? 'rounded-r-full' : 'rounded-full'} transition-all duration-500" style="width: ${pctLight}%"></div>` : ''}
                             </div>
                         </div>
                     ` : ''}
@@ -16320,7 +17162,7 @@
 
                                     <div class="space-y-1.5">
                                         <div class="text-[11px] font-bold text-slate-300 px-0.5">1. Set — Suma punktów (${s1LineStr})</div>
-                                        <div class="grid grid-cols-2 gap-2">
+                                        <div id="set1PointsBtnGrid" class="grid grid-cols-2 gap-2">
                                             <button type="button" onclick="selectTyperSet1Points('under', ${s1LineStr}, ${Number(set1Pts.under).toFixed(2)})" id="btn-s1pts-under" class="bet-btn p-2 sm:p-2.5 px-2 sm:px-3 rounded-2xl border flex items-center justify-between gap-1 text-left active:scale-95 transition-all duration-150">
                                                 <span class="text-[11.5px] sm:text-xs font-bold leading-tight whitespace-normal break-words min-w-0">Poniżej ${s1LineStr}</span>
                                                 <span class="odds-badge font-mono font-black text-xs px-2 py-0.5 rounded-xl border shrink-0 whitespace-nowrap">${Number(set1Pts.under).toFixed(2)}</span>
@@ -16330,6 +17172,7 @@
                                                 <span class="odds-badge font-mono font-black text-xs px-2 py-0.5 rounded-xl border text-emerald-400 shrink-0 whitespace-nowrap">${Number(set1Pts.over).toFixed(2)}</span>
                                             </button>
                                         </div>
+                                        <p id="set1PointsBlockedNotice" class="hidden text-[11px] text-amber-400 bg-amber-500/10 p-2 rounded-xl border border-amber-500/30 text-center font-bold leading-snug"></p>
                                     </div>
 
                                     <div class="space-y-1.5 pt-1 border-t border-slate-800/60">
@@ -16349,7 +17192,7 @@
 
                                     <div class="space-y-1.5 pt-1 border-t border-slate-800/60">
                                         <div class="text-[11px] font-bold text-slate-300 px-0.5">Pogrom w secie (różnica ≥ 8 pkt)</div>
-                                        <div class="grid grid-cols-2 gap-2">
+                                        <div id="blowoutBtnGrid" class="grid grid-cols-2 gap-2">
                                             <button type="button" onclick="selectTyperBlowout('yes', ${Number(marketOdds.blowout.yes).toFixed(2)})" id="btn-blowout-yes" class="bet-btn p-2 sm:p-2.5 px-2.5 sm:px-3 rounded-2xl border flex items-center justify-between gap-1 text-left active:scale-95 transition-all duration-150">
                                                 <span class="text-xs font-bold leading-tight whitespace-normal break-words min-w-0">TAK</span>
                                                 <span class="odds-badge font-mono font-black text-xs px-2 py-0.5 rounded-xl border text-emerald-400 shrink-0 whitespace-nowrap">${Number(marketOdds.blowout.yes).toFixed(2)}</span>
@@ -16359,6 +17202,7 @@
                                                 <span class="odds-badge font-mono font-black text-xs px-2 py-0.5 rounded-xl border shrink-0 whitespace-nowrap">${Number(marketOdds.blowout.no).toFixed(2)}</span>
                                             </button>
                                         </div>
+                                        <p id="blowoutBlockedNotice" class="hidden text-[11px] text-amber-400 bg-amber-500/10 p-2 rounded-xl border border-amber-500/30 text-center font-bold leading-snug"></p>
                                     </div>
                                 </div>
                             </div>
@@ -16745,9 +17589,9 @@
                                 </div>
                             </div>
 
-                            <div class="h-3 w-full bg-slate-900 rounded-full overflow-hidden flex p-0.5 gap-0.5 border border-slate-800 shadow-inner">
-                                <div class="h-full bg-gradient-to-r from-slate-700 via-slate-600 to-indigo-600 rounded-l-full transition-all duration-500" style="width: ${pctDark}%"></div>
-                                <div class="h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-teal-300 rounded-r-full transition-all duration-500" style="width: ${pctLight}%"></div>
+                            <div class="app-progress-track h-3 w-full bg-slate-900 rounded-full overflow-hidden flex p-0.5 ${pctDark > 0 && pctLight > 0 ? 'gap-0.5' : ''} border border-slate-800 shadow-inner">
+                                ${pctDark > 0 ? `<div class="app-progress-fill h-full bg-gradient-to-r from-slate-700 via-slate-600 to-indigo-600 ${pctLight > 0 ? 'rounded-l-full' : 'rounded-full'} transition-all duration-500" style="width: ${pctDark}%"></div>` : ''}
+                                ${pctLight > 0 ? `<div class="app-progress-fill h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-teal-300 ${pctDark > 0 ? 'rounded-r-full' : 'rounded-full'} transition-all duration-500" style="width: ${pctLight}%"></div>` : ''}
                             </div>
 
                             <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400 font-semibold px-0.5">
@@ -17485,8 +18329,8 @@
                                 </span>
                                 <span class="mvp-votes-pill">${tbCount} / ${tbEligible.length} (${percentDone}%)</span>
                             </div>
-                            <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden border border-slate-800">
-                                <div class="bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 h-2.5 rounded-full transition-all duration-500" style="width: ${percentDone}%"></div>
+                            <div class="app-progress-track w-full bg-slate-900 rounded-full h-2.5 overflow-hidden border border-slate-800">
+                                <div class="app-progress-fill bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 h-2.5 rounded-full transition-all duration-500" style="width: ${percentDone}%"></div>
                             </div>
                             <p class="text-[10px] text-slate-400 text-center leading-relaxed">
                                 ⚡ Kandydaci z remisu: <strong class="text-white">${tbCandidates.map(escapeHtml).join(' & ')}</strong>.
@@ -17534,8 +18378,8 @@
                                 </span>
                                 <span class="mvp-votes-pill">${totalVotesCast} / ${attendees.length} (${percentDone}%)</span>
                             </div>
-                            <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden border border-slate-800">
-                                <div class="bg-gradient-to-r from-amber-500 via-emerald-500 to-sky-400 h-2.5 rounded-full transition-all duration-500" style="width: ${percentDone}%"></div>
+                            <div class="app-progress-track w-full bg-slate-900 rounded-full h-2.5 overflow-hidden border border-slate-800">
+                                <div class="app-progress-fill bg-gradient-to-r from-amber-500 via-emerald-500 to-sky-400 h-2.5 rounded-full transition-all duration-500" style="width: ${percentDone}%"></div>
                             </div>
                             <p class="text-[10px] text-slate-400 text-center leading-relaxed">
                                 🕵️ Wyniki zostaną ujawnione automatycznie po zebraniu wszystkich głosów.
@@ -17904,8 +18748,8 @@
                                 <span class="text-slate-400 font-semibold">Postęp dogrywki:</span>
                                 <span class="mvp-votes-pill">${tbCount} / ${tbEligible.length} (${tbPct}%)</span>
                             </div>
-                            <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-slate-800">
-                                <div class="bg-gradient-to-r from-amber-500 to-emerald-400 h-full transition-all duration-500" style="width: ${tbPct}%"></div>
+                            <div class="app-progress-track w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-slate-800">
+                                <div class="app-progress-fill bg-gradient-to-r from-amber-500 to-emerald-400 h-full transition-all duration-500" style="width: ${tbPct}%"></div>
                             </div>
                         </div>
                         ${runoffBodyHtml}
@@ -17926,8 +18770,8 @@
                             <span class="text-slate-400 font-semibold">Postęp głosowania:</span>
                             <span class="mvp-votes-pill">${totalVotes} / ${attendees.length} (${pct}%)</span>
                         </div>
-                        <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-slate-800">
-                            <div class="bg-gradient-to-r from-amber-500 to-amber-400 h-full transition-all duration-500" style="width: ${pct}%"></div>
+                        <div class="app-progress-track w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-slate-800">
+                            <div class="app-progress-fill bg-gradient-to-r from-amber-500 to-amber-400 h-full transition-all duration-500" style="width: ${pct}%"></div>
                         </div>
                     </div>
 
@@ -18912,10 +19756,16 @@
                 const mvpWinners = isFinished ? getMatchMvpWinners(m) : [];
                 const wonViaTieBreak = Boolean(isFinished && m.mvpTieBreak && Array.isArray(m.mvpTieBreak.candidates) && m.mvpTieBreak.candidates.length > 1);
                 const mvpTally = {};
-                Object.values(votes).forEach(nom => mvpTally[nom] = (mvpTally[nom] || 0) + 1);
+                const filterVotesBySquad = attendees.length > 0;
+                let totalVotes = 0;
+                Object.entries(votes).forEach(([voterName, nom]) => {
+                    if (filterVotesBySquad && !attendees.includes(voterName)) return;
+                    if (!nom) return;
+                    mvpTally[nom] = (mvpTally[nom] || 0) + 1;
+                    totalVotes++;
+                });
                 let maxV = 0;
                 Object.values(mvpTally).forEach(c => { if (c > maxV) maxV = c; });
-                const totalVotes = Object.keys(votes).length;
                 const mvpPct = totalVotes > 0 ? Math.round((maxV / totalVotes) * 100) : 0;
 
                 // Wyróżnienia specjalne (spójne ikony 🧱 🔨 🐟 🚀)
@@ -19044,6 +19894,22 @@
             if (modal) modal.classList.add('hidden');
         }
 
+        function openMatchReportInTyper(monthName, dateStr) {
+            closeArchivedMatchModal();
+            if (monthName && AppState.months?.[monthName]) {
+                const idx = (AppState.months[monthName].matches || []).findIndex(m => m && m.date === dateStr);
+                if (idx !== -1) {
+                    AppState.currentMonth = monthName;
+                    AppState.currentMatchIndex = idx;
+                    if (typeof renderMonthSelector === 'function') renderMonthSelector();
+                    const monthSelect = document.getElementById('monthSelect');
+                    if (monthSelect) monthSelect.value = monthName;
+                }
+            }
+            if (typeof currentTyperSubtab !== 'undefined') currentTyperSubtab = 'bet';
+            switchTab('typer');
+        }
+
         function openCurrentMatchReportModal() {
             const monthData = AppState.months?.[AppState.currentMonth];
             const currentMatch = monthData?.matches?.[AppState.currentMatchIndex];
@@ -19090,10 +19956,16 @@
             const isFinished = isMvpVotingFinished(targetMatch);
             const votes = targetMatch.votes || {};
             const tally = {};
-            Object.values(votes).forEach(nom => tally[nom] = (tally[nom] || 0) + 1);
+            const filterVotesBySquad = mainSquad.length > 0;
+            let totalVotes = 0;
+            Object.entries(votes).forEach(([voterName, nom]) => {
+                if (filterVotesBySquad && !mainSquad.includes(voterName)) return;
+                if (!nom) return;
+                tally[nom] = (tally[nom] || 0) + 1;
+                totalVotes++;
+            });
             const sortedNominees = Object.entries(tally).sort((a, b) => b[1] - a[1]);
             const maxV = sortedNominees.length > 0 ? sortedNominees[0][1] : 0;
-            const totalVotes = Object.keys(votes).length;
             const mvpWinners = isFinished ? getMatchMvpWinners(targetMatch) : [];
             const mvpWinner = mvpWinners.length === 1 ? mvpWinners[0] : (mvpWinners.length > 1 ? mvpWinners.join(' & ') : null);
 
@@ -19122,11 +19994,19 @@
                 const parenMatch = String(targetMatch.score).match(/\((.*?)\)/);
                 const setsDetails = parenMatch ? parenMatch[1].trim() : '';
                 if (setsDetails) {
+                    let sumPtsA = 0;
+                    let sumPtsB = 0;
+                    let validSetsPts = 0;
                     const pills = setsDetails.split(',').map((s, idx) => {
                         const pts = s.trim().split(':');
                         if (pts.length === 2) {
                             const pA = parseInt(pts[0], 10);
                             const pB = parseInt(pts[1], 10);
+                            if (!isNaN(pA) && !isNaN(pB)) {
+                                sumPtsA += pA;
+                                sumPtsB += pB;
+                                validSetsPts++;
+                            }
                             const aWonSet = !isNaN(pA) && !isNaN(pB) && pA > pB;
                             const bWonSet = !isNaN(pA) && !isNaN(pB) && pB > pA;
                             return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono shadow-sm">
@@ -19138,7 +20018,15 @@
                         }
                         return `<span class="inline-block px-1.5 py-0.5 rounded bg-slate-900 text-[10px] font-mono text-slate-300">${escapeHtml(s.trim())}</span>`;
                     }).join('');
-                    setsPillsHtml = `<div class="flex flex-wrap items-center justify-center gap-1.5 pt-1.5 border-t border-slate-800/60 mt-1">${pills}</div>`;
+                    const totalPtsPill = validSetsPts > 0
+                        ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700/80 text-[10px] font-mono shadow-sm" title="Suma małych punktów">
+                            <span class="text-slate-500 mr-1 text-[8.5px] font-bold">∑</span>
+                            <span class="${sumPtsA > sumPtsB ? 'text-emerald-400 font-black' : 'text-slate-300'}">${sumPtsA}</span>
+                            <span class="text-slate-600 mx-0.5">:</span>
+                            <span class="${sumPtsB > sumPtsA ? 'text-emerald-400 font-black' : 'text-slate-300'}">${sumPtsB}</span>
+                        </span>`
+                        : '';
+                    setsPillsHtml = `<div class="flex flex-wrap items-center justify-center gap-1.5 pt-1.5 border-t border-slate-800/60 mt-1">${pills}${totalPtsPill}</div>`;
                 }
             }
 
@@ -19160,8 +20048,7 @@
                                     <span class="w-2.5 h-2.5 rounded-full bg-slate-700 border border-slate-500 shrink-0"></span>
                                 </div>
                                 <div class="flex items-center justify-end gap-1 mt-0.5">
-                                    <span class="match-odds-pill inline-flex items-center gap-1 text-[9.5px] font-mono px-2 py-0.5 rounded-md shadow-sm">
-                                        <span class="text-slate-400 text-[8.5px]">kurs</span>
+                                    <span class="match-odds-pill inline-flex items-center gap-1 text-[9.5px] font-mono px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap">
                                         <span class="match-odds-value font-bold text-slate-100">${darkOddsFormatted}</span>
                                         <span class="text-slate-400 text-[8.5px]">(${darkProbVal}%)</span>
                                     </span>
@@ -19174,15 +20061,14 @@
                             </div>
                             <div class="text-left min-w-0">
                                 <div class="flex items-center justify-start gap-1.5 min-w-0">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-300 shrink-0"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400 shadow-sm shrink-0"></span>
                                     <span class="text-xs sm:text-sm font-black ${lightWon ? 'text-emerald-400' : 'text-slate-200'} whitespace-normal break-words leading-tight">${escapeHtml(lightName)}</span>
                                     ${lightWon ? '<span class="text-xs shrink-0">🏆</span>' : ''}
                                 </div>
                                 <div class="flex items-center justify-start gap-1 mt-0.5">
-                                    <span class="match-odds-pill inline-flex items-center gap-1 text-[9.5px] font-mono px-2 py-0.5 rounded-md shadow-sm">
-                                        <span class="text-slate-400 text-[8.5px]">(${lightProbVal}%)</span>
+                                    <span class="match-odds-pill inline-flex items-center gap-1 text-[9.5px] font-mono px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap">
                                         <span class="match-odds-value font-bold text-slate-100">${lightOddsFormatted}</span>
-                                        <span class="text-slate-400 text-[8.5px]">kurs</span>
+                                        <span class="text-slate-400 text-[8.5px]">(${lightProbVal}%)</span>
                                     </span>
                                 </div>
                             </div>
@@ -19304,9 +20190,9 @@
                                     }
 
                                     return `
-                                        <div class="bg-slate-900/90 border border-slate-800/80 p-2 rounded-xl flex flex-col justify-between min-h-[46px] shadow-sm">
-                                            <div class="flex items-center justify-between gap-1 text-[9px] text-slate-400 font-bold">
-                                                <span class="whitespace-nowrap">${c.icon} ${c.title}</span>
+                                        <div class="bg-slate-900/90 border border-slate-800/80 p-2 rounded-xl flex flex-col justify-start gap-1 min-h-[46px] shadow-sm">
+                                            <div class="flex items-center justify-between gap-1 flex-wrap text-[9px] text-slate-400 font-bold leading-tight">
+                                                <span class="whitespace-normal break-words">${c.icon} ${c.title}</span>
                                                 ${voteStr ? `<span class="text-amber-400 font-mono shrink-0 whitespace-nowrap text-[8.5px]">${voteStr}</span>` : ''}
                                             </div>
                                             ${winnersHtml}
@@ -19362,7 +20248,7 @@
                         <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2 space-y-1 ${lightWon ? 'ring-1 ring-emerald-500/40' : ''}">
                             <div class="flex items-center justify-between border-b border-slate-800/80 pb-1 text-[11px] gap-1 flex-wrap">
                                 <div class="flex items-center gap-1 min-w-0">
-                                    <span class="w-2 h-2 rounded-full bg-white border border-slate-300 shrink-0"></span>
+                                    <span class="w-2 h-2 rounded-full bg-white border border-slate-400 shadow-sm shrink-0"></span>
                                     <strong class="font-black text-slate-300 whitespace-normal break-words leading-tight">${escapeHtml(lightName)}</strong>
                                 </div>
                                 <div class="flex items-center gap-1 shrink-0">
@@ -19424,9 +20310,13 @@
                     : [];
                 const wonSlipsCount = settledSlipsReport.filter(s => s.status === 'won').length;
                 const pendingMvpCount = settledSlipsReport.filter(s => s.status === 'pending_mvp').length;
+                const topSlipPts = settledSlipsReport.reduce((best, s) => (s.status === 'won' && Number(s.earnedPoints) > best ? Number(s.earnedPoints) : best), 0);
+                const rightBadgeHtml = (hasScore && topSlipPts > 0)
+                    ? `<span class="text-[9.5px] font-mono font-bold text-amber-300 shrink-0 whitespace-nowrap bg-slate-900/90 px-1.5 py-0.5 rounded border border-slate-800">🏆 ${topSlipPts.toFixed(2)} pkt</span>`
+                    : `<span class="text-[9.5px] font-bold text-slate-400 shrink-0 whitespace-nowrap bg-slate-900/90 px-1.5 py-0.5 rounded border border-slate-800">Zobacz →</span>`;
 
                 typerReportHtml = `
-                    <div onclick="closeArchivedMatchModal(); switchTab('typer');" title="Dotknij, aby przejść do Ligi Typerów" class="match-odds-pill rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-[10px] cursor-pointer hover:border-pink-500/50 transition active:scale-[0.99] shadow-sm">
+                    <div onclick="openMatchReportInTyper(${toInlineArgument(targetMonth)}, ${toInlineArgument(targetMatch.date)});" title="Dotknij, aby zobaczyć kupony tego meczu w Typerze" class="match-odds-pill rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-[10px] cursor-pointer hover:border-pink-500/50 transition active:scale-[0.99] shadow-sm">
                         <div class="flex items-center gap-1.5 min-w-0">
                             <span class="text-xs shrink-0">🎯</span>
                             <div class="min-w-0 text-slate-300 flex items-center flex-wrap gap-1">
@@ -19436,7 +20326,7 @@
                                         <span class="text-slate-200">Zwycięzca: <b class="text-emerald-400 font-mono font-bold">${correctWinners.length}/${winnerVoters.length}</b></span>
                                         <span class="text-slate-500 mx-0.5">•</span>
                                     ` : ''}
-                                    <span class="text-slate-200">Trafione: <b class="text-emerald-400 font-mono font-bold">${wonSlipsCount}/${totalPreds}</b></span>
+                                    <span class="text-slate-200">Kupony: <b class="text-emerald-400 font-mono font-bold">${wonSlipsCount}/${totalPreds}</b></span>
                                     ${exactSetsWinners.length > 0 ? `<span class="text-slate-500 mx-0.5">•</span><span class="text-slate-200">Wynik: <b class="text-amber-300 font-mono font-bold">${exactSetsWinners.length}</b></span>` : ''}
                                     ${pendingMvpCount > 0 ? `<span class="text-slate-500 mx-0.5">•</span><span class="text-amber-300 font-bold">⏳ MVP (${pendingMvpCount})</span>` : ''}
                                 ` : `
@@ -19444,9 +20334,7 @@
                                 `}
                             </div>
                         </div>
-                        <span class="text-[9px] font-mono text-slate-400 shrink-0 whitespace-nowrap bg-slate-900/90 px-1.5 py-0.5 rounded border border-slate-800">
-                            ${darkOddsFormatted} vs ${lightOddsFormatted}
-                        </span>
+                        ${rightBadgeHtml}
                     </div>
                 `;
             }
@@ -21009,8 +21897,8 @@
                                 <span class="text-slate-500 text-[10px] font-semibold">(${pct}%)</span>
                             </div>
                         </div>
-                        <div class="w-full bg-slate-950 rounded-full h-1 overflow-hidden border border-slate-800/60">
-                            <div class="${isWinner ? 'bg-gradient-to-r from-amber-500 to-amber-300' : 'bg-slate-600'} h-1 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                        <div class="app-progress-track w-full bg-slate-950 rounded-full h-1 overflow-hidden border border-slate-800/60">
+                            <div class="app-progress-fill ${isWinner ? 'bg-gradient-to-r from-amber-500 to-amber-300' : 'bg-slate-600'} h-1 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
                         </div>
                         <div class="text-[9.5px] leading-tight flex items-baseline gap-1 text-slate-400">
                             <span class="text-slate-500 font-bold uppercase tracking-wider text-[8.5px] shrink-0">Głosy:</span>
