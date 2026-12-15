@@ -3856,6 +3856,8 @@
         [data-theme="haaland-light"] #tab-halloffame .hof-subtab-active,
         [data-theme="haaland-light"] #tab-halloffame .hof-subtab-active span,
         [data-theme="haaland-light"] #tab-halloffame .hof-year-active,
+        [data-theme="haaland-light"] #tab-profile .hof-year-active,
+        [data-theme="haaland-light"] #playerCardModal .hof-year-active,
         [data-theme="haaland-light"] #tab-halloffame .hof-adv-tab-active,
         [data-theme="haaland-light"] #tab-halloffame .hof-adv-tab-active span,
         [data-theme="haaland-light"] #tab-halloffame .hof-archive-pill-active,
@@ -3863,11 +3865,55 @@
         [data-theme="mercurial-light"] #tab-halloffame .hof-subtab-active,
         [data-theme="mercurial-light"] #tab-halloffame .hof-subtab-active span,
         [data-theme="mercurial-light"] #tab-halloffame .hof-year-active,
+        [data-theme="mercurial-light"] #tab-profile .hof-year-active,
+        [data-theme="mercurial-light"] #playerCardModal .hof-year-active,
         [data-theme="mercurial-light"] #tab-halloffame .hof-adv-tab-active,
         [data-theme="mercurial-light"] #tab-halloffame .hof-adv-tab-active span,
         [data-theme="mercurial-light"] #tab-halloffame .hof-archive-pill-active,
         [data-theme="mercurial-light"] #tab-halloffame .hof-archive-pill-active span {
             color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-card {
+            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+            border-color: #0284c7 !important;
+        }
+        [data-theme="mercurial-light"] .new-year-welcome-card {
+            background: linear-gradient(135deg, #db2777 0%, #ec4899 100%) !important;
+            border-color: #db2777 !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-card .new-year-welcome-title,
+        [data-theme="mercurial-light"] .new-year-welcome-card .new-year-welcome-title {
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-card .new-year-welcome-sub,
+        [data-theme="mercurial-light"] .new-year-welcome-card .new-year-welcome-sub {
+            color: rgba(255, 255, 255, 0.92) !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-card .new-year-welcome-chip {
+            background-color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.85) !important;
+            color: #0f172a !important;
+        }
+        [data-theme="mercurial-light"] .new-year-welcome-card .new-year-welcome-chip {
+            background-color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.85) !important;
+            color: #18181b !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-card .new-year-welcome-chip strong,
+        [data-theme="mercurial-light"] .new-year-welcome-card .new-year-welcome-chip strong {
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-btn-primary,
+        [data-theme="mercurial-light"] .new-year-welcome-btn-primary {
+            background-color: #0f172a !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-btn-secondary,
+        [data-theme="mercurial-light"] .new-year-welcome-btn-secondary {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: rgba(255, 255, 255, 0.9) !important;
         }
         [data-theme="haaland-light"] #tab-halloffame .hof-archive-pill-active .hof-archive-pill-count,
         [data-theme="mercurial-light"] #tab-halloffame .hof-archive-pill-active .hof-archive-pill-count {
@@ -4083,6 +4129,9 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Baner Powitalny Nowego Sezonu (widoczny automatycznie w styczniu 2027+) -->
+            <div id="newYearWelcomeBanner" class="hidden"></div>
 
             <!-- Prominent MVP Banner (Dynamic Alert for Recent Match Voting) -->
             <div id="recentMvpQuickBanner" class="hidden"></div>
@@ -4806,13 +4855,24 @@
                                 Wynik setów rozlicza typy boiskowe od razu, a MVP/Nagrody czekają na koniec głosowania (<span class="font-bold text-amber-300">⏳</span>). Remis H2H, remis na linii lub brak głosów w kategorii = zwrot <span class="font-mono font-bold text-sky-300">1.00</span> (nie psuje AKO ani serii <span class="font-bold text-amber-300">🔥</span>).
                             </p>
                         </div>
-                        <div class="bg-slate-950/80 border border-slate-800/80 p-3 rounded-2xl space-y-1 sm:col-span-2">
+                        <div class="bg-slate-950/80 border border-slate-800/80 p-3 rounded-2xl space-y-1">
                             <div class="flex items-center gap-1.5 font-black text-rose-400">
                                 <span>🔒</span><span>Blokada i Tajność Kuponów</span>
                             </div>
                             <p class="text-slate-300 text-[11px] leading-relaxed">
                                 Typy otwierają się po ustaleniu składów i zamykają o <span id="typerRulesLockTime" class="font-mono font-bold text-white">20:00</span>. Kursy mrożą się przed meczem, a kupony graczy odkrywają się po wpisaniu wyniku!
                             </p>
+                        </div>
+                        <div class="bg-slate-950/80 border border-slate-800/80 p-3 rounded-2xl space-y-1.5">
+                            <div class="flex items-center gap-1.5 font-black text-amber-300">
+                                <span>🏅</span><span>Sezony &amp; 10 Odznak Typera</span>
+                            </div>
+                            <p class="text-slate-300 text-[11px] leading-relaxed">
+                                Tabela startuje od zera <span class="font-mono font-bold text-white">1 stycznia</span> (poprzednie lata zostają w archiwum). W sezonie 2027 czeka aż <span class="font-bold text-amber-300">10 odznak Typera</span> — od Króla Tasiemek po Łowcę H2H.
+                            </p>
+                            <button type="button" onclick="openTyperBadgesFromRules()" class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400 hover:underline cursor-pointer">
+                                Zobacz odznaki Typera ➔
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -5440,7 +5500,7 @@
                     <span>Wgraj zdjęcie z telefonu / aparatu</span>
                     <input id="avatarFileInput" type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
                 </label>
-                <p class="text-[10px] text-slate-500 text-center">Zdjęcie zostanie automatycznie przycięte i zoptymalizowane do koła.</p>
+                <p class="text-[10px] text-slate-500 text-center">Zdjęcie zostanie automatycznie przycięte do kwadratu w jakości HD (512×512).</p>
             </div>
 
             <!-- Presets Section -->
@@ -5479,6 +5539,7 @@
                             </span>
                         </div>
                         <p id="playerCardSubtext" class="text-[11px] text-slate-400 mt-0.5 leading-tight">Statystyki kariery</p>
+                        <div id="playerCardTrophiesRow" class="hidden flex flex-wrap items-center gap-1 mt-1.5"></div>
                     </div>
                 </div>
                 <button type="button" onclick="closePlayerCardModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-9 h-9 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -mt-1">✕</button>
@@ -5492,6 +5553,20 @@
             <button type="button" onclick="closePlayerCardModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-2xl text-xs transition active:scale-95">
                 Zamknij
             </button>
+        </div>
+    </div>
+
+    <!-- Avatar Photo Lightbox (Powiększenie zdjęcia profilowego w pełnej jakości HD) -->
+    <div id="avatarLightboxModal" role="dialog" aria-modal="true" aria-labelledby="avatarLightboxTitle" onclick="if(event.target === this) closeAvatarLightbox()" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[60] flex items-center justify-center p-4 ios-safe-modal-overlay hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 shadow-2xl max-w-sm w-full flex flex-col items-center gap-3 animate-fade-in">
+            <div class="w-full flex items-center justify-between gap-2">
+                <h3 id="avatarLightboxTitle" class="font-black text-white text-sm sm:text-base whitespace-normal break-words leading-tight">Zdjęcie gracza</h3>
+                <button type="button" onclick="closeAvatarLightbox()" aria-label="Zamknij podgląd" class="text-white hover:text-rose-400 font-black text-base w-9 h-9 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer">✕</button>
+            </div>
+            <div class="w-full max-w-[320px] aspect-square rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 shadow-inner">
+                <img id="avatarLightboxImg" src="" alt="Zdjęcie profilowe" class="w-full h-full object-cover select-none">
+            </div>
+            <p id="avatarLightboxHint" class="text-[11px] text-slate-400 text-center leading-snug"></p>
         </div>
     </div>
 
@@ -7194,6 +7269,35 @@
             };
         }
 
+        function getCurrentSeasonYear() {
+            const now = (typeof getAuthoritativeNow === 'function') ? getAuthoritativeNow() : new Date();
+            return String(now.getFullYear());
+        }
+
+        function getDefaultSeasonYear(stateObj = AppState) {
+            const years = getAvailableRankingYears(stateObj);
+            if (!years.length) return 'all';
+            const calYear = getCurrentSeasonYear();
+            if (years.includes(calYear)) return calYear;
+            const pastOrCurrent = years.find(y => Number(y) <= Number(calYear));
+            return pastOrCurrent || years[0];
+        }
+
+        function resolveEffectiveYearFilter(rawFilter, stateObj = AppState) {
+            const years = getAvailableRankingYears(stateObj);
+            if (rawFilter === 'all') return 'all';
+            if (rawFilter && years.includes(String(rawFilter))) return String(rawFilter);
+            return getDefaultSeasonYear(stateObj);
+        }
+
+        function getOrderedYearFilterOptions(stateObj = AppState, allLabel = 'Wszystkie') {
+            const years = getAvailableRankingYears(stateObj);
+            return [
+                ...years.map(y => ({ key: y, label: y })),
+                { key: 'all', label: allLabel }
+            ];
+        }
+
         function getFridaysInMonth(year, monthIndex) {
             const fridays = [];
             const d = new Date(year, monthIndex, 1);
@@ -7749,6 +7853,110 @@
                 bannerEl.classList.add('hidden');
                 bannerEl.innerHTML = '';
             }
+        }
+
+        function dismissNewYearWelcomeBanner(yearStr) {
+            try {
+                localStorage.setItem(`siatka_welcome_season_dismissed_${yearStr}`, '1');
+            } catch (e) {}
+            const banner = document.getElementById('newYearWelcomeBanner');
+            if (banner) {
+                banner.classList.add('hidden');
+                banner.innerHTML = '';
+            }
+        }
+
+        function openNewSeasonBadgesFromBanner(yearStr) {
+            currentHofYearFilter = String(yearStr || getCurrentSeasonYear());
+            currentHofSubtab = 'badges';
+            switchTab('halloffame');
+            renderHallOfFame();
+        }
+
+        function openPrevSeasonSummaryFromBanner(prevYearStr) {
+            currentHofYearFilter = String(prevYearStr || '2026');
+            currentHofSubtab = 'ranking';
+            switchTab('halloffame');
+            renderHallOfFame();
+        }
+
+        function openTyperBadgesFromRules() {
+            const avail = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(AppState) : [];
+            currentHofYearFilter = avail.includes('2027') ? '2027' : getDefaultSeasonYear(AppState);
+            currentHofSubtab = 'badges';
+            currentBadgesCategoryFilter = 'typer';
+            switchTab('halloffame');
+            renderHallOfFame();
+        }
+
+        function renderNewYearWelcomeBanner() {
+            const banner = document.getElementById('newYearWelcomeBanner');
+            if (!banner) return;
+
+            const now = (typeof getAuthoritativeNow === 'function') ? getAuthoritativeNow() : new Date();
+            const curYear = now.getFullYear();
+            const curMonth = now.getMonth(); // 0 = styczeń
+            const yearStr = String(curYear);
+            const prevYearStr = String(curYear - 1);
+
+            let isDismissed = false;
+            try {
+                isDismissed = localStorage.getItem(`siatka_welcome_season_dismissed_${yearStr}`) === '1';
+            } catch (e) {}
+
+            if (curYear < 2027 || curMonth !== 0 || isDismissed) {
+                banner.classList.add('hidden');
+                banner.innerHTML = '';
+                return;
+            }
+
+            const prevSummary = (typeof computeCompletedSeasonTrophies === 'function')
+                ? computeCompletedSeasonTrophies(AppState).summaries?.[prevYearStr]
+                : null;
+
+            const champChips = [];
+            if (prevSummary?.hallChampion) {
+                champChips.push(`<span class="new-year-welcome-chip inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-950/80 border border-amber-500/35 text-[10.5px] font-bold text-amber-200 whitespace-normal break-words leading-tight">🥇 Mistrz ${escapeHtml(prevYearStr)}: <strong class="text-white">${escapeHtml(prevSummary.hallChampion.name)}</strong></span>`);
+            }
+            if (prevSummary?.mvpKings?.length) {
+                champChips.push(`<span class="new-year-welcome-chip inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-950/80 border border-amber-500/35 text-[10.5px] font-bold text-amber-200 whitespace-normal break-words leading-tight">👑 Król MVP: <strong class="text-white">${escapeHtml(prevSummary.mvpKings.join(', '))}</strong></span>`);
+            }
+            if (prevSummary?.typerKing) {
+                champChips.push(`<span class="new-year-welcome-chip inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-950/80 border border-fuchsia-500/35 text-[10.5px] font-bold text-fuchsia-200 whitespace-normal break-words leading-tight">🎯 Król Typera: <strong class="text-white">${escapeHtml(prevSummary.typerKing.playerName)}</strong></span>`);
+            }
+
+            const badgesCount = (typeof getBadgeDefinitionsForYear === 'function') ? getBadgeDefinitionsForYear(yearStr).length : 28;
+
+            banner.classList.remove('hidden');
+            banner.innerHTML = `
+                <div class="new-year-welcome-card bg-gradient-to-br from-emerald-950/70 via-slate-900 to-amber-950/40 border border-amber-500/45 rounded-3xl p-3.5 sm:p-4 shadow-xl space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-2xl shrink-0">🎉</span>
+                            <div class="min-w-0">
+                                <h3 class="new-year-welcome-title text-sm sm:text-base font-black text-white leading-tight whitespace-normal break-words">Witamy w Sezonie ${escapeHtml(yearStr)}!</h3>
+                                <p class="new-year-welcome-sub text-[11px] text-slate-300 leading-snug mt-0.5 whitespace-normal break-words">Czysty start w Rankingu, Typerze i ${badgesCount} nowych odznak. Sezon ${escapeHtml(prevYearStr)} zostaje w archiwum.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="dismissNewYearWelcomeBanner(${toInlineArgument(yearStr)})" aria-label="Zamknij baner" class="shrink-0 w-7 h-7 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-slate-400 hover:text-white flex items-center justify-center text-xs font-black transition active:scale-90 cursor-pointer">
+                            ✕
+                        </button>
+                    </div>
+                    ${champChips.length ? `
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${champChips.join('')}
+                        </div>
+                    ` : ''}
+                    <div class="grid grid-cols-2 gap-2 pt-0.5">
+                        <button type="button" onclick="openNewSeasonBadgesFromBanner(${toInlineArgument(yearStr)})" class="new-year-welcome-btn-primary bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-black py-2 px-2.5 rounded-xl text-[11px] sm:text-xs transition shadow-sm text-center whitespace-normal break-words leading-tight cursor-pointer">
+                            🏅 Odznaki ${escapeHtml(yearStr)}
+                        </button>
+                        <button type="button" onclick="openPrevSeasonSummaryFromBanner(${toInlineArgument(prevYearStr)})" class="new-year-welcome-btn-secondary bg-slate-900/90 hover:bg-slate-800 active:scale-95 border border-slate-700 text-amber-300 font-bold py-2 px-2.5 rounded-xl text-[11px] sm:text-xs transition text-center whitespace-normal break-words leading-tight cursor-pointer">
+                            🏆 Sezon ${escapeHtml(prevYearStr)}
+                        </button>
+                    </div>
+                </div>
+            `;
         }
 
         function renderRecentMvpQuickBanner() {
@@ -9288,6 +9496,7 @@
         // ================= TAB 1: MATCHES & ATTENDANCE =================
         function renderMatchesTab() {
             renderMonthSelector();
+            renderNewYearWelcomeBanner();
             renderRecentMvpQuickBanner();
             const monthData = AppState.months[AppState.currentMonth];
             if (!monthData) return;
@@ -9796,7 +10005,7 @@
                     fastJoinSection.classList.remove('hidden');
                     fastJoinSection.innerHTML = `
                         <div class="bg-rose-950/20 border border-rose-900/40 rounded-2xl p-3 flex items-center justify-between gap-2 flex-wrap">
-                            <span class="text-xs text-rose-400 font-bold whitespace-normal break-words leading-snug">🚫 Mecz odwołany${cancelReason ? ` (${escapeHtml(cancelReason)})` : ''} — zapisy wyłączone.</span>
+                            <span class="text-xs text-rose-400 font-bold whitespace-normal break-words leading-snug">🚫 Zapisy na ten termin są wyłączone.</span>
                             ${isAdmin ? `
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button" onclick="editCancelReasonPrompt()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs transition active:scale-95 whitespace-nowrap cursor-pointer">✏️ Powód</button>
@@ -9959,7 +10168,7 @@
                 squadHtml = `
                     <div class="p-4 text-center text-xs ${isCancelled ? 'text-rose-400/90 font-semibold' : 'text-slate-500 italic'} whitespace-normal break-words leading-snug">
                         ${isCancelled
-                            ? `🚫 Ten mecz został odwołany${cancelReason ? ` (${escapeHtml(cancelReason)})` : ''} — zapisy są wyłączone.`
+                            ? '🚫 Ten mecz został odwołany — zapisy są wyłączone.'
                             : (isPostPhase ? 'Brak zapisanych graczy na tym meczu.' : 'Skład jest pusty. Zapisz się na mecz powyżej!&nbsp;🏐')}
                     </div>
                 `;
@@ -9967,7 +10176,7 @@
                 if (isCancelled) {
                     squadHtml += `
                         <div class="px-3 py-2 text-center text-[11px] font-bold text-rose-400 bg-rose-950/25">
-                            🚫 Mecz odwołany${cancelReason ? ` (${escapeHtml(cancelReason)})` : ''} — zapisy są zamrożone.
+                            🚫 Mecz odwołany — zapisy są zamrożone.
                         </div>
                     `;
                 }
@@ -12475,8 +12684,14 @@
         let typerLastSyncedVoter = null;
         let typerIsChanging = false;
         let isTyperActionPending = false;
-        let typerLeaderboardYearFilter = 'all';
+        let typerLeaderboardYearFilter = null;
         let currentRenderedTyperMarkets = null;
+
+        function getTyperActiveYearKey(stateObj = AppState) {
+            return (typeof resolveEffectiveYearFilter === 'function')
+                ? resolveEffectiveYearFilter(typerLeaderboardYearFilter, stateObj)
+                : (typerLeaderboardYearFilter || 'all');
+        }
 
         function setTyperLeaderboardYearFilter(yearKey) {
             typerLeaderboardYearFilter = String(yearKey || 'all');
@@ -12556,12 +12771,12 @@
                 }
                 return;
             }
-            if (typerLeaderboardYearFilter !== 'all' && !years.includes(typerLeaderboardYearFilter)) {
-                typerLeaderboardYearFilter = 'all';
-            }
-            const options = [{ key: 'all', label: 'Wszystkie' }, ...years.map(y => ({ key: y, label: y }))];
+            const activeYearKey = getTyperActiveYearKey(AppState);
+            const options = (typeof getOrderedYearFilterOptions === 'function')
+                ? getOrderedYearFilterOptions(AppState, 'Wszystkie')
+                : [...years.map(y => ({ key: y, label: y })), { key: 'all', label: 'Wszystkie' }];
             bar.innerHTML = options.map(opt => {
-                const active = typerLeaderboardYearFilter === opt.key;
+                const active = activeYearKey === opt.key;
                 return `
                     <button type="button" onclick="setTyperLeaderboardYearFilter(${toInlineArgument(opt.key)})"
                             class="px-2 py-1 rounded-lg transition active:scale-95 whitespace-nowrap cursor-pointer ${active ? 'typer-year-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white font-bold'}">
@@ -15866,8 +16081,15 @@
             let pendingBets = 0;
             let currentWinStreak = 0;
             let bestWinStreak = 0;
+            let currentLossStreak = 0;
+            let bestLossStreak = 0;
             let bestAkoWin = null;
+            let bestAko3LegsWin = null;
+            let superkursHits = 0;
+            let mvpHits = 0;
+            let h2hHits = 0;
 
+            const allPlayersList = stateObj?.all_players || AppState?.all_players || [];
             const playerEntries = [];
             const months = stateObj?.months || {};
             Object.keys(months).forEach(mName => {
@@ -15883,6 +16105,23 @@
             // Chronologiczne sortowanie meczów (kluczowe dla poprawnej serii trafień!)
             playerEntries.sort((a, b) => String(a.m.date || '').localeCompare(String(b.m.date || '')));
 
+            const countItemAchievements = (settled) => {
+                (settled.itemResults || []).forEach(r => {
+                    if (!r || r.status !== 'won' || !r.item) return;
+                    const it = r.item;
+                    if (it.isSuperkurs) superkursHits++;
+                    const t = String(it.type || '').toLowerCase();
+                    const mId = String(it.marketId || '').toLowerCase();
+                    const sType = String(it.specialType || '').toLowerCase();
+                    if (t === 'mvp' || (!t && it.id && allPlayersList.includes(it.id))) {
+                        mvpHits++;
+                    }
+                    if (t === 'h2h' || mId.includes('h2h') || sType.includes('h2h')) {
+                        h2hHits++;
+                    }
+                });
+            };
+
             playerEntries.forEach(({ m, pred }) => {
                 const settled = settleTyperSlip(pred, m);
                 if (settled.status === 'pending_match' || settled.status === 'pending_mvp') {
@@ -15892,7 +16131,9 @@
                     wonBets++;
                     totalPoints += settled.earnedPoints;
                     exactSets += settled.exactSetsHits;
+                    countItemAchievements(settled);
                     currentWinStreak++;
+                    currentLossStreak = 0;
                     if (currentWinStreak > bestWinStreak) bestWinStreak = currentWinStreak;
 
                     // Rekord Tasiemki AKO Sezonu (wygrany wielozdarzeniowy kupon AKO z min. 2 trafionymi typami)
@@ -15907,15 +16148,29 @@
                                 boosted: Boolean(settled.akoBoostApplied)
                             };
                         }
+                        if (wonLegsCount >= 3) {
+                            if (!bestAko3LegsWin || akoOdds > bestAko3LegsWin.odds || (akoOdds === bestAko3LegsWin.odds && String(m.date || '') > String(bestAko3LegsWin.date || ''))) {
+                                bestAko3LegsWin = {
+                                    odds: akoOdds,
+                                    date: m.date || '',
+                                    legs: wonLegsCount,
+                                    boosted: Boolean(settled.akoBoostApplied)
+                                };
+                            }
+                        }
                     }
                 } else if (settled.status === 'lost') {
                     totalBets++;
                     lostBets++;
                     exactSets += settled.exactSetsHits;
+                    countItemAchievements(settled);
                     currentWinStreak = 0;
+                    currentLossStreak++;
+                    if (currentLossStreak > bestLossStreak) bestLossStreak = currentLossStreak;
                 } else if (settled.status === 'push') {
                     totalPoints += settled.earnedPoints;
-                    // Zwrot (push) nie przerywa serii trafień!
+                    countItemAchievements(settled);
+                    // Zwrot (push) nie przerywa serii trafień ani pudeł!
                 }
             });
 
@@ -15929,7 +16184,12 @@
                 pendingBets,
                 currentWinStreak,
                 bestWinStreak,
+                bestLossStreak,
                 bestAkoWin,
+                bestAko3LegsWin,
+                superkursHits,
+                mvpHits,
+                h2hHits,
                 accuracy: totalBets > 0 ? Math.round((wonBets / totalBets) * 100) : 0
             };
         }
@@ -18054,26 +18314,29 @@
 
             // ================= 3. TABELA SEZONOWA TYPERA (WIELOLETNIA) =================
             const availableTyperYears = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(AppState) : [];
-            if (typerLeaderboardYearFilter !== 'all' && !availableTyperYears.includes(typerLeaderboardYearFilter)) {
-                typerLeaderboardYearFilter = 'all';
-            }
+            const activeTyperYear = getTyperActiveYearKey(AppState);
             const typerLbState = (typeof buildFilteredStateForYear === 'function')
-                ? buildFilteredStateForYear(typerLeaderboardYearFilter, AppState)
+                ? buildFilteredStateForYear(activeTyperYear, AppState)
                 : AppState;
             const leaderboard = calculateTyperLeaderboard(typerLbState);
-            const typerPeriodBadge = typerLeaderboardYearFilter !== 'all'
-                ? `Rok ${typerLeaderboardYearFilter}`
+            const typerPeriodBadge = activeTyperYear !== 'all'
+                ? `Sezon ${activeTyperYear}`
                 : (availableTyperYears.length === 1
                     ? `Sezon ${availableTyperYears[0]}`
-                    : (availableTyperYears.length >= 2 ? `${availableTyperYears[availableTyperYears.length - 1]}–${availableTyperYears[0]}` : `Sezon ${new Date().getFullYear()}`));
+                    : (availableTyperYears.length >= 2 ? `${availableTyperYears[availableTyperYears.length - 1]}–${availableTyperYears[0]}` : `Sezon ${getCurrentSeasonYear()}`));
 
             let leaderboardHtml = '';
             const anyPendingInSeason = leaderboard.some(r => r.pendingBets > 0);
 
             if (leaderboard.length === 0) {
                 leaderboardHtml = `
-                    <div class="p-6 text-center text-slate-400 text-xs italic bg-slate-950/60 rounded-2xl border border-dashed border-slate-800">
-                        Klasyfikacja wystartuje po rozegraniu pierwszych meczów z typami${typerLeaderboardYearFilter !== 'all' ? ` w roku ${escapeHtml(typerLeaderboardYearFilter)}` : ''}!&nbsp;🏐
+                    <div class="p-6 text-center text-slate-400 text-xs italic bg-slate-950/60 rounded-2xl border border-dashed border-slate-800 space-y-2">
+                        <p>Klasyfikacja wystartuje po rozegraniu pierwszych meczów z typami${activeTyperYear !== 'all' ? ` w sezonie ${escapeHtml(activeTyperYear)}` : ''}!&nbsp;🏐</p>
+                        ${activeTyperYear !== '2026' && availableTyperYears.includes('2026') ? `
+                            <button type="button" onclick="setTyperLeaderboardYearFilter('2026')" class="not-italic inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-bold text-[11px] transition active:scale-95 cursor-pointer">
+                                🏆 Zobacz tabelę 2026 ➔
+                            </button>
+                        ` : ''}
                     </div>
                 `;
             } else {
@@ -18087,7 +18350,7 @@
                         <div class="grid grid-cols-3 gap-2 pt-2 pb-1">
                             <!-- 2. Miejsce -->
                             ${top2 ? `
-                                <button type="button" onclick="openPlayerCardModal(${toInlineArgument(top2.playerName)})" class="bg-slate-950/80 hover:border-slate-600 border border-slate-800/90 rounded-2xl p-2 sm:p-2.5 text-center flex flex-col items-center justify-end relative shadow-inner transition active:scale-95 cursor-pointer">
+                                <button type="button" onclick="openPlayerCardModal(${toInlineArgument(top2.playerName)}, ${toInlineArgument(activeTyperYear)})" class="bg-slate-950/80 hover:border-slate-600 border border-slate-800/90 rounded-2xl p-2 sm:p-2.5 text-center flex flex-col items-center justify-end relative shadow-inner transition active:scale-95 cursor-pointer">
                                     <span class="text-lg mb-1">🥈</span>
                                     <span class="text-[10px] font-black text-slate-400 uppercase">2. Miejsce</span>
                                     <span class="text-xs font-extrabold text-white leading-tight whitespace-normal break-words max-w-full block">${escapeHtml(top2.playerName)}</span>
@@ -18096,7 +18359,7 @@
                             ` : '<div class="opacity-0"></div>'}
 
                             <!-- 1. Miejsce -->
-                            <button type="button" onclick="openPlayerCardModal(${toInlineArgument(top1.playerName)})" class="typer-podium-first bg-gradient-to-b from-amber-500/15 to-slate-950 hover:border-amber-400/70 border border-amber-500/40 rounded-2xl p-2.5 sm:p-3 text-center flex flex-col items-center justify-end relative shadow-lg shadow-amber-500/5 -mt-2 transition active:scale-95 cursor-pointer">
+                            <button type="button" onclick="openPlayerCardModal(${toInlineArgument(top1.playerName)}, ${toInlineArgument(activeTyperYear)})" class="typer-podium-first bg-gradient-to-b from-amber-500/15 to-slate-950 hover:border-amber-400/70 border border-amber-500/40 rounded-2xl p-2.5 sm:p-3 text-center flex flex-col items-center justify-end relative shadow-lg shadow-amber-500/5 -mt-2 transition active:scale-95 cursor-pointer">
                                 <span class="text-2xl mb-1 drop-shadow">👑</span>
                                 <span class="text-[10px] font-black text-amber-400 uppercase">Lider</span>
                                 <span class="text-xs sm:text-sm font-black text-white leading-tight whitespace-normal break-words max-w-full block">${escapeHtml(top1.playerName)}</span>
@@ -18105,7 +18368,7 @@
 
                             <!-- 3. Miejsce -->
                             ${top3 ? `
-                                <button type="button" onclick="openPlayerCardModal(${toInlineArgument(top3.playerName)})" class="bg-slate-950/80 hover:border-slate-600 border border-slate-800/90 rounded-2xl p-2 sm:p-2.5 text-center flex flex-col items-center justify-end relative shadow-inner transition active:scale-95 cursor-pointer">
+                                <button type="button" onclick="openPlayerCardModal(${toInlineArgument(top3.playerName)}, ${toInlineArgument(activeTyperYear)})" class="bg-slate-950/80 hover:border-slate-600 border border-slate-800/90 rounded-2xl p-2 sm:p-2.5 text-center flex flex-col items-center justify-end relative shadow-inner transition active:scale-95 cursor-pointer">
                                     <span class="text-lg mb-1">🥉</span>
                                     <span class="text-[10px] font-black text-amber-700 uppercase">3. Miejsce</span>
                                     <span class="text-xs font-extrabold text-white leading-tight whitespace-normal break-words max-w-full block">${escapeHtml(top3.playerName)}</span>
@@ -23123,13 +23386,13 @@
             `;
         }
 
-        function calculatePlayerMatchHistory(playerName) {
+        function calculatePlayerMatchHistory(playerName, stateObj = AppState) {
             if (!playerName) return [];
             const history = [];
             const todayStr = getLocalDateKey();
 
-            Object.keys(AppState.months || {}).forEach(mName => {
-                (AppState.months[mName]?.matches || []).forEach((m) => {
+            Object.keys(stateObj?.months || {}).forEach(mName => {
+                (stateObj.months[mName]?.matches || []).forEach((m) => {
                     if (!m || m.isCancelled) return;
                     const attendees = getMatchPlayingSquad(m);
                     if (!attendees.includes(playerName)) return;
@@ -23373,30 +23636,352 @@
             }
         ];
 
-        function calculatePlayerBadges(playerName, sharedCtx = null) {
+        // ================= SEZON 2027+: 28 ODZNAK (18 BOISKO + 10 TYPER) =================
+        const BADGES_2027_DEFINITIONS = [
+            // --- BOISKO, FORMA & NAGRODY (18) ---
+            {
+                id: "orchestra", category: "court", icon: "🎻", name: "Człowiek Orkiestra",
+                tier: "legendary", tierLabel: "Legenda",
+                borderClass: "border-purple-500/50 hover:border-purple-300",
+                badgePillClass: "bg-purple-950 text-purple-300 border-purple-700/80",
+                desc: "Min. 3x w każdej z 4 nagród (Blok, Atak, Obrona, Serwis)"
+            },
+            {
+                id: "mvp_dominator", category: "court", icon: "🌟", name: "Dominator MVP",
+                tier: "legendary", tierLabel: "Legenda",
+                borderClass: "border-amber-500/50 hover:border-amber-300",
+                badgePillClass: "bg-amber-950 text-amber-300 border-amber-700/80",
+                desc: "Min. 8 tytułów MVP meczu w sezonie"
+            },
+            {
+                id: "double_crown", category: "court", icon: "🏆", name: "Podwójna Korona",
+                tier: "legendary", tierLabel: "Legenda",
+                borderClass: "border-amber-500/50 hover:border-amber-300",
+                badgePillClass: "bg-amber-950 text-amber-300 border-amber-700/80",
+                desc: "Min. 4x w sezonie: MVP meczu + nagroda za akcję w 1 meczu"
+            },
+            {
+                id: "mvp_b2b", category: "court", icon: "🔁", name: "Back-to-Back MVP",
+                tier: "legendary", tierLabel: "Legenda",
+                borderClass: "border-purple-500/50 hover:border-purple-300",
+                badgePillClass: "bg-purple-950 text-purple-300 border-purple-700/80",
+                desc: "2x MVP z rzędu w swoich kolejnych występach"
+            },
+            {
+                id: "mvp_star", category: "court", icon: "👑", name: "MVP Star",
+                tier: "epic", tierLabel: "Elitarna",
+                borderClass: "border-amber-400/40 hover:border-amber-300",
+                badgePillClass: "bg-amber-950/80 text-amber-300 border-amber-800/80",
+                desc: "Min. 4 tytuły MVP meczu w sezonie"
+            },
+            {
+                id: "voice_of_people", category: "court", icon: "🎯", name: "Głos Ludu",
+                tier: "epic", tierLabel: "Elitarna",
+                borderClass: "border-sky-500/40 hover:border-sky-300",
+                badgePillClass: "bg-sky-950 text-sky-300 border-sky-700/80",
+                desc: "MVP z min. 65% głosów w jednym meczu (min. 6 głosów)"
+            },
+            {
+                id: "award_specialist", category: "court", icon: "🧱", name: "Specjalista Parkietu",
+                tier: "epic", tierLabel: "Elitarna",
+                borderClass: "border-sky-500/40 hover:border-sky-300",
+                badgePillClass: "bg-sky-950 text-sky-300 border-sky-700/80",
+                desc: "Min. 8x ta sama nagroda za akcję w sezonie"
+            },
+            {
+                id: "win_streak", category: "court", icon: "🔥", name: "W Zwycięskim Cugu",
+                tier: "rare", tierLabel: "Mistrzowska",
+                borderClass: "border-orange-500/40 hover:border-orange-300",
+                badgePillClass: "bg-orange-950 text-orange-300 border-orange-700/80",
+                desc: "Seria min. 6 wygranych z rzędu"
+            },
+            {
+                id: "tiebreak_king", category: "court", icon: "⚔️", name: "Król 5. Seta",
+                tier: "rare", tierLabel: "Mistrzowska",
+                borderClass: "border-rose-500/40 hover:border-rose-300",
+                badgePillClass: "bg-rose-950 text-rose-300 border-rose-700/80",
+                desc: "Min. 8 wygranych tie-breaków (3:2)"
+            },
+            {
+                id: "giant_killer", category: "court", icon: "🏹", name: "Pogromca Faworytów",
+                tier: "rare", tierLabel: "Mistrzowska",
+                borderClass: "border-orange-500/40 hover:border-orange-300",
+                badgePillClass: "bg-orange-950 text-orange-300 border-orange-700/80",
+                desc: "Min. 3 wygrane jako underdog (kurs ≥ 2.15)"
+            },
+            {
+                id: "sweep_master", category: "court", icon: "🚜", name: "Walec 3:0",
+                tier: "rare", tierLabel: "Mistrzowska",
+                borderClass: "border-emerald-500/40 hover:border-emerald-300",
+                badgePillClass: "bg-emerald-950 text-emerald-300 border-emerald-700/80",
+                desc: "Min. 4 wygrane do zera (3:0) w sezonie"
+            },
+            {
+                id: "chameleon", category: "court", icon: "🔀", name: "Kameleon Parkietu",
+                tier: "challenge", tierLabel: "Wyzwanie",
+                borderClass: "border-teal-500/40 hover:border-teal-300",
+                badgePillClass: "bg-teal-950 text-teal-300 border-teal-700/80",
+                desc: "Min. 8 wygranych u Ciemnych i 8 u Jasnych"
+            },
+            {
+                id: "iron_streak", category: "court", icon: "🦾", name: "Żelazna Seria",
+                tier: "challenge", tierLabel: "Wyzwanie",
+                borderClass: "border-emerald-500/40 hover:border-emerald-300",
+                badgePillClass: "bg-emerald-950 text-emerald-300 border-emerald-700/80",
+                desc: "Seria min. 16 meczów z rzędu bez pauzy"
+            },
+            {
+                id: "perfect_months", category: "court", icon: "📅", name: "Żelazne Miesiące",
+                tier: "challenge", tierLabel: "Wyzwanie",
+                borderClass: "border-teal-500/40 hover:border-teal-300",
+                badgePillClass: "bg-teal-950 text-teal-300 border-teal-700/80",
+                desc: "4 pełne miesiące ze 100% obecnością (min. 4 mecze)"
+            },
+            {
+                id: "veteran_35", category: "court", icon: "💎", name: "Klub 35+",
+                tier: "challenge", tierLabel: "Prestiż",
+                borderClass: "border-cyan-500/40 hover:border-cyan-300",
+                badgePillClass: "bg-cyan-950 text-cyan-300 border-cyan-700/80",
+                desc: "Min. 35 rozegranych meczów w sezonie"
+            },
+            {
+                id: "deuce_nerves", category: "court", icon: "🧊", name: "Nerwy ze Stali",
+                tier: "challenge", tierLabel: "Prestiż",
+                borderClass: "border-cyan-500/40 hover:border-cyan-300",
+                badgePillClass: "bg-cyan-950 text-cyan-300 border-cyan-700/80",
+                desc: "Min. 14 wygranych setów na przewagi (26:24+ / 16:14+)"
+            },
+            {
+                id: "golden_duo", category: "court", icon: "🤝", name: "Zgrany Duet",
+                tier: "challenge", tierLabel: "Prestiż",
+                borderClass: "border-indigo-500/40 hover:border-indigo-300",
+                badgePillClass: "bg-indigo-950 text-indigo-300 border-indigo-700/80",
+                desc: "Min. 10 wspólnych wygranych z tym samym partnerem"
+            },
+            {
+                id: "remontada", category: "court", icon: "🔄", name: "Wielka Remontada",
+                tier: "challenge", tierLabel: "Prestiż",
+                borderClass: "border-indigo-500/40 hover:border-indigo-300",
+                badgePillClass: "bg-indigo-950 text-indigo-300 border-indigo-700/80",
+                desc: "Wygrana 3:2 po przegrywaniu 0:2 w setach"
+            },
+
+            // --- LIGA TYPERÓW 2027 (9) ---
+            {
+                id: "ako_king", category: "typer", icon: "🎰", name: "Król Tasiemek",
+                tier: "legendary", tierLabel: "Legenda",
+                borderClass: "border-amber-500/50 hover:border-amber-300",
+                badgePillClass: "bg-amber-950 text-amber-300 border-amber-700/80",
+                desc: "Wygrane AKO z kursem ≥ 8.00 (min. 3 zdarzenia)"
+            },
+            {
+                id: "typer_shark", category: "typer", icon: "💰", name: "Rekin Typera",
+                tier: "legendary", tierLabel: "Legenda",
+                borderClass: "border-purple-500/50 hover:border-purple-300",
+                badgePillClass: "bg-purple-950 text-purple-300 border-purple-700/80",
+                desc: "Min. 50.00 pkt w Lidze Typerów w sezonie"
+            },
+            {
+                id: "oracle", category: "typer", icon: "🔮", name: "Wyrocznia Parkietu",
+                tier: "epic", tierLabel: "Elitarna",
+                borderClass: "border-fuchsia-500/40 hover:border-fuchsia-300",
+                badgePillClass: "bg-fuchsia-950 text-fuchsia-300 border-fuchsia-700/80",
+                desc: "Min. 6 trafionych dokładnych wyników setów"
+            },
+            {
+                id: "superkurs_sniper", category: "typer", icon: "⚡", name: "Snajper Superkursu",
+                tier: "epic", tierLabel: "Elitarna",
+                borderClass: "border-amber-400/40 hover:border-amber-300",
+                badgePillClass: "bg-amber-950/80 text-amber-300 border-amber-800/80",
+                desc: "Min. 5x trafiony Superkurs / Hit Kolejki"
+            },
+            {
+                id: "mvp_prophet", category: "typer", icon: "🧠", name: "Jasnowidz MVP",
+                tier: "epic", tierLabel: "Elitarna",
+                borderClass: "border-fuchsia-500/40 hover:border-fuchsia-300",
+                badgePillClass: "bg-fuchsia-950 text-fuchsia-300 border-fuchsia-700/80",
+                desc: "Min. 3x trafiony dokładny zawodnik MVP"
+            },
+            {
+                id: "hot_hand", category: "typer", icon: "🔥", name: "Gorąca Ręka",
+                tier: "rare", tierLabel: "Mistrzowska",
+                borderClass: "border-orange-500/40 hover:border-orange-300",
+                badgePillClass: "bg-orange-950 text-orange-300 border-orange-700/80",
+                desc: "Seria min. 4 wygranych kuponów z rzędu"
+            },
+            {
+                id: "cool_head", category: "typer", icon: "🎯", name: "Chłodna Głowa",
+                tier: "rare", tierLabel: "Mistrzowska",
+                borderClass: "border-sky-500/40 hover:border-sky-300",
+                badgePillClass: "bg-sky-950 text-sky-300 border-sky-700/80",
+                desc: "Skuteczność ≥ 55% przy min. 18 kuponach"
+            },
+            {
+                id: "h2h_hunter", category: "typer", icon: "🥊", name: "Łowca H2H",
+                tier: "challenge", tierLabel: "Wyzwanie",
+                borderClass: "border-teal-500/40 hover:border-teal-300",
+                badgePillClass: "bg-teal-950 text-teal-300 border-teal-700/80",
+                desc: "Min. 7x trafiony pojedynek 1v1 (H2H)"
+            },
+            {
+                id: "typer_veteran", category: "typer", icon: "🎟️", name: "Weteran Typera",
+                tier: "challenge", tierLabel: "Prestiż",
+                borderClass: "border-cyan-500/40 hover:border-cyan-300",
+                badgePillClass: "bg-cyan-950 text-cyan-300 border-cyan-700/80",
+                desc: "Min. 30 rozliczonych kuponów w sezonie"
+            },
+            {
+                id: "bad_luck_bettor", category: "typer", icon: "📉", name: "Pechowy Bukmacher",
+                tier: "challenge", tierLabel: "Pocieszenie",
+                borderClass: "border-rose-500/40 hover:border-rose-300",
+                badgePillClass: "bg-rose-950 text-rose-300 border-rose-700/80",
+                desc: "Seria min. 6 przegranych kuponów z rzędu"
+            }
+        ];
+
+        // ================= KAMIENIE MILOWE KARIERY (ALL-TIME — 6 ODZNAK) =================
+        const CAREER_MILESTONE_BADGES_DEFINITIONS = [
+            {
+                id: "career_50", category: "court", icon: "🏛️", name: "Klub 50+",
+                tier: "challenge", tierLabel: "Kariera",
+                borderClass: "border-cyan-500/50 hover:border-cyan-300",
+                badgePillClass: "bg-cyan-950 text-cyan-300 border-cyan-700/80",
+                desc: "Min. 50 rozegranych meczów w karierze"
+            },
+            {
+                id: "career_100", category: "court", icon: "🏟️", name: "Klub 100+",
+                tier: "legendary", tierLabel: "Legenda",
+                borderClass: "border-amber-500/50 hover:border-amber-300",
+                badgePillClass: "bg-amber-950 text-amber-300 border-amber-700/80",
+                desc: "Min. 100 rozegranych meczów w karierze"
+            },
+            {
+                id: "career_mvp_10", category: "court", icon: "👑", name: "Legenda Hali",
+                tier: "legendary", tierLabel: "Legenda",
+                borderClass: "border-purple-500/50 hover:border-purple-300",
+                badgePillClass: "bg-purple-950 text-purple-300 border-purple-700/80",
+                desc: "Min. 10 tytułów MVP meczu w karierze"
+            },
+            {
+                id: "career_awards_20", category: "court", icon: "🏅", name: "Kolekcjoner Nagród",
+                tier: "epic", tierLabel: "Kariera",
+                borderClass: "border-sky-500/40 hover:border-sky-300",
+                badgePillClass: "bg-sky-950 text-sky-300 border-sky-700/80",
+                desc: "Min. 20 nagród za akcję w karierze"
+            },
+            {
+                id: "career_typer_100", category: "typer", icon: "🎯", name: "Mistrz Typera All-Time",
+                tier: "legendary", tierLabel: "Legenda",
+                borderClass: "border-fuchsia-500/50 hover:border-fuchsia-300",
+                badgePillClass: "bg-fuchsia-950 text-fuchsia-300 border-fuchsia-700/80",
+                desc: "Min. 100.00 pkt w Lidze Typerów w karierze"
+            },
+            {
+                id: "career_seasons_2", category: "court", icon: "🗓️", name: "Weteran Sezonów",
+                tier: "challenge", tierLabel: "Kariera",
+                borderClass: "border-emerald-500/40 hover:border-emerald-300",
+                badgePillClass: "bg-emerald-950 text-emerald-300 border-emerald-700/80",
+                desc: "Rozegrane mecze w min. 2 sezonach ligowych"
+            }
+        ];
+
+        function isSeason2027BadgeRuleYear(yearKey) {
+            if (!yearKey || yearKey === 'all') return false;
+            const n = parseInt(String(yearKey), 10);
+            return !isNaN(n) && n >= 2027;
+        }
+
+        function getBadgeDefinitionsForYear(yearKey) {
+            if (isSeason2027BadgeRuleYear(yearKey)) return BADGES_2027_DEFINITIONS;
+            if (yearKey === '2026') {
+                return ALL_BADGES_DEFINITIONS.map(d => ({
+                    ...d,
+                    category: (d.id === 'oracle' || d.id === 'bad_luck_bettor') ? 'typer' : 'court'
+                }));
+            }
+            // Dla 'all' (Kariera): pełny katalog sezonowy (2027+ uzupełniony o stare ID z 2026 jak veteran_20)
+            const merged = [...BADGES_2027_DEFINITIONS];
+            const seen = new Set(merged.map(d => d.id));
+            ALL_BADGES_DEFINITIONS.forEach(d => {
+                if (!seen.has(d.id)) {
+                    merged.push({
+                        ...d,
+                        category: (d.id === 'oracle' || d.id === 'bad_luck_bettor') ? 'typer' : 'court'
+                    });
+                    seen.add(d.id);
+                }
+            });
+            return merged;
+        }
+
+        function getMatchSpecialAwardWinnersSet(match) {
+            const winnersSet = new Set();
+            if (!match || !isMvpVotingFinished(match) || !match.specialVotes || typeof match.specialVotes !== 'object') {
+                return winnersSet;
+            }
+            const attendees = getMatchPlayingSquad(match);
+            const cats = ['block', 'spike', 'defense', 'serve'];
+            const tallies = { block: {}, spike: {}, defense: {}, serve: {} };
+            Object.entries(match.specialVotes).forEach(([voter, vObj]) => {
+                if (!attendees.includes(voter) || !vObj || typeof vObj !== 'object') return;
+                cats.forEach(cat => {
+                    const cand = vObj[cat];
+                    if (cand && cand !== voter && attendees.includes(cand)) {
+                        tallies[cat][cand] = (tallies[cat][cand] || 0) + 1;
+                    }
+                });
+            });
+            cats.forEach(cat => {
+                let maxV = 0;
+                Object.values(tallies[cat]).forEach(v => { if (v > maxV) maxV = v; });
+                if (maxV > 0) {
+                    Object.entries(tallies[cat]).forEach(([p, cnt]) => {
+                        if (cnt === maxV) winnersSet.add(p);
+                    });
+                }
+            });
+            return winnersSet;
+        }
+
+        function inferYearKeyFromState(stateObj) {
+            if (!stateObj || stateObj === AppState) return 'all';
+            const yrs = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(stateObj) : [];
+            return yrs.length === 1 ? yrs[0] : 'all';
+        }
+
+        function calculatePlayerBadgesForSingleSeason(playerName, yearKey, sharedCtx = null) {
             const badges = [];
             if (!playerName) return { badges, totalGames: 0, mvpWins: 0, attendedMatches: 0, attendancePercent: 0 };
 
             const stateObj = sharedCtx?.state || AppState;
+            const use2027Rules = isSeason2027BadgeRuleYear(yearKey);
             const baseGames = (stateObj.base_games && stateObj.base_games[playerName]) || 0;
             let attendedMatches = 0;
             let totalAvailableSeasonMatches = 0;
             let mvpWins = 0;
             let hasUnanimousMvp = false;
+            let doubleCrownCount = 0;
+            let perfectMonthsCount = 0;
 
             const todayStr = getLocalDateKey();
+            const allSeasonMatches = [];
 
-            // 1. Frekwencja i MVP (spójnie z Hall of Fame, Księgą Rekordów i Typerem)
+            // 1. Frekwencja, pełne miesiące 100% i chronologia MVP
             Object.keys(stateObj.months || {}).forEach(mName => {
                 const matches = stateObj.months[mName]?.matches || [];
+                let heldInMonth = 0;
+                let attendedInMonth = 0;
                 matches.forEach(m => {
                     if (!m || m.isCancelled) return;
+                    allSeasonMatches.push(m);
                     const isPlayedMatch = isMatchHeld(m, todayStr);
                     if (isPlayedMatch) {
                         totalAvailableSeasonMatches++;
+                        heldInMonth++;
                         const mainSquad = getMatchPlayingSquad(m);
                         if (mainSquad.includes(playerName)) {
                             attendedMatches++;
+                            attendedInMonth++;
                         }
                     }
 
@@ -23406,86 +23991,174 @@
                         const votesMap = m.votes || {};
                         const totalVotes = Object.keys(votesMap).length;
                         const playerVotes = Object.values(votesMap).filter(v => v === playerName).length;
-                        if (totalVotes >= 4 && (playerVotes / totalVotes) >= 0.55) {
+                        const minVotesReq = use2027Rules ? 6 : 4;
+                        const minPctReq = use2027Rules ? 0.65 : 0.55;
+                        if (totalVotes >= minVotesReq && (playerVotes / totalVotes) >= minPctReq) {
                             hasUnanimousMvp = true;
+                        }
+                        if (use2027Rules) {
+                            const specWinners = getMatchSpecialAwardWinnersSet(m);
+                            if (specWinners.has(playerName)) {
+                                doubleCrownCount++;
+                            }
                         }
                     }
                 });
+                if (heldInMonth >= 4 && attendedInMonth === heldInMonth) {
+                    perfectMonthsCount++;
+                }
             });
+
+            // Back-to-Back MVP (2x MVP z rzędu w swoich kolejnych występach z zakończonym głosowaniem)
+            let maxMvpStreak = 0;
+            if (use2027Rules) {
+                allSeasonMatches.sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+                let curMvpStreak = 0;
+                allSeasonMatches.forEach(m => {
+                    if (!isMvpVotingFinished(m)) return;
+                    const mainSquad = getMatchPlayingSquad(m);
+                    if (!mainSquad.includes(playerName)) return;
+                    const mWinners = getMatchMvpWinners(m);
+                    if (mWinners.includes(playerName)) {
+                        curMvpStreak++;
+                        if (curMvpStreak > maxMvpStreak) maxMvpStreak = curMvpStreak;
+                    } else if (mWinners.length > 0) {
+                        curMvpStreak = 0;
+                    }
+                });
+            }
 
             const totalGames = baseGames + attendedMatches;
             const attendancePercent = totalAvailableSeasonMatches > 0 ? Math.round((attendedMatches / totalAvailableSeasonMatches) * 100) : 0;
 
-            // 2. Człowiek Orkiestra: 1x wygrana w 4 kategoriach specjalnych (Blok, Atak, Obrona, Serwis)
+            // 2. Nagrody specjalne (Człowiek Orkiestra & Specjalista Parkietu)
             const seasonAwards = sharedCtx?.seasonAwards
                 || ((typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(stateObj) : null);
             const pAwards = seasonAwards?.playerStats?.[playerName];
+            const orchMin = use2027Rules ? 3 : 1;
             const isOrchestra = Boolean(pAwards &&
-                pAwards.block?.wins >= 1 &&
-                pAwards.spike?.wins >= 1 &&
-                pAwards.defense?.wins >= 1 &&
-                pAwards.serve?.wins >= 1
+                pAwards.block?.wins >= orchMin &&
+                pAwards.spike?.wins >= orchMin &&
+                pAwards.defense?.wins >= orchMin &&
+                pAwards.serve?.wins >= orchMin
             );
+            let bestSpecCatLabel = '';
+            let bestSpecCatWins = 0;
+            if (pAwards) {
+                const specMeta = [
+                    { key: 'block', label: 'Czapa (Blok)' },
+                    { key: 'spike', label: 'Gwóźdź (Atak)' },
+                    { key: 'defense', label: 'Obrona (Ryba)' },
+                    { key: 'serve', label: 'Serwis' }
+                ];
+                specMeta.forEach(sm => {
+                    const w = pAwards[sm.key]?.wins || 0;
+                    if (w > bestSpecCatWins) {
+                        bestSpecCatWins = w;
+                        bestSpecCatLabel = sm.label;
+                    }
+                });
+            }
 
-            // 3. Wyniki wyłącznie z meczów z oficjalnym wynikiem i składami (spójnie z calculateAdvancedMatchStats)
+            // 3. Wyniki z oficjalnych meczów (Ciemni/Jaśni, tie-breaki, 3:0, przewagi, underdog, duet, remontada)
             let darkWins = 0;
             let lightWins = 0;
             let tieBreakWins = 0;
             let remontadaWins = 0;
+            let sweep30Wins = 0;
+            let underdogWins = 0;
+            let deuceSetsWon = 0;
+            const duoWinCounts = {};
 
-            Object.keys(stateObj.months || {}).forEach(mName => {
-                (stateObj.months[mName]?.matches || []).forEach(m => {
-                    if (!m || m.isCancelled || !m.score || !m.teams) return;
-                    const { dark, light } = getCanonicalMatchSquadTeams(m);
-                    const isDark = dark.includes(playerName);
-                    const isLight = light.includes(playerName);
-                    if (!isDark && !isLight) return;
+            allSeasonMatches.forEach(m => {
+                if (!m || m.isCancelled || !m.score || !m.teams) return;
+                const { dark, light } = getCanonicalMatchSquadTeams(m);
+                const isDark = dark.includes(playerName);
+                const isLight = light.includes(playerName);
+                if (!isDark && !isLight) return;
 
-                    const parsed = parseMatchOutcome(m.score);
-                    if (!parsed || !parsed.winner) return;
+                const parsed = parseMatchOutcome(m.score);
+                if (!parsed || !parsed.winner) return;
 
-                    const setsDark = parsed.sDark;
-                    const setsLight = parsed.sLight;
-                    const darkWon = parsed.winner === 'dark';
-                    const lightWon = parsed.winner === 'light';
-                    const isTieBreak = (setsDark === 3 && setsLight === 2) || (setsDark === 2 && setsLight === 3);
+                const setsDark = parsed.sDark;
+                const setsLight = parsed.sLight;
+                const darkWon = parsed.winner === 'dark';
+                const lightWon = parsed.winner === 'light';
+                const playerWon = (isDark && darkWon) || (isLight && lightWon);
+                const isTieBreak = (setsDark === 3 && setsLight === 2) || (setsDark === 2 && setsLight === 3);
+                const isSweep30 = (setsDark === 3 && setsLight === 0) || (setsDark === 0 && setsLight === 3);
 
-                    if (isDark && darkWon) {
-                        darkWins++;
-                        if (isTieBreak) tieBreakWins++;
-                    } else if (isLight && lightWon) {
-                        lightWins++;
-                        if (isTieBreak) tieBreakWins++;
+                if (isDark && darkWon) {
+                    darkWins++;
+                    if (isTieBreak) tieBreakWins++;
+                    if (isSweep30) sweep30Wins++;
+                } else if (isLight && lightWon) {
+                    lightWins++;
+                    if (isTieBreak) tieBreakWins++;
+                    if (isSweep30) sweep30Wins++;
+                }
+
+                if (use2027Rules && playerWon) {
+                    const savedOdds = m.typerSnapshot?.odds || m.odds || null;
+                    const myOdds = savedOdds
+                        ? Number(isDark ? savedOdds.darkOdds : savedOdds.lightOdds)
+                        : 0;
+                    if (myOdds >= 2.15) {
+                        underdogWins++;
                     }
+                    const teammates = isDark ? dark : light;
+                    teammates.forEach(tm => {
+                        if (tm && tm !== playerName) {
+                            duoWinCounts[tm] = (duoWinCounts[tm] || 0) + 1;
+                        }
+                    });
+                }
 
-                    // Wielka Remontada (wygrana 3:2 po przegrywaniu 0:2 w setach)
-                    if (isTieBreak && ((isDark && darkWon) || (isLight && lightWon))) {
-                        const scoreStr = typeof m.score === 'string' ? m.score : '';
-                        const parenMatch = scoreStr.match(/\((.*?)\)/);
-                        if (parenMatch && parenMatch[1].trim()) {
-                            const setStrings = parenMatch[1].split(',');
-                            const validSets = [];
-                            for (const sStr of setStrings) {
-                                const parts = sStr.trim().split(':');
-                                if (parts.length !== 2) continue;
-                                const pDark = parseInt(parts[0], 10);
-                                const pLight = parseInt(parts[1], 10);
-                                if (isNaN(pDark) || isNaN(pLight) || pDark === pLight) continue;
-                                validSets.push({ darkWon: pDark > pLight, lightWon: pLight > pDark });
+                // Analiza setów (Remontada + Sety na przewagi)
+                const scoreStr = typeof m.score === 'string' ? m.score : '';
+                const parenMatch = scoreStr.match(/\((.*?)\)/);
+                if (parenMatch && parenMatch[1].trim()) {
+                    const setStrings = parenMatch[1].split(',');
+                    const validSets = [];
+                    for (const sStr of setStrings) {
+                        const parts = sStr.trim().split(':');
+                        if (parts.length !== 2) continue;
+                        const pDark = parseInt(parts[0], 10);
+                        const pLight = parseInt(parts[1], 10);
+                        if (isNaN(pDark) || isNaN(pLight) || pDark === pLight) continue;
+                        validSets.push({ pDark, pLight, darkWon: pDark > pLight, lightWon: pLight > pDark });
+                    }
+                    if (use2027Rules) {
+                        validSets.forEach((st, idx) => {
+                            const hi = Math.max(st.pDark, st.pLight);
+                            const lo = Math.min(st.pDark, st.pLight);
+                            const isFifth = (idx === 4) || (isTieBreak && idx === validSets.length - 1 && hi <= 22);
+                            const isDeuce = isFifth ? (hi >= 16 && lo >= 14) : (hi >= 26 && lo >= 24);
+                            if (isDeuce && ((isDark && st.darkWon) || (isLight && st.lightWon))) {
+                                deuceSetsWon++;
                             }
-                            if (validSets.length >= 5) {
-                                if (isDark && darkWon && validSets[0].lightWon && validSets[1].lightWon) {
-                                    remontadaWins++;
-                                } else if (isLight && lightWon && validSets[0].darkWon && validSets[1].darkWon) {
-                                    remontadaWins++;
-                                }
-                            }
+                        });
+                    }
+                    if (isTieBreak && playerWon && validSets.length >= 5) {
+                        if (isDark && darkWon && validSets[0].lightWon && validSets[1].lightWon) {
+                            remontadaWins++;
+                        } else if (isLight && lightWon && validSets[0].darkWon && validSets[1].darkWon) {
+                            remontadaWins++;
                         }
                     }
-                });
+                }
             });
 
-            // 4. Seria wygranych z oficjalnych meczów
+            let bestDuoPartner = '';
+            let bestDuoWins = 0;
+            Object.entries(duoWinCounts).forEach(([tm, cnt]) => {
+                if (cnt > bestDuoWins) {
+                    bestDuoWins = cnt;
+                    bestDuoPartner = tm;
+                }
+            });
+
+            // 4. Seria wygranych
             const careerOutcomes = calculatePlayerCareerOutcomes(playerName, null, stateObj);
             let maxWinStreak = 0;
             let curStreak = 0;
@@ -23497,167 +24170,494 @@
                     curStreak = 0;
                 }
             });
-            const hasWinStreak = maxWinStreak >= 3;
 
             // 5. Seria frekwencji (bez pauzy)
             const pStreaks = sharedCtx?.allStreaks?.[playerName]
                 || ((typeof calculatePlayerStreaks === 'function') ? calculatePlayerStreaks(playerName, stateObj) : { current: 0, max: 0 });
-            const hasIronStreak = (pStreaks.max >= 8 || pStreaks.current >= 8);
+            const bestIronStreak = Math.max(pStreaks.max || 0, pStreaks.current || 0);
 
-            // 6. Klub 20+
-            const isClub20 = totalGames >= 20;
+            // 6. Liga Typerów
+            const typerRecord = (typeof calculatePlayerTyperRecord === 'function')
+                ? calculatePlayerTyperRecord(playerName, stateObj)
+                : { exactSets: 0, lostBets: 0, totalBets: 0, totalPoints: 0, bestWinStreak: 0, bestLossStreak: 0, accuracy: 0, superkursHits: 0, mvpHits: 0, h2hHits: 0, bestAko3LegsWin: null };
 
-            // BUDOWANIE ZESTAWU 10 ELITARNYCH ODZNAK
-            if (isOrchestra) {
-                badges.push({
-                    id: "orchestra",
-                    icon: "🎻",
-                    name: "Człowiek Orkiestra",
-                    tier: "legendary",
-                    tierLabel: "Legenda",
-                    desc: "Min. 1x nagroda w 4 kategoriach (Blok, Atak, Obrona, Serwis)",
-                    title: "Człowiek Orkiestra: Wszechstronny mistrz parkietu (Blok, Atak, Obrona, Serwis)"
-                });
+            if (!use2027Rules) {
+                // === KLASYCZNY ZESTAW 2026 (12 ODZNAK — HISTORIA NIENARUSZONA) ===
+                if (isOrchestra) {
+                    badges.push({
+                        id: "orchestra", category: "court", icon: "🎻", name: "Człowiek Orkiestra",
+                        tier: "legendary", tierLabel: "Legenda",
+                        desc: "Min. 1x nagroda w 4 kategoriach (Blok, Atak, Obrona, Serwis)",
+                        title: "Człowiek Orkiestra: Wszechstronny mistrz parkietu (Blok, Atak, Obrona, Serwis)"
+                    });
+                }
+                if (mvpWins >= 4) {
+                    badges.push({
+                        id: "mvp_dominator", category: "court", icon: "🌟", name: "Dominator MVP",
+                        tier: "legendary", tierLabel: "Legenda",
+                        desc: `Min. 4x MVP meczu w sezonie (${mvpWins} zdobytych)`,
+                        title: `Dominator MVP: ${mvpWins}x MVP meczu w sezonie`
+                    });
+                }
+                if (mvpWins >= 2) {
+                    badges.push({
+                        id: "mvp_star", category: "court", icon: "👑", name: "MVP Star",
+                        tier: "epic", tierLabel: "Elitarna",
+                        desc: `Min. 2x MVP meczu w sezonie (${mvpWins} zdobytych)`,
+                        title: `MVP Star: ${mvpWins}x MVP meczu`
+                    });
+                }
+                if (hasUnanimousMvp) {
+                    badges.push({
+                        id: "voice_of_people", category: "court", icon: "🎯", name: "Głos Ludu",
+                        tier: "epic", tierLabel: "Elitarna",
+                        desc: "Dominujące zwycięstwo w głosowaniu (≥55% głosów w meczu)",
+                        title: "Głos Ludu: ≥55% głosów na MVP w meczu"
+                    });
+                }
+                if (maxWinStreak >= 3) {
+                    badges.push({
+                        id: "win_streak", category: "court", icon: "🔥", name: "W Zwycięskim Cugu",
+                        tier: "rare", tierLabel: "Mistrzowska",
+                        desc: `Seria min. 3 wygranych z rzędu (${maxWinStreak} z rzędu)`,
+                        title: `W Zwycięskim Cugu: ${maxWinStreak} wygranych z rzędu`
+                    });
+                }
+                if (tieBreakWins >= 3) {
+                    badges.push({
+                        id: "tiebreak_king", category: "court", icon: "⚔️", name: "Król 5. Seta",
+                        tier: "rare", tierLabel: "Mistrzowska",
+                        desc: `Min. 3 wygrane tie-breaki 3:2 (${tieBreakWins} wygranych)`,
+                        title: `Król 5. Seta: ${tieBreakWins} wygranych tie-breaków (3:2)`
+                    });
+                }
+                if (darkWins >= 3 && lightWins >= 3) {
+                    badges.push({
+                        id: "chameleon", category: "court", icon: "🔀", name: "Kameleon Parkietu",
+                        tier: "challenge", tierLabel: "Wyzwanie",
+                        desc: `Min. 3 wygrane u Ciemnych i Jasnych (${darkWins}W / ${lightWins}W)`,
+                        title: `Kameleon Parkietu: ${darkWins}W Ciemni / ${lightWins}W Jaśni`
+                    });
+                }
+                if (bestIronStreak >= 8) {
+                    badges.push({
+                        id: "iron_streak", category: "court", icon: "🦾", name: "Żelazna Seria",
+                        tier: "challenge", tierLabel: "Wyzwanie",
+                        desc: `Seria min. 8 meczów ligowych z rzędu (${bestIronStreak} z rzędu)`,
+                        title: `Żelazna Seria: ${bestIronStreak} meczów z rzędu bez pauzy`
+                    });
+                }
+                if (totalGames >= 20) {
+                    badges.push({
+                        id: "veteran_20", category: "court", icon: "💎", name: "Klub 20+",
+                        tier: "challenge", tierLabel: "Prestiż",
+                        desc: `Min. 20 rozegranych spotkań w sezonie (${totalGames} gier)`,
+                        title: `Klub 20+: ${totalGames} rozegranych gier w sezonie`
+                    });
+                }
+                if (remontadaWins >= 1) {
+                    badges.push({
+                        id: "remontada", category: "court", icon: "🔄", name: "Wielka Remontada",
+                        tier: "challenge", tierLabel: "Prestiż",
+                        desc: remontadaWins === 1 ? "Wygrana po odwróceniu z 0:2 na 3:2" : `Wygrana po odwróceniu z 0:2 na 3:2 (${remontadaWins}x)`,
+                        title: `Wielka Remontada: Wygrana z 0:2 na 3:2 (${remontadaWins}x)`
+                    });
+                }
+                if (typerRecord.exactSets >= 2) {
+                    badges.push({
+                        id: "oracle", category: "typer", icon: "🔮", name: "Wyrocznia Parkietu",
+                        tier: "epic", tierLabel: "Elitarna",
+                        desc: `Min. 2 trafione dokładne wyniki setów (${typerRecord.exactSets} trafionych)`,
+                        title: `Wyrocznia Parkietu: ${typerRecord.exactSets}x dokładny wynik setów`
+                    });
+                }
+                if (typerRecord.lostBets >= 3) {
+                    badges.push({
+                        id: "bad_luck_bettor", category: "typer", icon: "📉", name: "Pechowy Bukmacher",
+                        tier: "challenge", tierLabel: "Pocieszenie",
+                        desc: `Min. 3 nietrafione kupony w sezonie (${typerRecord.lostBets} pudeł)`,
+                        title: `Pechowy Bukmacher: ${typerRecord.lostBets}x nietrafione kupony`
+                    });
+                }
+                return { badges, totalGames, mvpWins, attendedMatches, attendancePercent };
             }
 
-            if (mvpWins >= 4) {
+            // === ZESTAW SEZONU 2027+ (28 ODZNAK: 18 BOISKO + 10 TYPER) ===
+            if (isOrchestra) {
                 badges.push({
-                    id: "mvp_dominator",
-                    icon: "🌟",
-                    name: "Dominator MVP",
-                    tier: "legendary",
-                    tierLabel: "Legenda",
-                    desc: `Min. 4x MVP meczu w sezonie (${mvpWins} zdobytych)`,
+                    id: "orchestra", category: "court", icon: "🎻", name: "Człowiek Orkiestra",
+                    tier: "legendary", tierLabel: "Legenda",
+                    desc: "Min. 3x w każdej z 4 nagród (Blok, Atak, Obrona, Serwis)",
+                    title: "Człowiek Orkiestra: Min. 3x Blok, Atak, Obrona i Serwis"
+                });
+            }
+            if (mvpWins >= 8) {
+                badges.push({
+                    id: "mvp_dominator", category: "court", icon: "🌟", name: "Dominator MVP",
+                    tier: "legendary", tierLabel: "Legenda",
+                    desc: `Min. 8x MVP w sezonie (${mvpWins} zdobytych)`,
                     title: `Dominator MVP: ${mvpWins}x MVP meczu w sezonie`
                 });
             }
-
-            if (mvpWins >= 2) {
+            if (doubleCrownCount >= 4) {
                 badges.push({
-                    id: "mvp_star",
-                    icon: "👑",
-                    name: "MVP Star",
-                    tier: "epic",
-                    tierLabel: "Elitarna",
-                    desc: `Min. 2x MVP meczu w sezonie (${mvpWins} zdobytych)`,
-                    title: `MVP Star: ${mvpWins}x MVP meczu`
+                    id: "double_crown", category: "court", icon: "🏆", name: "Podwójna Korona",
+                    tier: "legendary", tierLabel: "Legenda",
+                    desc: `Min. 4x MVP + nagroda za akcję w 1 meczu (${doubleCrownCount}x)`,
+                    title: `Podwójna Korona: ${doubleCrownCount}x dublet MVP + wyróżnienie`
                 });
             }
-
+            if (maxMvpStreak >= 2) {
+                badges.push({
+                    id: "mvp_b2b", category: "court", icon: "🔁", name: "Back-to-Back MVP",
+                    tier: "legendary", tierLabel: "Legenda",
+                    desc: `Seria ${maxMvpStreak}x MVP z rzędu w swoich występach`,
+                    title: `Back-to-Back MVP: ${maxMvpStreak}x MVP z rzędu`
+                });
+            }
+            if (mvpWins >= 4) {
+                badges.push({
+                    id: "mvp_star", category: "court", icon: "👑", name: "MVP Star",
+                    tier: "epic", tierLabel: "Elitarna",
+                    desc: `Min. 4x MVP w sezonie (${mvpWins} zdobytych)`,
+                    title: `MVP Star: ${mvpWins}x MVP meczu w sezonie`
+                });
+            }
             if (hasUnanimousMvp) {
                 badges.push({
-                    id: "voice_of_people",
-                    icon: "🎯",
-                    name: "Głos Ludu",
-                    tier: "epic",
-                    tierLabel: "Elitarna",
-                    desc: "Dominujące zwycięstwo w głosowaniu (>55% głosów w meczu)",
-                    title: "Głos Ludu: >55% głosów na MVP w meczu"
+                    id: "voice_of_people", category: "court", icon: "🎯", name: "Głos Ludu",
+                    tier: "epic", tierLabel: "Elitarna",
+                    desc: "MVP z min. 65% głosów w meczu (min. 6 głosów)",
+                    title: "Głos Ludu: ≥65% głosów na MVP w meczu"
                 });
             }
-
-            if (hasWinStreak) {
+            if (bestSpecCatWins >= 8) {
                 badges.push({
-                    id: "win_streak",
-                    icon: "🔥",
-                    name: "W Zwycięskim Cugu",
-                    tier: "rare",
-                    tierLabel: "Mistrzowska",
-                    desc: "Seria min. 3 wygranych z rzędu w oficjalnych meczach",
-                    title: "W Zwycięskim Cugu: Seria min. 3 wygranych z rzędu"
+                    id: "award_specialist", category: "court", icon: "🧱", name: "Specjalista Parkietu",
+                    tier: "epic", tierLabel: "Elitarna",
+                    desc: `${bestSpecCatLabel}: ${bestSpecCatWins}x w sezonie`,
+                    title: `Specjalista Parkietu: ${bestSpecCatWins}x ${bestSpecCatLabel}`
                 });
             }
-
-            if (tieBreakWins >= 3) {
+            if (maxWinStreak >= 6) {
                 badges.push({
-                    id: "tiebreak_king",
-                    icon: "⚔️",
-                    name: "Król 5. Seta",
-                    tier: "rare",
-                    tierLabel: "Mistrzowska",
-                    desc: `Min. 3 wygrane tie-breaki 3:2 (${tieBreakWins} wygranych)`,
-                    title: `Król 5. Seta: ${tieBreakWins} wygrane tie-breaki (3:2)`
+                    id: "win_streak", category: "court", icon: "🔥", name: "W Zwycięskim Cugu",
+                    tier: "rare", tierLabel: "Mistrzowska",
+                    desc: `Seria min. 6 wygranych z rzędu (${maxWinStreak} z rzędu)`,
+                    title: `W Zwycięskim Cugu: ${maxWinStreak} wygranych z rzędu`
                 });
             }
-
-            if (darkWins >= 3 && lightWins >= 3) {
+            if (tieBreakWins >= 8) {
                 badges.push({
-                    id: "chameleon",
-                    icon: "🔀",
-                    name: "Kameleon Parkietu",
-                    tier: "challenge",
-                    tierLabel: "Wyzwanie",
-                    desc: `Min. 3 wygrane u Ciemnych i Jasnych (${darkWins}W / ${lightWins}W)`,
-                    title: `Kameleon Parkietu: ${darkWins}W Ciemni / ${lightWins}W Jasni`
+                    id: "tiebreak_king", category: "court", icon: "⚔️", name: "Król 5. Seta",
+                    tier: "rare", tierLabel: "Mistrzowska",
+                    desc: `Min. 8 wygranych tie-breaków (${tieBreakWins} wygranych)`,
+                    title: `Król 5. Seta: ${tieBreakWins} wygranych tie-breaków`
                 });
             }
-
-            if (hasIronStreak) {
+            if (underdogWins >= 3) {
                 badges.push({
-                    id: "iron_streak",
-                    icon: "🦾",
-                    name: "Żelazna Seria",
-                    tier: "challenge",
-                    tierLabel: "Wyzwanie",
-                    desc: `Seria min. 8 meczów ligowych z rzędu (${pStreaks.max} z rzędu)`,
-                    title: `Żelazna Seria: ${pStreaks.max} meczów z rzędu bez pauzy`
+                    id: "giant_killer", category: "court", icon: "🏹", name: "Pogromca Faworytów",
+                    tier: "rare", tierLabel: "Mistrzowska",
+                    desc: `Min. 3 wygrane jako underdog przy kursie ≥2.15 (${underdogWins}x)`,
+                    title: `Pogromca Faworytów: ${underdogWins}x wygrana jako underdog`
                 });
             }
-
-            if (isClub20) {
+            if (sweep30Wins >= 4) {
                 badges.push({
-                    id: "veteran_20",
-                    icon: "💎",
-                    name: "Klub 20+",
-                    tier: "challenge",
-                    tierLabel: "Prestiż",
-                    desc: `Ponad 20 rozegranych spotkań w sezonie (${totalGames} gier)`,
-                    title: `Klub 20+: ${totalGames} rozegranych gier w sezonie`
+                    id: "sweep_master", category: "court", icon: "🚜", name: "Walec 3:0",
+                    tier: "rare", tierLabel: "Mistrzowska",
+                    desc: `Min. 4 wygrane do zera 3:0 (${sweep30Wins}x)`,
+                    title: `Walec 3:0: ${sweep30Wins} wygranych 3:0 w sezonie`
                 });
             }
-
+            if (darkWins >= 8 && lightWins >= 8) {
+                badges.push({
+                    id: "chameleon", category: "court", icon: "🔀", name: "Kameleon Parkietu",
+                    tier: "challenge", tierLabel: "Wyzwanie",
+                    desc: `Min. 8W Ciemni i 8W Jaśni (${darkWins}W / ${lightWins}W)`,
+                    title: `Kameleon Parkietu: ${darkWins}W Ciemni / ${lightWins}W Jaśni`
+                });
+            }
+            if (bestIronStreak >= 16) {
+                badges.push({
+                    id: "iron_streak", category: "court", icon: "🦾", name: "Żelazna Seria",
+                    tier: "challenge", tierLabel: "Wyzwanie",
+                    desc: `Seria min. 16 meczów z rzędu (${bestIronStreak} z rzędu)`,
+                    title: `Żelazna Seria: ${bestIronStreak} meczów z rzędu bez pauzy`
+                });
+            }
+            if (perfectMonthsCount >= 4) {
+                badges.push({
+                    id: "perfect_months", category: "court", icon: "📅", name: "Żelazne Miesiące",
+                    tier: "challenge", tierLabel: "Wyzwanie",
+                    desc: `Min. 4 pełne miesiące na 100% (${perfectMonthsCount} mies.)`,
+                    title: `Żelazne Miesiące: ${perfectMonthsCount} mies. ze 100% obecnością`
+                });
+            }
+            if (totalGames >= 35) {
+                badges.push({
+                    id: "veteran_35", category: "court", icon: "💎", name: "Klub 35+",
+                    tier: "challenge", tierLabel: "Prestiż",
+                    desc: `Min. 35 rozegranych meczów w sezonie (${totalGames} gier)`,
+                    title: `Klub 35+: ${totalGames} rozegranych meczów w sezonie`
+                });
+            }
+            if (deuceSetsWon >= 14) {
+                badges.push({
+                    id: "deuce_nerves", category: "court", icon: "🧊", name: "Nerwy ze Stali",
+                    tier: "challenge", tierLabel: "Prestiż",
+                    desc: `Min. 14 wygranych setów na przewagi (${deuceSetsWon} setów)`,
+                    title: `Nerwy ze Stali: ${deuceSetsWon} wygranych setów na przewagi`
+                });
+            }
+            if (bestDuoWins >= 10) {
+                badges.push({
+                    id: "golden_duo", category: "court", icon: "🤝", name: "Zgrany Duet",
+                    tier: "challenge", tierLabel: "Prestiż",
+                    desc: `${bestDuoWins} wspólnych wygranych z: ${bestDuoPartner}`,
+                    title: `Zgrany Duet: ${bestDuoWins}W razem z ${bestDuoPartner}`
+                });
+            }
             if (remontadaWins >= 1) {
                 badges.push({
-                    id: "remontada",
-                    icon: "🔄",
-                    name: "Wielka Remontada",
-                    tier: "challenge",
-                    tierLabel: "Prestiż",
-                    desc: remontadaWins === 1 ? "Wygrana po odwróceniu z 0:2 na 3:2" : `Wygrana po odwróceniu z 0:2 na 3:2 (${remontadaWins}x)`,
-                    title: `Wielka Remontada: Wygrana po odrobieniu strat z 0:2 na 3:2 (${remontadaWins}x)`
+                    id: "remontada", category: "court", icon: "🔄", name: "Wielka Remontada",
+                    tier: "challenge", tierLabel: "Prestiż",
+                    desc: remontadaWins === 1 ? "Wygrana po odwróceniu z 0:2 na 3:2" : `Wygrana z 0:2 na 3:2 (${remontadaWins}x)`,
+                    title: `Wielka Remontada: Wygrana z 0:2 na 3:2 (${remontadaWins}x)`
                 });
             }
 
-            // 7. Liga Typerów (Wyrocznia Parkietu & Pechowy Bukmacher)
-            const typerRecord = (typeof calculatePlayerTyperRecord === 'function') 
-                ? calculatePlayerTyperRecord(playerName, stateObj) 
-                : { exactSets: 0, lostBets: 0 };
-
-            if (typerRecord.exactSets >= 2) {
+            // Liga Typerów 2027 (9)
+            if (typerRecord.bestAko3LegsWin && typerRecord.bestAko3LegsWin.odds >= 8.0) {
                 badges.push({
-                    id: "oracle",
-                    icon: "🔮",
-                    name: "Wyrocznia Parkietu",
-                    tier: "epic",
-                    tierLabel: "Elitarna",
-                    desc: `Min. 2 trafione dokładne wyniki w setach (${typerRecord.exactSets} trafionych)`,
-                    title: `Wyrocznia Parkietu: ${typerRecord.exactSets}x dokładny wynik w setach w Lidze Typera`
+                    id: "ako_king", category: "typer", icon: "🎰", name: "Król Tasiemek",
+                    tier: "legendary", tierLabel: "Legenda",
+                    desc: `Wygrane AKO kurs ${typerRecord.bestAko3LegsWin.odds.toFixed(2)} (${typerRecord.bestAko3LegsWin.legs} zd.)`,
+                    title: `Król Tasiemek: Trafione AKO ${typerRecord.bestAko3LegsWin.odds.toFixed(2)}`
                 });
             }
-
-            if (typerRecord.lostBets >= 3) {
+            if (typerRecord.totalPoints >= 50.0) {
                 badges.push({
-                    id: "bad_luck_bettor",
-                    icon: "📉",
-                    name: "Pechowy Bukmacher",
-                    tier: "challenge",
-                    tierLabel: "Pocieszenie",
-                    desc: `Nagroda pocieszenia: min. 3 nietrafione typy w sezonie (${typerRecord.lostBets} pudeł)`,
-                    title: `Pechowy Bukmacher: ${typerRecord.lostBets}x nietrafione typy w Lidze Typera`
+                    id: "typer_shark", category: "typer", icon: "💰", name: "Rekin Typera",
+                    tier: "legendary", tierLabel: "Legenda",
+                    desc: `Min. 50.00 pkt w Typerze (${typerRecord.totalPoints.toFixed(2)} pkt)`,
+                    title: `Rekin Typera: ${typerRecord.totalPoints.toFixed(2)} pkt w sezonie`
+                });
+            }
+            if (typerRecord.exactSets >= 6) {
+                badges.push({
+                    id: "oracle", category: "typer", icon: "🔮", name: "Wyrocznia Parkietu",
+                    tier: "epic", tierLabel: "Elitarna",
+                    desc: `Min. 6 dokładnych wyników setów (${typerRecord.exactSets}x)`,
+                    title: `Wyrocznia Parkietu: ${typerRecord.exactSets}x dokładny wynik setów`
+                });
+            }
+            if (typerRecord.superkursHits >= 5) {
+                badges.push({
+                    id: "superkurs_sniper", category: "typer", icon: "⚡", name: "Snajper Superkursu",
+                    tier: "epic", tierLabel: "Elitarna",
+                    desc: `Min. 5x trafiony Superkurs (${typerRecord.superkursHits}x)`,
+                    title: `Snajper Superkursu: ${typerRecord.superkursHits}x Hit Kolejki`
+                });
+            }
+            if (typerRecord.mvpHits >= 3) {
+                badges.push({
+                    id: "mvp_prophet", category: "typer", icon: "🧠", name: "Jasnowidz MVP",
+                    tier: "epic", tierLabel: "Elitarna",
+                    desc: `Min. 3x trafiony dokładny MVP (${typerRecord.mvpHits}x)`,
+                    title: `Jasnowidz MVP: ${typerRecord.mvpHits}x trafiony MVP meczu`
+                });
+            }
+            if (typerRecord.bestWinStreak >= 4) {
+                badges.push({
+                    id: "hot_hand", category: "typer", icon: "🔥", name: "Gorąca Ręka",
+                    tier: "rare", tierLabel: "Mistrzowska",
+                    desc: `Seria min. 4 wygranych kuponów (${typerRecord.bestWinStreak} z rzędu)`,
+                    title: `Gorąca Ręka: ${typerRecord.bestWinStreak} trafionych kuponów z rzędu`
+                });
+            }
+            if (typerRecord.totalBets >= 18 && typerRecord.accuracy >= 55) {
+                badges.push({
+                    id: "cool_head", category: "typer", icon: "🎯", name: "Chłodna Głowa",
+                    tier: "rare", tierLabel: "Mistrzowska",
+                    desc: `${typerRecord.accuracy}% trafień przy ${typerRecord.totalBets} kuponach`,
+                    title: `Chłodna Głowa: ${typerRecord.accuracy}% skuteczności (${typerRecord.wonBets}/${typerRecord.totalBets})`
+                });
+            }
+            if (typerRecord.h2hHits >= 7) {
+                badges.push({
+                    id: "h2h_hunter", category: "typer", icon: "🥊", name: "Łowca H2H",
+                    tier: "challenge", tierLabel: "Wyzwanie",
+                    desc: `Min. 7x trafiony pojedynek H2H (${typerRecord.h2hHits}x)`,
+                    title: `Łowca H2H: ${typerRecord.h2hHits}x trafiony zakład 1v1`
+                });
+            }
+            if (typerRecord.totalBets >= 30) {
+                badges.push({
+                    id: "typer_veteran", category: "typer", icon: "🎟️", name: "Weteran Typera",
+                    tier: "challenge", tierLabel: "Prestiż",
+                    desc: `Min. 30 rozliczonych kuponów (${typerRecord.totalBets} kuponów)`,
+                    title: `Weteran Typera: ${typerRecord.totalBets} rozliczonych kuponów w sezonie`
+                });
+            }
+            if (typerRecord.bestLossStreak >= 6) {
+                badges.push({
+                    id: "bad_luck_bettor", category: "typer", icon: "📉", name: "Pechowy Bukmacher",
+                    tier: "challenge", tierLabel: "Pocieszenie",
+                    desc: `Seria min. 6 pudeł z rzędu (${typerRecord.bestLossStreak} z rzędu)`,
+                    title: `Pechowy Bukmacher: ${typerRecord.bestLossStreak} przegranych kuponów z rzędu`
                 });
             }
 
             return { badges, totalGames, mvpWins, attendedMatches, attendancePercent };
+        }
+
+        function calculatePlayerBadges(playerName, sharedCtx = null) {
+            if (!playerName) {
+                return { badges: [], careerMilestones: [], careerMilestonesProgress: [], seasonalBadges: [], totalGames: 0, mvpWins: 0, attendedMatches: 0, attendancePercent: 0 };
+            }
+            const stateObj = sharedCtx?.state || AppState;
+            const yearKey = (sharedCtx && sharedCtx.yearKey) ? String(sharedCtx.yearKey) : inferYearKeyFromState(stateObj);
+
+            if (yearKey !== 'all') {
+                const res = calculatePlayerBadgesForSingleSeason(playerName, yearKey, sharedCtx);
+                return { ...res, careerMilestones: [], careerMilestonesProgress: [], seasonalBadges: res.badges };
+            }
+
+            // === WIDOK KARIERY ('all'): KAMIENIE MILOWE KARIERY + GABLOTA ODZNAK SEZONOWYCH ===
+            const todayStr = getLocalDateKey();
+            const baseGames = (stateObj.base_games && stateObj.base_games[playerName]) || 0;
+            let attendedMatches = 0;
+            let totalAvailableMatches = 0;
+            let mvpWins = 0;
+            const activeSeasonsSet = new Set();
+            if (baseGames > 0) activeSeasonsSet.add('2026');
+            Object.keys(stateObj.months || {}).forEach(mName => {
+                (stateObj.months[mName]?.matches || []).forEach(m => {
+                    if (!m || m.isCancelled) return;
+                    if (isMatchHeld(m, todayStr)) {
+                        totalAvailableMatches++;
+                        if (getMatchPlayingSquad(m).includes(playerName)) {
+                            attendedMatches++;
+                            if (typeof m.date === 'string' && /^\d{4}-/.test(m.date)) {
+                                activeSeasonsSet.add(m.date.slice(0, 4));
+                            }
+                        }
+                    }
+                    if (getMatchMvpWinners(m).includes(playerName)) mvpWins++;
+                });
+            });
+            const totalGames = baseGames + attendedMatches;
+            const attendancePercent = totalAvailableMatches > 0 ? Math.round((attendedMatches / totalAvailableMatches) * 100) : 0;
+            const seasonsPlayedCount = activeSeasonsSet.size;
+
+            const seasonAwards = sharedCtx?.seasonAwards
+                || ((typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(stateObj) : null);
+            const totalSpecAwards = seasonAwards?.playerStats?.[playerName]?.totalWins || 0;
+            const careerTyper = (typeof calculatePlayerTyperRecord === 'function')
+                ? calculatePlayerTyperRecord(playerName, stateObj)
+                : { totalPoints: 0 };
+
+            // 1. 6 Kamieni Milowych Kariery (All-Time) + postęp dla Karty Gracza / Profilu
+            const careerMilestonesProgress = [
+                {
+                    id: "career_50", category: "court", isCareerMilestone: true, icon: "🏛️", name: "Klub 50+",
+                    tier: "challenge", tierLabel: "Kariera",
+                    unlocked: totalGames >= 50,
+                    progressLabel: `${totalGames}/50 gier`,
+                    desc: `Min. 50 meczów w karierze (${totalGames}/50)`,
+                    title: `Klub 50+: ${totalGames}/50 rozegranych meczów w karierze`
+                },
+                {
+                    id: "career_100", category: "court", isCareerMilestone: true, icon: "🏟️", name: "Klub 100+",
+                    tier: "legendary", tierLabel: "Legenda",
+                    unlocked: totalGames >= 100,
+                    progressLabel: `${totalGames}/100 gier`,
+                    desc: `Min. 100 meczów w karierze (${totalGames}/100)`,
+                    title: `Klub 100+: ${totalGames}/100 rozegranych meczów w karierze`
+                },
+                {
+                    id: "career_mvp_10", category: "court", isCareerMilestone: true, icon: "👑", name: "Legenda Hali",
+                    tier: "legendary", tierLabel: "Legenda",
+                    unlocked: mvpWins >= 10,
+                    progressLabel: `${mvpWins}/10 MVP`,
+                    desc: `Min. 10x MVP w karierze (${mvpWins}/10)`,
+                    title: `Legenda Hali: ${mvpWins}/10 tytułów MVP w karierze`
+                },
+                {
+                    id: "career_awards_20", category: "court", isCareerMilestone: true, icon: "🏅", name: "Kolekcjoner Nagród",
+                    tier: "epic", tierLabel: "Kariera",
+                    unlocked: totalSpecAwards >= 20,
+                    progressLabel: `${totalSpecAwards}/20 nagr.`,
+                    desc: `Min. 20 nagród za akcję (${totalSpecAwards}/20)`,
+                    title: `Kolekcjoner Nagród: ${totalSpecAwards}/20 wyróżnień w karierze`
+                },
+                {
+                    id: "career_typer_100", category: "typer", isCareerMilestone: true, icon: "🎯", name: "Mistrz Typera All-Time",
+                    tier: "legendary", tierLabel: "Legenda",
+                    unlocked: careerTyper.totalPoints >= 100.0,
+                    progressLabel: `${careerTyper.totalPoints.toFixed(1)}/100 pkt`,
+                    desc: `Min. 100 pkt w Typerze (${careerTyper.totalPoints.toFixed(2)}/100)`,
+                    title: `Mistrz Typera All-Time: ${careerTyper.totalPoints.toFixed(2)}/100 pkt w karierze`
+                },
+                {
+                    id: "career_seasons_2", category: "court", isCareerMilestone: true, icon: "🗓️", name: "Weteran Sezonów",
+                    tier: "challenge", tierLabel: "Kariera",
+                    unlocked: seasonsPlayedCount >= 2,
+                    progressLabel: `${seasonsPlayedCount}/2 sez.`,
+                    desc: `Rozegrane mecze w min. 2 sezonach (${seasonsPlayedCount}/2)`,
+                    title: `Weteran Sezonów: Aktywny w ${seasonsPlayedCount}/2 sezonach`
+                }
+            ];
+            const careerMilestones = careerMilestonesProgress.filter(m => m.unlocked);
+
+            // 2. Gablota zdobytych odznak sezonowych (ze znacznikami lat i licznikiem x2, x3...)
+            const yearsAsc = (typeof getAvailableRankingYears === 'function')
+                ? [...getAvailableRankingYears(stateObj)].sort((a, b) => a.localeCompare(b))
+                : [];
+            const mergedSeasonalMap = new Map();
+            yearsAsc.forEach(yr => {
+                const yrState = sharedCtx?.yearStatesMap?.[yr] || buildFilteredStateForYear(yr, stateObj);
+                const yrCtx = sharedCtx?.yearCtxMap?.[yr] || { state: yrState, yearKey: yr };
+                const yrRes = calculatePlayerBadgesForSingleSeason(playerName, yr, yrCtx);
+                yrRes.badges.forEach(b => {
+                    if (!mergedSeasonalMap.has(b.id)) {
+                        mergedSeasonalMap.set(b.id, {
+                            ...b,
+                            years: [yr],
+                            count: 1
+                        });
+                    } else {
+                        const ex = mergedSeasonalMap.get(b.id);
+                        ex.years.push(yr);
+                        ex.count = ex.years.length;
+                        ex.desc = b.desc;
+                        ex.name = b.name;
+                    }
+                });
+            });
+
+            const seasonalBadges = Array.from(mergedSeasonalMap.values()).map(b => {
+                const yrsTxt = b.years.join(', ');
+                const multSuffix = b.count > 1 ? ` (×${b.count})` : '';
+                return {
+                    ...b,
+                    seasonTag: b.count > 1 ? `${yrsTxt} · ×${b.count}` : yrsTxt,
+                    title: `${b.name} [${yrsTxt}]${multSuffix}: ${b.desc}`
+                };
+            });
+
+            return {
+                badges: [...careerMilestones, ...seasonalBadges],
+                careerMilestones,
+                careerMilestonesProgress,
+                seasonalBadges,
+                totalGames,
+                mvpWins,
+                attendedMatches,
+                attendancePercent
+            };
         }
 
         function getPlayerBadgesHtml(playerName, maxCount = null, sharedCtx = null) {
@@ -23842,7 +24842,10 @@
 
             const previewContainer = document.getElementById('avatarModalPreviewContainer');
             if (previewContainer) {
-                previewContainer.innerHTML = getPlayerAvatarHtml(loggedPlayer, 'lg');
+                const hasPhoto = typeof AppState.player_avatars?.[loggedPlayer] === 'string' && AppState.player_avatars[loggedPlayer].startsWith('data:image');
+                previewContainer.innerHTML = hasPhoto
+                    ? `<button type="button" onclick="openAvatarLightbox(${toInlineArgument(loggedPlayer)})" title="Powiększ zdjęcie" class="relative cursor-pointer active:scale-95 transition block">${getPlayerAvatarHtml(loggedPlayer, 'lg')}<span class="absolute -bottom-1 -right-1 w-5 h-5 bg-slate-900 text-sky-300 rounded-full flex items-center justify-center text-[10px] shadow-md border border-slate-700">🔍</span></button>`
+                    : getPlayerAvatarHtml(loggedPlayer, 'lg');
             }
 
             const presetsGrid = document.getElementById('avatarPresetsGrid');
@@ -23897,6 +24900,33 @@
             });
         }
 
+        function openAvatarLightbox(playerName) {
+            if (!playerName) return;
+            const avatarVal = AppState.player_avatars?.[playerName];
+            if (!avatarVal || typeof avatarVal !== 'string' || !avatarVal.startsWith('data:image')) return;
+
+            const modal = document.getElementById('avatarLightboxModal');
+            const imgEl = document.getElementById('avatarLightboxImg');
+            const titleEl = document.getElementById('avatarLightboxTitle');
+            const hintEl = document.getElementById('avatarLightboxHint');
+            if (!modal || !imgEl) return;
+
+            if (titleEl) titleEl.innerText = playerName;
+            imgEl.src = avatarVal;
+            imgEl.alt = playerName;
+            if (hintEl) {
+                hintEl.innerText = (playerName === loggedPlayer && avatarVal.length < 18000)
+                    ? 'Stare zdjęcie w niskiej rozdzielczości — wgraj je ponownie w Profilu, by mieć jakość HD.'
+                    : 'Dotknij tło lub ✕, aby zamknąć.';
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeAvatarLightbox() {
+            const modal = document.getElementById('avatarLightboxModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
         function handleAvatarUpload(event) {
             const file = event.target.files?.[0];
             if (!file || !loggedPlayer) return;
@@ -23914,21 +24944,32 @@
                 img.onload = function() {
                     try {
                         const canvas = document.createElement('canvas');
-                        const targetSize = 120;
+                        const minDim = Math.min(img.width, img.height);
+                        // Jakość HD do 512x512 (bez sztucznego powiększania małych zdjęć źródłowych)
+                        const targetSize = Math.max(120, Math.min(512, minDim));
                         canvas.width = targetSize;
                         canvas.height = targetSize;
                         const ctx = canvas.getContext('2d');
+                        ctx.imageSmoothingEnabled = true;
+                        ctx.imageSmoothingQuality = 'high';
 
-                        const minDim = Math.min(img.width, img.height);
                         const sx = (img.width - minDim) / 2;
                         const sy = (img.height - minDim) / 2;
 
                         ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, targetSize, targetSize);
 
-                        let dataUrl = canvas.toDataURL('image/webp', 0.82);
-                        if (!dataUrl.startsWith('data:image/webp')) {
-                            dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-                        }
+                        const encodeCanvas = (q) => {
+                            let url = canvas.toDataURL('image/webp', q);
+                            if (!url.startsWith('data:image/webp')) {
+                                url = canvas.toDataURL('image/jpeg', q);
+                            }
+                            return url;
+                        };
+
+                        // Adaptacyjna kompresja: wysoka ostrość HD przy rozsądnym rozmiarze w bazie (<= ~95 KB)
+                        let dataUrl = encodeCanvas(0.86);
+                        if (dataUrl.length > 98000) dataUrl = encodeCanvas(0.78);
+                        if (dataUrl.length > 98000) dataUrl = encodeCanvas(0.70);
 
                         commitProfileCloudMutation((stateObj) => {
                             if (!stateObj.player_avatars || typeof stateObj.player_avatars !== 'object') stateObj.player_avatars = {};
@@ -23939,7 +24980,7 @@
                             onDone: (ok) => {
                                 if (!ok) return;
                                 closeAvatarPickerModal();
-                                showToast('Zapisano nowe zdjęcie profilowe 📸');
+                                showToast('Zapisano nowe zdjęcie profilowe HD 📸');
                             }
                         });
                     } catch (err) {
@@ -23955,37 +24996,237 @@
             reader.readAsDataURL(file);
         }
 
+        // ================= PAMIĄTKOWE TROFEA ZAKOŃCZONYCH SEZONÓW =================
+        function computeCompletedSeasonTrophies(stateObj = AppState) {
+            const byPlayer = {};
+            const summaries = {};
+            const addTrophy = (pName, trophy) => {
+                if (!pName) return;
+                if (!byPlayer[pName]) byPlayer[pName] = [];
+                byPlayer[pName].push(trophy);
+            };
+
+            const curYearNum = parseInt(getCurrentSeasonYear(), 10);
+            const yearsAsc = (typeof getAvailableRankingYears === 'function')
+                ? [...getAvailableRankingYears(stateObj)].sort((a, b) => a.localeCompare(b))
+                : [];
+            const todayStr = getLocalDateKey();
+
+            yearsAsc.forEach(yr => {
+                const yrNum = parseInt(yr, 10);
+                if (isNaN(yrNum) || yrNum >= curYearNum) return;
+
+                const yrState = buildFilteredStateForYear(yr, stateObj);
+                let heldCount = 0;
+                const mvpCounts = {};
+                const appCounts = {};
+                const allPlayersSet = new Set(yrState.all_players || []);
+                Object.keys(yrState.base_games || {}).forEach(p => allPlayersSet.add(p));
+
+                Object.keys(yrState.months || {}).forEach(mName => {
+                    (yrState.months[mName]?.matches || []).forEach(m => {
+                        if (!m || m.isCancelled) return;
+                        if (isMatchHeld(m, todayStr)) {
+                            heldCount++;
+                            getMatchPlayingSquad(m).forEach(p => {
+                                allPlayersSet.add(p);
+                                appCounts[p] = (appCounts[p] || 0) + 1;
+                            });
+                        }
+                        getMatchMvpWinners(m).forEach(w => {
+                            allPlayersSet.add(w);
+                            mvpCounts[w] = (mvpCounts[w] || 0) + 1;
+                        });
+                    });
+                });
+
+                const hasBase = Object.values(yrState.base_games || {}).some(v => Number(v) > 0);
+                if (heldCount < 3 && !hasBase) return;
+
+                // 1. Podium Hall of Fame (Frekwencja / mecze, tiebreak wygrane)
+                const hofBoard = Array.from(allPlayersSet).map(p => {
+                    const base = Number(yrState.base_games?.[p] || 0);
+                    const total = base + (appCounts[p] || 0);
+                    const out = calculatePlayerCareerOutcomes(p, null, yrState);
+                    return { name: p, total, totalWins: out.totalWins };
+                }).filter(r => r.total > 0)
+                  .sort((a, b) => b.total - a.total || b.totalWins - a.totalWins || a.name.localeCompare(b.name, 'pl'));
+
+                const hallChampion = hofBoard[0] || null;
+                if (hofBoard[0]) {
+                    addTrophy(hofBoard[0].name, {
+                        year: yr, key: `hof1_${yr}`, icon: '🥇', tier: 'gold',
+                        label: `Mistrz Hali ${yr}`,
+                        desc: `1. miejsce Hall of Fame ${yr} (${pluralizeMatches(hofBoard[0].total)})`
+                    });
+                }
+                if (hofBoard[1]) {
+                    addTrophy(hofBoard[1].name, {
+                        year: yr, key: `hof2_${yr}`, icon: '🥈', tier: 'silver',
+                        label: `Wicemistrz ${yr}`,
+                        desc: `2. miejsce Hall of Fame ${yr} (${pluralizeMatches(hofBoard[1].total)})`
+                    });
+                }
+                if (hofBoard[2]) {
+                    addTrophy(hofBoard[2].name, {
+                        year: yr, key: `hof3_${yr}`, icon: '🥉', tier: 'bronze',
+                        label: `Top 3 ${yr}`,
+                        desc: `3. miejsce Hall of Fame ${yr} (${pluralizeMatches(hofBoard[2].total)})`
+                    });
+                }
+
+                // 2. Król MVP sezonu (obsługuje remisy!)
+                let maxMvp = 0;
+                Object.values(mvpCounts).forEach(v => { if (v > maxMvp) maxMvp = v; });
+                const mvpKings = maxMvp >= 2
+                    ? Object.keys(mvpCounts).filter(p => mvpCounts[p] === maxMvp).sort((a, b) => a.localeCompare(b, 'pl'))
+                    : [];
+                mvpKings.forEach(p => {
+                    addTrophy(p, {
+                        year: yr, key: `mvp_${yr}`, icon: '👑', tier: 'gold',
+                        label: `Król MVP ${yr}`,
+                        desc: `Najwięcej tytułów MVP w sezonie ${yr} (${maxMvp}x)`
+                    });
+                });
+
+                // 3. Król Typera sezonu
+                const typerBoard = (typeof calculateTyperLeaderboard === 'function') ? calculateTyperLeaderboard(yrState) : [];
+                const typerKing = (typerBoard.length > 0 && typerBoard[0].totalPoints > 0) ? typerBoard[0] : null;
+                if (typerKing) {
+                    addTrophy(typerKing.playerName, {
+                        year: yr, key: `typer_${yr}`, icon: '🎯', tier: 'purple',
+                        label: `Król Typera ${yr}`,
+                        desc: `1. miejsce w Lidze Typerów ${yr} (${typerKing.totalPoints.toFixed(2)} pkt)`
+                    });
+                }
+
+                summaries[yr] = {
+                    year: yr,
+                    hallChampion,
+                    mvpKings,
+                    maxMvp,
+                    typerKing
+                };
+            });
+
+            return { byPlayer, summaries };
+        }
+
+        function getPlayerSeasonTrophies(playerName, stateObj = AppState) {
+            if (!playerName) return [];
+            const data = computeCompletedSeasonTrophies(stateObj);
+            return data.byPlayer[playerName] || [];
+        }
+
+        function renderPlayerSeasonTrophiesBarHtml(playerName, stateObj = AppState) {
+            const trophies = getPlayerSeasonTrophies(playerName, stateObj);
+            if (!trophies.length) return '';
+            const tierCls = {
+                gold: 'bg-amber-500/15 text-amber-300 border-amber-500/50',
+                silver: 'bg-slate-700/40 text-slate-200 border-slate-500/50',
+                bronze: 'bg-orange-950/60 text-amber-400 border-amber-700/60',
+                purple: 'bg-fuchsia-950/60 text-fuchsia-300 border-fuchsia-600/50'
+            };
+            return trophies.map(t => `
+                <button type="button" onclick="event.stopPropagation(); if(typeof showToast==='function') showToast(${toInlineArgument(`${t.icon} ${t.label}: ${t.desc}`)});"
+                        title="${escapeHtml(t.desc)}"
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[9.5px] font-black transition active:scale-95 whitespace-nowrap cursor-pointer ${tierCls[t.tier] || tierCls.gold}">
+                    <span>${t.icon}</span>
+                    <span>${escapeHtml(t.label)}</span>
+                </button>
+            `).join('');
+        }
+
+        // ================= PRZEŁĄCZNIK SEZONU W PROFILU I KARCIE GRACZA =================
+        let currentProfileYearFilter = null;
+        let currentPlayerCardYearFilter = null;
+
+        function getProfileActiveYearKey(stateObj = AppState) {
+            return (typeof resolveEffectiveYearFilter === 'function')
+                ? resolveEffectiveYearFilter(currentProfileYearFilter, stateObj)
+                : (currentProfileYearFilter || 'all');
+        }
+
+        function setProfileYearFilter(yearKey) {
+            currentProfileYearFilter = String(yearKey || 'all');
+            renderProfileTab();
+        }
+
+        function getPlayerCardActiveYearKey(stateObj = AppState) {
+            return (typeof resolveEffectiveYearFilter === 'function')
+                ? resolveEffectiveYearFilter(currentPlayerCardYearFilter, stateObj)
+                : (currentPlayerCardYearFilter || 'all');
+        }
+
+        function setPlayerCardYearFilter(yearKey) {
+            currentPlayerCardYearFilter = String(yearKey || 'all');
+            if (activePlayerCardName) {
+                openPlayerCardModal(activePlayerCardName, currentPlayerCardYearFilter);
+            }
+        }
+
+        function renderCompactYearSwitcherHtml(activeYearKey, onClickFnName, stateObj = AppState) {
+            const years = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(stateObj) : [];
+            if (years.length < 2) return '';
+            const options = getOrderedYearFilterOptions(stateObj, 'Kariera');
+            const gridCols = options.length === 3 ? 'grid grid-cols-3 gap-1' : 'flex flex-wrap items-center gap-1';
+            return `
+                <div class="bg-slate-950/90 border border-slate-800/90 p-1 rounded-2xl ${gridCols} text-[11px] font-bold shadow-inner">
+                    ${options.map(opt => {
+                        const active = String(activeYearKey) === String(opt.key);
+                        return `
+                            <button type="button" onclick="${onClickFnName}(${toInlineArgument(opt.key)})"
+                                    class="py-1.5 px-2 rounded-xl transition active:scale-95 whitespace-nowrap cursor-pointer text-center ${active ? 'hof-year-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white'}">
+                                ${escapeHtml(opt.label)}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
         // ================= WSPÓLNY KOMPONENT STATYSTYK GRACZA (PROFIL + KARTA GRACZA + RANKING) =================
-        function getPlayerUnifiedStatsBundle(playerName) {
-            const advStats = (typeof calculateAdvancedMatchStats === 'function') ? calculateAdvancedMatchStats(AppState) : null;
-            const seasonAwards = (typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(AppState) : null;
-            const pStreak = (typeof calculatePlayerStreaks === 'function') ? calculatePlayerStreaks(playerName) : { current: 0, max: 0 };
+        function getPlayerUnifiedStatsBundle(playerName, yearKey = null) {
+            const effYear = (typeof resolveEffectiveYearFilter === 'function')
+                ? resolveEffectiveYearFilter(yearKey, AppState)
+                : (yearKey || 'all');
+            const yearState = (typeof buildFilteredStateForYear === 'function')
+                ? buildFilteredStateForYear(effYear, AppState)
+                : AppState;
+
+            const advStats = (typeof calculateAdvancedMatchStats === 'function') ? calculateAdvancedMatchStats(yearState) : null;
+            const seasonAwards = (typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(yearState) : null;
+            const pStreak = (typeof calculatePlayerStreaks === 'function') ? calculatePlayerStreaks(playerName, yearState) : { current: 0, max: 0 };
             const sharedCtx = {
+                state: yearState,
+                yearKey: effYear,
                 advStats,
                 seasonAwards,
                 allStreaks: { [playerName]: pStreak }
             };
             const badgeInfo = calculatePlayerBadges(playerName, sharedCtx);
-            const career = calculatePlayerCareerOutcomes(playerName);
+            const career = calculatePlayerCareerOutcomes(playerName, null, yearState);
             const pAdv = advStats?.playerAdvMap?.[playerName] || null;
             const bestPartner = pAdv?.bestPartner || null;
             const pAwards = seasonAwards?.playerStats?.[playerName] || null;
 
             let typerSummary = null;
             if (typeof calculateTyperLeaderboard === 'function') {
-                const board = calculateTyperLeaderboard();
+                const board = calculateTyperLeaderboard(yearState);
                 const idx = board.findIndex(r => r.playerName === playerName);
                 if (idx !== -1) {
                     typerSummary = { ...board[idx], rank: idx + 1, totalTypers: board.length };
                 }
             } else if (typeof calculatePlayerTyperRecord === 'function') {
-                const rec = calculatePlayerTyperRecord(playerName);
+                const rec = calculatePlayerTyperRecord(playerName, yearState);
                 if (rec && (rec.totalBets > 0 || rec.pendingBets > 0 || rec.totalPoints > 0)) {
                     typerSummary = { ...rec, rank: null, totalTypers: 0 };
                 }
             }
 
             return {
+                yearKey: effYear,
+                yearState,
                 badgeInfo,
                 career,
                 pAdv,
@@ -23997,15 +25238,34 @@
         }
 
         function renderPlayerStatsPanelHtml(playerName, options = {}) {
-            const { includeKpiBoxes = false, isModal = false, bundle = null } = options;
-            const data = bundle || getPlayerUnifiedStatsBundle(playerName);
+            const { includeKpiBoxes = false, isModal = false, bundle = null, yearKey = null, switchYearFn = null } = options;
+            const data = bundle || getPlayerUnifiedStatsBundle(playerName, yearKey);
             const { badgeInfo, career, pAdv, bestPartner, pAwards, pStreak, typerSummary } = data;
-            const { badges, totalGames, mvpWins, attendancePercent } = badgeInfo;
+            const { badges, careerMilestones = [], careerMilestonesProgress = [], seasonalBadges = [], totalGames, mvpWins, attendancePercent } = badgeInfo;
+            const effYear = data.yearKey || 'all';
+            const isCareerView = (effYear === 'all');
 
             const formOutcomes = career.recent || [];
             const totalScored = career.totalWins + career.totalLosses;
             const winPct = totalScored > 0 ? Math.round((career.totalWins / totalScored) * 100) : 0;
             const streakText = pStreak.current >= 2 ? `🔥 ${pluralizeMatches(pStreak.current)} z rzędu` : '';
+
+            // Elegancki komunikat startowy nowego sezonu (gdy 0 meczów i 0 kuponów w nowym roku)
+            const availYears = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(AppState) : [];
+            const showFreshSeasonNotice = Boolean(!isCareerView && totalGames === 0 && !typerSummary && Number(effYear) >= 2027);
+            const freshSeasonHtml = showFreshSeasonNotice ? `
+                <div class="bg-slate-950/80 border border-emerald-700/50 rounded-2xl p-3 flex items-center justify-between gap-2 flex-wrap">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-black text-emerald-400 leading-tight">🚀 Sezon ${escapeHtml(effYear)} startuje!</p>
+                        <p class="text-[11px] text-slate-400 leading-snug mt-0.5">Licznik czeka na pierwszy piątek.</p>
+                    </div>
+                    ${switchYearFn && availYears.includes('2026') ? `
+                        <button type="button" onclick="${switchYearFn}('2026')" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-bold text-[11px] transition active:scale-95 whitespace-nowrap cursor-pointer">
+                            🏆 Sezon 2026 ➔
+                        </button>
+                    ` : ''}
+                </div>
+            ` : '';
 
             const kpiBoxesHtml = includeKpiBoxes ? `
                 <div class="grid grid-cols-3 gap-2 text-center text-xs">
@@ -24132,34 +25392,94 @@
                 `;
             }
 
-            // Zdobyte Odznaki (2 kolumny, zero obcinania)
-            const badgesHtml = `
+            // Zdobyte Odznaki (2 kolumny, zero obcinania; w widoku Kariera z tagami sezonów)
+            const renderBadgeTile = (b) => {
+                const colonIdx = b.title.indexOf(':');
+                const badgeName = b.name || (colonIdx !== -1 ? b.title.slice(0, colonIdx).trim() : b.title);
+                const badgeShort = b.desc || (colonIdx !== -1 ? b.title.slice(colonIdx + 1).trim() : '');
+                const seasonPill = b.seasonTag
+                    ? `<span class="text-[8.5px] font-mono font-black px-1 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800/60 shrink-0 whitespace-nowrap">${escapeHtml(b.seasonTag)}</span>`
+                    : (b.isCareerMilestone
+                        ? '<span class="text-[8.5px] font-black px-1 py-0.5 rounded bg-purple-950/80 text-purple-300 border border-purple-700/60 shrink-0 whitespace-nowrap">Kariera</span>'
+                        : '');
+                return `
+                    <div onclick="if(typeof showToast==='function') showToast(${toInlineArgument(`${b.icon} ${b.title || badgeName}`)})"
+                         title="${escapeHtml(b.title || badgeName)}"
+                         class="bg-slate-950/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-2 flex items-center gap-2 cursor-pointer transition active:scale-95 shadow-sm">
+                        <span class="text-lg shrink-0 leading-none">${b.icon}</span>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1 flex-wrap">
+                                <strong class="text-[11px] font-bold text-white leading-tight whitespace-normal break-words">${escapeHtml(badgeName)}</strong>
+                                ${seasonPill}
+                            </div>
+                            ${!isModal && badgeShort ? `<span class="text-[9px] text-slate-400 block whitespace-normal break-words leading-snug mt-0.5">${escapeHtml(badgeShort)}</span>` : ''}
+                        </div>
+                    </div>
+                `;
+            };
+
+            const renderCareerMilestoneTile = (m) => {
+                const isDone = Boolean(m.unlocked);
+                return `
+                    <div onclick="if(typeof showToast==='function') showToast(${toInlineArgument(`${m.icon} ${m.title}`)})"
+                         title="${escapeHtml(m.title)}"
+                         class="${isDone ? 'bg-slate-950/90 border-amber-500/50 hover:border-amber-400' : 'bg-slate-950/45 border-slate-800/70 opacity-75 hover:opacity-100'} border rounded-xl p-2 flex items-center gap-2 cursor-pointer transition active:scale-95 shadow-sm">
+                        <span class="text-lg shrink-0 leading-none ${isDone ? '' : 'grayscale opacity-70'}">${m.icon}</span>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1 flex-wrap">
+                                <strong class="text-[11px] font-bold ${isDone ? 'text-white' : 'text-slate-300'} leading-tight whitespace-normal break-words">${escapeHtml(m.name)}</strong>
+                                ${isDone ? '<span class="text-[8.5px] font-black px-1 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0 whitespace-nowrap">✓</span>' : ''}
+                            </div>
+                            <span class="text-[9.5px] font-mono font-bold block mt-0.5 leading-tight ${isDone ? 'text-amber-300' : 'text-slate-400'}">${escapeHtml(m.progressLabel)}</span>
+                        </div>
+                    </div>
+                `;
+            };
+
+            const badgesHtml = isCareerView ? `
+                <div class="space-y-3 pt-0.5">
+                    <!-- 1. Odznaki All-Time (Kamienie Milowe Kariery) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black text-purple-300 uppercase tracking-wider flex items-center gap-1">
+                                <span>🏛️</span> Odznaki All-Time (${careerMilestones.length}/${careerMilestonesProgress.length || 6})
+                            </span>
+                            <span class="text-[10px] text-slate-500 font-medium">Postęp kariery</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            ${careerMilestonesProgress.map(renderCareerMilestoneTile).join('')}
+                        </div>
+                    </div>
+
+                    <!-- 2. Odznaki zdobyte w sezonach -->
+                    <div class="space-y-2 pt-1 border-t border-slate-800/60">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black text-amber-300 uppercase tracking-wider flex items-center gap-1">
+                                <span>🏅</span> Odznaki z Sezonów (${seasonalBadges.length})
+                            </span>
+                            ${seasonalBadges.length ? '<span class="text-[10px] text-slate-500 font-medium">Dotknij po opis</span>' : ''}
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            ${seasonalBadges.length ? seasonalBadges.map(renderBadgeTile).join('') : `
+                                <div class="col-span-2 bg-slate-950/70 border border-slate-800/80 rounded-2xl p-3 text-center text-xs text-slate-500">
+                                    Brak zdobytych odznak sezonowych.
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            ` : `
                 <div class="space-y-2 pt-0.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-black text-amber-300 uppercase tracking-wider flex items-center gap-1">
-                            <span>🏅</span> Odznaki (${badges.length})
+                            <span>🏅</span> Odznaki ${escapeHtml(effYear)} (${badges.length})
                         </span>
                         ${badges.length ? '<span class="text-[10px] text-slate-500 font-medium">Dotknij po opis</span>' : ''}
                     </div>
                     <div class="grid grid-cols-2 gap-1.5">
-                        ${badges.length ? badges.map(b => {
-                            const colonIdx = b.title.indexOf(':');
-                            const badgeName = colonIdx !== -1 ? b.title.slice(0, colonIdx).trim() : (b.name || b.title);
-                            const badgeShort = b.desc || (colonIdx !== -1 ? b.title.slice(colonIdx + 1).trim() : '');
-                            return `
-                                <div onclick="if(typeof showToast==='function') showToast(${toInlineArgument(b.title || badgeName)})"
-                                     title="${escapeHtml(b.title || badgeName)}"
-                                     class="bg-slate-950/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-2 flex items-center gap-2 cursor-pointer transition active:scale-95 shadow-sm">
-                                    <span class="text-lg shrink-0 leading-none">${b.icon}</span>
-                                    <div class="min-w-0 flex-1">
-                                        <strong class="text-[11px] font-bold text-white block whitespace-normal break-words leading-tight">${escapeHtml(badgeName)}</strong>
-                                        ${!isModal && badgeShort ? `<span class="text-[9px] text-slate-400 block whitespace-normal break-words leading-snug mt-0.5">${escapeHtml(badgeShort)}</span>` : ''}
-                                    </div>
-                                </div>
-                            `;
-                        }).join('') : `
+                        ${badges.length ? badges.map(renderBadgeTile).join('') : `
                             <div class="col-span-2 bg-slate-950/70 border border-slate-800/80 rounded-2xl p-3 text-center text-xs text-slate-500">
-                                Brak zdobytych odznak w tym sezonie.
+                                Brak zdobytych odznak w sezonie ${escapeHtml(effYear)}.
                             </div>
                         `}
                     </div>
@@ -24171,6 +25491,7 @@
             const kryptoObj = pAdv?.kryptonite;
 
             return `
+                ${freshSeasonHtml}
                 ${kpiBoxesHtml}
 
                 <!-- Bilans i ostatnie 5 meczów -->
@@ -24264,16 +25585,35 @@
             `;
         }
 
-        function openPlayerCardModal(playerName) {
+        function openPlayerCardModal(playerName, initialYearKey = undefined) {
             if (!playerName) return;
             const modal = document.getElementById('playerCardModal');
             if (!modal) return;
 
+            const isSwitchingPlayer = (activePlayerCardName !== playerName);
             activePlayerCardName = playerName;
+            if (initialYearKey !== undefined) {
+                currentPlayerCardYearFilter = initialYearKey ? String(initialYearKey) : null;
+            } else if (isSwitchingPlayer) {
+                if (typeof currentActiveTab !== 'undefined' && currentActiveTab === 'halloffame') {
+                    currentPlayerCardYearFilter = getHofActiveYearKey(AppState);
+                } else if (typeof currentActiveTab !== 'undefined' && currentActiveTab === 'typer' && typeof currentTyperSubtab !== 'undefined' && currentTyperSubtab === 'leaderboard') {
+                    currentPlayerCardYearFilter = getTyperActiveYearKey(AppState);
+                } else {
+                    currentPlayerCardYearFilter = null;
+                }
+            }
+
+            const activeCardYear = getPlayerCardActiveYearKey(AppState);
             const isOrg = (playerName === ORGANIZER_NAME);
 
             const avatarEl = document.getElementById('playerCardAvatarContainer');
-            if (avatarEl) avatarEl.innerHTML = getPlayerAvatarHtml(playerName, 'lg');
+            if (avatarEl) {
+                const hasPhotoAvatar = typeof AppState.player_avatars?.[playerName] === 'string' && AppState.player_avatars[playerName].startsWith('data:image');
+                avatarEl.innerHTML = hasPhotoAvatar
+                    ? `<button type="button" onclick="openAvatarLightbox(${toInlineArgument(playerName)})" title="Powiększ zdjęcie" class="relative cursor-pointer active:scale-95 transition block">${getPlayerAvatarHtml(playerName, 'lg')}<span class="absolute -bottom-1 -right-1 w-5 h-5 bg-slate-900 text-sky-300 rounded-full flex items-center justify-center text-[10px] shadow-md border border-slate-700">🔍</span></button>`
+                    : getPlayerAvatarHtml(playerName, 'lg');
+            }
 
             const nameEl = document.getElementById('playerCardName');
             if (nameEl) nameEl.innerText = playerName;
@@ -24292,14 +25632,36 @@
             const subEl = document.getElementById('playerCardSubtext');
             if (subEl) {
                 const availYears = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(AppState) : [];
-                subEl.innerText = availYears.length >= 2
-                    ? `Statystyki kariery • ${availYears[availYears.length - 1]}–${availYears[0]}`
-                    : (availYears.length === 1 ? `Statystyki kariery • Sezon ${availYears[0]}` : 'Statystyki kariery');
+                if (activeCardYear !== 'all') {
+                    subEl.innerText = `Statystyki • Sezon ${activeCardYear}`;
+                } else {
+                    subEl.innerText = availYears.length >= 2
+                        ? `Statystyki kariery • ${availYears[availYears.length - 1]}–${availYears[0]}`
+                        : (availYears.length === 1 ? `Statystyki kariery • Sezon ${availYears[0]}` : 'Statystyki kariery');
+                }
+            }
+
+            const trophiesRowEl = document.getElementById('playerCardTrophiesRow');
+            if (trophiesRowEl) {
+                const trophiesHtml = renderPlayerSeasonTrophiesBarHtml(playerName, AppState);
+                if (trophiesHtml) {
+                    trophiesRowEl.innerHTML = trophiesHtml;
+                    trophiesRowEl.classList.remove('hidden');
+                } else {
+                    trophiesRowEl.innerHTML = '';
+                    trophiesRowEl.classList.add('hidden');
+                }
             }
 
             const bodyEl = document.getElementById('playerCardBodyContainer');
             if (bodyEl) {
-                bodyEl.innerHTML = renderPlayerStatsPanelHtml(playerName, { includeKpiBoxes: true, isModal: true });
+                const switcherHtml = renderCompactYearSwitcherHtml(activeCardYear, 'setPlayerCardYearFilter', AppState);
+                bodyEl.innerHTML = switcherHtml + renderPlayerStatsPanelHtml(playerName, {
+                    includeKpiBoxes: true,
+                    isModal: true,
+                    yearKey: activeCardYear,
+                    switchYearFn: 'setPlayerCardYearFilter'
+                });
             }
 
             modal.classList.remove('hidden');
@@ -24309,24 +25671,29 @@
             const modal = document.getElementById('playerCardModal');
             if (modal) modal.classList.add('hidden');
             activePlayerCardName = null;
+            currentPlayerCardYearFilter = null;
         }
 
-        let currentHofYearFilter = 'all';
+        let currentHofYearFilter = null;
         let currentHofSubtab = 'ranking';
 
+        function getHofActiveYearKey(stateObj = AppState) {
+            return (typeof resolveEffectiveYearFilter === 'function')
+                ? resolveEffectiveYearFilter(currentHofYearFilter, stateObj)
+                : (currentHofYearFilter || 'all');
+        }
+
         function getHofFilteredState() {
-            const years = getAvailableRankingYears(AppState);
-            if (currentHofYearFilter !== 'all' && !years.includes(currentHofYearFilter)) {
-                currentHofYearFilter = 'all';
-            }
-            return buildFilteredStateForYear(currentHofYearFilter, AppState);
+            const activeYear = getHofActiveYearKey(AppState);
+            return buildFilteredStateForYear(activeYear, AppState);
         }
 
         function getHofPeriodBadgeText() {
             const years = getAvailableRankingYears(AppState);
-            if (currentHofYearFilter !== 'all') return `Rok ${currentHofYearFilter}`;
+            const activeYear = getHofActiveYearKey(AppState);
+            if (activeYear !== 'all') return `Sezon ${activeYear}`;
             if (years.length === 1) return `Sezon ${years[0]}`;
-            if (years.length >= 2) return `${years[years.length - 1]}–${years[0]}`;
+            if (years.length >= 2) return `Kariera (${years[years.length - 1]}–${years[0]})`;
             return 'Wszystkie';
         }
 
@@ -24351,15 +25718,15 @@
                 bar.innerHTML = '';
                 return;
             }
-            if (currentHofYearFilter !== 'all' && !years.includes(currentHofYearFilter)) {
-                currentHofYearFilter = 'all';
-            }
-            const options = [{ key: 'all', label: 'Wszystkie' }, ...years.map(y => ({ key: y, label: y }))];
+            const activeYear = getHofActiveYearKey(AppState);
+            const options = (typeof getOrderedYearFilterOptions === 'function')
+                ? getOrderedYearFilterOptions(AppState, 'Wszystkie')
+                : [...years.map(y => ({ key: y, label: y })), { key: 'all', label: 'Wszystkie' }];
             bar.innerHTML = options.map(opt => {
-                const active = currentHofYearFilter === opt.key;
+                const active = activeYear === opt.key;
                 return `
                     <button type="button" onclick="setHallOfFameYearFilter(${toInlineArgument(opt.key)})"
-                            class="px-2 py-1 rounded-lg transition active:scale-95 whitespace-nowrap ${active ? 'hof-year-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white font-bold'}">
+                            class="px-2 py-1 rounded-lg transition active:scale-95 whitespace-nowrap cursor-pointer ${active ? 'hof-year-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white font-bold'}">
                         ${escapeHtml(opt.label)}
                     </button>
                 `;
@@ -24803,39 +26170,78 @@
             `;
         }
 
+        let currentBadgesCategoryFilter = 'all';
+
+        function setBadgesCategoryFilter(cat) {
+            currentBadgesCategoryFilter = ['all', 'court', 'typer'].includes(cat) ? cat : 'all';
+            renderBadgesGallery();
+        }
+
+        function buildSharedBadgesContext(stateObj, yearKey) {
+            const ctx = {
+                state: stateObj,
+                yearKey: String(yearKey || 'all'),
+                seasonAwards: (typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(stateObj) : null,
+                allStreaks: (typeof getAllPlayersStreaks === 'function') ? getAllPlayersStreaks(stateObj) : {}
+            };
+            if (ctx.yearKey === 'all') {
+                ctx.yearStatesMap = {};
+                ctx.yearCtxMap = {};
+                const yrs = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(stateObj) : [];
+                yrs.forEach(yr => {
+                    const yState = buildFilteredStateForYear(yr, stateObj);
+                    ctx.yearStatesMap[yr] = yState;
+                    ctx.yearCtxMap[yr] = {
+                        state: yState,
+                        yearKey: yr,
+                        seasonAwards: (typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(yState) : null,
+                        allStreaks: (typeof getAllPlayersStreaks === 'function') ? getAllPlayersStreaks(yState) : {}
+                    };
+                });
+            }
+            return ctx;
+        }
+
         function renderBadgesGallery(stateObj = getHofFilteredState()) {
             const container = document.getElementById('hofSubtabContainer-badges');
             if (!container) return;
 
             const allPlayers = stateObj.all_players || [];
+            const activeYearKey = getHofActiveYearKey(AppState);
+            const isCareerMode = (activeYearKey === 'all');
+            const is2027Rules = isSeason2027BadgeRuleYear(activeYearKey);
             const periodLabel = getHofPeriodBadgeText();
 
+            const seasonalDefs = getBadgeDefinitionsForYear(activeYearKey);
+            const milestoneDefs = isCareerMode ? CAREER_MILESTONE_BADGES_DEFINITIONS : [];
+            const allCatalogDefs = [...milestoneDefs, ...seasonalDefs];
+
             // 1. Oblicz odznaki dla wszystkich graczy ze wspólnym kontekstem dla wybranego okresu
-            const sharedBadgesCtx = {
-                state: stateObj,
-                seasonAwards: (typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(stateObj) : null,
-                allStreaks: (typeof getAllPlayersStreaks === 'function') ? getAllPlayersStreaks(stateObj) : {}
-            };
+            const sharedBadgesCtx = buildSharedBadgesContext(stateObj, activeYearKey);
             const playerBadgesMap = {};
             const badgeHoldersMap = {};
-            ALL_BADGES_DEFINITIONS.forEach(def => {
+            allCatalogDefs.forEach(def => {
                 badgeHoldersMap[def.id] = [];
             });
 
             allPlayers.forEach(p => {
-                const { badges } = calculatePlayerBadges(p, sharedBadgesCtx);
-                playerBadgesMap[p] = badges;
-                badges.forEach(b => {
+                const res = calculatePlayerBadges(p, sharedBadgesCtx);
+                playerBadgesMap[p] = res.badges;
+                res.badges.forEach(b => {
                     if (badgeHoldersMap[b.id]) {
-                        badgeHoldersMap[b.id].push(p);
+                        badgeHoldersMap[b.id].push({
+                            name: p,
+                            seasonTag: b.seasonTag || '',
+                            count: b.count || 1
+                        });
                     }
                 });
             });
 
             // 2. Statystyki sumaryczne
             let totalBadgesUnlocked = 0;
-            ALL_BADGES_DEFINITIONS.forEach(def => {
-                totalBadgesUnlocked += badgeHoldersMap[def.id].length;
+            allCatalogDefs.forEach(def => {
+                totalBadgesUnlocked += (badgeHoldersMap[def.id] || []).length;
             });
 
             const collectors = allPlayers
@@ -24849,13 +26255,13 @@
 
             const topCollector = collectors.length > 0 ? collectors[0] : null;
 
-            let rarestBadgeDef = ALL_BADGES_DEFINITIONS[0];
-            const badgesWithHolders = ALL_BADGES_DEFINITIONS.filter(d => badgeHoldersMap[d.id].length > 0);
+            let rarestBadgeDef = allCatalogDefs[0];
+            const badgesWithHolders = allCatalogDefs.filter(d => (badgeHoldersMap[d.id] || []).length > 0);
             if (badgesWithHolders.length > 0) {
                 badgesWithHolders.sort((a, b) => badgeHoldersMap[a.id].length - badgeHoldersMap[b.id].length);
                 rarestBadgeDef = badgesWithHolders[0];
             }
-            const rarestCount = badgeHoldersMap[rarestBadgeDef.id]?.length || 0;
+            const rarestCount = rarestBadgeDef ? (badgeHoldersMap[rarestBadgeDef.id]?.length || 0) : 0;
 
             // Top 3 Kolekcjonerów (wspólny komponent Podium TOP 3)
             let topCollectorsHtml = '';
@@ -24881,11 +26287,10 @@
                 `;
             }
 
-            // Karty wszystkich odznak (zwięzłe, bez duplikacji opisu i wymogu)
-            const badgeCardsHtml = ALL_BADGES_DEFINITIONS.map(def => {
+            const renderBadgeCard = (def) => {
                 const holders = badgeHoldersMap[def.id] || [];
                 const holdersCount = holders.length;
-                const iHaveIt = Boolean(loggedPlayer && holders.includes(loggedPlayer));
+                const iHaveIt = Boolean(loggedPlayer && holders.some(h => h.name === loggedPlayer));
                 const holdersWord = holdersCount === 1 ? 'osoba' : (holdersCount >= 2 && holdersCount <= 4 ? 'osoby' : 'osób');
 
                 return `
@@ -24914,12 +26319,13 @@
                         ${holdersCount > 0 ? `
                             <div class="pt-2 border-t border-slate-800/60">
                                 <div class="flex flex-wrap items-center gap-1.5">
-                                    ${holders.map(pName => {
-                                        const isMe = (pName === loggedPlayer);
+                                    ${holders.map(h => {
+                                        const isMe = (h.name === loggedPlayer);
                                         return `
-                                            <button type="button" onclick="openPlayerCardModal(${toInlineArgument(pName)})" title="Otwórz profil: ${escapeHtml(pName)}" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-xl ${isMe ? 'bg-emerald-950/70 border-emerald-600/60 text-emerald-200' : 'bg-slate-950/90 hover:bg-slate-800 border-slate-800/90 hover:border-slate-600 text-white'} border text-xs font-bold transition active:scale-95 shadow-sm group max-w-full text-left">
-                                                <span class="shrink-0">${getPlayerAvatarHtml(pName, 'xs')}</span>
-                                                <span class="whitespace-normal break-words leading-tight group-hover:text-emerald-300">${escapeHtml(pName)}</span>
+                                            <button type="button" onclick="openPlayerCardModal(${toInlineArgument(h.name)}, ${toInlineArgument(activeYearKey)})" title="Otwórz profil: ${escapeHtml(h.name)}" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-xl ${isMe ? 'bg-emerald-950/70 border-emerald-600/60 text-emerald-200' : 'bg-slate-950/90 hover:bg-slate-800 border-slate-800/90 hover:border-slate-600 text-white'} border text-xs font-bold transition active:scale-95 shadow-sm group max-w-full text-left cursor-pointer">
+                                                <span class="shrink-0">${getPlayerAvatarHtml(h.name, 'xs')}</span>
+                                                <span class="whitespace-normal break-words leading-tight group-hover:text-emerald-300">${escapeHtml(h.name)}</span>
+                                                ${h.seasonTag ? `<span class="text-[9px] font-mono font-black px-1 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800/60 shrink-0 whitespace-nowrap">${escapeHtml(h.seasonTag)}</span>` : ''}
                                             </button>
                                         `;
                                     }).join('')}
@@ -24928,12 +26334,63 @@
                         ` : `
                             <div class="flex items-center gap-2 pt-2 border-t border-amber-900/30 text-[11px] text-amber-300/90 font-medium">
                                 <span class="text-sm shrink-0">🔒</span>
-                                <span class="leading-tight">Jeszcze nikt nie odblokował tej odznaki.</span>
+                                <span class="leading-tight">${is2027Rules ? 'Czeka na pierwszego zdobywcę w nowym sezonie.' : 'Jeszcze nikt nie odblokował tej odznaki.'}</span>
                             </div>
                         `}
                     </div>
                 `;
-            }).join('');
+            };
+
+            const courtCount = seasonalDefs.filter(d => d.category !== 'typer').length;
+            const typerCount = seasonalDefs.filter(d => d.category === 'typer').length;
+            const showCategoryFilter = is2027Rules || isCareerMode;
+            const activeCat = showCategoryFilter ? currentBadgesCategoryFilter : 'all';
+
+            const filteredSeasonalDefs = seasonalDefs.filter(d => {
+                if (activeCat === 'court') return d.category !== 'typer';
+                if (activeCat === 'typer') return d.category === 'typer';
+                return true;
+            });
+
+            const categoryFilterHtml = showCategoryFilter ? `
+                <div class="grid grid-cols-3 gap-1.5 bg-slate-900/90 border border-slate-800/80 p-1 rounded-2xl text-[11px] sm:text-xs font-bold shadow-sm">
+                    <button type="button" onclick="setBadgesCategoryFilter('all')" class="py-1.5 px-2 rounded-xl transition active:scale-95 whitespace-nowrap cursor-pointer ${activeCat === 'all' ? 'hof-adv-tab-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white'}">
+                        Wszystkie (${seasonalDefs.length})
+                    </button>
+                    <button type="button" onclick="setBadgesCategoryFilter('court')" class="py-1.5 px-2 rounded-xl transition active:scale-95 whitespace-nowrap cursor-pointer ${activeCat === 'court' ? 'hof-adv-tab-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white'}">
+                        🏐 Boisko (${courtCount})
+                    </button>
+                    <button type="button" onclick="setBadgesCategoryFilter('typer')" class="py-1.5 px-2 rounded-xl transition active:scale-95 whitespace-nowrap cursor-pointer ${activeCat === 'typer' ? 'hof-adv-tab-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white'}">
+                        🎯 Typer (${typerCount})
+                    </button>
+                </div>
+            ` : '';
+
+            const careerMilestonesSectionHtml = isCareerMode ? `
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between px-1 gap-2">
+                        <span class="text-xs font-black text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+                            <span>🏛️</span> Kamienie Milowe Kariery
+                        </span>
+                        <span class="text-[10px] font-mono text-slate-400">Wszystkie sezony łącznie</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${milestoneDefs.map(renderBadgeCard).join('')}
+                    </div>
+                </div>
+                <div class="flex items-center justify-between px-1 pt-1 gap-2">
+                    <span class="text-xs font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <span>🏅</span> Gablota Odznak Sezonowych
+                    </span>
+                    <span class="text-[10px] font-mono text-slate-400">Zdobyte w latach</span>
+                </div>
+            ` : '';
+
+            const subtitleText = isCareerMode
+                ? `${milestoneDefs.length} kamieni kariery + gablota sezonów`
+                : (is2027Rules
+                    ? `${seasonalDefs.length} odznak sezonu ${activeYearKey} (${courtCount} boisko + ${typerCount} Typer)`
+                    : `${seasonalDefs.length} klasycznych odznak • Sezon 2026`);
 
             container.innerHTML = `
                 <div class="space-y-3.5">
@@ -24946,7 +26403,7 @@
                                 </div>
                                 <div class="min-w-0">
                                     <h3 class="font-black text-sm sm:text-base text-white tracking-wide leading-tight">Gablota Odznak</h3>
-                                    <p class="text-[10.5px] text-slate-400 leading-snug mt-0.5">${ALL_BADGES_DEFINITIONS.length} trofeów • Kliknij gracza po profil</p>
+                                    <p class="text-[10.5px] text-slate-400 leading-snug mt-0.5">${escapeHtml(subtitleText)}</p>
                                 </div>
                             </div>
                             <span class="text-[9.5px] sm:text-[10px] text-amber-400/90 font-bold font-mono bg-amber-950/60 border border-amber-800/50 px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">
@@ -24963,10 +26420,10 @@
                             </div>
                             <div class="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-2 sm:p-2.5 flex flex-col justify-between min-w-0">
                                 <span class="text-[9px] sm:text-[10px] text-slate-400 font-semibold block leading-tight">Najrzadsza</span>
-                                <span class="text-[9.5px] sm:text-xs font-black text-purple-300 block my-0.5 leading-tight whitespace-normal break-words">${rarestBadgeDef.icon} ${escapeHtml(rarestBadgeDef.name)}</span>
+                                <span class="text-[9.5px] sm:text-xs font-black text-purple-300 block my-0.5 leading-tight whitespace-normal break-words">${rarestBadgeDef ? `${rarestBadgeDef.icon} ${escapeHtml(rarestBadgeDef.name)}` : '-'}</span>
                                 <span class="text-[9px] text-purple-400/80 font-bold block font-mono">${rarestCount} os.</span>
                             </div>
-                            <div ${topCollector ? `onclick="openPlayerCardModal(${toInlineArgument(topCollector.name)})"` : ''} class="bg-slate-950/80 border border-slate-800/90 ${topCollector ? 'cursor-pointer hover:border-emerald-500/50 active:scale-95 transition' : ''} rounded-2xl p-2 sm:p-2.5 flex flex-col justify-between min-w-0">
+                            <div ${topCollector ? `onclick="openPlayerCardModal(${toInlineArgument(topCollector.name)}, ${toInlineArgument(activeYearKey)})"` : ''} class="bg-slate-950/80 border border-slate-800/90 ${topCollector ? 'cursor-pointer hover:border-emerald-500/50 active:scale-95 transition' : ''} rounded-2xl p-2 sm:p-2.5 flex flex-col justify-between min-w-0">
                                 <span class="text-[9px] sm:text-[10px] text-slate-400 font-semibold block leading-tight">Lider</span>
                                 <span class="text-[10px] sm:text-xs font-black text-emerald-300 block my-0.5 leading-tight whitespace-normal break-words">${topCollector ? escapeHtml(topCollector.name.split(' ')[0]) : '-'}</span>
                                 <span class="text-[9px] text-emerald-400 font-bold block font-mono">${topCollector ? pluralizeBadges(topCollector.count) : '0 odznak'}</span>
@@ -24977,9 +26434,12 @@
                         ${topCollectorsHtml}
                     </div>
 
+                    ${careerMilestonesSectionHtml}
+                    ${categoryFilterHtml}
+
                     <!-- Siatka Kart Odznak -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        ${badgeCardsHtml}
+                        ${filteredSeasonalDefs.map(renderBadgeCard).join('')}
                     </div>
                 </div>
             `;
@@ -25075,20 +26535,23 @@
                 }
             }
 
-            const allStreaks = typeof getAllPlayersStreaks === 'function' ? getAllPlayersStreaks(stateObj) : {};
-            const hofSharedCtx = {
-                state: stateObj,
-                seasonAwards: (typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(stateObj) : null,
-                allStreaks
-            };
+            const activeHofYear = getHofActiveYearKey(AppState);
+            const hofSharedCtx = buildSharedBadgesContext(stateObj, activeHofYear);
+            const allStreaks = hofSharedCtx.allStreaks || {};
 
             const totalCols = 4 + (hasBaseGames ? 1 : 0) + (earlierMonths.length > 0 ? 1 : 0) + recentMonths.length;
             if (scores.length === 0 || (totalHeldInPeriod === 0 && !hasBaseGames)) {
+                const availYears = getAvailableRankingYears(AppState);
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="${totalCols}" class="py-6 px-4 text-center text-xs text-slate-400">
+                        <td colspan="${totalCols}" class="py-6 px-4 text-center text-xs text-slate-400 space-y-2">
                             <span class="text-xl block mb-1">📅</span>
-                            Brak rozegranych spotkań w okresie <strong class="text-white">${escapeHtml(getHofPeriodBadgeText())}</strong>.
+                            <p>Brak rozegranych spotkań w okresie <strong class="text-white">${escapeHtml(getHofPeriodBadgeText())}</strong>.</p>
+                            ${activeHofYear !== '2026' && availYears.includes('2026') ? `
+                                <button type="button" onclick="setHallOfFameYearFilter('2026')" class="mt-2 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-bold text-[11px] transition active:scale-95 cursor-pointer">
+                                    🏆 Zobacz ranking 2026 ➔
+                                </button>
+                            ` : ''}
                         </td>
                     </tr>
                 `;
@@ -25125,7 +26588,7 @@
                 const badgesHtml = getPlayerBadgesHtml(s.name, null, hofSharedCtx);
 
                 return `
-                    <tr onclick="openPlayerCardModal(${toInlineArgument(s.name)})" title="Kliknij, aby otworzyć kartę gracza" class="hover:bg-slate-800/60 cursor-pointer transition active:bg-slate-800 ${isMe ? 'bg-emerald-950/25' : ''} ${s.total === 0 ? 'opacity-60' : ''}">
+                    <tr onclick="openPlayerCardModal(${toInlineArgument(s.name)}, ${toInlineArgument(activeHofYear)})" title="Kliknij, aby otworzyć kartę gracza" class="hover:bg-slate-800/60 cursor-pointer transition active:bg-slate-800 ${isMe ? 'bg-emerald-950/25' : ''} ${s.total === 0 ? 'opacity-60' : ''}">
                         <td class="py-2.5 px-1.5 text-center font-bold font-mono text-slate-400 text-xs">${rank}</td>
                         <td class="py-2.5 px-2 font-semibold text-white min-w-0">
                             <div class="flex items-center gap-2 min-w-0">
@@ -25338,10 +26801,14 @@
                 return;
             }
 
-            // Zalogowany użytkownik — 1 wspólny pakiet statystyk (identyczny z playerCardModal i Rankingiem)
-            const statsBundle = getPlayerUnifiedStatsBundle(loggedPlayer);
+            // Zalogowany użytkownik — 1 wspólny pakiet statystyk (spójny z playerCardModal i Rankingiem)
+            const activeProfileYear = getProfileActiveYearKey(AppState);
+            const statsBundle = getPlayerUnifiedStatsBundle(loggedPlayer, activeProfileYear);
             const { totalGames, mvpWins, attendancePercent } = statsBundle.badgeInfo;
-            const playerHistory = calculatePlayerMatchHistory(loggedPlayer);
+            const playerHistory = calculatePlayerMatchHistory(loggedPlayer, statsBundle.yearState);
+            const profileTrophiesHtml = renderPlayerSeasonTrophiesBarHtml(loggedPlayer, AppState);
+            const profileYearSwitcherHtml = renderCompactYearSwitcherHtml(activeProfileYear, 'setProfileYearFilter', AppState);
+            const availProfileYears = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(AppState) : [];
             const isOrganizer = (loggedPlayer === ORGANIZER_NAME) || isAdmin;
 
             // Status na najbliższy mecz (konkret zamiast ogólnika)
@@ -25421,6 +26888,7 @@
                                         ${isOrganizer ? '👑 Organizator' : '🏐 Zawodnik'}
                                     </span>
                                 </div>
+                                ${profileTrophiesHtml ? `<div class="flex flex-wrap items-center gap-1 mt-1">${profileTrophiesHtml}</div>` : ''}
                                 ${nextMatchStatusHtml}
                             </div>
                         </div>
@@ -25445,6 +26913,8 @@
                             </button>
                         </div>
                     ` : ''}
+
+                    ${profileYearSwitcherHtml}
 
                     <!-- KPI 3-box -->
                     <div class="grid grid-cols-3 gap-2 text-center text-xs">
@@ -25488,7 +26958,7 @@
 
                 <!-- PODWIDOK 1: STATYSTYKI (WSPÓLNY KOMPONENT Z KARTĄ GRACZA) -->
                 <div id="profileSubtabContainer-stats" class="space-y-3">
-                    ${renderPlayerStatsPanelHtml(loggedPlayer, { includeKpiBoxes: false, isModal: false, bundle: statsBundle })}
+                    ${renderPlayerStatsPanelHtml(loggedPlayer, { includeKpiBoxes: false, isModal: false, bundle: statsBundle, yearKey: activeProfileYear, switchYearFn: 'setProfileYearFilter' })}
                 </div>
 
                 <!-- PODWIDOK 2: KRONIKA (HISTORIA SPOTKAŃ) -->
@@ -25496,7 +26966,7 @@
                     <div class="bg-slate-900/80 border border-slate-800/80 rounded-3xl p-3.5 sm:p-4 space-y-2.5 text-xs shadow-sm">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-black text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
-                                <span>📜</span> Moje mecze (${playerHistory.length})
+                                <span>📜</span> Moje mecze${activeProfileYear !== 'all' ? ` ${escapeHtml(activeProfileYear)}` : ''} (${playerHistory.length})
                             </span>
                             <span class="text-[10px] text-slate-400 font-mono">Dotknij po raport</span>
                         </div>
@@ -25529,8 +26999,13 @@
                                     </div>
                                 `;
                             }).join('') : `
-                                <div class="p-3.5 text-center text-xs text-slate-500 bg-slate-950/60 rounded-xl border border-slate-800/60">
-                                    Brak występów w tym sezonie — zapisz się na piątek&nbsp;🏐
+                                <div class="p-3.5 text-center text-xs text-slate-500 bg-slate-950/60 rounded-xl border border-slate-800/60 space-y-2">
+                                    <p>Brak występów${activeProfileYear !== 'all' ? ` w sezonie ${escapeHtml(activeProfileYear)}` : ''} — zapisz się na piątek&nbsp;🏐</p>
+                                    ${activeProfileYear !== '2026' && availProfileYears.includes('2026') ? `
+                                        <button type="button" onclick="setProfileYearFilter('2026')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-bold text-[11px] transition active:scale-95 cursor-pointer">
+                                            🏆 Zobacz mecze z 2026 ➔
+                                        </button>
+                                    ` : ''}
                                 </div>
                             `}
                         </div>
