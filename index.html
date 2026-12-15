@@ -116,7 +116,8 @@
         [data-theme="haaland-dark"] .bg-emerald-600:not(.gablota-badge-card):not(.gablota-badge-card *),
         [data-theme="haaland-dark"] [class*="from-emerald-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
         [data-theme="haaland-dark"] [class*="from-teal-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
-        [data-theme="haaland-dark"] #matchSubtabSquadBtn.bg-gradient-to-r {
+        [data-theme="haaland-dark"] #matchSubtabSquadBtn.bg-gradient-to-r,
+        [data-theme="haaland-dark"] #matchSubtabDetailsBtn.bg-gradient-to-r {
             background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 50%, #0284c7 100%) !important;
             background-image: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 50%, #0284c7 100%) !important;
             color: #0c1322 !important;
@@ -279,7 +280,8 @@
         [data-theme="haaland-light"] .bg-emerald-600:not(.gablota-badge-card):not(.gablota-badge-card *),
         [data-theme="haaland-light"] [class*="from-emerald-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
         [data-theme="haaland-light"] [class*="from-teal-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
-        [data-theme="haaland-light"] #matchSubtabSquadBtn.bg-gradient-to-r {
+        [data-theme="haaland-light"] #matchSubtabSquadBtn.bg-gradient-to-r,
+        [data-theme="haaland-light"] #matchSubtabDetailsBtn.bg-gradient-to-r {
             background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
             background-image: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
             color: #ffffff !important;
@@ -459,7 +461,8 @@
         [data-theme="mercurial-dark"] .bg-emerald-600:not(.gablota-badge-card):not(.gablota-badge-card *),
         [data-theme="mercurial-dark"] [class*="from-emerald-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
         [data-theme="mercurial-dark"] [class*="from-teal-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
-        [data-theme="mercurial-dark"] #matchSubtabSquadBtn.bg-gradient-to-r {
+        [data-theme="mercurial-dark"] #matchSubtabSquadBtn.bg-gradient-to-r,
+        [data-theme="mercurial-dark"] #matchSubtabDetailsBtn.bg-gradient-to-r {
             background: linear-gradient(135deg, #ff1783 0%, #ff4b9b 55%, #ffffff 130%) !important;
             background-image: linear-gradient(135deg, #ff1783 0%, #ff4b9b 55%, #ffffff 130%) !important;
             color: #08080c !important;
@@ -622,7 +625,8 @@
         [data-theme="mercurial-light"] .bg-emerald-600:not(.gablota-badge-card):not(.gablota-badge-card *),
         [data-theme="mercurial-light"] [class*="from-emerald-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
         [data-theme="mercurial-light"] [class*="from-teal-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
-        [data-theme="mercurial-light"] #matchSubtabSquadBtn.bg-gradient-to-r {
+        [data-theme="mercurial-light"] #matchSubtabSquadBtn.bg-gradient-to-r,
+        [data-theme="mercurial-light"] #matchSubtabDetailsBtn.bg-gradient-to-r {
             background: linear-gradient(135deg, #e11d48 0%, #ff1783 100%) !important;
             background-image: linear-gradient(135deg, #e11d48 0%, #ff1783 100%) !important;
             color: #ffffff !important;
@@ -3899,6 +3903,8 @@
         /* ================= MECZ, SKŁADY, MVP I MODALE (JASNE MOTYWY) ================= */
         [data-theme="haaland-light"] #matchSubtabSquadBtn.bg-gradient-to-r,
         [data-theme="haaland-light"] #matchSubtabSquadBtn.bg-gradient-to-r span,
+        [data-theme="haaland-light"] #matchSubtabDetailsBtn.bg-gradient-to-r,
+        [data-theme="haaland-light"] #matchSubtabDetailsBtn.bg-gradient-to-r span,
         [data-theme="haaland-light"] #matchDatesContainer button.shadow-md,
         [data-theme="haaland-light"] #matchDatesContainer button.shadow-md > span,
         [data-theme="haaland-light"] #viewModeListBtn.bg-indigo-600,
@@ -3913,6 +3919,8 @@
         [data-theme="haaland-light"] #dedicatedMvpModal button.bg-emerald-500 span,
         [data-theme="mercurial-light"] #matchSubtabSquadBtn.bg-gradient-to-r,
         [data-theme="mercurial-light"] #matchSubtabSquadBtn.bg-gradient-to-r span,
+        [data-theme="mercurial-light"] #matchSubtabDetailsBtn.bg-gradient-to-r,
+        [data-theme="mercurial-light"] #matchSubtabDetailsBtn.bg-gradient-to-r span,
         [data-theme="mercurial-light"] #matchDatesContainer button.shadow-md,
         [data-theme="mercurial-light"] #matchDatesContainer button.shadow-md > span,
         [data-theme="mercurial-light"] #viewModeListBtn.bg-indigo-600,
@@ -4058,40 +4066,63 @@
     <main class="max-w-2xl mx-auto px-3.5 py-3 flex-1 w-full space-y-4">
 
         <!-- ================= TAB 1: ZAPISY, MECZ & ZINTEGROWANE MVP ================= -->
-        <section id="tab-matches" class="space-y-3.5 animate-fade-in">
+        <section id="tab-matches" class="space-y-3 animate-fade-in">
             
             <!-- Section Header -->
-            <div class="px-1 py-0.5">
-                <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-                    <span>📅</span> Terminy & Zapisy
+            <div class="px-1 py-0.5 flex items-center justify-between gap-2">
+                <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2 min-w-0">
+                    <span>📅</span>
+                    <span class="whitespace-normal break-words leading-tight">Mecz & Zapisy</span>
                 </h2>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="toggleShowPastMatches()" id="togglePastMatchesBtn" class="hidden text-[11px] font-bold text-slate-300 hover:text-white bg-slate-900/90 hover:bg-slate-800 border border-slate-800 px-2.5 py-1 rounded-xl transition active:scale-95 whitespace-nowrap cursor-pointer">
+                        Pokaż minione
+                    </button>
+                    <button type="button" id="adminQuickSettingsBtn" onclick="openGroupSettingsModal()" title="Ustawienia godzin i hali" class="p-1.5 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-amber-400 text-xs font-bold rounded-xl border border-slate-800 transition-all duration-150 active:scale-95 hidden items-center justify-center shadow-sm shrink-0 cursor-pointer">
+                        <span>⚙️</span>
+                    </button>
+                </div>
             </div>
 
             <!-- Prominent MVP Banner (Dynamic Alert for Recent Match Voting) -->
             <div id="recentMvpQuickBanner" class="hidden"></div>
 
-            <!-- Dates Carousel (Piątki) -->
-            <div class="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-3 shadow-md space-y-2">
-                <div class="flex items-center justify-between px-1">
-                    <div class="flex items-center gap-2">
-                        <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Wybierz piątek:</span>
-                        <button type="button" onclick="toggleShowPastMatches()" id="togglePastMatchesBtn" class="text-[10px] text-slate-400 hover:text-slate-200 underline">
-                            Pokaż archiwalne
-                        </button>
-                    </div>
-                </div>
-                <div id="matchDatesContainer" class="flex gap-2 overflow-x-auto pb-1 scrollbar-none scroll-smooth">
-                    <!-- Populated dynamically -->
-                </div>
+            <!-- Kompaktowy pasek terminów (Piątki) -->
+            <div id="matchDatesContainer" class="flex gap-2 overflow-x-auto pb-1 scrollbar-none scroll-smooth">
+                <!-- Populated dynamically -->
             </div>
 
-            <!-- Active Match Hero Card -->
-            <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-xl space-y-4 relative overflow-hidden">
-                
-                <!-- Live Countdown Clock Box -->
-                <div id="matchCountdownBox" class="bg-slate-950/90 border border-slate-800/80 rounded-2xl p-2.5 px-3 flex items-center justify-between gap-2 shadow-inner">
+            <!-- Active Match Hero Card (Kontekstowy: Przed / W trakcie / Po meczu / Odwołany) -->
+            <div id="matchHeroCard" class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800/90 rounded-3xl p-3.5 sm:p-4 shadow-xl space-y-3 relative overflow-hidden">
+
+                <!-- Row 1: Data + Faza meczu + Licznik składu -->
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                        <span id="matchDateBadge" class="text-[11px] sm:text-xs font-mono font-black text-emerald-400 bg-emerald-950/80 border border-emerald-800/80 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
+                            2026-08-28
+                        </span>
+                        <span id="matchPhaseBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 bg-sky-950/80 text-sky-300 border-sky-800/80">
+                            📅 ZAPISY
+                        </span>
+                        <span id="matchFreeBadge" class="hidden text-[10px] font-extrabold text-amber-300 uppercase tracking-wider bg-amber-950/80 border border-amber-800/80 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">
+                            💸 0 ZŁ
+                        </span>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-xl py-0.5 px-2.5 text-center shrink-0 shadow-inner flex items-center gap-1 whitespace-nowrap">
+                        <span class="text-[10px] text-slate-400 font-bold uppercase">Skład</span>
+                        <span id="matchPlayerCount" class="text-xs sm:text-sm font-black text-sky-400 font-mono whitespace-nowrap">0/12</span>
+                    </div>
+                </div>
+
+                <!-- Row 2: Kompaktowe metadane (godzina, hala, składka) -->
+                <div id="heroMatchDetails" class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs text-slate-400 leading-snug">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Live Countdown / Live Status Bar (Widoczny tylko przed meczem i w trakcie meczu) -->
+                <div id="matchCountdownBox" class="bg-slate-950/90 border border-slate-800/80 rounded-2xl py-2 px-3 flex items-center justify-between gap-2 shadow-inner">
                     <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+                        <span id="countdownPulseDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
                         <span id="countdownLabel" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">Do meczu:</span>
                     </div>
                     <span id="countdownValue" class="text-xs sm:text-sm font-black font-mono text-emerald-400 tracking-wider whitespace-nowrap shrink-0">
@@ -4099,73 +4130,7 @@
                     </span>
                 </div>
 
-                <!-- Live Typer Teaser Bar (Dynamic Match Odds & Status) -->
-                <div id="quickTyperMatchBanner" onclick="switchTab('typer')" class="bg-slate-950/80 border border-slate-800 hover:border-slate-700 rounded-2xl p-2.5 px-3 flex items-center justify-between gap-2 shadow-sm cursor-pointer active:scale-98 transition">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="text-base shrink-0">🎯</span>
-                        <div class="min-w-0 leading-tight">
-                            <div class="flex items-center gap-1.5 flex-nowrap">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 whitespace-nowrap">Liga Typerów</span>
-                                <span id="quickTyperLockStatusBadge" class="text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700 whitespace-nowrap shrink-0">DO 20:00</span>
-                            </div>
-                            <div id="quickTyperTeaserText" class="text-[10.5px] sm:text-[11px] text-slate-300 mt-0.5 leading-snug whitespace-normal break-words">
-                                Wytypuj zwycięzcę i wynik w setach
-                            </div>
-                        </div>
-                    </div>
-                    <span id="quickTyperActionBtn" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-xl text-[10px] font-bold shrink-0 whitespace-nowrap shadow-sm active:scale-95 transition-all duration-150">
-                        Typuj ➔
-                    </span>
-                </div>
-
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                        <span id="matchDateBadge" class="text-[11px] font-mono font-extrabold text-emerald-400 uppercase tracking-wider bg-emerald-950/80 border border-emerald-800/80 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
-                            2026-08-28
-                        </span>
-                        <span id="upcomingBadge" class="hidden text-[11px] font-extrabold text-sky-400 uppercase tracking-wider bg-sky-950/80 border border-sky-800/80 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
-                            ⏳ NAJBLIŻSZY
-                        </span>
-                        <span id="matchStatusBadge" class="hidden text-[11px] font-extrabold text-rose-400 uppercase tracking-wider bg-rose-950/80 border border-rose-800/80 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
-                            🚫 ODWOŁANY
-                        </span>
-                        <span id="matchFreeBadge" class="hidden text-[11px] font-extrabold text-amber-300 uppercase tracking-wider bg-amber-950/80 border border-amber-800/80 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
-                            💸 MECZ PNH (0 ZŁ)
-                        </span>
-                    </div>
-
-                    <!-- Match Navigator Arrows -->
-                    <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" id="prevMatchBtn" onclick="selectAdjacentMatch(-1)" title="Poprzedni mecz" class="px-2.5 py-1 bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white text-[11px] font-bold rounded-xl border border-slate-800 transition-all duration-150 active:scale-95 flex items-center gap-1 shadow-sm whitespace-nowrap shrink-0">
-                            <span>◀</span>
-                            <span class="hidden sm:inline">Poprzedni</span>
-                        </button>
-                        <button type="button" id="nextMatchBtn" onclick="selectAdjacentMatch(1)" title="Następny mecz" class="px-2.5 py-1 bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white text-[11px] font-bold rounded-xl border border-slate-800 transition-all duration-150 active:scale-95 flex items-center gap-1 shadow-sm whitespace-nowrap shrink-0">
-                            <span class="hidden sm:inline">Następny</span>
-                            <span>▶</span>
-                        </button>
-                        <button type="button" id="adminQuickSettingsBtn" onclick="openGroupSettingsModal()" title="Ustawienia godzin i hali" class="p-1.5 bg-slate-950 hover:bg-slate-800 text-slate-400 hover:text-amber-400 text-xs font-bold rounded-xl border border-slate-800 transition-all duration-150 active:scale-95 hidden items-center justify-center shadow-sm shrink-0">
-                            <span>⚙️</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">Piątkowy Mecz 🏐</h2>
-                        <!-- Slots metric badge -->
-                        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl py-1 px-3 text-center shrink-0 shadow-inner flex items-center gap-1.5 whitespace-nowrap">
-                            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Skład:</span>
-                            <span id="matchPlayerCount" class="text-sm sm:text-base font-black text-sky-400 font-mono whitespace-nowrap shrink-0">0/12</span>
-                        </div>
-                    </div>
-                    <!-- Quick Info Chips Row (Lightweight inline metadata bar) -->
-                    <div id="heroMatchDetails" class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-400 pt-0.5">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
-
-                <!-- Match Sets Result Card -->
+                <!-- Match Sets Result Card (W trakcie dla Admina lub po meczu) -->
                 <div id="matchScoreDisplayCard" class="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-3 sm:p-3.5 space-y-2 shadow-md hidden">
                     <div class="flex items-center justify-between gap-2 border-b border-slate-800/60 pb-2 flex-wrap">
                         <div class="flex items-center gap-2">
@@ -4173,11 +4138,11 @@
                             <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Wynik meczu</span>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" id="matchReportScoreBtn" onclick="openCurrentMatchReportModal()" title="Zobacz oficjalny raport meczowy ze składami i MVP" class="bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-800/80 hover:border-indigo-700 text-indigo-300 hover:text-indigo-200 font-bold px-2.5 py-1 rounded-xl text-[11px] flex items-center gap-1 transition-all duration-150 active:scale-95 shadow-sm whitespace-nowrap shrink-0">
+                            <button type="button" id="matchReportScoreBtn" onclick="openCurrentMatchReportModal()" title="Zobacz oficjalny raport meczowy ze składami i MVP" class="bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-800/80 hover:border-indigo-700 text-indigo-300 hover:text-indigo-200 font-bold px-2.5 py-1 rounded-xl text-[11px] sm:text-xs flex items-center gap-1 transition-all duration-150 active:scale-95 shadow-sm whitespace-nowrap shrink-0">
                                 <span>📑</span>
                                 <span>Raport</span>
                             </button>
-                            <button type="button" id="editMatchScoreBtn" onclick="editMatchScorePrompt()" title="Wpisz lub edytuj wynik meczu" class="bg-slate-900 hover:bg-slate-800 text-amber-300 hover:text-amber-200 border border-amber-500/30 hover:border-amber-500/50 font-bold px-2.5 sm:px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 transition-all duration-150 active:scale-95 shrink-0 shadow-sm hidden whitespace-nowrap">
+                            <button type="button" id="editMatchScoreBtn" onclick="editMatchScorePrompt()" title="Wpisz lub edytuj wynik meczu" class="bg-slate-900 hover:bg-slate-800 text-amber-300 hover:text-amber-200 border border-amber-500/30 hover:border-amber-500/50 font-bold px-2.5 py-1 rounded-xl text-[11px] sm:text-xs flex items-center gap-1 transition-all duration-150 active:scale-95 shrink-0 shadow-sm hidden whitespace-nowrap">
                                 <span>✏️</span>
                                 <span id="editScoreBtnLabel">Wpisz wynik</span>
                             </button>
@@ -4188,66 +4153,63 @@
                     </div>
                 </div>
 
-                <!-- Fast Join / Action Container for Logged-In User & Guests -->
-                <div id="fastJoinSection" class="pt-3 border-t border-slate-800/80 space-y-2.5">
-                    <!-- Rendered dynamically depending on whether logged in -->
+                <!-- Post-Match MVP Highlight Strip (Tylko po meczu — 1 klik do podkafelka MVP) -->
+                <div id="postMatchMvpStrip" class="hidden"></div>
+
+                <!-- Fast Join / Phase Action Container -->
+                <div id="fastJoinSection" class="space-y-2">
+                    <!-- Rendered dynamically depending on match phase and auth -->
                 </div>
 
-                <!-- Match Admin Bar (Only for Michał / Admin, collapsible details) -->
-                <div id="matchAdminBarContainer" class="pt-2 border-t border-slate-800/40 hidden">
-                    <details class="group text-xs">
-                        <summary class="flex items-center justify-between cursor-pointer list-none text-slate-400 hover:text-amber-300 font-bold py-1 select-none transition">
-                            <span class="flex items-center gap-1.5 text-[11px] font-bold text-amber-400/90 whitespace-nowrap">
-                                <span>👑</span>
-                                <span>Zarządzanie meczem</span>
-                            </span>
-                            <span class="text-[10px] text-slate-500 group-open:rotate-180 transition-transform duration-200">▼</span>
-                        </summary>
-                        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 pt-2 pb-0.5">
-                            <button type="button" id="cancelMatchBtn" onclick="toggleCancelCurrentMatchWithAuth()" class="w-full sm:w-auto bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-rose-900/50 text-slate-300 hover:text-rose-400 font-semibold px-2 py-1.5 rounded-xl flex items-center justify-center gap-1.5 transition-all duration-150 whitespace-nowrap active:scale-95 text-[11px] sm:text-xs shrink-0">
-                                🚫 Odwołaj
-                            </button>
-                            <button type="button" id="matchCostToggleBtn" onclick="editMatchCostPrompt()" class="w-full sm:w-auto bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-900/50 text-slate-300 hover:text-emerald-400 font-semibold px-2 py-1.5 rounded-xl flex items-center justify-center gap-1.5 transition-all duration-150 whitespace-nowrap active:scale-95 text-[11px] sm:text-xs shrink-0" title="Zmień koszt hali dla tego meczu (wpisz kwotę lub 0 na PnH)">
-                                💸 Hala: 250 zł
-                            </button>
-                            <button type="button" id="matchExtraPlayingToggleBtn" onclick="toggleReservePlayingWithAuth()" class="w-full sm:w-auto bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-amber-900/50 text-slate-300 hover:text-amber-400 font-semibold px-2 py-1.5 rounded-xl flex items-center justify-center gap-1.5 transition-all duration-150 whitespace-nowrap active:scale-95 text-[11px] sm:text-xs shrink-0" title="Włącz lub wyłącz grę na zmiany przy serwisie (max 2 z rezerwy)">
-                                🔄 Zmiany: Wył (12)
-                            </button>
-                            <button type="button" onclick="clearCurrentMatchSquadWithAuth()" class="w-full sm:w-auto bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-amber-900/50 text-amber-400/90 hover:text-amber-300 font-semibold px-2 py-1.5 rounded-xl flex items-center justify-center gap-1.5 transition-all duration-150 whitespace-nowrap active:scale-95 text-[11px] sm:text-xs shrink-0" title="Wyczyść całą listę zapisanych graczy">
-                                🧹 Wyczyść skład
-                            </button>
-                            <button type="button" onclick="openAddMonthModal()" class="col-span-2 sm:col-span-1 w-full sm:w-auto bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-800/70 hover:border-emerald-500/60 text-emerald-300 font-bold px-2.5 py-1.5 rounded-xl flex items-center justify-center gap-1.5 transition-all duration-150 whitespace-nowrap active:scale-95 text-[11px] sm:text-xs shrink-0" title="Wygeneruj kolejny miesiąc z piątkami (np. Styczeń 2027)">
-                                📅 Dodaj nowy miesiąc
-                            </button>
+                <!-- Compact 1-Line Typer Strip -->
+                <div id="quickTyperMatchBanner" onclick="switchTab('typer')" class="bg-slate-950/80 border border-slate-800 hover:border-slate-700 rounded-2xl py-2 px-3 flex items-center justify-between gap-2 shadow-sm cursor-pointer active:scale-[0.99] transition">
+                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                        <span class="text-sm shrink-0">🎯</span>
+                        <div class="min-w-0 flex items-center gap-1.5 flex-wrap leading-tight">
+                            <span id="quickTyperLockStatusBadge" class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700 whitespace-nowrap shrink-0">DO 20:00</span>
+                            <span id="quickTyperTeaserText" class="text-[11px] text-slate-300 leading-snug whitespace-normal break-words">Wytypuj wynik</span>
                         </div>
-                    </details>
+                    </div>
+                    <span id="quickTyperActionBtn" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-xl text-[10.5px] font-bold shrink-0 whitespace-nowrap shadow-sm transition">
+                        Typuj ➔
+                    </span>
                 </div>
             </div>
 
-            <!-- Przełącznik Segmentowy: Skład vs MVP (Koniec z długim przewijaniem na telefonie) -->
-            <div class="bg-slate-900/90 border border-slate-800/80 p-1 rounded-2xl grid grid-cols-2 gap-1 text-xs font-bold shadow-md">
-                <button type="button" id="matchSubtabSquadBtn" onclick="setMatchSubtab('squad')" class="py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black shadow-md shadow-emerald-500/20 flex items-center justify-center gap-1.5 transition-all duration-150 active:scale-95 whitespace-nowrap min-w-0 text-[11px] sm:text-xs">
+            <!-- 3 Podkafelki zakładki Mecz: Skład | MVP | Info -->
+            <div class="bg-slate-900/90 border border-slate-800/80 p-1 rounded-2xl grid grid-cols-3 gap-1 text-xs font-bold shadow-md">
+                <button type="button" id="matchSubtabSquadBtn" onclick="setMatchSubtab('squad')" class="py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black shadow-md shadow-emerald-500/20 flex items-center justify-center gap-1 transition-all duration-150 active:scale-95 whitespace-nowrap min-w-0 text-[11px] sm:text-xs cursor-pointer">
                     <span>📋</span>
-                    <span>Skład (<span id="matchSubtabSquadCount" class="font-mono">0/12</span>)</span>
+                    <span>Skład</span>
+                    <span id="matchSubtabSquadCount" class="font-mono text-[10px] opacity-90">0/12</span>
                 </button>
-                <button type="button" id="matchSubtabMvpBtn" onclick="setMatchSubtab('mvp')" class="py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl text-slate-400 hover:text-white font-extrabold flex items-center justify-center gap-1.5 transition-all duration-150 active:scale-95 whitespace-nowrap min-w-0 text-[11px] sm:text-xs">
+                <button type="button" id="matchSubtabMvpBtn" onclick="setMatchSubtab('mvp')" class="py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-xl text-slate-400 hover:text-white font-extrabold flex items-center justify-center gap-1 transition-all duration-150 active:scale-95 whitespace-nowrap min-w-0 text-[11px] sm:text-xs cursor-pointer">
                     <span>👑</span>
-                    <span>Głosuj MVP</span>
+                    <span id="matchSubtabMvpLabel">MVP</span>
                     <span id="matchSubtabMvpBadge" class="hidden text-[9px] bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded-full font-black shrink-0">👑</span>
+                </button>
+                <button type="button" id="matchSubtabDetailsBtn" onclick="setMatchSubtab('details')" class="py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-xl text-slate-400 hover:text-white font-extrabold flex items-center justify-center gap-1 transition-all duration-150 active:scale-95 whitespace-nowrap min-w-0 text-[11px] sm:text-xs cursor-pointer">
+                    <span>📊</span>
+                    <span>Info</span>
                 </button>
             </div>
 
             <!-- Podwidok A: Skład Główny i Rezerwa -->
-            <div id="matchSquadSubtabContainer" class="space-y-4">
+            <div id="matchSquadSubtabContainer" class="space-y-3.5">
                 
                 <!-- Main Squad (12) -->
-                <div class="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-4 shadow-md space-y-2.5">
+                <div class="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-3.5 sm:p-4 shadow-md space-y-2.5">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
                             <h3 id="mainSquadTitle" class="text-xs font-bold text-slate-200 uppercase tracking-wider whitespace-normal break-words">Skład Główny</h3>
                         </div>
-                        <span id="mainSquadBadge" class="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap">0/12</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" id="squadAdminQuickAddBtn" onclick="openGuestSignupModal()" class="hidden text-[10px] font-bold bg-slate-950 hover:bg-slate-800 text-emerald-400 border border-emerald-800/70 px-2 py-0.5 rounded-lg transition active:scale-95 whitespace-nowrap cursor-pointer">
+                                + Dopisz
+                            </button>
+                            <span id="mainSquadBadge" class="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap">0/12</span>
+                        </div>
                     </div>
 
                     <div id="mainSquadList" class="bg-slate-950/80 border border-slate-800/80 rounded-2xl divide-y divide-slate-800/50 overflow-hidden shadow-sm">
@@ -4256,11 +4218,11 @@
                 </div>
 
                 <!-- Reserves Squad -->
-                <div id="reserveCardContainer" class="bg-slate-900/90 border border-amber-900/40 rounded-2xl p-4 shadow-md space-y-2.5 hidden">
+                <div id="reserveCardContainer" class="bg-slate-900/90 border border-amber-900/40 rounded-2xl p-3.5 sm:p-4 shadow-md space-y-2.5 hidden">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-                            <h3 class="text-xs font-bold text-amber-300 uppercase tracking-wider whitespace-normal break-words">Lista Rezerwowa (Kolejka)</h3>
+                            <h3 class="text-xs font-bold text-amber-300 uppercase tracking-wider whitespace-normal break-words">Lista Rezerwowa</h3>
                         </div>
                         <div class="flex items-center gap-2 shrink-0 flex-wrap">
                             <div id="reservePlayingActionContainer"></div>
@@ -4434,6 +4396,50 @@
                     </div>
                 </div>
             </div>
+            </div>
+
+            <!-- Podwidok C: Info, Skróty Meczu & Panel Organizatora -->
+            <div id="matchDetailsSubtabContainer" class="hidden space-y-3.5">
+                <div id="matchDetailsContent" class="space-y-3">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Panel Organizatora (Tylko dla Admina — przejrzysta siatka narzędzi meczu) -->
+                <div id="matchAdminBarContainer" class="bg-slate-900/90 border border-amber-800/40 rounded-2xl p-3.5 sm:p-4 shadow-md space-y-2.5 hidden">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-800/70 pb-2">
+                        <span class="flex items-center gap-1.5 text-xs font-black text-amber-300 uppercase tracking-wider">
+                            <span>👑</span>
+                            <span>Zarządzanie meczem</span>
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="editMatchScorePrompt()" class="bg-slate-950/80 hover:bg-slate-900 border border-amber-500/30 hover:border-amber-500/60 text-amber-300 font-bold px-2.5 py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95 text-[11px] sm:text-xs whitespace-normal break-words leading-tight cursor-pointer">
+                            <span>✏️</span>
+                            <span id="adminPanelScoreBtnLabel">Wynik</span>
+                        </button>
+                        <button type="button" id="cancelMatchBtn" onclick="toggleCancelCurrentMatchWithAuth()" class="bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-rose-900/50 text-slate-300 hover:text-rose-400 font-bold px-2.5 py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95 text-[11px] sm:text-xs whitespace-normal break-words leading-tight cursor-pointer">
+                            🚫 Odwołaj
+                        </button>
+                        <button type="button" id="matchCostToggleBtn" onclick="editMatchCostPrompt()" class="bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-900/50 text-slate-300 hover:text-emerald-400 font-bold px-2.5 py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95 text-[11px] sm:text-xs whitespace-normal break-words leading-tight cursor-pointer" title="Zmień koszt hali dla tego meczu">
+                            💸 Hala: 250 zł
+                        </button>
+                        <button type="button" id="matchExtraPlayingToggleBtn" onclick="toggleReservePlayingWithAuth()" class="bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-amber-900/50 text-slate-300 hover:text-amber-400 font-bold px-2.5 py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95 text-[11px] sm:text-xs whitespace-normal break-words leading-tight cursor-pointer" title="Gra na zmiany przy serwisie (max 2 z rezerwy)">
+                            🔄 Zmiany: Wył (12)
+                        </button>
+                        <button type="button" onclick="openGuestSignupModal()" class="bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-800/60 text-slate-300 hover:text-emerald-300 font-bold px-2.5 py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95 text-[11px] sm:text-xs whitespace-normal break-words leading-tight cursor-pointer">
+                            👥 Dopisz gracza
+                        </button>
+                        <button type="button" onclick="clearCurrentMatchSquadWithAuth()" class="bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-amber-900/50 text-amber-400/90 hover:text-amber-300 font-bold px-2.5 py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95 text-[11px] sm:text-xs whitespace-normal break-words leading-tight cursor-pointer" title="Wyczyść całą listę zapisanych graczy">
+                            🧹 Wyczyść skład
+                        </button>
+                        <button type="button" onclick="openAddMonthModal()" class="bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-800/70 hover:border-emerald-500/60 text-emerald-300 font-bold px-2.5 py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95 text-[11px] sm:text-xs whitespace-normal break-words leading-tight cursor-pointer" title="Wygeneruj kolejny miesiąc z piątkami">
+                            📅 Nowy miesiąc
+                        </button>
+                        <button type="button" onclick="openGroupSettingsModal()" class="bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-sky-800/60 text-slate-300 hover:text-sky-300 font-bold px-2.5 py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95 text-[11px] sm:text-xs whitespace-normal break-words leading-tight cursor-pointer" title="Godziny, adres hali, numer BLIK">
+                            ⚙️ Hala i godziny
+                        </button>
+                    </div>
+                </div>
             </div>
 
         </section>
@@ -7793,8 +7799,8 @@
             }
 
             const currentMatch = AppState.months[AppState.currentMonth]?.matches[AppState.currentMatchIndex];
-            // Jeśli użytkownik ogląda dokładnie ten mecz i ma otwartą zakładkę MVP, schowaj baner, by nie dublować
-            if (currentMatch && currentMatch.date === latest.match.date && currentMatchSubtab === 'mvp') {
+            // Jeśli użytkownik ogląda już dokładnie ten mecz, Hero pokazuje własny pasek MVP — nie dublujemy banera
+            if (currentMatch && currentMatch.date === latest.match.date) {
                 bannerEl.classList.add('hidden');
                 bannerEl.innerHTML = '';
                 return;
@@ -8576,7 +8582,46 @@
             }
         }
 
-        // ================= COUNTDOWN TICKER =================
+        // ================= MATCH LIFECYCLE PHASE & COUNTDOWN TICKER =================
+        let lastRenderedMatchPhaseKey = null;
+
+        function getMatchLifecyclePhase(match) {
+            if (!match) return 'upcoming';
+            if (match.isCancelled) return 'cancelled';
+
+            const nowMs = getAuthoritativeNow().getTime();
+            const parts = (match.date || '').split('-').map(Number);
+            let matchStartMs = null;
+            let matchEndMs = null;
+            if (parts.length === 3 && !parts.some(isNaN)) {
+                const [year, month, day] = parts;
+                const warmupTimeStr = AppState.settings?.warmupTime || "19:45";
+                const endTimeStr = AppState.settings?.gameEndTime || "21:45";
+                const [warmHour, warmMin] = warmupTimeStr.split(':').map(Number);
+                const [endHour, endMin] = endTimeStr.split(':').map(Number);
+                matchStartMs = getLeagueTimestampMs(year, month, day, isNaN(warmHour) ? 19 : warmHour, isNaN(warmMin) ? 45 : warmMin, 0);
+                matchEndMs = getLeagueTimestampMs(year, month, day, isNaN(endHour) ? 21 : endHour, isNaN(endMin) ? 45 : endMin, 0);
+            }
+
+            const isPost = Boolean(match.score) || match.mvpClosed === true || (matchEndMs !== null && nowMs >= matchEndMs);
+            if (isPost) {
+                const playingSquad = getMatchPlayingSquad(match);
+                if (playingSquad.length > 0 && !isMvpVotingFinished(match)) {
+                    return 'post_mvp';
+                }
+                return 'finished';
+            }
+
+            if (matchStartMs !== null && matchEndMs !== null && nowMs >= matchStartMs && nowMs < matchEndMs) {
+                return 'live';
+            }
+
+            const mLock = isMatchSignupLocked(match);
+            if (mLock.locked && mLock.reason === 'scheduled') return 'scheduled';
+            if (mLock.locked && mLock.reason === 'future') return 'locked_future';
+            return 'upcoming';
+        }
+
         function startCountdownTicker() {
             if (countdownTimerInterval) clearInterval(countdownTimerInterval);
             updateCountdownDisplay();
@@ -8584,12 +8629,17 @@
         }
 
         function updateCountdownDisplay() {
+            const boxEl = document.getElementById('matchCountdownBox');
+            const pulseDot = document.getElementById('countdownPulseDot');
             const labelEl = document.getElementById('countdownLabel');
             const valueEl = document.getElementById('countdownValue');
             const monthData = AppState.months[AppState.currentMonth];
             const currentMatch = monthData?.matches[AppState.currentMatchIndex];
 
-            if (!currentMatch) return;
+            if (!currentMatch) {
+                if (boxEl) boxEl.classList.add('hidden');
+                return;
+            }
 
             const now = getAuthoritativeNow();
             const nowMs = now.getTime();
@@ -8668,15 +8718,27 @@
                 lastScheduledPendingMatchKey = null;
             }
 
+            // Automatyczne przejście fazowe (np. piątek 19:45 -> LIVE, 21:45 -> PO MECZU)
+            const phase = getMatchLifecyclePhase(currentMatch);
+            const phaseKey = `${matchKey}::${phase}`;
+            const phaseChangedOnSameMatch = Boolean(
+                lastRenderedMatchPhaseKey &&
+                lastRenderedMatchPhaseKey.startsWith(`${matchKey}::`) &&
+                lastRenderedMatchPhaseKey !== phaseKey
+            );
+            lastRenderedMatchPhaseKey = phaseKey;
+            if (phaseChangedOnSameMatch && !didAutoUnlockRender && currentActiveTab === 'matches') {
+                renderMatchesTab();
+            }
+
             if (!labelEl || !valueEl) return;
 
-            if (currentMatch.isCancelled) {
-                labelEl.innerText = "Status:";
-                valueEl.innerText = "🚫 MECZ ODWOŁANY";
-                valueEl.className = "text-xs sm:text-sm font-black font-mono text-rose-400 tracking-wider";
-                valueEl.onclick = null;
+            if (phase === 'cancelled' || phase === 'post_mvp' || phase === 'finished') {
+                if (boxEl) boxEl.classList.add('hidden');
                 return;
             }
+
+            if (boxEl) boxEl.classList.remove('hidden');
 
             const parts = (currentMatch.date || '').split('-').map(Number);
             if (parts.length !== 3 || parts.some(isNaN)) return;
@@ -8684,44 +8746,27 @@
             const [year, month, day] = parts;
             const warmupTimeStr = AppState.settings?.warmupTime || "19:45";
             const endTimeStr = AppState.settings?.gameEndTime || "21:45";
-            const startTimeStr = AppState.settings?.startTime || "20:00";
-
             const [warmHour, warmMin] = warmupTimeStr.split(':').map(Number);
-            const [endHour, endMin] = endTimeStr.split(':').map(Number);
-
             const matchStartMs = getLeagueTimestampMs(year, month, day, isNaN(warmHour) ? 19 : warmHour, isNaN(warmMin) ? 45 : warmMin, 0);
-            const matchEndMs = getLeagueTimestampMs(year, month, day, isNaN(endHour) ? 21 : endHour, isNaN(endMin) ? 45 : endMin, 0);
 
-            if (nowMs < matchStartMs) {
-                const diffMs = matchStartMs - nowMs;
+            if (phase === 'live') {
+                if (pulseDot) pulseDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0";
+                labelEl.innerText = "🔥 Na żywo:";
+                valueEl.innerText = `Gramy! (${warmupTimeStr}–${endTimeStr})`;
+                valueEl.className = "text-xs sm:text-sm font-black font-mono text-amber-400 animate-pulse tracking-wider whitespace-nowrap shrink-0";
+                valueEl.onclick = null;
+            } else {
+                const diffMs = Math.max(0, matchStartMs - nowMs);
                 const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
                 const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
                 const seconds = Math.floor((diffMs % (1000 * 60)) / 1000);
 
+                if (pulseDot) pulseDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0";
                 labelEl.innerText = "Do meczu:";
                 valueEl.innerText = `${days > 0 ? days + 'd ' : ''}${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
-                valueEl.className = "text-xs sm:text-sm font-black font-mono text-emerald-400 tracking-wider";
+                valueEl.className = "text-xs sm:text-sm font-black font-mono text-emerald-400 tracking-wider whitespace-nowrap shrink-0";
                 valueEl.onclick = null;
-            } else if (nowMs >= matchStartMs && nowMs <= matchEndMs) {
-                labelEl.innerText = "Status:";
-                valueEl.innerHTML = `🔥 ROZGRZEWKA / MECZ! (${warmupTimeStr} - ${endTimeStr})`;
-                valueEl.className = "text-xs sm:text-sm font-black font-mono text-amber-400 animate-pulse tracking-wider";
-                valueEl.onclick = null;
-            } else {
-                const isFinished = isMvpVotingFinished(currentMatch);
-                labelEl.innerText = "Status:";
-                valueEl.innerHTML = isFinished 
-                    ? '<span class="whitespace-nowrap">🏆 Wyniki MVP <span class="text-[10px] text-amber-300 font-normal underline">(odkryte)</span></span>' 
-                    : '<span class="whitespace-nowrap">🔒 Głosowanie MVP <span class="text-[10px] text-amber-300 font-normal underline">(głosuj ➔)</span></span>';
-                valueEl.className = "text-xs sm:text-sm font-black font-mono text-amber-400 tracking-wider cursor-pointer";
-                valueEl.onclick = () => {
-                    setMatchSubtab('mvp');
-                    setTimeout(() => {
-                        const target = document.getElementById('matchMvpSubtabContainer') || document.getElementById('integratedMvpCard');
-                        target?.scrollIntoView({ behavior: 'smooth' });
-                    }, 50);
-                };
             }
         }
 
@@ -8910,7 +8955,7 @@
         function toggleShowPastMatches() {
             showPastMatches = !showPastMatches;
             const btn = document.getElementById('togglePastMatchesBtn');
-            if (btn) btn.innerText = showPastMatches ? "Ukryj minione" : "Pokaż archiwalne";
+            if (btn) btn.innerText = showPastMatches ? "Ukryj minione" : "Pokaż minione";
             renderMatchesTab();
         }
 
@@ -8973,8 +9018,8 @@
                         const probB = isADark ? lightProb : darkProb;
 
                         oddsA_Html = `
-                            <div class="flex items-center justify-end gap-1 mt-0.5">
-                                <span class="match-odds-pill inline-flex items-center gap-1 text-[9.5px] font-mono px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap shrink-0">
+                            <div class="flex items-center justify-end gap-1 mt-1">
+                                <span class="match-odds-pill inline-flex items-center gap-0.5 sm:gap-1 text-[9.5px] font-mono px-1.5 sm:px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap shrink-0">
                                     <span class="text-slate-400 text-[8.5px]">kurs</span>
                                     <span class="match-odds-value font-bold text-slate-100">${oddsA}</span>
                                     <span class="text-slate-400 text-[8.5px]">(${probA}%)</span>
@@ -8983,8 +9028,8 @@
                         `;
 
                         oddsB_Html = `
-                            <div class="flex items-center justify-start gap-1 mt-0.5">
-                                <span class="match-odds-pill inline-flex items-center gap-1 text-[9.5px] font-mono px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap shrink-0">
+                            <div class="flex items-center justify-start gap-1 mt-1">
+                                <span class="match-odds-pill inline-flex items-center gap-0.5 sm:gap-1 text-[9.5px] font-mono px-1.5 sm:px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap shrink-0">
                                     <span class="text-slate-400 text-[8.5px]">(${probB}%)</span>
                                     <span class="match-odds-value font-bold text-slate-100">${oddsB}</span>
                                     <span class="text-slate-400 text-[8.5px]">kurs</span>
@@ -9004,22 +9049,22 @@
 
                 return `
                     <div class="space-y-2 py-0.5">
-                        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+                        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-3">
                             <div class="text-right min-w-0">
-                                <span class="text-xs sm:text-sm font-black leading-snug break-words ${aWon ? 'text-emerald-400' : 'text-slate-200'}">
-                                    ${aWon ? '🏆 ' : ''}${escapeHtml(teamA)}
-                                </span>
+                                <div class="text-[11px] sm:text-sm font-black leading-tight tracking-tight whitespace-normal break-words ${aWon ? 'text-emerald-400' : 'text-slate-200'}">
+                                    ${aWon ? '🏆&nbsp;' : ''}${escapeHtml(teamA)}
+                                </div>
                                 ${oddsA_Html}
                             </div>
-                            <div class="bg-slate-900 border border-slate-700/80 px-3.5 py-1.5 rounded-2xl font-mono text-sm sm:text-base font-black tracking-wider text-amber-300 shrink-0 shadow-sm text-center min-w-[58px] whitespace-nowrap">
+                            <div class="bg-slate-900 border border-slate-700/80 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-2xl font-mono text-sm sm:text-base font-black tracking-wider text-amber-300 shrink-0 shadow-sm text-center min-w-[50px] sm:min-w-[58px] whitespace-nowrap">
                                 <span class="${aWon ? 'text-emerald-400' : 'text-slate-300'}">${scoreA}</span>
-                                <span class="text-slate-500 mx-1">:</span>
+                                <span class="text-slate-500 mx-0.5 sm:mx-1">:</span>
                                 <span class="${bWon ? 'text-emerald-400' : 'text-slate-300'}">${scoreB}</span>
                             </div>
                             <div class="text-left min-w-0">
-                                <span class="text-xs sm:text-sm font-black leading-snug break-words ${bWon ? 'text-emerald-400' : 'text-slate-200'}">
-                                    ${escapeHtml(teamB)}${bWon ? ' 🏆' : ''}
-                                </span>
+                                <div class="text-[11px] sm:text-sm font-black leading-tight tracking-tight whitespace-normal break-words ${bWon ? 'text-emerald-400' : 'text-slate-200'}">
+                                    ${escapeHtml(teamB)}${bWon ? '&nbsp;🏆' : ''}
+                                </div>
                                 ${oddsB_Html}
                             </div>
                         </div>
@@ -9057,8 +9102,8 @@
                         const probB = isADark ? lightProb : darkProb;
 
                         oddsA_Html = `
-                            <div class="flex items-center justify-end gap-1 mt-0.5">
-                                <span class="match-odds-pill inline-flex items-center gap-1 text-[9.5px] font-mono px-2 py-0.5 rounded-md shadow-sm">
+                            <div class="flex items-center justify-end gap-1 mt-1">
+                                <span class="match-odds-pill inline-flex items-center gap-0.5 sm:gap-1 text-[9.5px] font-mono px-1.5 sm:px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap shrink-0">
                                     <span class="text-slate-400 text-[8.5px]">kurs</span>
                                     <span class="match-odds-value font-bold text-slate-100">${oddsA}</span>
                                     <span class="text-slate-400 text-[8.5px]">(${probA}%)</span>
@@ -9067,8 +9112,8 @@
                         `;
 
                         oddsB_Html = `
-                            <div class="flex items-center justify-start gap-1 mt-0.5">
-                                <span class="match-odds-pill inline-flex items-center gap-1 text-[9.5px] font-mono px-2 py-0.5 rounded-md shadow-sm">
+                            <div class="flex items-center justify-start gap-1 mt-1">
+                                <span class="match-odds-pill inline-flex items-center gap-0.5 sm:gap-1 text-[9.5px] font-mono px-1.5 sm:px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap shrink-0">
                                     <span class="text-slate-400 text-[8.5px]">(${probB}%)</span>
                                     <span class="match-odds-value font-bold text-slate-100">${oddsB}</span>
                                     <span class="text-slate-400 text-[8.5px]">kurs</span>
@@ -9079,22 +9124,22 @@
                 }
 
                 return `
-                    <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3 py-0.5">
+                    <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-3 py-0.5">
                         <div class="text-right min-w-0">
-                            <span class="text-xs sm:text-sm font-black leading-snug break-words ${aWon ? 'text-emerald-400' : 'text-slate-200'}">
-                                ${aWon ? '🏆 ' : ''}${escapeHtml(teamA)}
-                            </span>
+                            <div class="text-[11px] sm:text-sm font-black leading-tight tracking-tight whitespace-normal break-words ${aWon ? 'text-emerald-400' : 'text-slate-200'}">
+                                ${aWon ? '🏆&nbsp;' : ''}${escapeHtml(teamA)}
+                            </div>
                             ${oddsA_Html}
                         </div>
-                        <div class="bg-slate-900 border border-slate-700/80 px-3.5 py-1.5 rounded-2xl font-mono text-sm sm:text-base font-black tracking-wider text-amber-300 shrink-0 shadow-sm text-center min-w-[58px]">
+                        <div class="bg-slate-900 border border-slate-700/80 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-2xl font-mono text-sm sm:text-base font-black tracking-wider text-amber-300 shrink-0 shadow-sm text-center min-w-[50px] sm:min-w-[58px] whitespace-nowrap">
                             <span class="${aWon ? 'text-emerald-400' : 'text-slate-300'}">${scoreA}</span>
-                            <span class="text-slate-500 mx-1">:</span>
+                            <span class="text-slate-500 mx-0.5 sm:mx-1">:</span>
                             <span class="${bWon ? 'text-emerald-400' : 'text-slate-300'}">${scoreB}</span>
                         </div>
                         <div class="text-left min-w-0">
-                            <span class="text-xs sm:text-sm font-black leading-snug break-words ${bWon ? 'text-emerald-400' : 'text-slate-200'}">
-                                ${escapeHtml(teamB)}${bWon ? ' 🏆' : ''}
-                            </span>
+                            <div class="text-[11px] sm:text-sm font-black leading-tight tracking-tight whitespace-normal break-words ${bWon ? 'text-emerald-400' : 'text-slate-200'}">
+                                ${escapeHtml(teamB)}${bWon ? '&nbsp;🏆' : ''}
+                            </div>
                             ${oddsB_Html}
                         </div>
                     </div>
@@ -9115,31 +9160,128 @@
 
         let currentMatchSubtab = 'squad';
         function setMatchSubtab(subtab) {
-            currentMatchSubtab = subtab;
+            const validSubtabs = ['squad', 'mvp', 'details'];
+            currentMatchSubtab = validSubtabs.includes(subtab) ? subtab : 'squad';
             const squadBtn = document.getElementById('matchSubtabSquadBtn');
             const mvpBtn = document.getElementById('matchSubtabMvpBtn');
+            const detailsBtn = document.getElementById('matchSubtabDetailsBtn');
             const squadContainer = document.getElementById('matchSquadSubtabContainer');
             const mvpContainer = document.getElementById('matchMvpSubtabContainer');
+            const detailsContainer = document.getElementById('matchDetailsSubtabContainer');
 
-            if (subtab === 'squad') {
-                if (squadContainer) squadContainer.classList.remove('hidden');
-                if (mvpContainer) mvpContainer.classList.add('hidden');
-                if (squadBtn) {
-                    squadBtn.className = "py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black shadow-md shadow-emerald-500/20 flex items-center justify-center gap-1.5 transition active:scale-95 whitespace-nowrap min-w-0 text-[11px] sm:text-xs";
-                }
-                if (mvpBtn) {
-                    mvpBtn.className = "py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl text-slate-400 hover:text-white font-extrabold flex items-center justify-center gap-1.5 transition active:scale-95 whitespace-nowrap min-w-0 text-[11px] sm:text-xs";
-                }
-            } else {
-                if (squadContainer) squadContainer.classList.add('hidden');
-                if (mvpContainer) mvpContainer.classList.remove('hidden');
-                if (mvpBtn) {
-                    mvpBtn.className = "py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black shadow-md shadow-amber-500/20 flex items-center justify-center gap-1.5 transition active:scale-95 whitespace-nowrap min-w-0 text-[11px] sm:text-xs";
-                }
-                if (squadBtn) {
-                    squadBtn.className = "py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl text-slate-400 hover:text-white font-extrabold flex items-center justify-center gap-1.5 transition active:scale-95 whitespace-nowrap min-w-0 text-[11px] sm:text-xs";
-                }
+            const inactiveCls = "py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-xl text-slate-400 hover:text-white font-extrabold flex items-center justify-center gap-1 transition-all duration-150 active:scale-95 whitespace-nowrap min-w-0 text-[11px] sm:text-xs cursor-pointer";
+            const emeraldActiveCls = "py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black shadow-md shadow-emerald-500/20 flex items-center justify-center gap-1 transition-all duration-150 active:scale-95 whitespace-nowrap min-w-0 text-[11px] sm:text-xs cursor-pointer";
+            const amberActiveCls = "py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black shadow-md shadow-amber-500/20 flex items-center justify-center gap-1 transition-all duration-150 active:scale-95 whitespace-nowrap min-w-0 text-[11px] sm:text-xs cursor-pointer";
+
+            if (squadContainer) squadContainer.classList.toggle('hidden', currentMatchSubtab !== 'squad');
+            if (mvpContainer) mvpContainer.classList.toggle('hidden', currentMatchSubtab !== 'mvp');
+            if (detailsContainer) detailsContainer.classList.toggle('hidden', currentMatchSubtab !== 'details');
+
+            if (squadBtn) squadBtn.className = currentMatchSubtab === 'squad' ? emeraldActiveCls : inactiveCls;
+            if (mvpBtn) mvpBtn.className = currentMatchSubtab === 'mvp' ? amberActiveCls : inactiveCls;
+            if (detailsBtn) detailsBtn.className = currentMatchSubtab === 'details' ? emeraldActiveCls : inactiveCls;
+        }
+
+        function renderMatchDetailsSubtab(currentMatch, ctx) {
+            const container = document.getElementById('matchDetailsContent');
+            if (!container) return;
+            if (!currentMatch) {
+                container.innerHTML = `<div class="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-4 text-center text-xs text-slate-400">Brak wybranego meczu.</div>`;
+                return;
             }
+
+            const { phase, warmupTime, startTime, gameEndTime, hallAddress, cost, costPerPerson, mainPlayers, playingLimit, predCount } = ctx;
+            const isCancelled = phase === 'cancelled';
+            const isPost = phase === 'post_mvp' || phase === 'finished';
+            const shortHall = hallAddress.replace(/\s*\(hala\)/i, '');
+
+            const canonicalTeams = (typeof getCanonicalMatchSquadTeams === 'function')
+                ? getCanonicalMatchSquadTeams(currentMatch)
+                : { dark: currentMatch.teams?.dark || [], light: currentMatch.teams?.light || [] };
+            const hasTeams = canonicalTeams.dark.length > 0 && canonicalTeams.light.length > 0;
+            const darkName = currentMatch.teams?.darkName || 'Ciemni';
+            const lightName = currentMatch.teams?.lightName || 'Jaśni';
+            const darkShort = /^drużyna ciemna$/i.test(darkName) ? 'Ciemni' : darkName;
+            const lightShort = /^drużyna jasna$/i.test(lightName) ? 'Jaśni' : lightName;
+
+            const oddsObj = (hasTeams && typeof getMatchOdds === 'function') ? getMatchOdds(currentMatch) : null;
+            const predLabel = predCount === 1 ? 'kupon' : (predCount >= 2 && predCount <= 4 ? 'kupony' : 'kuponów');
+
+            let typerSummary = 'Typy otworzą się po ustaleniu składów.';
+            if (isCancelled) {
+                typerSummary = 'Typowanie wyłączone dla odwołanego meczu.';
+            } else if (currentMatch.score) {
+                typerSummary = predCount > 0
+                    ? `Rozliczono ${predCount} ${predLabel} za ten mecz.`
+                    : 'Brak postawionych kuponów w tym meczu.';
+            } else if (phase === 'live') {
+                typerSummary = `Typy zamknięte na czas meczu (${predCount} ${predLabel}).`;
+            } else if (hasTeams && oddsObj) {
+                typerSummary = `Kursy: ${escapeHtml(darkShort)} ${Number(oddsObj.darkOdds).toFixed(2)} vs ${escapeHtml(lightShort)} ${Number(oddsObj.lightOdds).toFixed(2)} • ${predCount} ${predLabel}`;
+            }
+
+            container.innerHTML = `
+                <!-- Szczegóły hali i składki -->
+                <div class="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-3.5 sm:p-4 shadow-md space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-black text-white uppercase tracking-wider flex items-center gap-1.5">
+                            <span>🏟️</span><span>Hala i koszty</span>
+                        </span>
+                        <span class="text-[11px] font-semibold text-slate-400 whitespace-normal break-words text-right">📍 ${escapeHtml(shortHall)}</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 text-center">
+                        <div class="bg-slate-950/90 border border-slate-800/80 rounded-xl p-2 min-w-0">
+                            <span class="block text-[9.5px] text-slate-400 font-bold uppercase">Zbiórka</span>
+                            <strong class="block text-xs font-mono font-black text-white mt-0.5 whitespace-nowrap">${escapeHtml(warmupTime)}</strong>
+                            <span class="block text-[9.5px] font-mono text-slate-400 whitespace-nowrap">${escapeHtml(startTime)}–${escapeHtml(gameEndTime)}</span>
+                        </div>
+                        <div class="bg-slate-950/90 border border-slate-800/80 rounded-xl p-2 min-w-0">
+                            <span class="block text-[9.5px] text-slate-400 font-bold uppercase">Hala</span>
+                            <strong class="block text-xs font-mono font-black text-white mt-0.5 whitespace-nowrap">${isCancelled ? '0 zł' : `${cost} zł`}</strong>
+                            <span class="block text-[9.5px] text-slate-400 whitespace-nowrap">${cost === 0 && !isCancelled ? 'PnH' : `${mainPlayers.length}/${playingLimit} os.`}</span>
+                        </div>
+                        <div class="bg-slate-950/90 border border-slate-800/80 rounded-xl p-2 min-w-0">
+                            <span class="block text-[9.5px] text-slate-400 font-bold uppercase">Składka</span>
+                            <strong class="block text-xs font-mono font-black text-emerald-400 mt-0.5 whitespace-nowrap">${costPerPerson} zł</strong>
+                            <span class="block text-[9.5px] text-slate-400 whitespace-nowrap">na osobę</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skróty powiązane z meczem -->
+                <div class="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-3.5 sm:p-4 shadow-md space-y-2">
+                    <button type="button" onclick="switchTab('teams')" class="w-full bg-slate-950/80 hover:bg-slate-900 border border-slate-800 rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 text-left transition active:scale-[0.99] cursor-pointer">
+                        <div class="min-w-0 flex-1">
+                            <span class="block text-xs font-black text-white leading-tight">🔀 Składy 6v6 & Karta meczowa</span>
+                            <span class="block text-[11px] text-slate-400 mt-0.5 whitespace-normal break-words leading-snug">
+                                ${hasTeams ? `${escapeHtml(darkShort)} (${canonicalTeams.dark.length}) vs ${escapeHtml(lightShort)} (${canonicalTeams.light.length})` : 'Drużyny jeszcze nie zostały rozlosowane.'}
+                            </span>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-400 shrink-0 whitespace-nowrap">Otwórz ➔</span>
+                    </button>
+
+                    ${!isCancelled ? `
+                        <button type="button" onclick="switchTab('typer')" class="w-full bg-slate-950/80 hover:bg-slate-900 border border-slate-800 rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 text-left transition active:scale-[0.99] cursor-pointer">
+                            <div class="min-w-0 flex-1">
+                                <span class="block text-xs font-black text-white leading-tight">🎯 Liga Typerów</span>
+                                <span class="block text-[11px] text-slate-400 mt-0.5 whitespace-normal break-words leading-snug">${typerSummary}</span>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-400 shrink-0 whitespace-nowrap">${currentMatch.score ? 'Wyniki ➔' : 'Typuj ➔'}</span>
+                        </button>
+                    ` : ''}
+
+                    <div class="grid ${isPost || currentMatch.score ? 'grid-cols-2' : 'grid-cols-1'} gap-2 pt-0.5">
+                        ${isPost || currentMatch.score ? `
+                            <button type="button" onclick="openCurrentMatchReportModal()" class="bg-indigo-950/70 hover:bg-indigo-900/80 border border-indigo-800/70 text-indigo-200 font-bold py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition active:scale-95 whitespace-nowrap cursor-pointer">
+                                <span>📑</span><span>Raport meczu</span>
+                            </button>
+                        ` : ''}
+                        <button type="button" onclick="currentHofSubtab = 'archive'; switchTab('halloffame');" class="bg-slate-950/80 hover:bg-slate-900 border border-slate-800 text-slate-200 font-bold py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition active:scale-95 whitespace-nowrap cursor-pointer">
+                            <span>📜</span><span>Archiwum</span>
+                        </button>
+                    </div>
+                </div>
+            `;
         }
 
         // ================= TAB 1: MATCHES & ATTENDANCE =================
@@ -9157,17 +9299,31 @@
             const allMatches = monthData.matches || [];
 
             const isEntireMonthPast = allMatches.length > 0 && allMatches.every(m => (m.date || '') < todayStr);
-            const visibleMatches = allMatches.map((m, idx) => ({ match: m, originalIndex: idx })).filter(item => {
-                if (showPastMatches || isEntireMonthPast) return true;
+            const isItemVisibleByDefault = (item) => {
+                if (isEntireMonthPast) return true;
                 if (item.match.date >= todayStr || item.originalIndex === AppState.currentMatchIndex) return true;
-                // Nigdy nie ukrywaj ostatniego rozegranego meczu ani meczów z ostatnich 3 dni (np. piątek przez cały weekend)
                 if (getDaysSinceDate(item.match.date) <= 3) return true;
                 if (latestPlayed && latestPlayed.monthName === AppState.currentMonth && latestPlayed.matchIndex === item.originalIndex) return true;
                 return false;
-            });
+            };
+            const indexedMatches = allMatches.map((m, idx) => ({ match: m, originalIndex: idx }));
+            const defaultVisibleCount = indexedMatches.filter(isItemVisibleByDefault).length;
+            const hasCollapsiblePastMatches = !isEntireMonthPast && defaultVisibleCount < allMatches.length;
+
+            const togglePastBtn = document.getElementById('togglePastMatchesBtn');
+            if (togglePastBtn) {
+                if (hasCollapsiblePastMatches || showPastMatches) {
+                    togglePastBtn.classList.remove('hidden');
+                    togglePastBtn.innerText = showPastMatches ? 'Ukryj minione' : 'Pokaż minione';
+                } else {
+                    togglePastBtn.classList.add('hidden');
+                }
+            }
+
+            const visibleMatches = showPastMatches ? indexedMatches : indexedMatches.filter(isItemVisibleByDefault);
 
             if (visibleMatches.length === 0) {
-                datesContainer.innerHTML = `<span class="text-xs text-slate-500 py-2">Brak nadchodzących meczów. Kliknij "Pokaż archiwalne".</span>`;
+                datesContainer.innerHTML = `<span class="text-xs text-slate-500 py-2">Brak zaplanowanych meczów w tym miesiącu.</span>`;
             } else {
                 datesContainer.innerHTML = visibleMatches.map(item => {
                     const m = item.match;
@@ -9178,50 +9334,63 @@
                     const pSquad = getMatchPlayingSquad(m);
                     const mainCount = pSquad.length;
                     const isFull = attendeesCount >= pLimit;
-                    const isPast = (m.date || '') < todayStr;
-                    const isRecent = getDaysSinceDate(m.date) <= 3 || (latestPlayed && latestPlayed.monthName === AppState.currentMonth && latestPlayed.matchIndex === idx);
-                    const isMvpDone = isMvpVotingFinished(m);
                     const dayDisplay = (m.date || '').slice(5);
-                    const isCancelledMatch = Boolean(m.isCancelled);
-                    const mLock = isMatchSignupLocked(m);
-                    const isLockedFuture = mLock.locked && mLock.reason === 'future';
-                    const isLockedScheduled = mLock.locked && mLock.reason === 'scheduled';
+                    const mPhase = getMatchLifecyclePhase(m);
+                    const daysAgo = getDaysSinceDate(m.date);
+                    const parsedOut = (m.score && typeof parseMatchOutcome === 'function') ? parseMatchOutcome(m.score) : null;
 
-                    const chipIcon = isCancelledMatch ? '🚫' : (isRecent && isPast) ? (isMvpDone ? '👑' : '🏆') : (isLockedFuture ? '🔒' : (isLockedScheduled ? '⏳' : (isPast ? '⏳' : '📅')));
-                    const badgeText = isCancelledMatch ? 'Odwołany' : (isRecent && isPast && !isMvpDone) ? 'Głosuj' : (isLockedFuture ? `🔒 ${mainCount}/${pLimit}` : (isLockedScheduled ? 'sob. 20:00' : `${mainCount}/${pLimit}`));
+                    let chipIcon = '📅';
+                    let badgeText = `${mainCount}/${pLimit}`;
+                    if (mPhase === 'cancelled') {
+                        chipIcon = '🚫';
+                        badgeText = 'Odwołany';
+                    } else if (mPhase === 'live') {
+                        chipIcon = '🔥';
+                        badgeText = 'LIVE';
+                    } else if (mPhase === 'post_mvp') {
+                        chipIcon = '🏆';
+                        badgeText = (daysAgo <= 3) ? 'Głosuj' : (parsedOut?.setsStr || `${mainCount}/${pLimit}`);
+                    } else if (mPhase === 'finished') {
+                        chipIcon = '✅';
+                        badgeText = parsedOut?.setsStr || `${mainCount}/${pLimit}`;
+                    } else if (mPhase === 'scheduled') {
+                        chipIcon = '⏳';
+                        badgeText = 'sob. 20:00';
+                    } else if (mPhase === 'locked_future') {
+                        chipIcon = '🔒';
+                        badgeText = `${mainCount}/${pLimit}`;
+                    }
+
+                    const btnTone = isSelected
+                        ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 border-emerald-400 shadow-md shadow-emerald-500/20 ring-2 ring-emerald-400/40'
+                        : mPhase === 'cancelled'
+                            ? 'bg-slate-950 text-rose-400 border-rose-900/60 hover:border-rose-700'
+                            : (mPhase === 'live' || mPhase === 'post_mvp' || mPhase === 'scheduled')
+                                ? 'bg-slate-950 text-amber-300 border-amber-800/70 hover:border-amber-600'
+                                : mPhase === 'locked_future'
+                                    ? 'bg-slate-950 text-slate-400 border-slate-800/80 hover:border-slate-700'
+                                    : mPhase === 'finished'
+                                        ? 'bg-slate-950 text-slate-300 border-slate-800/90 hover:border-emerald-700/70'
+                                        : 'bg-slate-950 text-slate-200 border-slate-800 hover:border-slate-700';
+
+                    const badgeTone = isSelected
+                        ? 'bg-black/30 text-white font-black shadow-inner'
+                        : mPhase === 'cancelled'
+                            ? 'bg-rose-950 text-rose-400 border border-rose-900/60 font-bold'
+                            : (mPhase === 'live' || mPhase === 'post_mvp' || mPhase === 'scheduled')
+                                ? 'bg-amber-950 text-amber-300 border border-amber-800/80 font-bold'
+                                : mPhase === 'finished'
+                                    ? 'bg-emerald-950/70 text-emerald-400 border border-emerald-800/60 font-bold'
+                                    : mPhase === 'locked_future'
+                                        ? 'bg-slate-900 text-slate-500 border border-slate-800'
+                                        : isFull
+                                            ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/60'
+                                            : 'bg-slate-900 text-slate-400 border border-slate-800';
 
                     return `
-                        <button type="button" onclick="selectMatch(${idx})" class="px-3 py-2 rounded-2xl border text-xs font-extrabold transition-all duration-150 shrink-0 flex items-center gap-2 active:scale-95 shadow-sm whitespace-nowrap ${
-                            isSelected 
-                                ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 border-emerald-400 shadow-md shadow-emerald-500/20 ring-2 ring-emerald-400/40' 
-                                : isCancelledMatch
-                                    ? 'bg-slate-950 text-rose-400 border-rose-900/60 hover:border-rose-700'
-                                    : (isRecent && isPast)
-                                        ? 'bg-slate-950 text-amber-300 border-amber-800/70 hover:border-amber-600'
-                                        : isLockedScheduled
-                                            ? 'bg-slate-950 text-amber-300 border-amber-800/60 hover:border-amber-600'
-                                            : isLockedFuture
-                                                ? 'bg-slate-950 text-slate-400 border-slate-800/80 hover:border-slate-700'
-                                                : isPast
-                                                    ? 'bg-slate-950 text-slate-500 border-slate-800/80 hover:border-slate-700'
-                                                    : 'bg-slate-950 text-slate-200 border-slate-800 hover:border-slate-700'
-                        }">
+                        <button type="button" onclick="selectMatch(${idx})" class="px-3 py-2 rounded-2xl border text-xs font-extrabold transition-all duration-150 shrink-0 flex items-center gap-2 active:scale-95 shadow-sm whitespace-nowrap cursor-pointer ${btnTone}">
                             <span class="whitespace-nowrap shrink-0">${chipIcon} ${dayDisplay}</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded-full font-mono whitespace-nowrap shrink-0 ${
-                                isSelected 
-                                    ? 'bg-black/30 text-white font-black shadow-inner' 
-                                    : isCancelledMatch
-                                        ? 'bg-rose-950 text-rose-400 border border-rose-900/60 font-bold'
-                                        : (isRecent && isPast && !isMvpDone)
-                                            ? 'bg-amber-950 text-amber-300 border border-amber-800/80 font-bold'
-                                            : isLockedScheduled
-                                                ? 'bg-amber-950 text-amber-300 border border-amber-800/70 font-bold'
-                                                : isLockedFuture
-                                                    ? 'bg-slate-900 text-slate-500 border border-slate-800 flex items-center gap-0.5'
-                                                    : isFull 
-                                                        ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/60' 
-                                                        : 'bg-slate-900 text-slate-400 border border-slate-800'
-                            }">${badgeText}</span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded-full font-mono whitespace-nowrap shrink-0 ${mPhase === 'live' && !isSelected ? 'animate-pulse ' : ''}${badgeTone}">${badgeText}</span>
                         </button>
                     `;
                 }).join('');
@@ -9229,25 +9398,33 @@
 
             const currentMatch = monthData.matches[AppState.currentMatchIndex];
             const cancelBtn = document.getElementById('cancelMatchBtn');
-            const statusBadge = document.getElementById('matchStatusBadge');
-            const upcomingBadge = document.getElementById('upcomingBadge');
+            const phaseBadge = document.getElementById('matchPhaseBadge');
             const scoreTextEl = document.getElementById('scoreText');
             const fastJoinSection = document.getElementById('fastJoinSection');
+            const postMatchMvpStrip = document.getElementById('postMatchMvpStrip');
+            const squadQuickAddBtn = document.getElementById('squadAdminQuickAddBtn');
 
             if (!currentMatch) {
                 document.getElementById('matchDateBadge').innerText = "Brak meczu";
-                const costEl = document.getElementById('matchCostPerPerson');
-                if (costEl) costEl.innerText = "0.00 zł";
+                if (phaseBadge) phaseBadge.classList.add('hidden');
                 document.getElementById('matchPlayerCount').innerText = "0/12";
-                document.getElementById('mainSquadList').innerHTML = `<div class="p-4 text-center text-xs text-slate-600">Dodaj piątek powyżej.</div>`;
+                document.getElementById('mainSquadList').innerHTML = `<div class="p-4 text-center text-xs text-slate-600">Dodaj piątek w zakładce Info.</div>`;
                 document.getElementById('reserveCardContainer').classList.add('hidden');
-                if (upcomingBadge) upcomingBadge.classList.add('hidden');
                 if (scoreTextEl) scoreTextEl.innerText = "-";
                 if (fastJoinSection) fastJoinSection.innerHTML = '';
+                if (postMatchMvpStrip) { postMatchMvpStrip.classList.add('hidden'); postMatchMvpStrip.innerHTML = ''; }
+                if (squadQuickAddBtn) squadQuickAddBtn.classList.add('hidden');
+                renderMatchDetailsSubtab(null, {});
+                updateCountdownDisplay();
                 return;
             }
 
-            const isCancelled = !!currentMatch.isCancelled;
+            const phase = getMatchLifecyclePhase(currentMatch);
+            const isCancelled = phase === 'cancelled';
+            const isPostPhase = phase === 'post_mvp' || phase === 'finished';
+            const isPrePhase = phase === 'upcoming' || phase === 'scheduled' || phase === 'locked_future';
+            const isLivePhase = phase === 'live';
+
             const attendees = currentMatch.attendees || [];
             const playingLimit = getMatchPlayingLimit(currentMatch);
             const mainPlayers = attendees.slice(0, playingLimit);
@@ -9260,39 +9437,69 @@
             const costPerPerson = (isCancelled || mainPlayers.length === 0 || cost === 0) ? "0.00" : (cost / mainPlayers.length).toFixed(2);
 
             document.getElementById('matchDateBadge').innerText = currentMatch.date;
-            const costEl = document.getElementById('matchCostPerPerson');
-            if (costEl) costEl.innerText = `${costPerPerson} zł`;
             document.getElementById('matchPlayerCount').innerText = `${mainPlayers.length}/${playingLimit}`;
-            const squadBadgeText = extraCount > 0 ? `${mainPlayers.length}/${playingLimit} (${extraCount === 1 ? '+1 zmiana' : '+2 zmiany'})` : `${mainPlayers.length}/12`;
+
+            if (phaseBadge) {
+                phaseBadge.classList.remove('hidden');
+                if (phase === 'cancelled') {
+                    phaseBadge.className = "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 bg-rose-950/80 text-rose-400 border-rose-800/80";
+                    phaseBadge.innerText = "🚫 ODWOŁANY";
+                } else if (phase === 'live') {
+                    phaseBadge.className = "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 bg-amber-950/80 text-amber-300 border-amber-600/80 animate-pulse";
+                    phaseBadge.innerText = "🔥 NA ŻYWO";
+                } else if (phase === 'post_mvp') {
+                    phaseBadge.className = "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 bg-amber-950/80 text-amber-300 border-amber-700/80";
+                    phaseBadge.innerText = "🏆 GŁOSOWANIE MVP";
+                } else if (phase === 'finished') {
+                    phaseBadge.className = "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 bg-emerald-950/80 text-emerald-400 border-emerald-800/80";
+                    phaseBadge.innerText = "✅ ZAKOŃCZONY";
+                } else if (phase === 'scheduled') {
+                    phaseBadge.className = "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 bg-amber-950/80 text-amber-300 border-amber-800/80";
+                    phaseBadge.innerText = "⏳ SOB. 20:00";
+                } else if (phase === 'locked_future') {
+                    phaseBadge.className = "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 bg-slate-900 text-slate-400 border-slate-700/80";
+                    phaseBadge.innerText = "🔒 WKRÓTCE";
+                } else {
+                    phaseBadge.className = "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 bg-sky-950/80 text-sky-300 border-sky-800/80";
+                    phaseBadge.innerText = (currentMatch.date === globalUpcomingDate) ? "📅 NAJBLIŻSZY" : "📅 ZAPISY";
+                }
+            }
+
+            const squadBadgeText = extraCount > 0 ? `${mainPlayers.length}/${playingLimit} (+${extraCount})` : `${mainPlayers.length}/12`;
             document.getElementById('mainSquadBadge').innerText = squadBadgeText;
             const mainSquadTitle = document.getElementById('mainSquadTitle');
             if (mainSquadTitle) {
                 mainSquadTitle.innerText = extraCount > 0 ? "Skład Meczowy • Zmiany" : "Skład Główny";
             }
+            if (squadQuickAddBtn) {
+                squadQuickAddBtn.classList.toggle('hidden', !(isAdmin && !isCancelled));
+            }
 
             const subtabSquadCount = document.getElementById('matchSubtabSquadCount');
             if (subtabSquadCount) subtabSquadCount.innerText = `${mainPlayers.length}/${playingLimit}`;
 
+            const validVotesCount = mainPlayers.filter(p => Boolean(currentMatch.votes && currentMatch.votes[p])).length;
+            const isMvpDone = isMvpVotingFinished(currentMatch);
+            const subtabMvpLabel = document.getElementById('matchSubtabMvpLabel');
+            if (subtabMvpLabel) {
+                subtabMvpLabel.innerText = (phase === 'post_mvp') ? 'Głosuj' : 'MVP';
+            }
             const subtabMvpBadge = document.getElementById('matchSubtabMvpBadge');
             if (subtabMvpBadge) {
                 if (isCancelled || mainPlayers.length === 0) {
                     subtabMvpBadge.classList.add('hidden');
+                } else if (isMvpDone) {
+                    subtabMvpBadge.classList.remove('hidden');
+                    subtabMvpBadge.innerText = "✓";
+                } else if (validVotesCount > 0) {
+                    subtabMvpBadge.classList.remove('hidden');
+                    subtabMvpBadge.innerText = `${validVotesCount}/${mainPlayers.length}`;
                 } else {
-                    const isFinished = isMvpVotingFinished(currentMatch);
-                    const validVotesCount = mainPlayers.filter(p => Boolean(currentMatch.votes && currentMatch.votes[p])).length;
-                    if (isFinished) {
-                        subtabMvpBadge.classList.remove('hidden');
-                        subtabMvpBadge.innerText = "👑";
-                    } else if (validVotesCount > 0) {
-                        subtabMvpBadge.classList.remove('hidden');
-                        subtabMvpBadge.innerText = `${validVotesCount}/${mainPlayers.length}`;
-                    } else {
-                        subtabMvpBadge.classList.add('hidden');
-                    }
+                    subtabMvpBadge.classList.add('hidden');
                 }
             }
 
-            // Update Hero Match Details with Live Settings
+            // Update Hero Match Details with Live Settings (kompaktowa 1 linijka)
             const warmupTime = AppState.settings?.warmupTime || "19:45";
             const startTime = AppState.settings?.startTime || "20:00";
             const gameEndTime = AppState.settings?.gameEndTime || "21:45";
@@ -9311,7 +9518,7 @@
                 heroDetails.innerHTML = `
                     <span class="inline-flex items-center gap-1 font-medium whitespace-nowrap shrink-0">
                         <span>⏰</span>
-                        <span>Zbiórka <strong class="text-slate-200 font-mono font-bold">${escapeHtml(warmupTime)}</strong> (gra ${escapeHtml(startTime)}–${escapeHtml(gameEndTime)})</span>
+                        <span><strong class="text-slate-200 font-mono font-bold">${escapeHtml(warmupTime)}</strong> (${escapeHtml(startTime)}–${escapeHtml(gameEndTime)})</span>
                     </span>
                     <span class="text-slate-600 select-none shrink-0">•</span>
                     <span class="inline-flex items-center gap-1 font-medium whitespace-nowrap shrink-0">
@@ -9322,71 +9529,111 @@
                 `;
             }
 
-            // Update Match Navigation Buttons State
-            const prevBtn = document.getElementById('prevMatchBtn');
-            const nextBtn = document.getElementById('nextMatchBtn');
-            if (prevBtn) {
-                const canPrev = AppState.currentMatchIndex > 0;
-                prevBtn.disabled = !canPrev;
-                prevBtn.classList.toggle('opacity-40', !canPrev);
-                prevBtn.classList.toggle('cursor-not-allowed', !canPrev);
-            }
-            if (nextBtn) {
-                const canNext = AppState.currentMatchIndex < (monthData.matches.length - 1);
-                nextBtn.disabled = !canNext;
-                nextBtn.classList.toggle('opacity-40', !canNext);
-                nextBtn.classList.toggle('cursor-not-allowed', !canNext);
-            }
-
+            // Score Card (ukryta przed meczem bez wyniku; widoczna LIVE dla Admina oraz po meczu)
             const scoreCard = document.getElementById('matchScoreDisplayCard');
+            const reportScoreBtn = document.getElementById('matchReportScoreBtn');
             const editScoreBtn = document.getElementById('editMatchScoreBtn');
             const editLabel = document.getElementById('editScoreBtnLabel');
+            const adminPanelScoreBtnLabel = document.getElementById('adminPanelScoreBtnLabel');
+            if (adminPanelScoreBtnLabel) {
+                adminPanelScoreBtnLabel.innerText = currentMatch.score ? 'Edytuj wynik' : 'Wpisz wynik';
+            }
 
             if (scoreCard) {
                 if (currentMatch.score) {
                     scoreCard.classList.remove('hidden');
                     if (scoreTextEl) scoreTextEl.innerHTML = formatScoreHtml(currentMatch.score, currentMatch);
-                    if (editLabel) editLabel.innerText = "Edytuj wynik";
-                    if (editScoreBtn && isAdmin) editScoreBtn.classList.remove('hidden');
-                } else {
+                    if (reportScoreBtn) reportScoreBtn.classList.remove('hidden');
+                    if (editLabel) editLabel.innerText = "Edytuj";
+                    if (editScoreBtn) editScoreBtn.classList.toggle('hidden', !isAdmin);
+                } else if (!isCancelled && (isLivePhase || isPostPhase)) {
                     if (isAdmin) {
                         scoreCard.classList.remove('hidden');
+                        if (reportScoreBtn) reportScoreBtn.classList.toggle('hidden', !isPostPhase || mainPlayers.length === 0);
+                        if (editScoreBtn) editScoreBtn.classList.add('hidden');
                         if (scoreTextEl) {
                             scoreTextEl.innerHTML = `
-                                <div class="flex items-center justify-between py-1 text-xs text-slate-400">
-                                    <span>Brak wpisanego wyniku</span>
-                                    <button type="button" onclick="editMatchScorePrompt()" class="bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 text-xs font-semibold px-3 py-1.5 rounded-xl transition active:scale-95 flex items-center gap-1.5 shadow-sm">
+                                <div class="flex items-center justify-between gap-2 py-0.5 text-xs text-slate-400">
+                                    <span>${isLivePhase ? 'Mecz w trakcie — wpisz wynik po grze' : 'Brak wpisanego wyniku'}</span>
+                                    <button type="button" onclick="editMatchScorePrompt()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs transition active:scale-95 flex items-center gap-1 shadow-sm whitespace-nowrap shrink-0 cursor-pointer">
                                         <span>✏️</span> Wpisz wynik
                                     </button>
                                 </div>
                             `;
                         }
+                    } else if (isPostPhase && mainPlayers.length > 0) {
+                        scoreCard.classList.remove('hidden');
+                        if (reportScoreBtn) reportScoreBtn.classList.remove('hidden');
                         if (editScoreBtn) editScoreBtn.classList.add('hidden');
+                        if (scoreTextEl) {
+                            scoreTextEl.innerHTML = `<div class="text-xs text-slate-400 py-0.5 flex items-center gap-1.5"><span>⏳</span><span>Oczekiwanie na wpisanie wyniku przez Organizatora.</span></div>`;
+                        }
                     } else {
                         scoreCard.classList.add('hidden');
                     }
+                } else {
+                    scoreCard.classList.add('hidden');
                 }
             }
 
-            if (currentMatch.date === globalUpcomingDate && !isCancelled) {
-                if (upcomingBadge) upcomingBadge.classList.remove('hidden');
-            } else {
-                if (upcomingBadge) upcomingBadge.classList.add('hidden');
+            // Post-Match MVP Highlight Strip (tylko po meczu — 1 klik do podkafelka MVP)
+            if (postMatchMvpStrip) {
+                if (isPostPhase && mainPlayers.length > 0) {
+                    const isAttendee = Boolean(loggedPlayer && mainPlayers.includes(loggedPlayer));
+                    const hasVoted = Boolean(loggedPlayer && currentMatch.votes && currentMatch.votes[loggedPlayer]);
+                    const mvpWinners = isMvpDone ? getMatchMvpWinners(currentMatch) : [];
+
+                    if (phase === 'post_mvp') {
+                        const needsMyVote = isAttendee && !hasVoted;
+                        postMatchMvpStrip.classList.remove('hidden');
+                        postMatchMvpStrip.innerHTML = `
+                            <div class="bg-slate-950/90 border ${needsMyVote ? 'border-amber-500/70' : 'border-amber-800/50'} rounded-2xl py-2 px-3 flex items-center justify-between gap-2 shadow-sm">
+                                <div class="flex items-center gap-2 min-w-0 flex-1">
+                                    <span class="text-sm shrink-0">${needsMyVote ? '🗳️' : '🔒'}</span>
+                                    <div class="min-w-0 leading-tight">
+                                        <span class="text-[11px] sm:text-xs font-extrabold ${needsMyVote ? 'text-amber-300' : 'text-slate-200'} whitespace-normal break-words block">
+                                            ${needsMyVote ? 'Grałeś — oddaj głos na MVP!' : `Głosowanie MVP (${validVotesCount}/${mainPlayers.length})`}
+                                        </span>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="setMatchSubtab('mvp')" class="${needsMyVote ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 font-black' : 'bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-700/60 font-bold'} px-2.5 py-1 rounded-xl text-[11px] transition active:scale-95 whitespace-nowrap shrink-0 cursor-pointer">
+                                    ${needsMyVote ? 'Głosuj ➔' : 'Stan ➔'}
+                                </button>
+                            </div>
+                        `;
+                    } else if (mvpWinners.length > 0) {
+                        postMatchMvpStrip.classList.remove('hidden');
+                        postMatchMvpStrip.innerHTML = `
+                            <div class="bg-slate-950/90 border border-amber-500/35 rounded-2xl py-2 px-3 flex items-center justify-between gap-2 shadow-sm">
+                                <div class="flex items-center gap-2 min-w-0 flex-1">
+                                    <span class="text-sm shrink-0">👑</span>
+                                    <span class="text-[11px] sm:text-xs font-bold text-slate-300 whitespace-normal break-words leading-tight">
+                                        MVP: <strong class="font-black text-amber-300">${escapeHtml(mvpWinners.join(' & '))}</strong>
+                                    </span>
+                                </div>
+                                <button type="button" onclick="setMatchSubtab('mvp')" class="bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-700/50 font-bold px-2.5 py-1 rounded-xl text-[10.5px] transition active:scale-95 whitespace-nowrap shrink-0 cursor-pointer">
+                                    Wyniki ➔
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        postMatchMvpStrip.classList.add('hidden');
+                        postMatchMvpStrip.innerHTML = '';
+                    }
+                } else {
+                    postMatchMvpStrip.classList.add('hidden');
+                    postMatchMvpStrip.innerHTML = '';
+                }
             }
 
             const freeBadge = document.getElementById('matchFreeBadge');
             const isFree = (matchConfiguredCost === 0 && !isCancelled);
             if (freeBadge) {
-                if (isFree) freeBadge.classList.remove('hidden');
-                else freeBadge.classList.add('hidden');
+                freeBadge.classList.toggle('hidden', !isFree);
             }
 
-            if (isCancelled) {
-                statusBadge.classList.remove('hidden');
-                cancelBtn.innerText = "✅ Przywróć";
-            } else {
-                statusBadge.classList.add('hidden');
-                cancelBtn.innerText = "🚫 Odwołaj";
+            if (cancelBtn) {
+                cancelBtn.innerText = isCancelled ? "✅ Przywróć" : "🚫 Odwołaj";
             }
 
             const costToggleBtn = document.getElementById('matchCostToggleBtn');
@@ -9409,17 +9656,18 @@
                 }
             }
 
-            // Update Quick Typer Banner in Hero Card
+            // Update Compact 1-Line Typer Strip in Hero Card
+            const predCount = (currentMatch.predictions && typeof currentMatch.predictions === 'object') ? Object.keys(currentMatch.predictions).length : 0;
             const typerBanner = document.getElementById('quickTyperMatchBanner');
             if (typerBanner) {
-                if (isCancelled) {
+                const hideTyperOnOldMatch = isPostPhase && predCount === 0;
+                if (isCancelled || hideTyperOnOldMatch) {
                     typerBanner.classList.add('hidden');
                 } else {
                     typerBanner.classList.remove('hidden');
                     const lockBadge = document.getElementById('quickTyperLockStatusBadge');
                     const teaserText = document.getElementById('quickTyperTeaserText');
                     const isLocked = (typeof isMatchBettingLocked === 'function') ? isMatchBettingLocked(currentMatch) : false;
-                    const predCount = (currentMatch.predictions && typeof currentMatch.predictions === 'object') ? Object.keys(currentMatch.predictions).length : 0;
 
                     const oddsObj = (typeof getMatchOdds === 'function') ? getMatchOdds(currentMatch) : null;
                     const darkPlayers = (currentMatch.teams?.dark || []).filter(Boolean);
@@ -9436,16 +9684,16 @@
                     );
                     if (lockBadge) {
                         if (hasPendingMvpSlips) {
-                            lockBadge.className = "text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-amber-400 border border-amber-700/60 whitespace-nowrap shrink-0";
+                            lockBadge.className = "text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-amber-400 border border-amber-700/60 whitespace-nowrap shrink-0";
                             lockBadge.innerText = "⏳ CZEKA NA MVP";
                         } else if (currentMatch.score) {
-                            lockBadge.className = "text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap shrink-0";
+                            lockBadge.className = "text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap shrink-0";
                             lockBadge.innerText = "ROZLICZONY";
-                        } else if (isLocked) {
-                            lockBadge.className = "text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-rose-400 border border-slate-700 whitespace-nowrap shrink-0";
-                            lockBadge.innerText = "ZAMKNIĘTE";
+                        } else if (isLivePhase || isLocked) {
+                            lockBadge.className = "text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-rose-400 border border-slate-700 whitespace-nowrap shrink-0";
+                            lockBadge.innerText = isLivePhase ? "LIVE" : "ZAMKNIĘTE";
                         } else {
-                            lockBadge.className = "text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700 whitespace-nowrap shrink-0";
+                            lockBadge.className = "text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700 whitespace-nowrap shrink-0";
                             lockBadge.innerText = `DO ${lockTimeLabel}`;
                         }
                     }
@@ -9453,7 +9701,7 @@
                     if (actionBtn) {
                         if (currentMatch.score) {
                             actionBtn.innerText = "Wyniki ➔";
-                        } else if (isLocked) {
+                        } else if (isLivePhase || isLocked) {
                             actionBtn.innerText = "Typer ➔";
                         } else {
                             actionBtn.innerText = "Typuj ➔";
@@ -9462,15 +9710,9 @@
 
                     if (teaserText) {
                         if (currentMatch.score) {
-                            const outcome = (typeof parseMatchOutcome === 'function') ? parseMatchOutcome(currentMatch.score) : null;
-                            if (outcome && outcome.winner) {
-                                const winName = outcome.winner === 'dark' ? 'Ciemni' : 'Jaśni';
-                                teaserText.innerHTML = `<span class="text-slate-300">Wynik: <b class="text-white">${outcome.setsStr} (${winName})</b> • ${predCount} ${predLabel}</span>`;
-                            } else {
-                                teaserText.innerHTML = `<span class="text-slate-300">Podsumowanie typów (${predCount} ${predLabel})</span>`;
-                            }
-                        } else if (isLocked) {
-                            teaserText.innerHTML = `<span class="text-slate-300">Typy są tajne do wyniku (${predCount} ${predLabel})</span>`;
+                            teaserText.innerHTML = `<span class="text-slate-300">Liga Typerów • <b class="text-white">${predCount} ${predLabel}</b></span>`;
+                        } else if (isLivePhase || isLocked) {
+                            teaserText.innerHTML = `<span class="text-slate-300">Tajne do wyniku (${predCount} ${predLabel})</span>`;
                         } else if (hasSquads && oddsObj) {
                             const dOdds = Number(oddsObj.darkOdds).toFixed(2);
                             const lOdds = Number(oddsObj.lightOdds).toFixed(2);
@@ -9480,13 +9722,13 @@
                                 <span class="font-bold text-slate-100 whitespace-nowrap">Jaśni ${lOdds}</span>
                             `;
                         } else {
-                            teaserText.innerHTML = `<span class="text-slate-300">Wybierz zwycięzcę i wynik w setach</span>`;
+                            teaserText.innerHTML = `<span class="text-slate-300">Liga Typerów — składy w przygotowaniu</span>`;
                         }
                     }
                 }
             }
 
-            // Render Fast Join UI for Logged-In User or Guest
+            // Render Fast Join / Phase-Aware Action UI
             if (fastJoinSection) {
                 const matchLock = isMatchSignupLocked(currentMatch);
                 const isUserSigned = loggedPlayer ? attendees.includes(loggedPlayer) : false;
@@ -9539,107 +9781,114 @@
                     return '';
                 };
 
-                if (matchLock.locked && matchLock.reason === 'cancelled') {
+                if (isCancelled) {
+                    fastJoinSection.classList.remove('hidden');
                     fastJoinSection.innerHTML = `
-                        <div class="bg-rose-950/20 border border-rose-900/40 rounded-2xl p-3.5 text-center text-xs text-rose-400 font-bold">
-                            🚫 Ten mecz został odwołany. Zapisy są niedostępne.
+                        <div class="bg-rose-950/20 border border-rose-900/40 rounded-2xl p-3 flex items-center justify-between gap-2 flex-wrap">
+                            <span class="text-xs text-rose-400 font-bold">🚫 Ten mecz został odwołany.</span>
+                            ${isAdmin ? `<button type="button" onclick="toggleCancelCurrentMatchWithAuth()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition active:scale-95 whitespace-nowrap cursor-pointer">✅ Przywróć</button>` : ''}
+                        </div>
+                    `;
+                } else if (isPostPhase) {
+                    // Po meczu: zero zbędnych przycisków zapisów / "Wypisz mnie" na karcie Hero!
+                    fastJoinSection.classList.add('hidden');
+                    fastJoinSection.innerHTML = '';
+                } else if (isLivePhase) {
+                    fastJoinSection.classList.remove('hidden');
+                    const isInMain = loggedPlayer && mainPlayers.includes(loggedPlayer);
+                    fastJoinSection.innerHTML = `
+                        <div class="bg-slate-950/80 border border-amber-700/40 rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-sm shrink-0">🏐</span>
+                                <span class="text-xs font-bold text-slate-200 whitespace-normal break-words leading-tight">
+                                    ${loggedPlayer ? (isInMain ? 'Grasz w tym meczu — powodzenia!' : (isUserSigned ? 'Jesteś na liście rezerwowej.' : 'Mecz trwa — zapisy zamknięte.')) : 'Mecz właśnie trwa na hali!'}
+                                </span>
+                            </div>
+                            <button type="button" onclick="switchTab('teams')" class="px-2.5 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-[11px] whitespace-nowrap shrink-0 transition active:scale-95 cursor-pointer">
+                                Składy ➔
+                            </button>
                         </div>
                     `;
                 } else if (matchLock.locked && matchLock.reason === 'scheduled' && !isAdmin) {
+                    fastJoinSection.classList.remove('hidden');
                     fastJoinSection.innerHTML = `
-                        <div class="signup-scheduled-card bg-slate-950/90 border border-amber-600/40 rounded-2xl p-4 text-center space-y-2.5 shadow-inner">
-                            <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mx-auto text-xl">
-                                ⏳
-                            </div>
-                            <div class="space-y-1">
-                                <h4 class="font-black text-white text-xs sm:text-sm leading-tight">Zapisy ruszają w sobotę o 20:00</h4>
-                                <p class="text-[11px] text-slate-300 max-w-xs mx-auto leading-relaxed">
-                                    Otwarcie listy: <strong class="text-amber-300 font-bold">${escapeHtml(matchLock.openDateLabel)}</strong> — równe szanse dla każdego 🏐
+                        <div class="signup-scheduled-card bg-slate-950/90 border border-amber-600/40 rounded-2xl p-3.5 text-center space-y-2 shadow-inner">
+                            <div class="space-y-0.5">
+                                <h4 class="font-black text-white text-xs sm:text-sm leading-tight">⏳ Zapisy ruszają w sobotę o 20:00</h4>
+                                <p class="text-[11px] text-slate-300 leading-snug">
+                                    Otwarcie: <strong class="text-amber-300 font-bold">${escapeHtml(matchLock.openDateLabel)}</strong>
                                 </p>
                             </div>
-                            <div class="signup-scheduled-timer inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-amber-950/60 border border-amber-700/60 text-amber-300">
-                                <span class="text-[11px] font-bold uppercase tracking-wider">Start za:</span>
-                                <span id="signupOpenCountdownValue" class="font-mono font-black text-sm sm:text-base tracking-wide">${scheduledCountdownStr}</span>
+                            <div class="signup-scheduled-timer inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl bg-amber-950/60 border border-amber-700/60 text-amber-300">
+                                <span class="text-[10.5px] font-bold uppercase tracking-wider">Start za:</span>
+                                <span id="signupOpenCountdownValue" class="font-mono font-black text-xs sm:text-sm tracking-wide">${scheduledCountdownStr}</span>
                             </div>
                             ${isUserSigned ? `
                                 <div class="text-[11px] font-bold text-emerald-400 bg-emerald-950/40 border border-emerald-800/50 rounded-xl px-3 py-1.5">
-                                    ✅ Organizator wpisał Cię już na listę tego meczu.
+                                    ✅ Organizator wpisał Cię już na listę.
                                 </div>
                             ` : ''}
                         </div>
                     `;
                 } else if (matchLock.locked && !isUserSigned && !isAdmin) {
+                    fastJoinSection.classList.remove('hidden');
                     if (matchLock.reason === 'future') {
                         fastJoinSection.innerHTML = `
-                            <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 text-center space-y-2.5 shadow-inner">
-                                <div class="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mx-auto text-xl text-amber-400">
-                                    🔒
-                                </div>
-                                <div>
-                                    <h4 class="font-black text-slate-200 text-xs sm:text-sm">Zapisy na ten termin są jeszcze zablokowane</h4>
-                                    <p class="text-[11px] text-slate-400 mt-1 max-w-xs mx-auto leading-relaxed">
-                                        Najpierw gramy najbliższy mecz: <strong class="text-emerald-400 font-bold">${escapeHtml(matchLock.pendingDate)}</strong>.${matchLock.openDateLabel ? `<br>Zapisy na ten termin ruszą: <strong class="text-amber-300 font-bold">${escapeHtml(matchLock.openDateLabel)}</strong> 🏐` : '<br>Zapisy na ten piątek ruszą automatycznie po jego rozegraniu! 🏐'}
-                                    </p>
-                                </div>
-                                <div class="pt-1 flex items-center justify-center gap-2 flex-wrap">
-                                    <button type="button" onclick="selectMatchByDate('${escapeHtml(matchLock.pendingDate)}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-800 text-emerald-300 rounded-xl text-xs font-bold transition active:scale-95 shadow-sm">
-                                        <span>📅 Przejdź do najbliższego meczu (${escapeHtml(matchLock.pendingDate.slice(5))})</span>
-                                        <span>➔</span>
-                                    </button>
-                                </div>
-                            </div>
-                        `;
-                    } else if (matchLock.reason === 'past') {
-                        fastJoinSection.innerHTML = `
-                            <div class="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-3.5 text-center text-xs text-slate-500 space-y-1">
-                                <span>⏳ Ten mecz już się odbył. Zapisy są zamknięte.</span>
+                            <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 text-center space-y-2 shadow-inner">
+                                <h4 class="font-black text-slate-200 text-xs sm:text-sm">🔒 Zapisy jeszcze zablokowane</h4>
+                                <p class="text-[11px] text-slate-400 leading-snug">
+                                    Najpierw gramy <strong class="text-emerald-400 font-bold">${escapeHtml(matchLock.pendingDate)}</strong>${matchLock.openDateLabel ? ` • start: <strong class="text-amber-300">${escapeHtml(matchLock.openDateLabel)}</strong>` : ''}.
+                                </p>
+                                <button type="button" onclick="selectMatchByDate('${escapeHtml(matchLock.pendingDate)}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-800 text-emerald-300 rounded-xl text-xs font-bold transition active:scale-95 shadow-sm cursor-pointer">
+                                    <span>📅 Najbliższy mecz (${escapeHtml(matchLock.pendingDate.slice(5))}) ➔</span>
+                                </button>
                             </div>
                         `;
                     } else {
                         fastJoinSection.innerHTML = `
-                            <div class="bg-rose-950/20 border border-rose-900/40 rounded-2xl p-3.5 text-center text-xs text-rose-400 font-bold">
-                                🚫 Ten mecz został odwołany. Zapisy są niedostępne.
+                            <div class="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-3 text-center text-xs text-slate-400">
+                                Zapisy na ten termin są zamknięte.
                             </div>
                         `;
                     }
                 } else if (loggedPlayer) {
+                    fastJoinSection.classList.remove('hidden');
                     const isInMain = mainPlayers.includes(loggedPlayer);
-                    const isReserve = isUserSigned && !isInMain;
                     const adminBannerHtml = buildAdminSignupBannerHtml();
 
                     fastJoinSection.innerHTML = `
                         <div class="space-y-2">
                             ${adminBannerHtml}
                             ${isUserSigned ? `
-                                <div class="bg-slate-950 border border-emerald-800/80 rounded-2xl p-3 flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="bg-slate-950 border border-emerald-800/80 rounded-2xl p-2.5 sm:p-3 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
                                         ${getPlayerAvatarHtml(loggedPlayer, 'sm')}
                                         <div class="min-w-0">
-                                            <p class="text-xs font-extrabold text-white leading-tight">Jesteś w składzie na ten mecz!</p>
+                                            <p class="text-xs font-extrabold text-white leading-tight">Jesteś na liście!</p>
                                             <p class="text-[11px] ${isInMain ? 'text-emerald-400' : 'text-amber-400'} font-semibold">
                                                 ${isInMain ? (extraCount > 0 ? `🟢 Skład Meczowy (${playingLimit} os.)` : `🟢 Skład Główny (${playingLimit})`) : '⏳ Lista Rezerwowa'}
                                             </p>
                                         </div>
                                     </div>
-                                    <button type="button" onclick="removePlayerFromCurrentMatch(${toInlineArgument(loggedPlayer)})" class="text-xs font-bold text-rose-400 hover:text-rose-300 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl transition-all duration-150 active:scale-95 shrink-0 whitespace-nowrap">
-                                        Wypisz mnie ✕
+                                    <button type="button" onclick="removePlayerFromCurrentMatch(${toInlineArgument(loggedPlayer)})" class="text-xs font-bold text-rose-400 hover:text-rose-300 bg-slate-900 border border-slate-700 px-2.5 py-1.5 rounded-xl transition-all duration-150 active:scale-95 shrink-0 whitespace-nowrap cursor-pointer">
+                                        Wypisz ✕
                                     </button>
                                 </div>
                             ` : `
-                                <button type="button" onclick="addSpecificPlayerToMatch(${toInlineArgument(loggedPlayer)})" class="w-full bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-black px-3 sm:px-4 py-3.5 rounded-2xl text-xs sm:text-sm transition-all duration-150 shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 sm:gap-2.5 min-w-0 whitespace-nowrap">
+                                <button type="button" onclick="addSpecificPlayerToMatch(${toInlineArgument(loggedPlayer)})" class="w-full bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-black px-3 sm:px-4 py-3 rounded-2xl text-xs sm:text-sm transition-all duration-150 shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 min-w-0 whitespace-nowrap cursor-pointer">
                                     ${getPlayerAvatarHtml(loggedPlayer, 'xs', 'ring-2 ring-slate-950 shrink-0')}
                                     <span>Zapisz mnie na mecz 🏐</span>
                                 </button>
                             `}
 
-                            <button type="button" onclick="openGuestSignupModal()" class="w-full bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 font-bold px-4 py-2.5 rounded-2xl text-xs transition-all duration-150 active:scale-[0.98] flex items-center justify-center gap-2 whitespace-nowrap">
+                            <button type="button" onclick="openGuestSignupModal()" class="w-full bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 font-bold px-3 py-2 rounded-2xl text-xs transition-all duration-150 active:scale-[0.98] flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer">
                                 <span>👥</span>
                                 <span>+ Dopisz znajomego</span>
                             </button>
                         </div>
                     `;
                 } else {
-                    // Not logged in -> Quick selector + link to profile login
+                    fastJoinSection.classList.remove('hidden');
                     const sortedPlayers = [...AppState.all_players].sort((a, b) => a.localeCompare(b, 'pl'));
                     const adminBannerHtml = buildAdminSignupBannerHtml();
                     fastJoinSection.innerHTML = `
@@ -9649,27 +9898,27 @@
                                 <label for="matchPlayerSelect" class="block text-xs font-extrabold text-slate-300 uppercase tracking-wider">
                                     Wybierz gracza z listy:
                                 </label>
-                                <button type="button" onclick="switchTab('profile')" class="text-xs text-emerald-400 font-bold hover:underline whitespace-nowrap shrink-0">
-                                    🔑 Zaloguj się PIN-em
+                                <button type="button" onclick="switchTab('profile')" class="text-xs text-emerald-400 font-bold hover:underline whitespace-nowrap shrink-0 cursor-pointer">
+                                    🔑 Zaloguj PIN-em
                                 </button>
                             </div>
                             
                             <div class="relative">
-                                <select id="matchPlayerSelect" aria-label="Wybierz zawodnika z listy" class="w-full min-w-0 bg-slate-950 border-2 border-slate-700 focus:border-emerald-400 rounded-2xl pl-3.5 pr-9 py-3 text-[13px] sm:text-sm font-bold text-white focus:outline-none transition cursor-pointer appearance-none">
+                                <select id="matchPlayerSelect" aria-label="Wybierz zawodnika z listy" class="w-full min-w-0 bg-slate-950 border-2 border-slate-700 focus:border-emerald-400 rounded-2xl pl-3.5 pr-9 py-2.5 text-[13px] sm:text-sm font-bold text-white focus:outline-none transition cursor-pointer appearance-none">
                                     <option value="">-- Wybierz swoje imię --</option>
                                     ${sortedPlayers.map(p => {
                                         const isAlreadySigned = attendees.includes(p);
                                         return `<option value="${escapeHtml(p)}" ${isAlreadySigned ? 'disabled class="text-slate-600 bg-slate-900"' : 'class="text-white bg-slate-950 font-semibold"'}>${escapeHtml(p)}${isAlreadySigned ? ' (zapisany/a)' : ''}</option>`;
                                     }).join('')}
                                 </select>
-                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-emerald-400 font-bold">▼</div>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-emerald-400 font-bold">▼</div>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-2 pt-1">
-                                <button type="button" onclick="addPlayerToCurrentMatchFromSelect()" class="bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-black py-3 rounded-2xl text-xs transition-all duration-150 shadow-md shadow-emerald-500/20 whitespace-nowrap">
-                                    Zapisz wybranego 🏐
+                            <div class="grid grid-cols-2 gap-2 pt-0.5">
+                                <button type="button" onclick="addPlayerToCurrentMatchFromSelect()" class="bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-black py-2.5 rounded-2xl text-xs transition-all duration-150 shadow-md shadow-emerald-500/20 whitespace-nowrap cursor-pointer">
+                                    Zapisz 🏐
                                 </button>
-                                <button type="button" onclick="openGuestSignupModal()" class="bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 font-bold py-3 rounded-2xl text-xs transition-all duration-150 active:scale-[0.98] whitespace-nowrap">
+                                <button type="button" onclick="openGuestSignupModal()" class="bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 font-bold py-2.5 rounded-2xl text-xs transition-all duration-150 active:scale-[0.98] whitespace-nowrap cursor-pointer">
                                     + Nowy gość 👥
                                 </button>
                             </div>
@@ -9685,7 +9934,7 @@
             if (mainPlayers.length === 0) {
                 squadHtml = `
                     <div class="p-4 text-center text-xs text-slate-500 italic">
-                        Skład jest pusty. Zapisz się na mecz powyżej! 🏐
+                        ${isPostPhase ? 'Brak zapisanych graczy na tym meczu.' : 'Skład jest pusty. Zapisz się na mecz powyżej!&nbsp;🏐'}
                     </div>
                 `;
             } else {
@@ -9694,7 +9943,7 @@
                     const isExtraPlaying = (i >= 12);
                     const isGuest = !AppState.all_players.includes(p);
                     const isMe = (p === loggedPlayer);
-                    const canRemove = isMe || isAdmin;
+                    const canRemove = isAdmin || (isMe && isPrePhase);
                     const pStreak = (allStreaks[p]?.current) || 0;
                     const streakBadge = pStreak >= 2 ? `
                         <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-black font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0 select-none shadow-sm whitespace-nowrap" title="Seria obecności: ${pluralizeMatches(pStreak)} z rzędu">
@@ -9726,7 +9975,7 @@
                     `;
                 }
                 const freeSlots = playingLimit - mainPlayers.length;
-                if (freeSlots > 0) {
+                if (freeSlots > 0 && isPrePhase) {
                     squadHtml += `
                         <div class="px-3.5 py-2.5 text-center text-xs text-slate-400 bg-slate-950/40 font-medium flex items-center justify-center gap-1.5 whitespace-nowrap">
                             <span>✨</span>
@@ -9782,7 +10031,7 @@
                 reserveListEl.innerHTML = reservePlayers.map((p, idx) => {
                     const isMe = (p === loggedPlayer);
                     const isGuest = !AppState.all_players.includes(p);
-                    const canRemove = isMe || isAdmin;
+                    const canRemove = isAdmin || (isMe && isPrePhase);
                     const canPromote = isAdmin && extraCount < 2;
                     const pStreak = (allStreaks[p]?.current) || 0;
                     const streakBadge = pStreak >= 2 ? `
@@ -9818,6 +10067,21 @@
             } else {
                 reserveCard.classList.add('hidden');
             }
+
+            renderMatchDetailsSubtab(currentMatch, {
+                phase,
+                warmupTime,
+                startTime,
+                gameEndTime,
+                hallAddress,
+                cost,
+                costPerPerson,
+                mainPlayers,
+                playingLimit,
+                predCount
+            });
+            setMatchSubtab(currentMatchSubtab);
+            updateCountdownDisplay();
         }
 
         function selectMatch(idx, targetSubtab = null) {
@@ -10835,7 +11099,7 @@
                                 <div class="bg-slate-900 border ${isMe ? 'border-emerald-500/70 bg-emerald-950/20' : 'border-slate-800'} px-2.5 py-1.5 rounded-xl text-xs flex items-center justify-between gap-2 shadow-sm w-full sm:w-auto">
                                     <button type="button" onclick="openPlayerCardModal(${toInlineArgument(p)})" class="flex items-center gap-1.5 min-w-0 flex-1 text-left group">
                                         <span class="shrink-0">${getPlayerAvatarHtml(p, 'xs')}</span>
-                                        <span class="font-semibold ${isMe ? 'text-emerald-300 font-bold' : 'text-slate-200'} group-hover:text-emerald-300 whitespace-normal break-words leading-tight transition" title="${escapeHtml(p)}">${escapeHtml(p)}${isMe ? ' ⭐' : ''}</span>
+                                        <span class="font-semibold ${isMe ? 'text-emerald-300 font-bold' : 'text-slate-200'} group-hover:text-emerald-300 whitespace-normal break-words leading-tight transition" title="${escapeHtml(p)}">${escapeHtml(p)}${isMe ? '&nbsp;⭐' : ''}</span>
                                     </button>
                                     ${isAdmin ? `
                                     <div class="flex items-center gap-1 shrink-0">
@@ -10890,7 +11154,7 @@
                             <button type="button" onclick="openPlayerCardModal(${toInlineArgument(p)})" class="flex items-center gap-1.5 min-w-0 flex-1 text-left group">
                                 <span class="font-mono text-slate-500 font-bold w-4 shrink-0 text-right">${i+1}.</span>
                                 <span class="shrink-0">${getPlayerAvatarHtml(p, 'xs')}</span>
-                                <span class="font-semibold ${isMe ? 'text-emerald-300 font-bold' : 'text-slate-200'} group-hover:text-emerald-300 whitespace-normal break-words leading-tight transition" title="${escapeHtml(p)}">${escapeHtml(p)}${isMe ? ' ⭐' : ''}</span>
+                                <span class="font-semibold ${isMe ? 'text-emerald-300 font-bold' : 'text-slate-200'} group-hover:text-emerald-300 whitespace-normal break-words leading-tight transition" title="${escapeHtml(p)}">${escapeHtml(p)}${isMe ? '&nbsp;⭐' : ''}</span>
                             </button>
                             ${isAdmin ? `
                             <div class="flex items-center gap-1 shrink-0">
@@ -10935,7 +11199,7 @@
                             <button type="button" onclick="openPlayerCardModal(${toInlineArgument(p)})" class="flex items-center gap-1.5 min-w-0 flex-1 text-left group">
                                 <span class="font-mono text-slate-500 font-bold w-4 shrink-0 text-right">${i+1}.</span>
                                 <span class="shrink-0">${getPlayerAvatarHtml(p, 'xs')}</span>
-                                <span class="font-semibold ${isMe ? 'text-emerald-300 font-bold' : 'text-slate-200'} group-hover:text-emerald-300 whitespace-normal break-words leading-tight transition" title="${escapeHtml(p)}">${escapeHtml(p)}${isMe ? ' ⭐' : ''}</span>
+                                <span class="font-semibold ${isMe ? 'text-emerald-300 font-bold' : 'text-slate-200'} group-hover:text-emerald-300 whitespace-normal break-words leading-tight transition" title="${escapeHtml(p)}">${escapeHtml(p)}${isMe ? '&nbsp;⭐' : ''}</span>
                             </button>
                             ${isAdmin ? `
                             <div class="flex items-center gap-1 shrink-0">
@@ -17606,7 +17870,7 @@
                 if (totalPreds === 0) {
                     liveVotersListHtml = `
                         <div class="p-3 text-center text-slate-400 text-xs italic bg-slate-950/40 rounded-2xl border border-dashed border-slate-800/80">
-                            Nikt jeszcze nie postawił kuponu na ten mecz. Bądź pierwszy! 🏐
+                            Nikt jeszcze nie postawił kuponu na ten mecz. Bądź pierwszy!&nbsp;🏐
                         </div>
                     `;
                 } else {
@@ -17640,7 +17904,7 @@
                 if (totalWinnerVotes === 0) {
                     communityWinnerBarHtml = `
                         <div class="bg-slate-950/50 border border-slate-800/60 rounded-2xl p-3 text-center text-xs text-slate-400 italic">
-                            Brak jeszcze typów na zwycięzcę meczu. 🏐
+                            Brak jeszcze typów na zwycięzcę meczu.&nbsp;🏐
                         </div>
                     `;
                 } else {
@@ -17718,7 +17982,7 @@
             if (leaderboard.length === 0) {
                 leaderboardHtml = `
                     <div class="p-6 text-center text-slate-400 text-xs italic bg-slate-950/60 rounded-2xl border border-dashed border-slate-800">
-                        Klasyfikacja wystartuje po rozegraniu pierwszych meczów z typami${typerLeaderboardYearFilter !== 'all' ? ` w roku ${escapeHtml(typerLeaderboardYearFilter)}` : ''}! 🏐
+                        Klasyfikacja wystartuje po rozegraniu pierwszych meczów z typami${typerLeaderboardYearFilter !== 'all' ? ` w roku ${escapeHtml(typerLeaderboardYearFilter)}` : ''}!&nbsp;🏐
                     </div>
                 `;
             } else {
@@ -18034,14 +18298,14 @@
                 const timeInfo = isToday ? `dzisiaj po godz. ${endTimeStr}` : `po rozegraniu meczu`;
                 if (winnerHeaderLabel) winnerHeaderLabel.innerText = "STATUS MECZU";
                 if (winnerName) winnerName.innerText = "Mecz jeszcze się nie odbył";
-                if (winnerVotes) winnerVotes.innerText = `Głosowanie na MVP zostanie odblokowane ${timeInfo} (lub po wpisaniu wyniku). 🏐`;
+                if (winnerVotes) winnerVotes.innerText = `Głosowanie na MVP zostanie odblokowane ${timeInfo} (lub po wpisaniu wyniku).\u00A0🏐`;
                 if (votingFormNotice && votingFormFields) {
                     votingFormNotice.innerHTML = `
                         <div class="py-2 space-y-2 text-center">
                             <span class="text-3xl block">⏳</span>
                             <h4 class="font-bold text-xs text-amber-300">Głosowanie MVP oczekuje na zakończenie meczu</h4>
                             <p class="text-[11px] text-slate-400 max-w-xs mx-auto leading-relaxed">
-                                Spotkanie zaplanowane na <strong class="text-white">${currentMatch.date}</strong> ${isToday ? `odbywa się dzisiaj. Głosowanie zostanie odblokowane po zakończeniu gry (o godz. <strong class="text-amber-400 font-mono">${endTimeStr}</strong>)` : `jeszcze się nie odbyło. Głosowanie zostanie odblokowane po meczu`} (lub po wpisaniu wyniku spotkania)! 🏐
+                                Spotkanie zaplanowane na <strong class="text-white">${currentMatch.date}</strong> ${isToday ? `odbywa się dzisiaj. Głosowanie zostanie odblokowane po zakończeniu gry (o godz. <strong class="text-amber-400 font-mono">${endTimeStr}</strong>)` : `jeszcze się nie odbyło. Głosowanie zostanie odblokowane po meczu`} (lub po wpisaniu wyniku spotkania)!&nbsp;🏐
                             </p>
                         </div>
                     `;
@@ -18224,7 +18488,7 @@
                     } else if (totalVotesCast < attendees.length) {
                         adminStatusLabel.innerText = `Zamknięte przed czasem (${totalVotesCast}/${attendees.length})`;
                     } else {
-                        adminStatusLabel.innerText = `Komplet głosów (${totalVotesCast}/${attendees.length}) ✅`;
+                        adminStatusLabel.innerText = `Komplet głosów (${totalVotesCast}/${attendees.length})\u00A0✅`;
                     }
                 }
             } else {
@@ -18244,7 +18508,7 @@
                 }
 
                 if (hasActiveTieBreak && tbWinner) {
-                    if (winnerHeaderLabel) winnerHeaderLabel.innerHTML = `OFICJALNY MVP SPOTKANIA (DOGRYWKA ⚡) 🏆`;
+                    if (winnerHeaderLabel) winnerHeaderLabel.innerHTML = `OFICJALNY MVP SPOTKANIA (DOGRYWKA&nbsp;⚡)&nbsp;🏆`;
                     const tbWinVotes = Object.values(tbVotes).filter(v => v === tbWinner).length;
                     if (winnerName) winnerName.innerHTML = `<span class="inline-flex items-center gap-2">${getPlayerAvatarHtml(tbWinner, 'sm')} 👑 ${escapeHtml(tbWinner)}</span>`;
                     if (winnerVotes) winnerVotes.innerHTML = `<span class="text-amber-300 font-bold">Wygrana po dogrywce!</span> W dogrywce: ${pluralizeVotes(tbWinVotes)} (remis w 1. rundzie: ${pluralizeVotes(maxVotes)}).`;
@@ -18252,8 +18516,8 @@
                     const isExAequoPreTieBreak = (currentMatch.date < '2026-10-17') && (leaders.length > 1) && (maxVotes > 0);
                     if (winnerHeaderLabel) {
                         winnerHeaderLabel.innerHTML = isExAequoPreTieBreak 
-                            ? `OFICJALNI MVP SPOTKANIA 🏆` 
-                            : `OFICJALNY MVP SPOTKANIA 🏆`;
+                            ? `OFICJALNI MVP SPOTKANIA&nbsp;🏆` 
+                            : `OFICJALNY MVP SPOTKANIA&nbsp;🏆`;
                     }
                     if (winnerName && winnerVotes) {
                         if (maxVotes === 0) {
@@ -18623,7 +18887,7 @@
                             <span class="text-[10px] uppercase tracking-wider font-extrabold text-amber-300">Głosowanie oczekuje</span>
                             <div class="text-base font-black text-white">Mecz jeszcze się nie odbył</div>
                             <p class="text-xs text-slate-400">
-                                ${isToday ? `Głosowanie rusza po meczu (godz. <strong class="text-amber-400 font-mono">${escapeHtml(endTimeStr)}</strong>) lub po wpisaniu wyniku.` : `Głosowanie dla meczu <strong class="text-white">${escapeHtml(match.date)}</strong> rusza po zakończeniu gry lub wpisaniu wyniku.`} 🏐
+                                ${isToday ? `Głosowanie rusza po meczu (godz. <strong class="text-amber-400 font-mono">${escapeHtml(endTimeStr)}</strong>) lub po wpisaniu wyniku.` : `Głosowanie dla meczu <strong class="text-white">${escapeHtml(match.date)}</strong> rusza po zakończeniu gry lub wpisaniu wyniku.`}&nbsp;🏐
                             </p>
                         </div>
                         <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
@@ -18692,7 +18956,7 @@
                         </div>
                         ${renderMatchSpecialAwardsSectionHtml(match)}
                         <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 text-center">
-                            <p class="text-xs text-slate-300 font-medium">Głosowanie zostało oficjalnie zakończone. 🎉</p>
+                            <p class="text-xs text-slate-300 font-medium">Głosowanie zostało oficjalnie zakończone.&nbsp;🎉</p>
                         </div>
                         <div class="pt-1">
                             <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
@@ -19001,7 +19265,7 @@
                 feedbackEl.innerHTML = `
                     <div class="p-3 bg-amber-950/60 border border-amber-600/70 rounded-xl text-xs text-amber-200 text-center font-bold animate-fade-in space-y-1">
                         <div>⚠️ Oddałeś/aś już swój głos na ten mecz!</div>
-                        <div class="text-[11px] text-slate-300 font-normal">Twój głos został bezpiecznie zarejestrowany. 🔒</div>
+                        <div class="text-[11px] text-slate-300 font-normal">Twój głos został bezpiecznie zarejestrowany.&nbsp;🔒</div>
                     </div>
                 `;
                 if (nomineeSection) nomineeSection.classList.add('hidden');
@@ -19207,7 +19471,7 @@
                                     </div>
                                     <div>
                                         <h3 class="text-xl font-black text-white">Głos zapisany!</h3>
-                                        <p class="text-xs text-slate-300 mt-1">Twój tajny głos trafił do puli. 🔒</p>
+                                        <p class="text-xs text-slate-300 mt-1">Twój tajny głos trafił do puli.&nbsp;🔒</p>
                                     </div>
                                     <div class="p-3 bg-slate-950/80 rounded-2xl border border-slate-800 text-xs text-amber-300 font-medium">
                                         Oddano <strong class="text-white font-bold">${totalVotes} / ${attendeesCount}</strong> głosów uczestników.
@@ -20114,36 +20378,34 @@
             if (targetMatch.score && scoreA !== null && scoreB !== null) {
                 scoreboardHtml = `
                     <div class="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-2.5 shadow-md">
-                        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+                        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-2">
                             <div class="text-right min-w-0">
-                                <div class="flex items-center justify-end gap-1.5 min-w-0">
-                                    ${darkWon ? '<span class="text-xs shrink-0">🏆</span>' : ''}
-                                    <span class="text-xs sm:text-sm font-black ${darkWon ? 'text-emerald-400' : 'text-slate-200'} whitespace-normal break-words leading-tight">${escapeHtml(darkName)}</span>
-                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-700 border border-slate-500 shrink-0"></span>
+                                <div class="text-[11px] sm:text-sm font-black tracking-tight ${darkWon ? 'text-emerald-400' : 'text-slate-200'} whitespace-normal break-words leading-tight">
+                                    ${darkWon ? '🏆&nbsp;' : ''}${escapeHtml(darkName)}
                                 </div>
-                                <div class="flex items-center justify-end gap-1 mt-0.5">
-                                    <span class="match-odds-pill inline-flex items-center gap-1 text-[9.5px] font-mono px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap">
+                                <div class="flex items-center justify-end gap-1 mt-1">
+                                    <span class="w-2 h-2 rounded-full bg-slate-700 border border-slate-500 shrink-0"></span>
+                                    <span class="match-odds-pill inline-flex items-center gap-1 text-[9.5px] font-mono px-1.5 sm:px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap">
                                         <span class="match-odds-value font-bold text-slate-100">${darkOddsFormatted}</span>
                                         <span class="text-slate-400 text-[8.5px]">(${darkProbVal}%)</span>
                                     </span>
                                 </div>
                             </div>
-                            <div class="bg-slate-950 border border-slate-700/80 px-3 py-1 rounded-xl font-mono text-base font-black tracking-widest text-slate-100 shadow-inner shrink-0 text-center min-w-[56px]">
+                            <div class="bg-slate-950 border border-slate-700/80 px-2.5 sm:px-3 py-1 rounded-xl font-mono text-sm sm:text-base font-black tracking-wider sm:tracking-widest text-slate-100 shadow-inner shrink-0 text-center min-w-[50px] sm:min-w-[56px] whitespace-nowrap">
                                 <span class="${darkWon ? 'text-emerald-400' : 'text-slate-300'}">${scoreA}</span>
-                                <span class="text-slate-500 mx-1">:</span>
+                                <span class="text-slate-500 mx-0.5 sm:mx-1">:</span>
                                 <span class="${lightWon ? 'text-emerald-400' : 'text-slate-300'}">${scoreB}</span>
                             </div>
                             <div class="text-left min-w-0">
-                                <div class="flex items-center justify-start gap-1.5 min-w-0">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400 shadow-sm shrink-0"></span>
-                                    <span class="text-xs sm:text-sm font-black ${lightWon ? 'text-emerald-400' : 'text-slate-200'} whitespace-normal break-words leading-tight">${escapeHtml(lightName)}</span>
-                                    ${lightWon ? '<span class="text-xs shrink-0">🏆</span>' : ''}
+                                <div class="text-[11px] sm:text-sm font-black tracking-tight ${lightWon ? 'text-emerald-400' : 'text-slate-200'} whitespace-normal break-words leading-tight">
+                                    ${escapeHtml(lightName)}${lightWon ? '&nbsp;🏆' : ''}
                                 </div>
-                                <div class="flex items-center justify-start gap-1 mt-0.5">
-                                    <span class="match-odds-pill inline-flex items-center gap-1 text-[9.5px] font-mono px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap">
+                                <div class="flex items-center justify-start gap-1 mt-1">
+                                    <span class="match-odds-pill inline-flex items-center gap-1 text-[9.5px] font-mono px-1.5 sm:px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap">
                                         <span class="match-odds-value font-bold text-slate-100">${lightOddsFormatted}</span>
                                         <span class="text-slate-400 text-[8.5px]">(${lightProbVal}%)</span>
                                     </span>
+                                    <span class="w-2 h-2 rounded-full bg-white border border-slate-400 shadow-sm shrink-0"></span>
                                 </div>
                             </div>
                         </div>
@@ -20304,14 +20566,12 @@
                     <div class="grid grid-cols-2 gap-2 pt-0.5">
                         <!-- Drużyna Ciemna -->
                         <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2 space-y-1 ${darkWon ? 'ring-1 ring-emerald-500/40' : ''}">
-                            <div class="flex items-center justify-between border-b border-slate-800/80 pb-1 text-[11px] gap-1 flex-wrap">
+                            <div class="flex items-center justify-between border-b border-slate-800/80 pb-1 text-[10.5px] sm:text-[11px] gap-1">
                                 <div class="flex items-center gap-1 min-w-0">
                                     <span class="w-2 h-2 rounded-full bg-slate-700 border border-slate-500 shrink-0"></span>
-                                    <strong class="font-black text-slate-300 whitespace-normal break-words leading-tight">${escapeHtml(darkName)}</strong>
+                                    <strong class="font-black tracking-tight text-slate-300 whitespace-normal break-words leading-tight">${escapeHtml(darkName)}</strong>
                                 </div>
-                                <div class="flex items-center gap-1 shrink-0">
-                                    ${darkWon ? `<span class="text-[8.5px] font-black uppercase text-emerald-400 shrink-0">🏆 WIN</span>` : ''}
-                                </div>
+                                ${darkWon ? `<span class="text-[9px] font-black uppercase text-emerald-400 shrink-0 whitespace-nowrap" title="Zwycięzca">🏆<span class="hidden sm:inline"> WIN</span></span>` : ''}
                             </div>
                             <div class="space-y-0.5">
                                 ${renderTeamRosterCompact(darkRoster)}
@@ -20320,14 +20580,12 @@
 
                         <!-- Drużyna Jasna -->
                         <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2 space-y-1 ${lightWon ? 'ring-1 ring-emerald-500/40' : ''}">
-                            <div class="flex items-center justify-between border-b border-slate-800/80 pb-1 text-[11px] gap-1 flex-wrap">
+                            <div class="flex items-center justify-between border-b border-slate-800/80 pb-1 text-[10.5px] sm:text-[11px] gap-1">
                                 <div class="flex items-center gap-1 min-w-0">
                                     <span class="w-2 h-2 rounded-full bg-white border border-slate-400 shadow-sm shrink-0"></span>
-                                    <strong class="font-black text-slate-300 whitespace-normal break-words leading-tight">${escapeHtml(lightName)}</strong>
+                                    <strong class="font-black tracking-tight text-slate-300 whitespace-normal break-words leading-tight">${escapeHtml(lightName)}</strong>
                                 </div>
-                                <div class="flex items-center gap-1 shrink-0">
-                                    ${lightWon ? `<span class="text-[8.5px] font-black uppercase text-emerald-400 shrink-0">🏆 WIN</span>` : ''}
-                                </div>
+                                ${lightWon ? `<span class="text-[9px] font-black uppercase text-emerald-400 shrink-0 whitespace-nowrap" title="Zwycięzca">🏆<span class="hidden sm:inline"> WIN</span></span>` : ''}
                             </div>
                             <div class="space-y-0.5">
                                 ${renderTeamRosterCompact(lightRoster)}
@@ -20748,8 +21006,8 @@
                 statusIcon = '🎉';
                 statusBadgeHtml = `<span class="billing-badge-paid text-[10px] font-black px-2.5 py-1 rounded-full shadow-sm whitespace-nowrap shrink-0">✓ Uregulowane</span>`;
                 descHtml = due === 0
-                    ? `Mecze w tym miesiącu były bezpłatne (${pluralizeGames(myInfo.games)}). Nie masz zaległości! ✨`
-                    : `Wszystko opłacone na ten miesiąc: <strong class="billing-accent-text font-mono font-bold whitespace-nowrap">${paid.toFixed(2)}&nbsp;zł</strong> (${pluralizeGames(myInfo.games)}). Dzięki! ✨`;
+                    ? `Mecze bezpłatne (${pluralizeGames(myInfo.games)}). Zero zaległości!&nbsp;✨`
+                    : `Opłacono: <strong class="billing-accent-text font-mono font-bold whitespace-nowrap">${paid.toFixed(2)}&nbsp;zł</strong> (${pluralizeGames(myInfo.games)}). Dzięki!&nbsp;✨`;
             } else {
                 descHtml = paid > 0
                     ? `Zagrano: <strong class="billing-strong-text">${pluralizeGames(myInfo.games)}</strong> • Należność: <strong class="billing-strong-text font-mono whitespace-nowrap">${due.toFixed(2)}&nbsp;zł</strong> • Wpłacono: <strong class="billing-accent-text font-mono whitespace-nowrap">${paid.toFixed(2)}&nbsp;zł</strong> • Brak: <strong class="billing-due-text font-mono font-bold whitespace-nowrap">${missing.toFixed(2)}&nbsp;zł</strong>`
@@ -20767,16 +21025,18 @@
                     </div>
 
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-700/50">
-                        <div class="text-xs space-y-1.5 min-w-0">
-                            <p class="billing-hero-desc whitespace-normal break-words leading-relaxed">
+                        <div class="text-xs space-y-2 min-w-0 flex-1">
+                            <p class="billing-hero-desc whitespace-normal break-words leading-snug">
                                 ${descHtml}
                             </p>
-                            <div class="flex items-center gap-1.5 text-[11px] flex-wrap min-w-0">
-                                <span class="billing-sub-label">Tytuł przelewu:</span>
-                                <span class="billing-transfer-box font-mono px-2 py-0.5 rounded-lg border font-semibold select-all whitespace-normal break-words max-w-full">${escapeHtml(title)}</span>
-                                <button type="button" onclick="copyTransferTitle(${toInlineArgument(loggedPlayer)})" class="billing-link-copy hover:underline font-bold text-[10px] ml-0.5 whitespace-nowrap">
-                                    kopiuj tytuł
-                                </button>
+                            <div class="space-y-1 text-[11px] min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="billing-sub-label">Tytuł przelewu:</span>
+                                    <button type="button" onclick="copyTransferTitle(${toInlineArgument(loggedPlayer)})" class="billing-link-copy hover:underline font-bold text-[10.5px] whitespace-nowrap shrink-0 cursor-pointer">
+                                        📋 Kopiuj tytuł
+                                    </button>
+                                </div>
+                                <div class="billing-transfer-box font-mono px-2.5 py-1 rounded-lg border font-semibold select-all whitespace-normal break-words">${escapeHtml(title)}</div>
                             </div>
                         </div>
 
@@ -21005,7 +21265,7 @@
                 if (allCount === 0) {
                     emptyMsg = 'Brak rozliczeń za ten miesiąc — nikt nie był jeszcze obecny.';
                 } else if (!query && currentBillingFilter === 'unpaid') {
-                    emptyMsg = 'Brak zaległych składek — wszystko opłacone! 🎉';
+                    emptyMsg = 'Brak zaległych składek — wszystko opłacone!&nbsp;🎉';
                 } else if (!query && currentBillingFilter === 'paid') {
                     emptyMsg = 'Brak opłaconych składek w tym miesiącu.';
                 }
@@ -25000,7 +25260,7 @@
                 } else if (isSignedUp) {
                     nextMatchStatusHtml = `<button type="button" onclick="switchTab('matches')" class="text-[11px] font-bold text-amber-300 hover:underline mt-0.5 text-left leading-snug block">⏳ Rezerwa na piątek (${shortDate})</button>`;
                 } else {
-                    nextMatchStatusHtml = `<button type="button" onclick="switchTab('matches')" class="text-[11px] font-bold text-sky-400 hover:underline mt-0.5 text-left leading-snug block">📅 Piątek (${shortDate}) — Zapisz się ➔</button>`;
+                    nextMatchStatusHtml = `<button type="button" onclick="switchTab('matches')" class="text-[11px] font-bold text-sky-400 hover:underline mt-0.5 text-left leading-snug block">📅 Piątek (${shortDate}) — Zapisz się&nbsp;➔</button>`;
                 }
             }
 
@@ -25170,7 +25430,7 @@
                                 `;
                             }).join('') : `
                                 <div class="p-3.5 text-center text-xs text-slate-500 bg-slate-950/60 rounded-xl border border-slate-800/60">
-                                    Brak występów w tym sezonie — zapisz się na piątek 🏐
+                                    Brak występów w tym sezonie — zapisz się na piątek&nbsp;🏐
                                 </div>
                             `}
                         </div>
