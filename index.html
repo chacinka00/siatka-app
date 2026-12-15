@@ -3137,6 +3137,40 @@
             color: #0e7490 !important;
             border-color: #a5f3fc !important;
         }
+        [data-theme="haaland-light"] [class*="bg-fuchsia-950"],
+        [data-theme="mercurial-light"] [class*="bg-fuchsia-950"] {
+            background-color: #fae8ff !important;
+            color: #a21caf !important;
+            border-color: #f0abfc !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-legenda,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-legenda {
+            border-color: #f59e0b !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-elitarna,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-elitarna {
+            border-color: #a855f7 !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-mistrzowska,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-mistrzowska {
+            border-color: #f97316 !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-wyzwanie,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-wyzwanie {
+            border-color: #14b8a6 !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-prestiz,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-prestiz {
+            border-color: #06b6d4 !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-kariera,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-kariera {
+            border-color: #d946ef !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-pocieszenie,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-pocieszenie {
+            border-color: #f43f5e !important;
+        }
 
         /* ================= ZAKŁADKA SKŁADKI (#tab-billing) — SEMANTYCZNY KONTRAST WE WSZYSTKICH MOTYWACH ================= */
         /* Ukrycie natywnej strzałki <details> w Safari iOS i Chrome */
@@ -23885,6 +23919,46 @@
             }
         ];
 
+        // ================= USTANDARYZOWANA PALETA KOLORÓW RANG ODZNAK (100% SPÓJNA W 2026, 2027 I ALL-TIME) =================
+        const BADGE_TIER_STYLE_MAP = {
+            'Legenda': {
+                borderClass: 'badge-tier-legenda border-amber-500/55 hover:border-amber-300',
+                badgePillClass: 'bg-amber-950 text-amber-300 border-amber-600/80'
+            },
+            'Elitarna': {
+                borderClass: 'badge-tier-elitarna border-purple-500/50 hover:border-purple-300',
+                badgePillClass: 'bg-purple-950 text-purple-300 border-purple-700/80'
+            },
+            'Mistrzowska': {
+                borderClass: 'badge-tier-mistrzowska border-orange-500/50 hover:border-orange-300',
+                badgePillClass: 'bg-orange-950 text-orange-300 border-orange-700/80'
+            },
+            'Wyzwanie': {
+                borderClass: 'badge-tier-wyzwanie border-teal-500/45 hover:border-teal-300',
+                badgePillClass: 'bg-teal-950 text-teal-300 border-teal-700/80'
+            },
+            'Prestiż': {
+                borderClass: 'badge-tier-prestiz border-cyan-500/45 hover:border-cyan-300',
+                badgePillClass: 'bg-cyan-950 text-cyan-300 border-cyan-700/80'
+            },
+            'Kariera': {
+                borderClass: 'badge-tier-kariera border-fuchsia-500/50 hover:border-fuchsia-300',
+                badgePillClass: 'bg-fuchsia-950 text-fuchsia-300 border-fuchsia-700/80'
+            },
+            'Pocieszenie': {
+                borderClass: 'badge-tier-pocieszenie border-rose-500/45 hover:border-rose-300',
+                badgePillClass: 'bg-rose-950 text-rose-300 border-rose-700/80'
+            }
+        };
+
+        function getStandardBadgeTierStyle(def) {
+            const label = String(def?.tierLabel || '').trim();
+            return BADGE_TIER_STYLE_MAP[label] || {
+                borderClass: def?.borderClass || 'border-slate-700',
+                badgePillClass: def?.badgePillClass || 'bg-slate-900 text-slate-300 border-slate-700'
+            };
+        }
+
         function isSeason2027BadgeRuleYear(yearKey) {
             if (!yearKey || yearKey === 'all') return false;
             const n = parseInt(String(yearKey), 10);
@@ -24660,17 +24734,36 @@
             };
         }
 
+        function getBadgeSortPriority(b) {
+            if (!b) return 99;
+            if (b.isCareerMilestone) return 0;
+            const tierRank = { legendary: 1, epic: 2, rare: 3, challenge: 4 };
+            return tierRank[b.tier] || 5;
+        }
+
         function getPlayerBadgesHtml(playerName, maxCount = null, sharedCtx = null) {
             const { badges } = calculatePlayerBadges(playerName, sharedCtx);
             if (!badges.length) return "";
-            if (maxCount && badges.length > maxCount) {
-                const visible = badges.slice(0, maxCount);
-                const remaining = badges.slice(maxCount);
-                const allTooltip = badges.map(b => `${b.icon} ${b.title}`).join('\n');
+            const sorted = [...badges].sort((a, b) => getBadgeSortPriority(a) - getBadgeSortPriority(b));
+            if (maxCount && sorted.length > maxCount) {
+                const showLimit = Math.max(1, maxCount - 2);
+                const visible = sorted.slice(0, showLimit);
+                const remaining = sorted.slice(showLimit);
+                const allTooltip = `Wszystkie odznaki (${sorted.length}) — dotknij, aby otworzyć:\n` + sorted.map(b => `${b.icon} ${b.title}`).join('\n');
                 return visible.map(b => `<span onclick="event.stopPropagation(); showToast(${toInlineArgument(`${b.icon} ${b.title}`)});" title="${escapeHtml(b.title)}" class="text-xs cursor-pointer select-none inline-flex items-center justify-center hover:scale-125 active:scale-90 transition transform">${b.icon}</span>`).join(' ') +
-                    ` <span onclick="event.stopPropagation(); setHallOfFameSubtab('badges');" title="${escapeHtml(allTooltip)}" class="text-[10px] font-bold text-slate-400 bg-slate-800 hover:bg-slate-700 px-1 py-0.5 rounded cursor-pointer border border-slate-700 select-none inline-flex items-center leading-none">+${remaining.length}</span>`;
+                    ` <button type="button" onclick="event.stopPropagation(); openPlayerCardModal(${toInlineArgument(playerName)}, undefined, { focusBadges: true });" title="${escapeHtml(allTooltip)}" class="text-[9.5px] font-black text-amber-300 bg-amber-950/70 hover:bg-amber-900/70 px-1.5 py-0.5 rounded-md cursor-pointer border border-amber-700/60 select-none inline-flex items-center gap-0.5 leading-none whitespace-nowrap active:scale-95 transition"><span>🏅</span><span>+${remaining.length}</span></button>`;
             }
-            return badges.map(b => `<span onclick="event.stopPropagation(); showToast(${toInlineArgument(`${b.icon} ${b.title}`)});" title="${escapeHtml(b.title)}" class="text-xs cursor-pointer select-none inline-flex items-center justify-center hover:scale-125 active:scale-90 transition transform">${b.icon}</span>`).join(' ');
+            return sorted.map(b => `<span onclick="event.stopPropagation(); showToast(${toInlineArgument(`${b.icon} ${b.title}`)});" title="${escapeHtml(b.title)}" class="text-xs cursor-pointer select-none inline-flex items-center justify-center hover:scale-125 active:scale-90 transition transform">${b.icon}</span>`).join(' ');
+        }
+
+        function togglePlayerBadgesExpand(gridId, btnEl, totalCount) {
+            const grid = document.getElementById(gridId);
+            if (!grid || !btnEl) return;
+            const expanded = btnEl.dataset.expanded === '1';
+            const extras = grid.querySelectorAll('.extra-badge-item');
+            extras.forEach(el => el.classList.toggle('hidden', expanded));
+            btnEl.dataset.expanded = expanded ? '0' : '1';
+            btnEl.innerText = expanded ? `Pokaż wszystkie (${totalCount}) ▼` : 'Zwiń ▲';
         }
 
         function pluralizeMatches(count) {
@@ -25238,7 +25331,7 @@
         }
 
         function renderPlayerStatsPanelHtml(playerName, options = {}) {
-            const { includeKpiBoxes = false, isModal = false, bundle = null, yearKey = null, switchYearFn = null } = options;
+            const { includeKpiBoxes = false, isModal = false, bundle = null, yearKey = null, switchYearFn = null, expandBadges = false } = options;
             const data = bundle || getPlayerUnifiedStatsBundle(playerName, yearKey);
             const { badgeInfo, career, pAdv, bestPartner, pAwards, pStreak, typerSummary } = data;
             const { badges, careerMilestones = [], careerMilestonesProgress = [], seasonalBadges = [], totalGames, mvpWins, attendancePercent } = badgeInfo;
@@ -25393,7 +25486,7 @@
             }
 
             // Zdobyte Odznaki (2 kolumny, zero obcinania; w widoku Kariera z tagami sezonów)
-            const renderBadgeTile = (b) => {
+            const renderBadgeTile = (b, extraHidden = false) => {
                 const colonIdx = b.title.indexOf(':');
                 const badgeName = b.name || (colonIdx !== -1 ? b.title.slice(0, colonIdx).trim() : b.title);
                 const badgeShort = b.desc || (colonIdx !== -1 ? b.title.slice(colonIdx + 1).trim() : '');
@@ -25405,7 +25498,7 @@
                 return `
                     <div onclick="if(typeof showToast==='function') showToast(${toInlineArgument(`${b.icon} ${b.title || badgeName}`)})"
                          title="${escapeHtml(b.title || badgeName)}"
-                         class="bg-slate-950/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-2 flex items-center gap-2 cursor-pointer transition active:scale-95 shadow-sm">
+                         class="${extraHidden ? 'hidden extra-badge-item ' : ''}bg-slate-950/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-2 flex items-center gap-2 cursor-pointer transition active:scale-95 shadow-sm">
                         <span class="text-lg shrink-0 leading-none">${b.icon}</span>
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1 flex-wrap">
@@ -25415,6 +25508,29 @@
                             ${!isModal && badgeShort ? `<span class="text-[9px] text-slate-400 block whitespace-normal break-words leading-snug mt-0.5">${escapeHtml(badgeShort)}</span>` : ''}
                         </div>
                     </div>
+                `;
+            };
+
+            const renderCollapsibleBadgesBlock = (list, gridId, emptyText) => {
+                if (!list.length) {
+                    return `
+                        <div class="bg-slate-950/70 border border-slate-800/80 rounded-2xl p-3 text-center text-xs text-slate-500">
+                            ${escapeHtml(emptyText)}
+                        </div>
+                    `;
+                }
+                const sorted = [...list].sort((a, b) => getBadgeSortPriority(a) - getBadgeSortPriority(b));
+                const COLLAPSE_LIMIT = 6;
+                const hasMore = !expandBadges && sorted.length > COLLAPSE_LIMIT;
+                return `
+                    <div id="${gridId}" class="grid grid-cols-2 gap-1.5">
+                        ${sorted.map((b, i) => renderBadgeTile(b, hasMore && i >= COLLAPSE_LIMIT)).join('')}
+                    </div>
+                    ${hasMore ? `
+                        <button type="button" data-expanded="0" onclick="togglePlayerBadgesExpand(${toInlineArgument(gridId)}, this, ${sorted.length})" class="w-full py-1.5 px-3 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800 text-[11px] font-bold text-slate-300 hover:text-white transition active:scale-95 cursor-pointer">
+                            Pokaż wszystkie (${sorted.length}) ▼
+                        </button>
+                    ` : ''}
                 `;
             };
 
@@ -25436,53 +25552,46 @@
                 `;
             };
 
+            const ctxPrefix = isModal ? 'modal' : 'profile';
+            const totalSeasonPool = !isCareerView ? getBadgeDefinitionsForYear(effYear).length : 0;
+            const seasonCourtWon = !isCareerView ? badges.filter(b => b.category !== 'typer').length : 0;
+            const seasonTyperWon = !isCareerView ? badges.filter(b => b.category === 'typer').length : 0;
+
             const badgesHtml = isCareerView ? `
-                <div class="space-y-3 pt-0.5">
-                    <!-- 1. Odznaki All-Time (Kamienie Milowe Kariery) -->
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between gap-2">
+                <div id="${ctxPrefix}PlayerBadgesSection" class="space-y-3 pt-0.5 scroll-mt-2">
+                    <!-- BOKS 1: STAŁE ODZNAKI ALL-TIME (KAMIENIE MILOWE KARIERY) -->
+                    <div class="bg-slate-950/55 border border-purple-500/35 rounded-2xl p-2.5 sm:p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
                             <span class="text-xs font-black text-purple-300 uppercase tracking-wider flex items-center gap-1">
                                 <span>🏛️</span> Odznaki All-Time (${careerMilestones.length}/${careerMilestonesProgress.length || 6})
                             </span>
-                            <span class="text-[10px] text-slate-500 font-medium">Postęp kariery</span>
+                            <span class="text-[9.5px] font-bold text-purple-300/80 bg-purple-950/60 border border-purple-700/50 px-1.5 py-0.5 rounded-md whitespace-nowrap">Stałe · bez resetu</span>
                         </div>
                         <div class="grid grid-cols-2 gap-1.5">
                             ${careerMilestonesProgress.map(renderCareerMilestoneTile).join('')}
                         </div>
                     </div>
 
-                    <!-- 2. Odznaki zdobyte w sezonach -->
-                    <div class="space-y-2 pt-1 border-t border-slate-800/60">
-                        <div class="flex items-center justify-between gap-2">
+                    <!-- BOKS 2: GABLOTA ODZNAK SEZONOWYCH (ZDOBYTE W KONKRETNYCH LATACH) -->
+                    <div class="bg-slate-950/55 border border-amber-500/30 rounded-2xl p-2.5 sm:p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
                             <span class="text-xs font-black text-amber-300 uppercase tracking-wider flex items-center gap-1">
                                 <span>🏅</span> Odznaki z Sezonów (${seasonalBadges.length})
                             </span>
-                            ${seasonalBadges.length ? '<span class="text-[10px] text-slate-500 font-medium">Dotknij po opis</span>' : ''}
+                            <span class="text-[9.5px] font-bold text-amber-300/80 bg-amber-950/60 border border-amber-800/50 px-1.5 py-0.5 rounded-md whitespace-nowrap">Historia lat</span>
                         </div>
-                        <div class="grid grid-cols-2 gap-1.5">
-                            ${seasonalBadges.length ? seasonalBadges.map(renderBadgeTile).join('') : `
-                                <div class="col-span-2 bg-slate-950/70 border border-slate-800/80 rounded-2xl p-3 text-center text-xs text-slate-500">
-                                    Brak zdobytych odznak sezonowych.
-                                </div>
-                            `}
-                        </div>
+                        ${renderCollapsibleBadgesBlock(seasonalBadges, `${ctxPrefix}CareerSeasonalBadgesGrid`, 'Brak zdobytych odznak sezonowych.')}
                     </div>
                 </div>
             ` : `
-                <div class="space-y-2 pt-0.5">
-                    <div class="flex items-center justify-between gap-2">
+                <div id="${ctxPrefix}PlayerBadgesSection" class="space-y-2 pt-0.5 scroll-mt-2">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
                         <span class="text-xs font-black text-amber-300 uppercase tracking-wider flex items-center gap-1">
-                            <span>🏅</span> Odznaki ${escapeHtml(effYear)} (${badges.length})
+                            <span>🏅</span> Odznaki ${escapeHtml(effYear)} (${badges.length}/${totalSeasonPool})
                         </span>
-                        ${badges.length ? '<span class="text-[10px] text-slate-500 font-medium">Dotknij po opis</span>' : ''}
+                        ${badges.length ? `<span class="text-[10px] font-mono font-bold text-slate-400">🏐 ${seasonCourtWon} · 🎯 ${seasonTyperWon}</span>` : ''}
                     </div>
-                    <div class="grid grid-cols-2 gap-1.5">
-                        ${badges.length ? badges.map(renderBadgeTile).join('') : `
-                            <div class="col-span-2 bg-slate-950/70 border border-slate-800/80 rounded-2xl p-3 text-center text-xs text-slate-500">
-                                Brak zdobytych odznak w sezonie ${escapeHtml(effYear)}.
-                            </div>
-                        `}
-                    </div>
+                    ${renderCollapsibleBadgesBlock(badges, `${ctxPrefix}SeasonBadgesGrid_${effYear}`, `Brak zdobytych odznak w sezonie ${effYear}.`)}
                 </div>
             `;
 
@@ -25585,7 +25694,7 @@
             `;
         }
 
-        function openPlayerCardModal(playerName, initialYearKey = undefined) {
+        function openPlayerCardModal(playerName, initialYearKey = undefined, modalOpts = {}) {
             if (!playerName) return;
             const modal = document.getElementById('playerCardModal');
             if (!modal) return;
@@ -25660,11 +25769,21 @@
                     includeKpiBoxes: true,
                     isModal: true,
                     yearKey: activeCardYear,
-                    switchYearFn: 'setPlayerCardYearFilter'
+                    switchYearFn: 'setPlayerCardYearFilter',
+                    expandBadges: Boolean(modalOpts && modalOpts.focusBadges)
                 });
             }
 
             modal.classList.remove('hidden');
+
+            if (modalOpts && modalOpts.focusBadges) {
+                requestAnimationFrame(() => {
+                    const targetEl = document.getElementById('modalPlayerBadgesSection');
+                    if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
         }
 
         function closePlayerCardModal() {
@@ -26171,9 +26290,15 @@
         }
 
         let currentBadgesCategoryFilter = 'all';
+        let currentCareerBadgesMode = 'alltime';
 
         function setBadgesCategoryFilter(cat) {
             currentBadgesCategoryFilter = ['all', 'court', 'typer'].includes(cat) ? cat : 'all';
+            renderBadgesGallery();
+        }
+
+        function setCareerBadgesMode(mode) {
+            currentCareerBadgesMode = (mode === 'seasonal') ? 'seasonal' : 'alltime';
             renderBadgesGallery();
         }
 
@@ -26292,9 +26417,10 @@
                 const holdersCount = holders.length;
                 const iHaveIt = Boolean(loggedPlayer && holders.some(h => h.name === loggedPlayer));
                 const holdersWord = holdersCount === 1 ? 'osoba' : (holdersCount >= 2 && holdersCount <= 4 ? 'osoby' : 'osób');
+                const tierStyle = getStandardBadgeTierStyle(def);
 
                 return `
-                    <div class="gablota-badge-card border ${def.borderClass} rounded-2xl p-3.5 sm:p-4 shadow-lg space-y-2.5 transition-all">
+                    <div class="gablota-badge-card border ${tierStyle.borderClass} rounded-2xl p-3.5 sm:p-4 shadow-lg space-y-2.5 transition-all">
                         <div class="flex items-start justify-between gap-2">
                             <div class="flex items-start gap-2.5 min-w-0 flex-1">
                                 <div class="gablota-icon-box w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-center text-xl sm:text-2xl shrink-0 shadow-inner mt-0.5">
@@ -26303,7 +26429,7 @@
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <strong class="text-white text-xs sm:text-sm font-black leading-tight whitespace-normal break-words">${escapeHtml(def.name)}</strong>
-                                        <span class="text-[8.5px] uppercase font-black px-1.5 py-0.5 rounded-full border shrink-0 ${def.badgePillClass}">
+                                        <span class="text-[8.5px] uppercase font-black px-1.5 py-0.5 rounded-full border shrink-0 ${tierStyle.badgePillClass}">
                                             ${escapeHtml(def.tierLabel)}
                                         </span>
                                         ${iHaveIt ? '<span class="text-[8.5px] font-black px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">✓ Masz</span>' : ''}
@@ -26343,7 +26469,7 @@
 
             const courtCount = seasonalDefs.filter(d => d.category !== 'typer').length;
             const typerCount = seasonalDefs.filter(d => d.category === 'typer').length;
-            const showCategoryFilter = is2027Rules || isCareerMode;
+            const showCategoryFilter = (courtCount > 0 && typerCount > 0);
             const activeCat = showCategoryFilter ? currentBadgesCategoryFilter : 'all';
 
             const filteredSeasonalDefs = seasonalDefs.filter(d => {
@@ -26366,31 +26492,37 @@
                 </div>
             ` : '';
 
-            const careerMilestonesSectionHtml = isCareerMode ? `
-                <div class="space-y-2.5">
-                    <div class="flex items-center justify-between px-1 gap-2">
-                        <span class="text-xs font-black text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
-                            <span>🏛️</span> Kamienie Milowe Kariery
-                        </span>
-                        <span class="text-[10px] font-mono text-slate-400">Wszystkie sezony łącznie</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        ${milestoneDefs.map(renderBadgeCard).join('')}
-                    </div>
-                </div>
-                <div class="flex items-center justify-between px-1 pt-1 gap-2">
-                    <span class="text-xs font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                        <span>🏅</span> Gablota Odznak Sezonowych
-                    </span>
-                    <span class="text-[10px] font-mono text-slate-400">Zdobyte w latach</span>
+            const showCareerModeSwitch = isCareerMode;
+            const showingAllTimeCards = isCareerMode && currentCareerBadgesMode === 'alltime';
+
+            const careerModeSwitchHtml = showCareerModeSwitch ? `
+                <div class="grid grid-cols-2 gap-1.5 bg-slate-900/90 border border-slate-800/80 p-1 rounded-2xl text-xs font-bold shadow-sm">
+                    <button type="button" onclick="setCareerBadgesMode('alltime')" class="py-2 px-2 rounded-xl transition active:scale-95 whitespace-nowrap cursor-pointer ${showingAllTimeCards ? 'hof-adv-tab-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white'}">
+                        🏛️ All-Time (${milestoneDefs.length})
+                    </button>
+                    <button type="button" onclick="setCareerBadgesMode('seasonal')" class="py-2 px-2 rounded-xl transition active:scale-95 whitespace-nowrap cursor-pointer ${!showingAllTimeCards ? 'hof-adv-tab-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white'}">
+                        🏅 Z Sezonów (${seasonalDefs.length})
+                    </button>
                 </div>
             ` : '';
 
+            const cardsToRenderHtml = showingAllTimeCards
+                ? `
+                    <p class="text-[11px] text-slate-400 px-1 leading-snug">Stałe kamienie milowe całej kariery — nigdy się nie resetują.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${milestoneDefs.map(renderBadgeCard).join('')}
+                    </div>
+                `
+                : `
+                    ${categoryFilterHtml}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${filteredSeasonalDefs.map(renderBadgeCard).join('')}
+                    </div>
+                `;
+
             const subtitleText = isCareerMode
-                ? `${milestoneDefs.length} kamieni kariery + gablota sezonów`
-                : (is2027Rules
-                    ? `${seasonalDefs.length} odznak sezonu ${activeYearKey} (${courtCount} boisko + ${typerCount} Typer)`
-                    : `${seasonalDefs.length} klasycznych odznak • Sezon 2026`);
+                ? `${milestoneDefs.length} stałych All-Time + historia sezonów`
+                : `${seasonalDefs.length} odznak sezonu ${activeYearKey} (${courtCount} boisko + ${typerCount} Typer)`;
 
             container.innerHTML = `
                 <div class="space-y-3.5">
@@ -26434,13 +26566,8 @@
                         ${topCollectorsHtml}
                     </div>
 
-                    ${careerMilestonesSectionHtml}
-                    ${categoryFilterHtml}
-
-                    <!-- Siatka Kart Odznak -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        ${filteredSeasonalDefs.map(renderBadgeCard).join('')}
-                    </div>
+                    ${careerModeSwitchHtml}
+                    ${cardsToRenderHtml}
                 </div>
             `;
         }
@@ -26585,7 +26712,7 @@
                     <span class="inline-flex items-center gap-0.5 px-1 py-0.5 rounded text-[8.5px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0" title="Seria: ${pluralizeMatches(pStreak)} z rzędu">🔥 ${pStreak}</span>
                 ` : '';
 
-                const badgesHtml = getPlayerBadgesHtml(s.name, null, hofSharedCtx);
+                const badgesHtml = getPlayerBadgesHtml(s.name, 6, hofSharedCtx);
 
                 return `
                     <tr onclick="openPlayerCardModal(${toInlineArgument(s.name)}, ${toInlineArgument(activeHofYear)})" title="Kliknij, aby otworzyć kartę gracza" class="hover:bg-slate-800/60 cursor-pointer transition active:bg-slate-800 ${isMe ? 'bg-emerald-950/25' : ''} ${s.total === 0 ? 'opacity-60' : ''}">
