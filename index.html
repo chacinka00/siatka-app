@@ -3201,6 +3201,21 @@
             color: #7dd3fc !important;
             border: 1px solid rgba(56, 189, 248, 0.4) !important;
         }
+        #tab-billing .billing-prev-banner {
+            background-color: rgba(245, 158, 11, 0.12) !important;
+            border-color: rgba(245, 158, 11, 0.38) !important;
+        }
+        #tab-billing .billing-prev-banner-text {
+            color: #fde68a !important;
+        }
+        #tab-billing .billing-prev-banner-btn {
+            background-color: #f59e0b !important;
+            color: #020617 !important;
+            border: 1px solid #fbbf24 !important;
+        }
+        #tab-billing .billing-prev-banner-btn:hover {
+            background-color: #fbbf24 !important;
+        }
 
         /* Filtry (ciemne motywy) */
         #tab-billing .billing-filter-btn {
@@ -3490,6 +3505,25 @@
             background-color: #e0f2fe !important;
             color: #075985 !important;
             border-color: #7dd3fc !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-prev-banner,
+        [data-theme="mercurial-light"] #tab-billing .billing-prev-banner {
+            background-color: #fffbeb !important;
+            border-color: #fcd34d !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-prev-banner-text,
+        [data-theme="mercurial-light"] #tab-billing .billing-prev-banner-text {
+            color: #92400e !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-prev-banner-btn,
+        [data-theme="mercurial-light"] #tab-billing .billing-prev-banner-btn {
+            background-color: #d97706 !important;
+            color: #ffffff !important;
+            border-color: #b45309 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-prev-banner-btn:hover,
+        [data-theme="mercurial-light"] #tab-billing .billing-prev-banner-btn:hover {
+            background-color: #b45309 !important;
         }
 
         /* Filtry (jasne motywy) */
@@ -4790,6 +4824,9 @@
                     <span>💰</span> Składki za Halę
                 </h2>
             </div>
+
+            <!-- Szybki skrót do poprzedniego miesiąca, jeśli wciąż ma nieopłacone składki -->
+            <div id="billingPrevMonthBanner" class="hidden"></div>
             
             <!-- Modern Unified Financial Dashboard -->
             <div class="billing-dashboard-card border rounded-3xl p-4 sm:p-5 shadow-xl space-y-3.5">
@@ -4801,7 +4838,7 @@
                             💸
                         </div>
                         <div class="min-w-0">
-                            <h3 class="font-black text-sm text-white leading-tight">Rozliczenie hali</h3>
+                            <h3 id="billingMonthHeading" class="font-black text-sm text-white leading-tight whitespace-normal break-words">Rozliczenie hali</h3>
                             <p class="text-[11px] billing-meta-text whitespace-normal break-words leading-snug" id="billingMonthSubtitle">Miesiąc: bieżący</p>
                         </div>
                     </div>
@@ -4841,7 +4878,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div>
                         <h3 class="font-bold text-xs sm:text-sm text-white">Zestawienie składek graczy</h3>
-                        <p class="text-[10px] billing-meta-text">Lista obecnych i rozliczenia za ten miesiąc.</p>
+                        <p id="billingPlayersListSubtitle" class="text-[10px] billing-meta-text">Lista obecnych i rozliczenia za ten miesiąc.</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <input id="billingSearchInput" oninput="renderBilling()" type="text" placeholder="Szukaj gracza..." aria-label="Wyszukaj gracza w rozliczeniu" class="w-full sm:w-40 bg-slate-950 border border-slate-700 text-xs px-2.5 py-1.5 rounded-xl text-white focus:outline-none focus:border-emerald-500">
@@ -6743,6 +6780,10 @@
         
         let showPastMatches = false;
         let hasInitiallySelectedMonth = false;
+        let hasUserManuallySelectedMonth = false;
+        let hasUserManuallySwitchedTab = false;
+        let tabHiddenAtMs = null;
+        let tabHiddenDateKey = null;
         let hasLoadedRemoteState = false;
         let countdownTimerInterval = null;
         let toastTimeout = null;
@@ -7663,6 +7704,8 @@
                     if (AppState.currentMonth !== mName) {
                         AppState.currentMonth = mName;
                     }
+                    hasUserManuallySelectedMonth = true;
+                    hasInitiallySelectedMonth = true;
                     selectMatch(idx);
                     break;
                 }
@@ -7858,6 +7901,8 @@
             if (AppState.currentMonth !== latest.monthName) {
                 AppState.currentMonth = latest.monthName;
             }
+            hasUserManuallySelectedMonth = true;
+            hasInitiallySelectedMonth = true;
             selectMatch(latest.matchIndex, 'mvp');
             renderCurrentView();
             setTimeout(() => {
@@ -7868,7 +7913,8 @@
             }, 100);
         }
 
-        function handleUrlNavigationParams() {
+        function handleUrlNavigationParams(options = {}) {
+            const preserveManualSelection = Boolean(options && options.preserveManualSelection);
             const urlParams = new URLSearchParams(window.location.search);
             const targetTheme = urlParams.get('theme');
             if (targetTheme && ['haaland-dark', 'haaland-light', 'mercurial-dark', 'mercurial-light', 'classic'].includes(targetTheme)) {
@@ -7887,7 +7933,7 @@
                 return;
             }
 
-            if (targetMatchDate) {
+            if (targetMatchDate && !(preserveManualSelection && hasUserManuallySelectedMonth)) {
                 if (targetMatchDate === 'latest') {
                     const latest = getLatestPlayedMatchInfo();
                     if (latest) {
@@ -7909,9 +7955,9 @@
                 }
             }
 
-            if (targetSubtab === 'mvp') {
+            if (targetSubtab === 'mvp' && !(preserveManualSelection && hasUserManuallySwitchedTab)) {
                 currentMatchSubtab = 'mvp';
-                switchTab('matches');
+                switchTab('matches', { isUserAction: false });
                 setTimeout(() => {
                     setMatchSubtab('mvp');
                     const target = document.getElementById('matchMvpSubtabContainer') || document.getElementById('integratedMvpCard');
@@ -7919,8 +7965,8 @@
                         target.scrollIntoView({ behavior: 'smooth' });
                     }
                 }, 120);
-            } else if (targetTab && ['matches', 'teams', 'typer', 'billing', 'halloffame', 'profile'].includes(targetTab)) {
-                switchTab(targetTab);
+            } else if (targetTab && ['matches', 'teams', 'typer', 'billing', 'halloffame', 'profile'].includes(targetTab) && !(preserveManualSelection && hasUserManuallySwitchedTab)) {
+                switchTab(targetTab, { isUserAction: false });
                 if (targetTab === 'teams' && urlParams.get('view') === 'court') {
                     setTimeout(() => { if (typeof setTeamsViewMode === 'function') setTeamsViewMode('court'); }, 150);
                 } else if (targetTab === 'typer' && targetSubtab) {
@@ -8148,23 +8194,31 @@
                         if (val) {
                             const activeMonth = AppState.currentMonth;
                             const activeMatchIdx = AppState.currentMatchIndex;
+                            const shouldPreserveMonth = Boolean(
+                                (hasLoadedRemoteState || hasUserManuallySelectedMonth) &&
+                                activeMonth &&
+                                val.months &&
+                                val.months[activeMonth]
+                            );
                             AppState = val;
+                            if (shouldPreserveMonth) {
+                                AppState.currentMonth = activeMonth;
+                                const matchCount = AppState.months[activeMonth]?.matches?.length || 0;
+                                if (typeof activeMatchIdx === 'number' && activeMatchIdx >= 0 && activeMatchIdx < matchCount) {
+                                    AppState.currentMatchIndex = activeMatchIdx;
+                                }
+                            }
                             ensureValidState(true);
                             checkUserAuthSession();
                             if (!hasLoadedRemoteState) {
-                                hasInitiallySelectedMonth = false;
-                                autoSelectUpcomingMatchOnLoad();
-                                handleUrlNavigationParams();
+                                if (!shouldPreserveMonth) {
+                                    hasInitiallySelectedMonth = false;
+                                    autoSelectUpcomingMatchOnLoad();
+                                }
+                                handleUrlNavigationParams({ preserveManualSelection: true });
                                 hasLoadedRemoteState = true;
                                 renderCurrentView(true);
                             } else {
-                                if (activeMonth && AppState.months && AppState.months[activeMonth]) {
-                                    AppState.currentMonth = activeMonth;
-                                    const matchCount = AppState.months[activeMonth].matches?.length || 0;
-                                    if (typeof activeMatchIdx === 'number' && activeMatchIdx < matchCount) {
-                                        AppState.currentMatchIndex = activeMatchIdx;
-                                    }
-                                }
                                 renderCurrentView();
                             }
                         } else {
@@ -8376,7 +8430,7 @@
                                 if (activeMonth && AppState.months && AppState.months[activeMonth]) {
                                     AppState.currentMonth = activeMonth;
                                     const matchCount = AppState.months[activeMonth].matches?.length || 0;
-                                    if (typeof activeMatchIdx === 'number' && activeMatchIdx < matchCount) {
+                                    if (typeof activeMatchIdx === 'number' && activeMatchIdx >= 0 && activeMatchIdx < matchCount) {
                                         AppState.currentMatchIndex = activeMatchIdx;
                                     }
                                 }
@@ -8470,6 +8524,7 @@
 
         function renderCurrentView(forceAll = false) {
             updateAdminUI();
+            renderMonthSelector();
             if (forceAll) {
                 renderMatchesTab();
                 renderTeamsTab();
@@ -8746,7 +8801,10 @@
         }
 
         // ================= NAVIGATION & TAB SWITCHING =================
-        function switchTab(tabName) {
+        function switchTab(tabName, options = {}) {
+            if (options.isUserAction !== false) {
+                hasUserManuallySwitchedTab = true;
+            }
             currentActiveTab = tabName;
             document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
             document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -8799,18 +8857,30 @@
             if (!select) return;
             const sortedMonths = getSortedMonths();
             const multiYear = hasMultipleYearsInState(AppState);
-            select.innerHTML = sortedMonths.map(m => {
+            const items = sortedMonths.map(m => {
                 const meta = parseMonthMeta(m, null, AppState);
                 const label = (multiYear || meta.year >= 2027)
                     ? `${meta.shortBase} ${meta.year}`
                     : meta.baseName;
-                return `<option value="${escapeHtml(m)}" ${m === AppState.currentMonth ? 'selected' : ''}>${escapeHtml(label)}</option>`;
-            }).join('');
+                return { value: m, label };
+            });
+            const signature = items.map(i => `${i.value}\u001f${i.label}`).join('\u001e');
+            if (select.dataset.optionsSignature !== signature) {
+                select.innerHTML = items.map(i =>
+                    `<option value="${escapeHtml(i.value)}" ${i.value === AppState.currentMonth ? 'selected' : ''}>${escapeHtml(i.label)}</option>`
+                ).join('');
+                select.dataset.optionsSignature = signature;
+            }
+            if (document.activeElement !== select && select.value !== AppState.currentMonth) {
+                select.value = AppState.currentMonth;
+            }
         }
 
         function changeMonth(mName) {
             if (!AppState.months[mName]) return;
             AppState.currentMonth = mName;
+            hasUserManuallySelectedMonth = true;
+            hasInitiallySelectedMonth = true;
             
             try {
                 localStorage.setItem('siatka_user_selected_month', mName);
@@ -9819,6 +9889,8 @@
                         }
                         if (targetMonthKey && AppState.months?.[targetMonthKey]) {
                             AppState.currentMonth = targetMonthKey;
+                            hasUserManuallySelectedMonth = true;
+                            hasInitiallySelectedMonth = true;
                             const idx = (AppState.months[targetMonthKey].matches || []).findIndex(m => m.date === clean);
                             if (idx !== -1) AppState.currentMatchIndex = idx;
                         }
@@ -19901,6 +19973,8 @@
                 if (idx !== -1) {
                     AppState.currentMonth = monthName;
                     AppState.currentMatchIndex = idx;
+                    hasUserManuallySelectedMonth = true;
+                    hasInitiallySelectedMonth = true;
                     if (typeof renderMonthSelector === 'function') renderMonthSelector();
                     const monthSelect = document.getElementById('monthSelect');
                     if (monthSelect) monthSelect.value = monthName;
@@ -20712,9 +20786,73 @@
             `;
         }
 
+        function renderBillingPrevMonthBanner(currentMonth) {
+            const bannerEl = document.getElementById('billingPrevMonthBanner');
+            if (!bannerEl) return;
+
+            const curCalMonth = findCurrentCalendarMonthKey(AppState);
+            const sortedMonths = getSortedMonths(AppState);
+            const curIdx = sortedMonths.indexOf(currentMonth);
+
+            // Pokaż skrót tylko na bieżącym miesiącu kalendarzowym, gdy poprzedni miesiąc ma jeszcze nieopłacone składki
+            if (!curCalMonth || currentMonth !== curCalMonth || curIdx <= 0) {
+                bannerEl.classList.add('hidden');
+                bannerEl.innerHTML = '';
+                return;
+            }
+
+            const prevMonth = sortedMonths[curIdx - 1];
+            const prevBilling = calculateMonthlyBilling(prevMonth);
+            const prevLabel = getMonthDisplayLabel(prevMonth);
+
+            if (isAdmin && prevBilling.unpaidCount > 0 && prevBilling.totalOutstanding > 0) {
+                bannerEl.classList.remove('hidden');
+                bannerEl.innerHTML = `
+                    <div class="billing-prev-banner border rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+                        <div class="flex items-center gap-2 min-w-0 flex-1">
+                            <span class="text-sm shrink-0">📌</span>
+                            <p class="text-[11px] sm:text-xs font-bold leading-snug whitespace-normal break-words billing-prev-banner-text">
+                                <strong class="font-black">${escapeHtml(prevLabel)}:</strong> brak ${prevBilling.totalOutstanding.toFixed(2)}&nbsp;zł (${prevBilling.unpaidCount}&nbsp;os.)
+                            </p>
+                        </div>
+                        <button type="button" onclick="changeMonth(${toInlineArgument(prevMonth)})" class="billing-prev-banner-btn active:scale-95 font-black px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs transition whitespace-nowrap shrink-0 cursor-pointer">
+                            Rozlicz ➔
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const normalizedLogged = String(loggedPlayer || '').trim();
+            const myPrevInfo = normalizedLogged && Object.prototype.hasOwnProperty.call(prevBilling.playersMap, normalizedLogged)
+                ? prevBilling.playersMap[normalizedLogged]
+                : null;
+            if (!isAdmin && myPrevInfo && !myPrevInfo.isPaid && myPrevInfo.shortfall > 0) {
+                bannerEl.classList.remove('hidden');
+                bannerEl.innerHTML = `
+                    <div class="billing-prev-banner border rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+                        <div class="flex items-center gap-2 min-w-0 flex-1">
+                            <span class="text-sm shrink-0">📌</span>
+                            <p class="text-[11px] sm:text-xs font-bold leading-snug whitespace-normal break-words billing-prev-banner-text">
+                                Zaległość za <strong class="font-black">${escapeHtml(prevLabel)}</strong>: ${myPrevInfo.shortfall.toFixed(2)}&nbsp;zł
+                            </p>
+                        </div>
+                        <button type="button" onclick="changeMonth(${toInlineArgument(prevMonth)})" class="billing-prev-banner-btn active:scale-95 font-black px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs transition whitespace-nowrap shrink-0 cursor-pointer">
+                            Pokaż ➔
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            bannerEl.classList.add('hidden');
+            bannerEl.innerHTML = '';
+        }
+
         function renderBilling(forceListRender = false) {
             renderMonthSelector();
             const currentMonth = AppState.currentMonth;
+            renderBillingPrevMonthBanner(currentMonth);
             const {
                 playersMap,
                 totalHallCost,
@@ -20767,12 +20905,25 @@
             if (barEl) barEl.style.width = `${percent}%`;
             if (percentEl) percentEl.innerText = `${percent}%`;
 
+            const monthDisplay = (typeof getMonthDisplayLabel === 'function')
+                ? getMonthDisplayLabel(currentMonth)
+                : currentMonth;
+            const headingEl = document.getElementById('billingMonthHeading');
+            if (headingEl) {
+                headingEl.innerText = `Rozliczenie: ${monthDisplay}`;
+            }
+
             const subEl = document.getElementById('billingMonthSubtitle');
             if (subEl) {
                 const matchesInfo = matchesCount > 0
                     ? pluralizeMatches(matchesCount)
                     : 'brak meczów ze składem';
-                subEl.innerText = `${currentMonth} • ${matchesInfo}`;
+                subEl.innerText = matchesInfo;
+            }
+
+            const listSubEl = document.getElementById('billingPlayersListSubtitle');
+            if (listSubEl) {
+                listSubEl.innerText = `Lista obecnych za ${monthDisplay}.`;
             }
 
             // Render Personal Card for logged player (contains blikPhoneDisplay)
@@ -21078,9 +21229,12 @@
                 }
                 renderBilling();
                 if (currentActiveTab === 'profile') renderProfileTab();
+                const toastMonth = (typeof getMonthDisplayLabel === 'function')
+                    ? getMonthDisplayLabel(targetMonth)
+                    : targetMonth;
                 showToast(val === 0
-                    ? `Wyzerowano wpłatę dla: ${playerName}`
-                    : `Zapisano wpłatę ${val.toFixed(2)} zł dla: ${playerName}`);
+                    ? `Wyzerowano wpłatę: ${playerName} (${toastMonth})`
+                    : `Zapisano ${val.toFixed(2)} zł: ${playerName} (${toastMonth})`);
             });
         }
 
@@ -21124,7 +21278,10 @@
                 if (btnEl) btnEl.disabled = false;
                 renderBilling();
                 if (currentActiveTab === 'profile') renderProfileTab();
-                showToast(`Opłacono całość (${committedVal.toFixed(2)} zł) dla: ${playerName} ✅`);
+                const toastMonth = (typeof getMonthDisplayLabel === 'function')
+                    ? getMonthDisplayLabel(targetMonth)
+                    : targetMonth;
+                showToast(`Opłacono ${committedVal.toFixed(2)} zł: ${playerName} (${toastMonth}) ✅`);
             });
         }
 
@@ -26332,6 +26489,7 @@
                             AppState = parsed;
                             ensureValidState();
                             hasInitiallySelectedMonth = false;
+                            hasUserManuallySelectedMonth = false;
                             autoSelectUpcomingMatchOnLoad();
                             syncState();
                             renderCurrentView(true);
@@ -26363,6 +26521,7 @@
                 };
                 ensureValidState();
                 hasInitiallySelectedMonth = false;
+                hasUserManuallySelectedMonth = false;
                 autoSelectUpcomingMatchOnLoad();
                 syncState();
                 renderCurrentView(true);
@@ -27014,9 +27173,40 @@
             return streaks;
         }
 
-        // Odświeżenie widoku i auto-przełączenie na aktualny mecz przy powrocie do uśpionej karty w telefonie
+        const VISIBILITY_AUTO_SWITCH_MIN_HIDDEN_MS = 6 * 60 * 60 * 1000; // 6 godzin uśpienia karty
+
+        function isAnyAppModalOpen() {
+            return Boolean(document.querySelector('[role="dialog"]:not(.hidden)'));
+        }
+
+        // Odświeżenie widoku i auto-przełączenie na aktualny mecz WYŁĄCZNIE po długim uśpieniu karty,
+        // bez nadpisywania ręcznie wybranego miesiąca i bez przerywania rozliczeń na zakładce Składki
         document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') {
+                if (tabHiddenAtMs === null) {
+                    tabHiddenAtMs = Date.now();
+                    tabHiddenDateKey = getLocalDateKey();
+                }
+                return;
+            }
             if (document.visibilityState === 'visible') {
+                const hiddenDurationMs = tabHiddenAtMs !== null ? (Date.now() - tabHiddenAtMs) : 0;
+                const hiddenDateKey = tabHiddenDateKey;
+                tabHiddenAtMs = null;
+                tabHiddenDateKey = null;
+
+                const calendarDayChanged = Boolean(hiddenDateKey && hiddenDateKey !== getLocalDateKey());
+                const wasLongSleep = calendarDayChanged || hiddenDurationMs >= VISIBILITY_AUTO_SWITCH_MIN_HIDDEN_MS;
+                if (
+                    hasUserManuallySelectedMonth ||
+                    currentActiveTab === 'billing' ||
+                    !wasLongSleep ||
+                    isAnyAppModalOpen() ||
+                    pendingBillingUpdates.size > 0
+                ) {
+                    return;
+                }
+
                 const curMatch = AppState.months?.[AppState.currentMonth]?.matches?.[AppState.currentMatchIndex];
                 if (!curMatch || (curMatch.date && getDaysSinceDate(curMatch.date) > 3)) {
                     hasInitiallySelectedMonth = false;
