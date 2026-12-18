@@ -1,0 +1,4015 @@
+        /* ==========================================================================
+           SYSTEM 4 MOTYWÓW + KLASYK (KOMPLEKSOWY SILNIK CSS Z PEŁNYM KONTRASTEM)
+           ========================================================================== */
+
+        /* --------------------------------------------------------------------------
+           1. HAALAND BŁĘKIT CIEMNY (Haaland Night)
+           -------------------------------------------------------------------------- */
+        [data-theme="haaland-dark"] body,
+        body[data-theme="haaland-dark"] {
+            background-color: #0c1322 !important;
+            color: #f8fafc !important;
+        }
+        [data-theme="haaland-dark"] header,
+        [data-theme="haaland-dark"] nav {
+            background-color: rgba(12, 19, 34, 0.95) !important;
+            border-color: rgba(56, 189, 248, 0.25) !important;
+        }
+        [data-theme="haaland-dark"] [class*="bg-slate-950"] {
+            background-color: #0c1322 !important;
+        }
+        [data-theme="haaland-dark"] [class*="bg-slate-900"] {
+            background-color: #151f33 !important;
+        }
+        [data-theme="haaland-dark"] [class*="bg-slate-850"] {
+            background-color: #1a2740 !important;
+        }
+        [data-theme="haaland-dark"] [class*="bg-slate-800"] {
+            background-color: #223354 !important;
+        }
+        [data-theme="haaland-dark"] [class*="border-slate-800"],
+        [data-theme="haaland-dark"] [class*="border-slate-850"] {
+            border-color: rgba(56, 189, 248, 0.22) !important;
+        }
+        [data-theme="haaland-dark"] [class*="border-slate-700"] {
+            border-color: rgba(56, 189, 248, 0.35) !important;
+        }
+        /* Akcenty i przyciski akcji Haaland Dark (Lodowy błękit & kobalt) */
+        [data-theme="haaland-dark"] .bg-emerald-500:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="haaland-dark"] .bg-emerald-600:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="haaland-dark"] [class*="from-emerald-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="haaland-dark"] [class*="from-teal-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="haaland-dark"] #matchSubtabSquadBtn.bg-gradient-to-r,
+        [data-theme="haaland-dark"] #matchSubtabDetailsBtn.bg-gradient-to-r {
+            background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 50%, #0284c7 100%) !important;
+            background-image: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 50%, #0284c7 100%) !important;
+            color: #0c1322 !important;
+            border-color: #38bdf8 !important;
+        }
+        [data-theme="haaland-dark"] .bg-indigo-500,
+        [data-theme="haaland-dark"] .bg-indigo-600 {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%) !important;
+            color: #0c1322 !important;
+        }
+        [data-theme="haaland-dark"] [class*="to-teal-"],
+        [data-theme="haaland-dark"] [class*="to-emerald-"] {
+            --tw-gradient-to: #0284c7 !important;
+        }
+        [data-theme="haaland-dark"] .hover\:bg-emerald-400:hover,
+        [data-theme="haaland-dark"] .hover\:bg-emerald-500:hover {
+            filter: brightness(1.1) !important;
+        }
+        [data-theme="haaland-dark"] [class*="bg-emerald-400"] {
+            background-color: #38bdf8 !important;
+        }
+        [data-theme="haaland-dark"] [class*="text-emerald-"],
+        [data-theme="haaland-dark"] [class*="text-teal-"],
+        [data-theme="haaland-dark"] [class*="text-indigo-400"],
+        [data-theme="haaland-dark"] [class*="text-indigo-300"] {
+            color: #38bdf8 !important;
+        }
+        [data-theme="haaland-dark"] [class*="border-emerald-"],
+        [data-theme="haaland-dark"] [class*="border-teal-"],
+        [data-theme="haaland-dark"] [class*="border-indigo-"] {
+            border-color: rgba(56, 189, 248, 0.45) !important;
+        }
+        [data-theme="haaland-dark"] [class*="bg-emerald-500/"],
+        [data-theme="haaland-dark"] [class*="bg-emerald-950"],
+        [data-theme="haaland-dark"] [class*="bg-indigo-950"],
+        [data-theme="haaland-dark"] [class*="bg-indigo-500/"] {
+            background-color: rgba(56, 189, 248, 0.16) !important;
+            color: #38bdf8 !important;
+            border-color: rgba(56, 189, 248, 0.35) !important;
+        }
+        [data-theme="haaland-dark"] [class*="ring-emerald-"] {
+            --tw-ring-color: #38bdf8 !important;
+            box-shadow: 0 0 0 2px #38bdf8 !important;
+        }
+        [data-theme="haaland-dark"] [class*="shadow-emerald-"],
+        [data-theme="haaland-dark"] [class*="shadow-indigo-"] {
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.4) !important;
+        }
+        [data-theme="haaland-dark"] .focus\:border-emerald-500:focus {
+            border-color: #38bdf8 !important;
+        }
+        [data-theme="haaland-dark"] .tab-btn.tab-active {
+            background: rgba(56, 189, 248, 0.18) !important;
+            color: #38bdf8 !important;
+            box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45) !important;
+        }
+
+        /* --------------------------------------------------------------------------
+           2. HAALAND BŁĘKIT JASNY (Haaland Day - Arktyczna Biel, Błękit & Pełny Kontrast)
+           -------------------------------------------------------------------------- */
+        [data-theme="haaland-light"] body,
+        body[data-theme="haaland-light"] {
+            background-color: #f0f9ff !important;
+            color: #0f172a !important;
+        }
+
+        /* Modal backdrops (muszą pozostać półprzezroczyste i przyciemniające) */
+        [data-theme="haaland-light"] .fixed.inset-0,
+        [data-theme="haaland-light"] [role="dialog"].fixed {
+            background-color: rgba(15, 23, 42, 0.65) !important;
+            box-shadow: none !important;
+        }
+
+        /* Wyłączenie ciemnych gradientów Tailwind na wszystkich kontenerach i kartach */
+        [data-theme="haaland-light"] div[class*="from-slate-"]:not(.app-progress-fill),
+        [data-theme="haaland-light"] section[class*="from-slate-"],
+        [data-theme="haaland-light"] [class*="bg-gradient-to"]:not(button):not(.tab-active):not(.app-progress-fill):not([class*="from-emerald"]):not([class*="from-indigo"]):not(.match-card-mvp-banner):not(.match-modal-mvp-banner):not(.match-modal-women-mvp-banner):not(.typer-ako-record-banner) {
+            background-image: none !important;
+        }
+
+        /* Główne karty, nagłówek, dolna nawigacja i modale stają się czysto białe (#ffffff) */
+        [data-theme="haaland-light"] header,
+        [data-theme="haaland-light"] nav,
+        [data-theme="haaland-light"] [class*="bg-slate-900"],
+        [data-theme="haaland-light"] div[class*="from-slate-"]:not(button):not(.app-progress-fill),
+        [data-theme="haaland-light"] section[class*="from-slate-"],
+        [data-theme="haaland-light"] [role="dialog"] > div,
+        [data-theme="haaland-light"] [class*="bg-slate-950"]:not(.tab-active):not([class*="bg-emerald"]):not(.fixed):not([role="dialog"]):not(.typer-superkurs-card):not(.signup-scheduled-card) {
+            background-color: #ffffff !important;
+            border-color: #bae6fd !important;
+            box-shadow: 0 4px 20px -2px rgba(14, 165, 233, 0.08) !important;
+        }
+
+        /* Wewnętrzne boksy, kafelki informacyjne i kapsułki (subtelne podbicie kontrastu #f8fafc) */
+        [data-theme="haaland-light"] [class*="bg-slate-900"] [class*="bg-slate-950"]:not(.typer-superkurs-card):not(.signup-scheduled-card):not(.app-progress-track),
+        [data-theme="haaland-light"] div[class*="from-slate-"] [class*="bg-slate-950"]:not(.typer-superkurs-card):not(.signup-scheduled-card):not(.app-progress-track),
+        [data-theme="haaland-light"] [class*="bg-slate-850"],
+        [data-theme="haaland-light"] [class*="bg-slate-800"] {
+            background-color: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+        }
+
+        /* Kontrolki formularzy (select, input, textarea) */
+        [data-theme="haaland-light"] input:not([type="checkbox"]):not([type="radio"]),
+        [data-theme="haaland-light"] select,
+        [data-theme="haaland-light"] textarea {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="haaland-light"] select option {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        /* Przyciski pomocnicze (np. Poprzedni, Następny, Pokaż archiwalne, Gotowe) */
+        [data-theme="haaland-light"] button[class*="bg-slate-"]:not(.tab-active),
+        [data-theme="haaland-light"] button[class*="bg-slate-950"]:not(.tab-active) {
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="haaland-light"] button[class*="bg-slate-"]:not(.tab-active):hover,
+        [data-theme="haaland-light"] button[class*="bg-slate-950"]:not(.tab-active):hover {
+            background-color: #f1f5f9 !important;
+            color: #0284c7 !important;
+        }
+
+        /* Wszystkie obramowania kart i linii podziału */
+        [data-theme="haaland-light"] [class*="border-slate-800"],
+        [data-theme="haaland-light"] [class*="border-slate-700"],
+        [data-theme="haaland-light"] [class*="border-slate-850"],
+        [data-theme="haaland-light"] [class*="divide-slate-800"] > * {
+            border-color: #e2e8f0 !important;
+        }
+
+        /* Wyrazisty, ciemny tekst o nienagannym kontraście */
+        [data-theme="haaland-light"] .text-white,
+        [data-theme="haaland-light"] [class*="text-slate-100"],
+        [data-theme="haaland-light"] [class*="text-slate-200"],
+        [data-theme="haaland-light"] h1,
+        [data-theme="haaland-light"] h2,
+        [data-theme="haaland-light"] h3,
+        [data-theme="haaland-light"] h4 {
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] [class*="text-slate-300"],
+        [data-theme="haaland-light"] [class*="text-slate-400"] {
+            color: #334155 !important;
+        }
+        [data-theme="haaland-light"] [class*="text-slate-500"] {
+            color: #64748b !important;
+        }
+        [data-theme="haaland-light"] [class*="text-slate-600"] {
+            color: #94a3b8 !important;
+        }
+
+        /* Kolory akcentów Haaland Light (Świeży błękit oceaniczny) */
+        [data-theme="haaland-light"] .bg-emerald-500:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="haaland-light"] .bg-emerald-600:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="haaland-light"] [class*="from-emerald-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="haaland-light"] [class*="from-teal-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="haaland-light"] #matchSubtabSquadBtn.bg-gradient-to-r,
+        [data-theme="haaland-light"] #matchSubtabDetailsBtn.bg-gradient-to-r {
+            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+            background-image: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+            color: #ffffff !important;
+            border-color: #0284c7 !important;
+        }
+        [data-theme="haaland-light"] .bg-indigo-500,
+        [data-theme="haaland-light"] .bg-indigo-600 {
+            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] [class*="to-teal-"],
+        [data-theme="haaland-light"] [class*="to-emerald-"] {
+            --tw-gradient-to: #0ea5e9 !important;
+        }
+        [data-theme="haaland-light"] [class*="bg-emerald-400"] {
+            background-color: #0284c7 !important;
+        }
+        [data-theme="haaland-light"] [class*="text-emerald-"],
+        [data-theme="haaland-light"] [class*="text-teal-"],
+        [data-theme="haaland-light"] [class*="text-indigo-400"],
+        [data-theme="haaland-light"] [class*="text-indigo-300"] {
+            color: #0284c7 !important;
+        }
+        [data-theme="haaland-light"] [class*="border-emerald-"],
+        [data-theme="haaland-light"] [class*="border-teal-"],
+        [data-theme="haaland-light"] [class*="border-indigo-"] {
+            border-color: #bae6fd !important;
+        }
+        [data-theme="haaland-light"] [class*="bg-emerald-500/"],
+        [data-theme="haaland-light"] [class*="bg-emerald-950"],
+        [data-theme="haaland-light"] [class*="bg-indigo-950"],
+        [data-theme="haaland-light"] [class*="bg-indigo-500/"] {
+            background-color: #e0f2fe !important;
+            color: #0284c7 !important;
+            border-color: #bae6fd !important;
+        }
+        [data-theme="haaland-light"] [class*="ring-emerald-"] {
+            --tw-ring-color: #0284c7 !important;
+            box-shadow: 0 0 0 2px #0284c7 !important;
+        }
+        [data-theme="haaland-light"] [class*="shadow-emerald-"],
+        [data-theme="haaland-light"] [class*="shadow-indigo-"] {
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25) !important;
+        }
+        [data-theme="haaland-light"] .focus\:border-emerald-500:focus {
+            border-color: #0284c7 !important;
+        }
+
+        /* Pasek nawigacji dolnej */
+        [data-theme="haaland-light"] .tab-btn.tab-active {
+            background: rgba(2, 132, 199, 0.12) !important;
+            color: #0284c7 !important;
+            box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.35) !important;
+        }
+        [data-theme="haaland-light"] .tab-btn.tab-active .tab-text {
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] .tab-btn:not(.tab-active) {
+            color: #64748b !important;
+        }
+
+        /* Kapsułki i badge stanów w Haaland Light */
+        [data-theme="haaland-light"] [class*="bg-sky-950"],
+        [data-theme="haaland-light"] [class*="bg-sky-500/"] {
+            background-color: #e0f2fe !important;
+            color: #0369a1 !important;
+            border-color: #bae6fd !important;
+        }
+        [data-theme="haaland-light"] button.bg-sky-600 {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] [class*="bg-purple-950"],
+        [data-theme="haaland-light"] [class*="bg-purple-500/"] {
+            background-color: #f3e8ff !important;
+            color: #7e22ce !important;
+            border-color: #d8b4fe !important;
+        }
+        [data-theme="haaland-light"] [class*="bg-amber-950"],
+        [data-theme="haaland-light"] [class*="bg-amber-500/"] {
+            background-color: #fef3c7 !important;
+            color: #b45309 !important;
+            border-color: #fde68a !important;
+        }
+        [data-theme="haaland-light"] [class*="bg-rose-950"],
+        [data-theme="haaland-light"] [class*="bg-rose-500/"] {
+            background-color: #ffe4e6 !important;
+            color: #be123c !important;
+            border-color: #fecdd3 !important;
+        }
+        [data-theme="haaland-light"] [class*="bg-indigo-950"] {
+            background-color: #e0e7ff !important;
+            color: #4338ca !important;
+            border-color: #c7d2fe !important;
+        }
+        [data-theme="haaland-light"] .text-amber-200,
+        [data-theme="haaland-light"] .text-amber-300,
+        [data-theme="haaland-light"] .text-amber-400 {
+            color: #b45309 !important;
+        }
+        [data-theme="haaland-light"] .text-sky-300,
+        [data-theme="haaland-light"] .text-sky-400,
+        [data-theme="haaland-light"] .text-blue-300 {
+            color: #0369a1 !important;
+        }
+        [data-theme="haaland-light"] .text-rose-200,
+        [data-theme="haaland-light"] .text-rose-300,
+        [data-theme="haaland-light"] .text-rose-400 {
+            color: #be123c !important;
+        }
+        [data-theme="haaland-light"] .text-indigo-200,
+        [data-theme="haaland-light"] .text-indigo-300,
+        [data-theme="haaland-light"] .text-indigo-400 {
+            color: #4338ca !important;
+        }
+        [data-theme="haaland-light"] .text-purple-200,
+        [data-theme="haaland-light"] .text-purple-300,
+        [data-theme="haaland-light"] .text-purple-400 {
+            color: #7e22ce !important;
+        }
+        [data-theme="haaland-light"] .text-teal-300 {
+            color: #0f766e !important;
+        }
+        [data-theme="haaland-light"] button:not(.bg-emerald-500):not(.bg-amber-500):not(.bg-rose-500):not(.bg-sky-500).hover\:text-white:hover,
+        [data-theme="haaland-light"] button:not(.bg-emerald-500):not(.bg-amber-500):not(.bg-rose-500):not(.bg-sky-500).hover\:text-white:active,
+        [data-theme="haaland-light"] a.hover\:text-white:hover,
+        [data-theme="haaland-light"] span.hover\:text-white:hover {
+            color: #0f172a !important;
+        }
+
+        /* Tabela Hall of Fame w Haaland Light */
+        [data-theme="haaland-light"] table thead {
+            background-color: #f1f5f9 !important;
+            color: #475569 !important;
+        }
+        [data-theme="haaland-light"] table tbody {
+            background-color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] table tbody tr:hover {
+            background-color: #f8fafc !important;
+        }
+
+        /* --------------------------------------------------------------------------
+           3. MERCURIAL RÓŻ CIEMNY (Mercurial Night)
+           -------------------------------------------------------------------------- */
+        [data-theme="mercurial-dark"] body,
+        body[data-theme="mercurial-dark"] {
+            background-color: #08080c !important;
+            color: #f8fafc !important;
+        }
+        [data-theme="mercurial-dark"] header,
+        [data-theme="mercurial-dark"] nav {
+            background-color: rgba(12, 13, 18, 0.95) !important;
+            border-color: rgba(255, 23, 131, 0.25) !important;
+        }
+        [data-theme="mercurial-dark"] [class*="bg-slate-950"] {
+            background-color: #08080c !important;
+        }
+        [data-theme="mercurial-dark"] [class*="bg-slate-900"] {
+            background-color: #111218 !important;
+        }
+        [data-theme="mercurial-dark"] [class*="bg-slate-850"] {
+            background-color: #171821 !important;
+        }
+        [data-theme="mercurial-dark"] [class*="bg-slate-800"] {
+            background-color: #21222e !important;
+        }
+        [data-theme="mercurial-dark"] [class*="border-slate-800"],
+        [data-theme="mercurial-dark"] [class*="border-slate-850"] {
+            border-color: rgba(255, 23, 131, 0.22) !important;
+        }
+        [data-theme="mercurial-dark"] [class*="border-slate-700"] {
+            border-color: rgba(255, 23, 131, 0.35) !important;
+        }
+        /* Akcenty i przyciski akcji Mercurial Dark (Neonowy Pink Blast) */
+        [data-theme="mercurial-dark"] .bg-emerald-500:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="mercurial-dark"] .bg-emerald-600:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="mercurial-dark"] [class*="from-emerald-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="mercurial-dark"] [class*="from-teal-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="mercurial-dark"] #matchSubtabSquadBtn.bg-gradient-to-r,
+        [data-theme="mercurial-dark"] #matchSubtabDetailsBtn.bg-gradient-to-r {
+            background: linear-gradient(135deg, #ff1783 0%, #ff4b9b 55%, #ffffff 130%) !important;
+            background-image: linear-gradient(135deg, #ff1783 0%, #ff4b9b 55%, #ffffff 130%) !important;
+            color: #08080c !important;
+            border-color: #ff1783 !important;
+        }
+        [data-theme="mercurial-dark"] .bg-indigo-500,
+        [data-theme="mercurial-dark"] .bg-indigo-600 {
+            background: linear-gradient(135deg, #ff1783 0%, #ff4b9b 100%) !important;
+            color: #08080c !important;
+        }
+        [data-theme="mercurial-dark"] [class*="to-teal-"],
+        [data-theme="mercurial-dark"] [class*="to-emerald-"] {
+            --tw-gradient-to: #ff4b9b !important;
+        }
+        [data-theme="mercurial-dark"] .hover\:bg-emerald-400:hover,
+        [data-theme="mercurial-dark"] .hover\:bg-emerald-500:hover {
+            filter: brightness(1.1) !important;
+        }
+        [data-theme="mercurial-dark"] [class*="bg-emerald-400"] {
+            background-color: #ff1783 !important;
+        }
+        [data-theme="mercurial-dark"] [class*="text-emerald-"],
+        [data-theme="mercurial-dark"] [class*="text-teal-"],
+        [data-theme="mercurial-dark"] [class*="text-indigo-400"],
+        [data-theme="mercurial-dark"] [class*="text-indigo-300"] {
+            color: #ff4b9b !important;
+        }
+        [data-theme="mercurial-dark"] [class*="border-emerald-"],
+        [data-theme="mercurial-dark"] [class*="border-teal-"],
+        [data-theme="mercurial-dark"] [class*="border-indigo-"] {
+            border-color: rgba(255, 23, 131, 0.45) !important;
+        }
+        [data-theme="mercurial-dark"] [class*="bg-emerald-500/"],
+        [data-theme="mercurial-dark"] [class*="bg-emerald-950"],
+        [data-theme="mercurial-dark"] [class*="bg-indigo-950"],
+        [data-theme="mercurial-dark"] [class*="bg-indigo-500/"] {
+            background-color: rgba(255, 23, 131, 0.16) !important;
+            color: #ff4b9b !important;
+            border-color: rgba(255, 23, 131, 0.35) !important;
+        }
+        [data-theme="mercurial-dark"] [class*="ring-emerald-"] {
+            --tw-ring-color: #ff1783 !important;
+            box-shadow: 0 0 0 2px #ff1783 !important;
+        }
+        [data-theme="mercurial-dark"] [class*="shadow-emerald-"],
+        [data-theme="mercurial-dark"] [class*="shadow-indigo-"] {
+            box-shadow: 0 0 25px rgba(255, 23, 131, 0.45) !important;
+        }
+        [data-theme="mercurial-dark"] .focus\:border-emerald-500:focus {
+            border-color: #ff1783 !important;
+        }
+        [data-theme="mercurial-dark"] .tab-btn.tab-active {
+            background: rgba(255, 23, 131, 0.18) !important;
+            color: #ff1783 !important;
+            box-shadow: inset 0 0 0 1px rgba(255, 23, 131, 0.45) !important;
+        }
+
+        /* --------------------------------------------------------------------------
+           4. MERCURIAL RÓŻ JASNY (Mercurial Day - Perłowa Biel, Róż & Pełny Kontrast)
+           -------------------------------------------------------------------------- */
+        [data-theme="mercurial-light"] body,
+        body[data-theme="mercurial-light"] {
+            background-color: #fff5f8 !important;
+            color: #18181b !important;
+        }
+
+        /* Modal backdrops (muszą pozostać półprzezroczyste i przyciemniające) */
+        [data-theme="mercurial-light"] .fixed.inset-0,
+        [data-theme="mercurial-light"] [role="dialog"].fixed {
+            background-color: rgba(15, 23, 42, 0.65) !important;
+            box-shadow: none !important;
+        }
+
+        /* Wyłączenie ciemnych gradientów Tailwind na wszystkich kontenerach i kartach */
+        [data-theme="mercurial-light"] div[class*="from-slate-"]:not(.app-progress-fill),
+        [data-theme="mercurial-light"] section[class*="from-slate-"],
+        [data-theme="mercurial-light"] [class*="bg-gradient-to"]:not(button):not(.tab-active):not(.app-progress-fill):not([class*="from-emerald"]):not([class*="from-indigo"]):not(.match-card-mvp-banner):not(.match-modal-mvp-banner):not(.match-modal-women-mvp-banner):not(.typer-ako-record-banner) {
+            background-image: none !important;
+        }
+
+        /* Główne karty, nagłówek, dolna nawigacja i modale stają się czysto białe (#ffffff) */
+        [data-theme="mercurial-light"] header,
+        [data-theme="mercurial-light"] nav,
+        [data-theme="mercurial-light"] [class*="bg-slate-900"],
+        [data-theme="mercurial-light"] div[class*="from-slate-"]:not(button):not(.app-progress-fill),
+        [data-theme="mercurial-light"] section[class*="from-slate-"],
+        [data-theme="mercurial-light"] [role="dialog"] > div,
+        [data-theme="mercurial-light"] [class*="bg-slate-950"]:not(.tab-active):not([class*="bg-emerald"]):not(.fixed):not([role="dialog"]):not(.typer-superkurs-card):not(.signup-scheduled-card) {
+            background-color: #ffffff !important;
+            border-color: #fbcfe8 !important;
+            box-shadow: 0 4px 20px -2px rgba(225, 29, 72, 0.08) !important;
+        }
+
+        /* Wewnętrzne boksy, kafelki informacyjne i kapsułki (#fff1f5 z pudrową ramką) */
+        [data-theme="mercurial-light"] [class*="bg-slate-900"] [class*="bg-slate-950"]:not(.typer-superkurs-card):not(.signup-scheduled-card):not(.app-progress-track),
+        [data-theme="mercurial-light"] div[class*="from-slate-"] [class*="bg-slate-950"]:not(.typer-superkurs-card):not(.signup-scheduled-card):not(.app-progress-track),
+        [data-theme="mercurial-light"] [class*="bg-slate-850"],
+        [data-theme="mercurial-light"] [class*="bg-slate-800"] {
+            background-color: #fff1f5 !important;
+            border-color: #fce7f3 !important;
+        }
+
+        /* Kontrolki formularzy (select, input, textarea) */
+        [data-theme="mercurial-light"] input:not([type="checkbox"]):not([type="radio"]),
+        [data-theme="mercurial-light"] select,
+        [data-theme="mercurial-light"] textarea {
+            background-color: #ffffff !important;
+            color: #18181b !important;
+            border-color: #fbcfe8 !important;
+        }
+        [data-theme="mercurial-light"] select option {
+            background-color: #ffffff !important;
+            color: #18181b !important;
+        }
+
+        /* Przyciski pomocnicze */
+        [data-theme="mercurial-light"] button[class*="bg-slate-"]:not(.tab-active),
+        [data-theme="mercurial-light"] button[class*="bg-slate-950"]:not(.tab-active) {
+            background-color: #ffffff !important;
+            color: #18181b !important;
+            border-color: #fbcfe8 !important;
+        }
+        [data-theme="mercurial-light"] button[class*="bg-slate-"]:not(.tab-active):hover,
+        [data-theme="mercurial-light"] button[class*="bg-slate-950"]:not(.tab-active):hover {
+            background-color: #fff1f5 !important;
+            color: #e11d48 !important;
+        }
+
+        /* Obramowania */
+        [data-theme="mercurial-light"] [class*="border-slate-800"],
+        [data-theme="mercurial-light"] [class*="border-slate-700"],
+        [data-theme="mercurial-light"] [class*="border-slate-850"],
+        [data-theme="mercurial-light"] [class*="divide-slate-800"] > * {
+            border-color: #fce7f3 !important;
+        }
+
+        /* Ciemny, czytelny tekst */
+        [data-theme="mercurial-light"] .text-white,
+        [data-theme="mercurial-light"] [class*="text-slate-100"],
+        [data-theme="mercurial-light"] [class*="text-slate-200"],
+        [data-theme="mercurial-light"] h1,
+        [data-theme="mercurial-light"] h2,
+        [data-theme="mercurial-light"] h3,
+        [data-theme="mercurial-light"] h4 {
+            color: #18181b !important;
+        }
+        [data-theme="mercurial-light"] [class*="text-slate-300"],
+        [data-theme="mercurial-light"] [class*="text-slate-400"] {
+            color: #3f3f46 !important;
+        }
+        [data-theme="mercurial-light"] [class*="text-slate-500"] {
+            color: #71717a !important;
+        }
+        [data-theme="mercurial-light"] [class*="text-slate-600"] {
+            color: #a1a1aa !important;
+        }
+
+        /* Kolory akcentów Mercurial Light (Neonowy róż & malina) */
+        [data-theme="mercurial-light"] .bg-emerald-500:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="mercurial-light"] .bg-emerald-600:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="mercurial-light"] [class*="from-emerald-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="mercurial-light"] [class*="from-teal-"]:not(.gablota-badge-card):not(.gablota-badge-card *),
+        [data-theme="mercurial-light"] #matchSubtabSquadBtn.bg-gradient-to-r,
+        [data-theme="mercurial-light"] #matchSubtabDetailsBtn.bg-gradient-to-r {
+            background: linear-gradient(135deg, #e11d48 0%, #ff1783 100%) !important;
+            background-image: linear-gradient(135deg, #e11d48 0%, #ff1783 100%) !important;
+            color: #ffffff !important;
+            border-color: #e11d48 !important;
+        }
+        [data-theme="mercurial-light"] .bg-indigo-500,
+        [data-theme="mercurial-light"] .bg-indigo-600 {
+            background: linear-gradient(135deg, #e11d48 0%, #ff1783 100%) !important;
+            color: #ffffff !important;
+        }
+        [data-theme="mercurial-light"] [class*="to-teal-"],
+        [data-theme="mercurial-light"] [class*="to-emerald-"] {
+            --tw-gradient-to: #ff1783 !important;
+        }
+        [data-theme="mercurial-light"] [class*="bg-emerald-400"] {
+            background-color: #e11d48 !important;
+        }
+        [data-theme="mercurial-light"] [class*="text-emerald-"],
+        [data-theme="mercurial-light"] [class*="text-teal-"],
+        [data-theme="mercurial-light"] [class*="text-indigo-400"],
+        [data-theme="mercurial-light"] [class*="text-indigo-300"] {
+            color: #e11d48 !important;
+        }
+        [data-theme="mercurial-light"] [class*="border-emerald-"],
+        [data-theme="mercurial-light"] [class*="border-teal-"],
+        [data-theme="mercurial-light"] [class*="border-indigo-"] {
+            border-color: #fbcfe8 !important;
+        }
+        [data-theme="mercurial-light"] [class*="bg-emerald-500/"],
+        [data-theme="mercurial-light"] [class*="bg-emerald-950"],
+        [data-theme="mercurial-light"] [class*="bg-indigo-950"],
+        [data-theme="mercurial-light"] [class*="bg-indigo-500/"] {
+            background-color: #fce7f3 !important;
+            color: #e11d48 !important;
+            border-color: #fbcfe8 !important;
+        }
+        [data-theme="mercurial-light"] [class*="ring-emerald-"] {
+            --tw-ring-color: #e11d48 !important;
+            box-shadow: 0 0 0 2px #e11d48 !important;
+        }
+        [data-theme="mercurial-light"] [class*="shadow-emerald-"],
+        [data-theme="mercurial-light"] [class*="shadow-indigo-"] {
+            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.25) !important;
+        }
+        [data-theme="mercurial-light"] .focus\:border-emerald-500:focus {
+            border-color: #e11d48 !important;
+        }
+
+        /* Pasek nawigacji dolnej */
+        [data-theme="mercurial-light"] .tab-btn.tab-active {
+            background: rgba(225, 29, 72, 0.12) !important;
+            color: #e11d48 !important;
+            box-shadow: inset 0 0 0 1px rgba(225, 29, 72, 0.35) !important;
+        }
+        [data-theme="mercurial-light"] .tab-btn.tab-active .tab-text {
+            color: #18181b !important;
+        }
+        [data-theme="mercurial-light"] .tab-btn:not(.tab-active) {
+            color: #71717a !important;
+        }
+
+        /* Kapsułki i badge w Mercurial Light */
+        [data-theme="mercurial-light"] [class*="bg-sky-950"],
+        [data-theme="mercurial-light"] [class*="bg-sky-500/"] {
+            background-color: #fce7f3 !important;
+            color: #be123c !important;
+            border-color: #fbcfe8 !important;
+        }
+        [data-theme="mercurial-light"] button.bg-sky-600 {
+            background-color: #e11d48 !important;
+            color: #ffffff !important;
+        }
+        [data-theme="mercurial-light"] [class*="bg-purple-950"],
+        [data-theme="mercurial-light"] [class*="bg-purple-500/"] {
+            background-color: #f3e8ff !important;
+            color: #7e22ce !important;
+            border-color: #d8b4fe !important;
+        }
+        [data-theme="mercurial-light"] [class*="bg-amber-950"],
+        [data-theme="mercurial-light"] [class*="bg-amber-500/"] {
+            background-color: #fef3c7 !important;
+            color: #b45309 !important;
+            border-color: #fde68a !important;
+        }
+        [data-theme="mercurial-light"] [class*="bg-rose-950"],
+        [data-theme="mercurial-light"] [class*="bg-rose-500/"] {
+            background-color: #ffe4e6 !important;
+            color: #be123c !important;
+            border-color: #fecdd3 !important;
+        }
+        [data-theme="mercurial-light"] [class*="bg-indigo-950"] {
+            background-color: #fdf2f8 !important;
+            color: #be123c !important;
+            border-color: #fbcfe8 !important;
+        }
+        [data-theme="mercurial-light"] .text-amber-200,
+        [data-theme="mercurial-light"] .text-amber-300,
+        [data-theme="mercurial-light"] .text-amber-400 {
+            color: #b45309 !important;
+        }
+        [data-theme="mercurial-light"] .text-sky-300,
+        [data-theme="mercurial-light"] .text-sky-400,
+        [data-theme="mercurial-light"] .text-blue-300 {
+            color: #0369a1 !important;
+        }
+        [data-theme="mercurial-light"] .text-rose-200,
+        [data-theme="mercurial-light"] .text-rose-300,
+        [data-theme="mercurial-light"] .text-rose-400 {
+            color: #be123c !important;
+        }
+        [data-theme="mercurial-light"] .text-indigo-200,
+        [data-theme="mercurial-light"] .text-indigo-300,
+        [data-theme="mercurial-light"] .text-indigo-400 {
+            color: #4338ca !important;
+        }
+        [data-theme="mercurial-light"] .text-purple-200,
+        [data-theme="mercurial-light"] .text-purple-300,
+        [data-theme="mercurial-light"] .text-purple-400 {
+            color: #7e22ce !important;
+        }
+        [data-theme="mercurial-light"] .text-teal-300 {
+            color: #0f766e !important;
+        }
+        [data-theme="mercurial-light"] button:not(.bg-emerald-500):not(.bg-amber-500):not(.bg-rose-500):not(.bg-pink-500).hover\:text-white:hover,
+        [data-theme="mercurial-light"] button:not(.bg-emerald-500):not(.bg-amber-500):not(.bg-rose-500):not(.bg-pink-500).hover\:text-white:active,
+        [data-theme="mercurial-light"] a.hover\:text-white:hover,
+        [data-theme="mercurial-light"] span.hover\:text-white:hover {
+            color: #18181b !important;
+        }
+
+        /* Tabela Hall of Fame w Mercurial Light */
+        [data-theme="mercurial-light"] table thead {
+            background-color: #fff1f5 !important;
+            color: #71717a !important;
+        }
+        [data-theme="mercurial-light"] table tbody {
+            background-color: #ffffff !important;
+        }
+        [data-theme="mercurial-light"] table tbody tr:hover {
+            background-color: #fff1f5 !important;
+        }
+
+        /* --------------------------------------------------------------------------
+           5. KLASYCZNY ORYGINAŁ (Classic Dark)
+           -------------------------------------------------------------------------- */
+        [data-theme="classic"] body,
+        body[data-theme="classic"] {
+            background-color: #070a12 !important;
+            color: #f1f5f9 !important;
+        }
+        [data-theme="classic"] .tab-btn.tab-active {
+            background: rgba(16, 185, 129, 0.15) !important;
+            color: #10b981 !important;
+            box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.45) !important;
+        }
+
+        /* Zabezpieczenie czytelności licznika / plakietki aktywnego meczu na pasku dat */
+        #matchDatesContainer button[class*="from-emerald-"] span.font-mono,
+        #matchDatesContainer button.shadow-md span.font-mono {
+            background-color: rgba(0, 0, 0, 0.28) !important;
+            color: #ffffff !important;
+            border: none !important;
+        }
+
+        /* ================= CZYTELNOŚĆ LICZNIKA GŁOSÓW MVP I BANERA WE WSZYSTKICH MOTYWACH ================= */
+        #recentMvpQuickBanner .mvp-quick-banner-card,
+        #recentMvpQuickBanner > div {
+            background: #0f172a !important;
+            background-image: none !important;
+            border-color: rgba(56, 189, 248, 0.4) !important;
+        }
+        [data-theme="haaland-dark"] #recentMvpQuickBanner .mvp-quick-banner-card,
+        [data-theme="haaland-dark"] #recentMvpQuickBanner > div {
+            background: #0f172a !important;
+            background-image: none !important;
+            border-color: rgba(56, 189, 248, 0.4) !important;
+        }
+        [data-theme="haaland-light"] #recentMvpQuickBanner .mvp-quick-banner-card,
+        [data-theme="haaland-light"] #recentMvpQuickBanner > div {
+            background: #ffffff !important;
+            background-image: none !important;
+            border-color: #bae6fd !important;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.12) !important;
+        }
+        [data-theme="haaland-light"] #recentMvpQuickBanner h2,
+        [data-theme="haaland-light"] #recentMvpQuickBanner span.text-white,
+        [data-theme="haaland-light"] #recentMvpQuickBanner span.text-xs {
+            color: #0c1322 !important;
+        }
+        [data-theme="haaland-light"] #recentMvpQuickBanner p {
+            color: #334155 !important;
+        }
+        [data-theme="mercurial-dark"] #recentMvpQuickBanner .mvp-quick-banner-card,
+        [data-theme="mercurial-dark"] #recentMvpQuickBanner > div {
+            background: #180915 !important;
+            background-image: none !important;
+            border-color: rgba(244, 63, 94, 0.4) !important;
+        }
+        [data-theme="mercurial-light"] #recentMvpQuickBanner .mvp-quick-banner-card,
+        [data-theme="mercurial-light"] #recentMvpQuickBanner > div {
+            background: #ffffff !important;
+            background-image: none !important;
+            border-color: #fecdd3 !important;
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.12) !important;
+        }
+        [data-theme="mercurial-light"] #recentMvpQuickBanner h2,
+        [data-theme="mercurial-light"] #recentMvpQuickBanner span.text-white,
+        [data-theme="mercurial-light"] #recentMvpQuickBanner span.text-xs {
+            color: #120912 !important;
+        }
+        [data-theme="mercurial-light"] #recentMvpQuickBanner p {
+            color: #475569 !important;
+        }
+
+        /* Wyrazista plakietka liczby oddanych głosów MVP (Super czytelna w każdym motywie) */
+        .mvp-votes-pill {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+            font-weight: 900 !important;
+            font-size: 11px !important;
+            padding: 2px 8px !important;
+            border-radius: 8px !important;
+            background-color: #020617 !important;
+            color: #34d399 !important;
+            border: 1px solid rgba(52, 211, 153, 0.5) !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+            line-height: 1.2 !important;
+            white-space: nowrap !important;
+        }
+        [data-theme="haaland-dark"] .mvp-votes-pill {
+            background-color: #030c1a !important;
+            color: #38bdf8 !important;
+            border-color: #0284c7 !important;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.25) !important;
+        }
+        [data-theme="haaland-light"] .mvp-votes-pill {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+            border-color: #0369a1 !important;
+            box-shadow: 0 1px 3px rgba(2, 132, 199, 0.35) !important;
+        }
+        [data-theme="mercurial-dark"] .mvp-votes-pill {
+            background-color: #1c0514 !important;
+            color: #fb7185 !important;
+            border-color: #e11d48 !important;
+            box-shadow: 0 0 10px rgba(244, 63, 94, 0.25) !important;
+        }
+        [data-theme="mercurial-light"] .mvp-votes-pill {
+            background-color: #e11d48 !important;
+            color: #ffffff !important;
+            border-color: #be123c !important;
+            box-shadow: 0 1px 3px rgba(225, 29, 72, 0.35) !important;
+        }
+
+        /* ================= KARTA ZWYCIĘZCY MVP I WYRÓŻNIENIA W JASNYCH MOTYWACH ================= */
+        [data-theme="haaland-light"] #mvpWinnerContainer,
+        [data-theme="mercurial-light"] #mvpWinnerContainer {
+            background-color: #fef3c7 !important;
+            background-image: linear-gradient(180deg, #fffdf5 0%, #fef3c7 60%, #fde68a 100%) !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 4px 18px -2px rgba(245, 158, 11, 0.22) !important;
+        }
+        [data-theme="haaland-light"] #mvpWinnerContainer #mvpWinnerHeaderLabel,
+        [data-theme="mercurial-light"] #mvpWinnerContainer #mvpWinnerHeaderLabel {
+            color: #b45309 !important;
+            font-weight: 800 !important;
+        }
+        [data-theme="haaland-light"] #mvpWinnerContainer #mvpWinnerName,
+        [data-theme="haaland-light"] #mvpWinnerContainer #mvpWinnerName *,
+        [data-theme="mercurial-light"] #mvpWinnerContainer #mvpWinnerName,
+        [data-theme="mercurial-light"] #mvpWinnerContainer #mvpWinnerName * {
+            color: #78350f !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-light"] #mvpWinnerContainer #mvpWinnerVotes,
+        [data-theme="haaland-light"] #mvpWinnerContainer #mvpWinnerVotes *,
+        [data-theme="mercurial-light"] #mvpWinnerContainer #mvpWinnerVotes,
+        [data-theme="mercurial-light"] #mvpWinnerContainer #mvpWinnerVotes * {
+            color: #92400e !important;
+            font-weight: 700 !important;
+        }
+        [data-theme="haaland-light"] .award-card,
+        [data-theme="mercurial-light"] .award-card {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+        }
+        [data-theme="haaland-light"] .award-card[class*="border-amber"],
+        [data-theme="mercurial-light"] .award-card[class*="border-amber"],
+        [data-theme="haaland-light"] .award-card.ring-amber-400\/50,
+        [data-theme="mercurial-light"] .award-card.ring-amber-400\/50,
+        [data-theme="haaland-light"] .award-card.border-amber-400,
+        [data-theme="mercurial-light"] .award-card.border-amber-400 {
+            background-color: #fef3c7 !important;
+            border-color: #f59e0b !important;
+        }
+
+        /* ================= PODIUM TOP 3 W HALL OF FAME I ODZNAKACH W JASNYCH MOTYWACH ================= */
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer > div:nth-child(1),
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer > div:nth-child(1),
+        [data-theme="haaland-light"] #badgesPodiumContainer > div:nth-child(1),
+        [data-theme="mercurial-light"] #badgesPodiumContainer > div:nth-child(1) {
+            /* 2. Miejsce (Srebro) */
+            background-color: #ffffff !important;
+            background-image: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 4px 15px -2px rgba(100, 116, 139, 0.12) !important;
+        }
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer > div:nth-child(2),
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer > div:nth-child(2),
+        [data-theme="haaland-light"] #badgesPodiumContainer > div:nth-child(2),
+        [data-theme="mercurial-light"] #badgesPodiumContainer > div:nth-child(2) {
+            /* 1. Miejsce / Lider (Złoto) */
+            background-color: #fef3c7 !important;
+            background-image: linear-gradient(180deg, #fffdf5 0%, #fef3c7 60%, #fde68a 100%) !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.28) !important;
+        }
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer > div:nth-child(2) .text-amber-200,
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer > div:nth-child(2) .text-amber-200,
+        [data-theme="haaland-light"] #badgesPodiumContainer > div:nth-child(2) .text-amber-200,
+        [data-theme="mercurial-light"] #badgesPodiumContainer > div:nth-child(2) .text-amber-200,
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer > div:nth-child(2) .text-amber-300\/90,
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer > div:nth-child(2) .text-amber-300\/90,
+        [data-theme="haaland-light"] #badgesPodiumContainer > div:nth-child(2) .text-amber-300\/90,
+        [data-theme="mercurial-light"] #badgesPodiumContainer > div:nth-child(2) .text-amber-300\/90 {
+            color: #78350f !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer > div:nth-child(2) .text-amber-400,
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer > div:nth-child(2) .text-amber-400,
+        [data-theme="haaland-light"] #badgesPodiumContainer > div:nth-child(2) .text-amber-400,
+        [data-theme="mercurial-light"] #badgesPodiumContainer > div:nth-child(2) .text-amber-400 {
+            color: #b45309 !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer > div:nth-child(1) .text-slate-300,
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer > div:nth-child(1) .text-slate-300,
+        [data-theme="haaland-light"] #badgesPodiumContainer > div:nth-child(1) .text-slate-300,
+        [data-theme="mercurial-light"] #badgesPodiumContainer > div:nth-child(1) .text-slate-300 {
+            color: #334155 !important;
+        }
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer > div:nth-child(2) .text-slate-300,
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer > div:nth-child(2) .text-slate-300,
+        [data-theme="haaland-light"] #badgesPodiumContainer > div:nth-child(2) .text-slate-300,
+        [data-theme="mercurial-light"] #badgesPodiumContainer > div:nth-child(2) .text-slate-300 {
+            color: #92400e !important;
+        }
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer > div:nth-child(2) .ring-amber-400,
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer > div:nth-child(2) .ring-amber-400,
+        [data-theme="haaland-light"] #badgesPodiumContainer > div:nth-child(2) .ring-amber-400,
+        [data-theme="mercurial-light"] #badgesPodiumContainer > div:nth-child(2) .ring-amber-400 {
+            background-color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer > div:nth-child(3),
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer > div:nth-child(3),
+        [data-theme="haaland-light"] #badgesPodiumContainer > div:nth-child(3),
+        [data-theme="mercurial-light"] #badgesPodiumContainer > div:nth-child(3) {
+            /* 3. Miejsce (Brąz) */
+            background-color: #ffffff !important;
+            background-image: linear-gradient(180deg, #ffffff 0%, #ffedd5 100%) !important;
+            border-color: #fdba74 !important;
+            box-shadow: 0 4px 15px -2px rgba(217, 119, 6, 0.12) !important;
+        }
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer > div:nth-child(3) .text-amber-300,
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer > div:nth-child(3) .text-amber-300,
+        [data-theme="haaland-light"] #badgesPodiumContainer > div:nth-child(3) .text-amber-300,
+        [data-theme="mercurial-light"] #badgesPodiumContainer > div:nth-child(3) .text-amber-300 {
+            color: #c2410c !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer > div:nth-child(3) .ring-amber-700\/80,
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer > div:nth-child(3) .ring-amber-700\/80,
+        [data-theme="haaland-light"] #badgesPodiumContainer > div:nth-child(3) .ring-amber-700\/80,
+        [data-theme="mercurial-light"] #badgesPodiumContainer > div:nth-child(3) .ring-amber-700\/80 {
+            background-color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer span.bg-amber-500\/20,
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer span.bg-amber-500\/20,
+        [data-theme="haaland-light"] #badgesPodiumContainer span.bg-amber-500\/20,
+        [data-theme="mercurial-light"] #badgesPodiumContainer span.bg-amber-500\/20 {
+            background-color: #fde68a !important;
+            border-color: #f59e0b !important;
+            color: #92400e !important;
+        }
+        [data-theme="haaland-light"] #hallOfFamePodiumContainer span.bg-amber-900\/40,
+        [data-theme="mercurial-light"] #hallOfFamePodiumContainer span.bg-amber-900\/40,
+        [data-theme="haaland-light"] #badgesPodiumContainer span.bg-amber-900\/40,
+        [data-theme="mercurial-light"] #badgesPodiumContainer span.bg-amber-900\/40 {
+            background-color: #ffedd5 !important;
+            border-color: #fdba74 !important;
+            color: #c2410c !important;
+        }
+
+        /* ================= KARTA KRÓLA MVP W KSIĘDZE REKORDÓW W JASNYCH MOTYWACH ================= */
+        [data-theme="haaland-light"] #recordKingMvpCard,
+        [data-theme="mercurial-light"] #recordKingMvpCard {
+            background-color: #fef3c7 !important;
+            background-image: linear-gradient(135deg, #fffdf5 0%, #fef3c7 60%, #fde68a 100%) !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 4px 18px -2px rgba(245, 158, 11, 0.22) !important;
+        }
+        [data-theme="haaland-light"] #recordKingMvpCard #recordKingMvp,
+        [data-theme="mercurial-light"] #recordKingMvpCard #recordKingMvp {
+            color: #78350f !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-light"] #recordKingMvpCard #recordKingMvpBadge,
+        [data-theme="mercurial-light"] #recordKingMvpCard #recordKingMvpBadge {
+            background-color: #ffffff !important;
+            border-color: #f59e0b !important;
+            color: #92400e !important;
+        }
+        [data-theme="haaland-light"] #recordKingMvpCard span.text-amber-300\/90,
+        [data-theme="mercurial-light"] #recordKingMvpCard span.text-amber-300\/90 {
+            color: #92400e !important;
+            font-weight: 800 !important;
+        }
+        [data-theme="haaland-light"] #recordKingMvpCard span.text-slate-400,
+        [data-theme="mercurial-light"] #recordKingMvpCard span.text-slate-400 {
+            color: #b45309 !important;
+        }
+        [data-theme="haaland-light"] #recordKingMvpCard .border-amber-950\/80,
+        [data-theme="mercurial-light"] #recordKingMvpCard .border-amber-950\/80 {
+            border-color: #fde68a !important;
+        }
+        [data-theme="haaland-light"] #recordKingMvpCard .bg-amber-500\/10,
+        [data-theme="mercurial-light"] #recordKingMvpCard .bg-amber-500\/10 {
+            background-color: #fde68a !important;
+            border-color: #f59e0b !important;
+        }
+
+        /* ================= PASEK MVP NA LIŚCIE MECZÓW I W MODALU RAPORTU ================= */
+        [data-theme="haaland-light"] .match-card-mvp-banner,
+        [data-theme="mercurial-light"] .match-card-mvp-banner,
+        [data-theme="haaland-light"] .match-modal-mvp-banner,
+        [data-theme="mercurial-light"] .match-modal-mvp-banner,
+        [data-theme="haaland-light"] .profile-vote-alert-banner,
+        [data-theme="mercurial-light"] .profile-vote-alert-banner {
+            background-color: #fef3c7 !important;
+            background-image: linear-gradient(90deg, #fffdf5 0%, #fef3c7 65%, #fde68a 100%) !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 2px 10px -1px rgba(245, 158, 11, 0.2) !important;
+        }
+        [data-theme="haaland-light"] .match-card-mvp-banner span.text-amber-300,
+        [data-theme="mercurial-light"] .match-card-mvp-banner span.text-amber-300,
+        [data-theme="haaland-light"] .match-modal-mvp-banner span.text-amber-300,
+        [data-theme="mercurial-light"] .match-modal-mvp-banner span.text-amber-300 {
+            color: #92400e !important;
+            font-weight: 800 !important;
+        }
+        [data-theme="haaland-light"] .match-card-mvp-banner span.text-white,
+        [data-theme="mercurial-light"] .match-card-mvp-banner span.text-white,
+        [data-theme="haaland-light"] .match-modal-mvp-banner span.text-white,
+        [data-theme="mercurial-light"] .match-modal-mvp-banner span.text-white,
+        [data-theme="haaland-light"] .profile-vote-alert-banner p.text-white,
+        [data-theme="mercurial-light"] .profile-vote-alert-banner p.text-white {
+            color: #78350f !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-light"] .match-card-mvp-banner span.bg-amber-950\/90,
+        [data-theme="mercurial-light"] .match-card-mvp-banner span.bg-amber-950\/90,
+        [data-theme="haaland-light"] .match-modal-mvp-banner span.bg-amber-950\/80,
+        [data-theme="mercurial-light"] .match-modal-mvp-banner span.bg-amber-950\/80 {
+            background-color: #ffffff !important;
+            border-color: #f59e0b !important;
+            color: #92400e !important;
+        }
+        [data-theme="haaland-light"] .match-card-mvp-banner span.text-amber-400\/80,
+        [data-theme="mercurial-light"] .match-card-mvp-banner span.text-amber-400\/80,
+        [data-theme="haaland-light"] .match-modal-mvp-banner span.text-amber-400,
+        [data-theme="mercurial-light"] .match-modal-mvp-banner span.text-amber-400 {
+            color: #b45309 !important;
+        }
+        [data-theme="haaland-light"] .profile-vote-alert-banner p.text-amber-200\/90,
+        [data-theme="mercurial-light"] .profile-vote-alert-banner p.text-amber-200\/90 {
+            color: #b45309 !important;
+        }
+
+        /* Pasek MTV Kobiet (wersja Arka) */
+        [data-theme="haaland-light"] .match-modal-women-mvp-banner,
+        [data-theme="mercurial-light"] .match-modal-women-mvp-banner {
+            background-color: #fff1f2 !important;
+            background-image: linear-gradient(90deg, #fff5f7 0%, #ffe4e6 65%, #fecdd3 100%) !important;
+            border-color: #fb7185 !important;
+            box-shadow: 0 2px 10px -1px rgba(244, 63, 94, 0.2) !important;
+        }
+        [data-theme="haaland-light"] .match-modal-women-mvp-banner span.text-white,
+        [data-theme="mercurial-light"] .match-modal-women-mvp-banner span.text-white {
+            color: #881337 !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-light"] .match-modal-women-mvp-banner span.bg-pink-950\/80,
+        [data-theme="mercurial-light"] .match-modal-women-mvp-banner span.bg-pink-950\/80 {
+            background-color: #ffffff !important;
+            border-color: #fb7185 !important;
+            color: #9f1239 !important;
+        }
+
+        /* ================= LIGA TYPERÓW - CZYTELNOŚĆ WE WSZYSTKICH MOTYWACH ================= */
+        .typer-pick-btn {
+            background-color: #0c1322 !important;
+            background-image: none !important;
+            border: 1.5px solid #1e293b !important;
+            color: #f8fafc !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+            transition: all 0.2s ease-in-out !important;
+        }
+        .typer-pick-btn.typer-pick-dark-active {
+            background-color: #082f49 !important;
+            background-image: linear-gradient(135deg, #0c1a2e 0%, #073b61 100%) !important;
+            border: 2px solid #38bdf8 !important;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.35) !important;
+        }
+        .typer-pick-btn.typer-pick-light-active {
+            background-color: #451a03 !important;
+            background-image: linear-gradient(135deg, #241407 0%, #542c0a 100%) !important;
+            border: 2px solid #f59e0b !important;
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.35) !important;
+        }
+
+        /* Motywy jasne (Haaland Light & Mercurial Light) */
+        [data-theme="haaland-light"] .typer-pick-btn,
+        [data-theme="mercurial-light"] .typer-pick-btn {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            border: 1.5px solid #cbd5e1 !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
+        }
+        [data-theme="haaland-light"] .typer-pick-btn:hover,
+        [data-theme="mercurial-light"] .typer-pick-btn:hover {
+            border-color: #94a3b8 !important;
+        }
+        [data-theme="haaland-light"] .typer-pick-btn.typer-pick-dark-active {
+            background-color: #f0f9ff !important;
+            background-image: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%) !important;
+            border: 2px solid #0284c7 !important;
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.22) !important;
+        }
+        [data-theme="mercurial-light"] .typer-pick-btn.typer-pick-dark-active {
+            background-color: #f0f9ff !important;
+            background-image: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%) !important;
+            border: 2px solid #0284c7 !important;
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.22) !important;
+        }
+        [data-theme="haaland-light"] .typer-pick-btn.typer-pick-light-active,
+        [data-theme="mercurial-light"] .typer-pick-btn.typer-pick-light-active {
+            background-color: #fffbeb !important;
+            background-image: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%) !important;
+            border: 2px solid #d97706 !important;
+            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.22) !important;
+        }
+
+        /* Etykiety i teksty w kartach wyboru zwycięzcy */
+        .typer-team-title-dark {
+            color: #38bdf8 !important;
+        }
+        .typer-team-title-light {
+            color: #fbbf24 !important;
+        }
+        .typer-odds-val {
+            color: #ffffff !important;
+        }
+        .typer-odds-lbl {
+            color: #94a3b8 !important;
+        }
+        .typer-pct-val {
+            color: #cbd5e1 !important;
+        }
+
+        [data-theme="haaland-light"] .typer-team-title-dark,
+        [data-theme="mercurial-light"] .typer-team-title-dark {
+            color: #0369a1 !important;
+        }
+        [data-theme="haaland-light"] .typer-team-title-light,
+        [data-theme="mercurial-light"] .typer-team-title-light {
+            color: #b45309 !important;
+        }
+        [data-theme="haaland-light"] .typer-odds-val,
+        [data-theme="mercurial-light"] .typer-odds-val {
+            color: #0f172a !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-light"] .typer-odds-lbl,
+        [data-theme="mercurial-light"] .typer-odds-lbl {
+            color: #64748b !important;
+            font-weight: 800 !important;
+        }
+        [data-theme="haaland-light"] .typer-pct-val,
+        [data-theme="mercurial-light"] .typer-pct-val {
+            color: #334155 !important;
+            font-weight: 800 !important;
+        }
+
+        /* ================= NOWY SILNIK TYPERA: BETBUILDER & TASIEMKI AKO ================= */
+        .bet-btn {
+            transition: all 0.15s ease-in-out;
+            user-select: none;
+            background-color: rgba(2, 6, 23, 0.7);
+            border: 1px solid #1e293b;
+            color: #cbd5e1;
+        }
+        .bet-btn:hover {
+            border-color: #38bdf8;
+        }
+        .bet-btn:active {
+            transform: scale(0.97);
+        }
+        .bet-btn .odds-badge {
+            background-color: rgba(15, 23, 42, 0.9);
+            border: 1px solid #334155;
+            color: #f1f5f9;
+        }
+        .bet-btn.bet-btn-active {
+            background-color: #0284c7 !important;
+            border-color: #38bdf8 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35) !important;
+        }
+        .bet-btn.bet-btn-active .odds-badge {
+            background-color: #ffffff !important;
+            color: #0284c7 !important;
+            font-weight: 900 !important;
+        }
+        .bet-btn-disabled {
+            opacity: 0.35 !important;
+            cursor: not-allowed !important;
+            filter: grayscale(0.85);
+            pointer-events: none;
+        }
+
+        /* Motywy jasne dla bet-btn */
+        [data-theme="haaland-light"] .bet-btn,
+        [data-theme="mercurial-light"] .bet-btn {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] .bet-btn:hover {
+            border-color: #0284c7 !important;
+        }
+        [data-theme="mercurial-light"] .bet-btn:hover {
+            border-color: #e11d48 !important;
+        }
+        [data-theme="haaland-light"] .bet-btn .odds-badge,
+        [data-theme="mercurial-light"] .bet-btn .odds-badge {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] .bet-btn.bet-btn-active {
+            background-color: #0284c7 !important;
+            border-color: #0369a1 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25) !important;
+        }
+        [data-theme="haaland-light"] .bet-btn.bet-btn-active .odds-badge {
+            background-color: #ffffff !important;
+            color: #0284c7 !important;
+            font-weight: 900 !important;
+        }
+
+        /* Mercurial Dark & Light */
+        [data-theme="mercurial-dark"] .bet-btn.bet-btn-active {
+            background-color: #e11d48 !important;
+            border-color: #fb7185 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4) !important;
+        }
+        [data-theme="mercurial-dark"] .bet-btn.bet-btn-active .odds-badge {
+            background-color: #ffffff !important;
+            color: #e11d48 !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="mercurial-light"] .bet-btn.bet-btn-active {
+            background-color: #e11d48 !important;
+            border-color: #be123c !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.25) !important;
+        }
+        [data-theme="mercurial-light"] .bet-btn.bet-btn-active .odds-badge {
+            background-color: #ffffff !important;
+            color: #e11d48 !important;
+            font-weight: 900 !important;
+        }
+
+        /* Classic Theme */
+        [data-theme="classic"] .bet-btn.bet-btn-active {
+            background-color: #059669 !important;
+            border-color: #34d399 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35) !important;
+        }
+        [data-theme="classic"] .bet-btn.bet-btn-active .odds-badge {
+            background-color: #ffffff !important;
+            color: #059669 !important;
+            font-weight: 900 !important;
+        }
+
+        /* ================= TYPER 2.0: KATEGORIE RYNKÓW & PRZEŁĄCZNIKI STS/BETCLIC ================= */
+        .typer-cat-pill {
+            background-color: rgba(15, 23, 42, 0.85);
+            border: 1px solid #1e293b;
+            color: #94a3b8;
+            transition: all 0.15s ease-in-out;
+        }
+        .typer-cat-pill:hover {
+            border-color: #38bdf8;
+            color: #f8fafc;
+        }
+        .typer-cat-pill.typer-cat-pill-active {
+            background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%) !important;
+            border-color: #34d399 !important;
+            color: #020617 !important;
+            font-weight: 900 !important;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28) !important;
+        }
+        [data-theme="mercurial-dark"] .typer-cat-pill.typer-cat-pill-active {
+            background: linear-gradient(135deg, #e11d48 0%, #ff1783 100%) !important;
+            border-color: #fb7185 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35) !important;
+        }
+        .typer-cat-count {
+            background-color: rgba(2, 6, 23, 0.8);
+            color: #f8fafc;
+        }
+        .typer-cat-pill-active .typer-cat-count {
+            background-color: rgba(2, 6, 23, 0.78) !important;
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] .typer-cat-count {
+            background-color: #e0f2fe !important;
+            color: #0369a1 !important;
+        }
+        [data-theme="mercurial-light"] .typer-cat-count {
+            background-color: #fce7f3 !important;
+            color: #be123c !important;
+        }
+        [data-theme="haaland-light"] .typer-cat-pill-active .typer-cat-count,
+        [data-theme="mercurial-light"] .typer-cat-pill-active .typer-cat-count {
+            background-color: rgba(255, 255, 255, 0.25) !important;
+            color: #ffffff !important;
+        }
+        .typer-seg-wrap {
+            background-color: rgba(2, 6, 23, 0.8);
+            border: 1px solid #1e293b;
+        }
+        .typer-seg-btn {
+            color: #94a3b8;
+            transition: all 0.15s ease-in-out;
+        }
+        .typer-seg-btn.typer-seg-btn-active {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35) !important;
+        }
+        [data-theme="mercurial-dark"] .typer-seg-btn.typer-seg-btn-active,
+        [data-theme="mercurial-light"] .typer-seg-btn.typer-seg-btn-active {
+            background-color: #e11d48 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 8px rgba(225, 29, 72, 0.35) !important;
+        }
+        [data-theme="classic"] .typer-seg-btn.typer-seg-btn-active {
+            background-color: #059669 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35) !important;
+        }
+        [data-theme="haaland-light"] .typer-cat-pill,
+        [data-theme="mercurial-light"] .typer-cat-pill {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #334155 !important;
+        }
+        [data-theme="haaland-light"] .typer-cat-pill.typer-cat-pill-active {
+            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+            border-color: #0369a1 !important;
+            color: #ffffff !important;
+        }
+        [data-theme="mercurial-light"] .typer-cat-pill.typer-cat-pill-active {
+            background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%) !important;
+            border-color: #be123c !important;
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] .typer-seg-wrap,
+        [data-theme="mercurial-light"] .typer-seg-wrap {
+            background-color: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="haaland-light"] .typer-seg-btn,
+        [data-theme="mercurial-light"] .typer-seg-btn {
+            color: #475569 !important;
+        }
+        [data-theme="haaland-light"] .typer-seg-btn.typer-seg-btn-active {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3) !important;
+        }
+        [data-theme="mercurial-light"] .typer-seg-btn.typer-seg-btn-active {
+            background-color: #e11d48 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 8px rgba(225, 29, 72, 0.3) !important;
+        }
+        .typer-market-card-locked {
+            opacity: 0.55;
+            pointer-events: none;
+            filter: grayscale(0.5);
+        }
+
+        /* ================= TYPER 2.1: SUPERKURS +15%, REKORD TASIEMKI & ZAPISY 20:00 ================= */
+        div.typer-superkurs-card,
+        [data-theme="haaland-dark"] div.typer-superkurs-card,
+        [data-theme="mercurial-dark"] div.typer-superkurs-card,
+        [data-theme="classic"] div.typer-superkurs-card {
+            background: linear-gradient(135deg, rgba(120, 53, 15, 0.30) 0%, rgba(2, 6, 23, 0.92) 100%) !important;
+            border-color: rgba(245, 158, 11, 0.65) !important;
+            box-shadow: 0 4px 18px rgba(245, 158, 11, 0.16) !important;
+        }
+        .typer-superkurs-badge {
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%) !important;
+            color: #020617 !important;
+            border: 1px solid #fde68a !important;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+        }
+        .bet-btn:not(.bet-btn-active) .typer-superkurs-odds {
+            border-color: rgba(245, 158, 11, 0.55) !important;
+            color: #fcd34d !important;
+        }
+        [data-theme="haaland-light"] div.typer-superkurs-card,
+        [data-theme="mercurial-light"] div.typer-superkurs-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14) !important;
+        }
+        [data-theme="haaland-light"] .typer-superkurs-badge,
+        [data-theme="mercurial-light"] .typer-superkurs-badge {
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%) !important;
+            color: #ffffff !important;
+            border-color: #b45309 !important;
+        }
+        [data-theme="haaland-light"] .bet-btn:not(.bet-btn-active) .typer-superkurs-odds,
+        [data-theme="mercurial-light"] .bet-btn:not(.bet-btn-active) .typer-superkurs-odds {
+            background-color: #fffbeb !important;
+            border-color: #f59e0b !important;
+            color: #b45309 !important;
+        }
+        [data-theme="haaland-light"] div.typer-ako-record-banner,
+        [data-theme="mercurial-light"] div.typer-ako-record-banner {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+            background-image: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 3px 12px rgba(217, 119, 6, 0.10) !important;
+        }
+        [data-theme="haaland-light"] .typer-ako-record-banner .typer-ako-record-title,
+        [data-theme="mercurial-light"] .typer-ako-record-banner .typer-ako-record-title {
+            color: #b45309 !important;
+        }
+        [data-theme="haaland-light"] .typer-ako-record-banner .typer-ako-record-odds,
+        [data-theme="mercurial-light"] .typer-ako-record-banner .typer-ako-record-odds {
+            background-color: #fde68a !important;
+            border-color: #f59e0b !important;
+            color: #78350f !important;
+        }
+        [data-theme="haaland-light"] div.signup-scheduled-card,
+        [data-theme="mercurial-light"] div.signup-scheduled-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #f8fafc 100%) !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.10) !important;
+        }
+        [data-theme="haaland-light"] div.signup-scheduled-timer,
+        [data-theme="mercurial-light"] div.signup-scheduled-timer {
+            background-color: #fef3c7 !important;
+            border-color: #f59e0b !important;
+            color: #92400e !important;
+        }
+
+        /* Kontenery kuponu (Sticky Mini-Slip & Szuflada Drawer) */
+        .themed-slip {
+            background-color: rgba(15, 23, 42, 0.96) !important;
+            border-color: rgba(56, 189, 248, 0.4) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+            color: #f8fafc !important;
+        }
+        .themed-slip-item {
+            background-color: rgba(2, 6, 23, 0.7) !important;
+            border-color: #1e293b !important;
+            color: #f8fafc !important;
+        }
+        [data-theme="haaland-light"] .themed-slip {
+            background-color: #ffffff !important;
+            border-color: #bae6fd !important;
+            box-shadow: 0 10px 30px rgba(2, 132, 199, 0.18) !important;
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] .themed-slip-item {
+            background-color: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="mercurial-dark"] .themed-slip {
+            background-color: rgba(24, 9, 21, 0.96) !important;
+            border-color: rgba(244, 63, 94, 0.45) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+            color: #fdf2f8 !important;
+        }
+        [data-theme="mercurial-dark"] .themed-slip-item {
+            background-color: #0f050d !important;
+            border-color: rgba(244, 63, 94, 0.35) !important;
+            color: #fdf2f8 !important;
+        }
+        [data-theme="mercurial-light"] .themed-slip {
+            background-color: #ffffff !important;
+            border-color: #fecdd3 !important;
+            box-shadow: 0 10px 30px rgba(225, 29, 72, 0.18) !important;
+            color: #120912 !important;
+        }
+        [data-theme="mercurial-light"] .themed-slip-item {
+            background-color: #fff1f2 !important;
+            border-color: #fecdd3 !important;
+            color: #120912 !important;
+        }
+
+        /* Select w motywach */
+        select.themed-select {
+            background-color: rgba(2, 6, 23, 0.7) !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+        }
+        select.themed-select option {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+        }
+        [data-theme="haaland-light"] select.themed-select {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] select.themed-select option {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+        [data-theme="mercurial-light"] select.themed-select {
+            background-color: #fff1f2 !important;
+            border-color: #fecdd3 !important;
+            color: #120912 !important;
+        }
+        [data-theme="mercurial-light"] select.themed-select option {
+            background-color: #ffffff !important;
+            color: #120912 !important;
+        }
+
+        /* Przyciski wyboru setów (legacy fallback) */
+        .typer-set-btn {
+            background-color: rgba(2, 6, 23, 0.7);
+            border: 1px solid #1e293b;
+            color: #cbd5e1;
+            transition: all 0.2s;
+        }
+        .typer-set-btn.typer-set-btn-active {
+            background-color: rgba(245, 158, 11, 0.2) !important;
+            border: 2px solid #f59e0b !important;
+            color: #fef08a !important;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.3) !important;
+        }
+        .typer-set-btn.typer-set-btn-active .typer-set-bonus-badge {
+            color: #fbbf24 !important;
+            font-weight: 800 !important;
+        }
+
+        [data-theme="haaland-light"] .typer-set-btn,
+        [data-theme="mercurial-light"] .typer-set-btn {
+            background-color: #ffffff !important;
+            border: 1.5px solid #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] .typer-set-btn:hover,
+        [data-theme="mercurial-light"] .typer-set-btn:hover {
+            border-color: #94a3b8 !important;
+        }
+        [data-theme="haaland-light"] .typer-set-btn.typer-set-btn-active,
+        [data-theme="mercurial-light"] .typer-set-btn.typer-set-btn-active {
+            background-color: #fef3c7 !important;
+            border: 2px solid #d97706 !important;
+            color: #78350f !important;
+            box-shadow: 0 2px 10px rgba(217, 119, 6, 0.2) !important;
+        }
+        [data-theme="haaland-light"] .typer-set-btn.typer-set-btn-active span,
+        [data-theme="mercurial-light"] .typer-set-btn.typer-set-btn-active span {
+            color: #78350f !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-light"] .typer-set-btn.typer-set-btn-active .typer-set-bonus-badge,
+        [data-theme="mercurial-light"] .typer-set-btn.typer-set-btn-active .typer-set-bonus-badge {
+            color: #b45309 !important;
+            font-weight: 800 !important;
+        }
+
+        details.typer-squads-details summary::-webkit-details-marker {
+            display: none;
+        }
+        [data-theme="haaland-light"] details.typer-squads-details,
+        [data-theme="mercurial-light"] details.typer-squads-details {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        /* ================= KURSY BUKMACHERSKIE W WYNIKU I RAPORCIE ================= */
+        .match-odds-pill {
+            background-color: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+            color: #cbd5e1;
+        }
+        .match-odds-value {
+            color: #f1f5f9;
+            font-weight: 700;
+        }
+        [data-theme="haaland-light"] .match-odds-pill,
+        [data-theme="mercurial-light"] .match-odds-pill {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #1e293b !important;
+        }
+        [data-theme="haaland-light"] .match-odds-value,
+        [data-theme="mercurial-light"] .match-odds-value {
+            color: #0f172a !important;
+            font-weight: 700;
+        }
+
+        .matchday-odds-strip {
+            background-color: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(51, 65, 85, 0.7);
+            color: #cbd5e1;
+        }
+        [data-theme="haaland-light"] .matchday-odds-strip,
+        [data-theme="mercurial-light"] .matchday-odds-strip {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #1e293b !important;
+        }
+        [data-theme="haaland-light"] .matchday-odds-strip strong,
+        [data-theme="mercurial-light"] .matchday-odds-strip strong {
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] .matchday-odds-strip button,
+        [data-theme="mercurial-light"] .matchday-odds-strip button {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+
+        .typer-mismatch-pill {
+            background-color: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #fef08a;
+        }
+        [data-theme="haaland-light"] .typer-mismatch-pill,
+        [data-theme="mercurial-light"] .typer-mismatch-pill {
+            background-color: #fef3c7 !important;
+            border-color: #fcd34d !important;
+            color: #92400e !important;
+        }
+        [data-theme="haaland-light"] .typer-mismatch-badge,
+        [data-theme="mercurial-light"] .typer-mismatch-badge {
+            background-color: #fde68a !important;
+            border-color: #f59e0b !important;
+            color: #78350f !important;
+        }
+
+        /* ================= KARTA MOJA SKŁADKA W KAŻDYM MOTYWIE ================= */
+        .billing-badge-paid {
+            background-color: #10b981 !important;
+            color: #022c22 !important;
+            border: none !important;
+        }
+        .billing-badge-unpaid {
+            background-color: #dc2626 !important;
+            color: #ffffff !important;
+            border: none !important;
+        }
+        .billing-badge-overpaid {
+            background-color: #38bdf8 !important;
+            color: #082f49 !important;
+            border: none !important;
+        }
+        .billing-overpaid-text {
+            color: #38bdf8 !important;
+        }
+        [data-theme="haaland-light"] .billing-badge-paid,
+        [data-theme="mercurial-light"] .billing-badge-paid {
+            background-color: #047857 !important;
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] .billing-badge-unpaid,
+        [data-theme="mercurial-light"] .billing-badge-unpaid {
+            background-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] .billing-badge-overpaid,
+        [data-theme="mercurial-light"] .billing-badge-overpaid {
+            background-color: #0369a1 !important;
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] .billing-overpaid-text,
+        [data-theme="mercurial-light"] .billing-overpaid-text {
+            color: #0369a1 !important;
+        }
+        .billing-blik-btn {
+            background: #020617 !important;
+            border: 1px solid rgba(16, 185, 129, 0.4) !important;
+            color: #e2e8f0 !important;
+        }
+        .billing-blik-btn:hover {
+            border-color: #10b981 !important;
+            background: #0b1329 !important;
+        }
+        .billing-blik-label,
+        .billing-blik-num {
+            color: #34d399 !important;
+        }
+        .billing-blik-badge {
+            background: #022c22 !important;
+            color: #6ee7b7 !important;
+            border: 1px solid rgba(6, 95, 70, 0.8) !important;
+        }
+        .billing-blik-btn:hover .billing-blik-badge {
+            background: #10b981 !important;
+            color: #022c22 !important;
+        }
+
+        /* 1. Haaland Dark */
+        [data-theme="haaland-dark"] .my-billing-hero-card,
+        [data-theme="haaland-dark"] .my-billing-profile-box {
+            background: linear-gradient(135deg, #0c1322 0%, #151f33 100%) !important;
+            border-color: rgba(56, 189, 248, 0.4) !important;
+            color: #f8fafc !important;
+            box-shadow: 0 4px 20px rgba(2, 132, 199, 0.15) !important;
+        }
+        [data-theme="haaland-dark"] .billing-hero-title,
+        [data-theme="haaland-dark"] .billing-strong-text {
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-dark"] .billing-hero-desc,
+        [data-theme="haaland-dark"] .billing-sub-label {
+            color: #94a3b8 !important;
+        }
+        [data-theme="haaland-dark"] .billing-accent-text {
+            color: #38bdf8 !important;
+        }
+        [data-theme="haaland-dark"] .billing-due-text {
+            color: #fb7185 !important;
+        }
+        [data-theme="haaland-dark"] .billing-transfer-box {
+            background-color: #080d18 !important;
+            color: #e0f2fe !important;
+            border-color: rgba(56, 189, 248, 0.3) !important;
+        }
+        [data-theme="haaland-dark"] .billing-link-copy {
+            color: #38bdf8 !important;
+        }
+        [data-theme="haaland-dark"] .billing-blik-btn {
+            background: #080d18 !important;
+            border: 1px solid rgba(56, 189, 248, 0.4) !important;
+            color: #f8fafc !important;
+        }
+        [data-theme="haaland-dark"] .billing-blik-btn:hover {
+            border-color: #38bdf8 !important;
+            background: #0f172a !important;
+        }
+        [data-theme="haaland-dark"] .billing-blik-label,
+        [data-theme="haaland-dark"] .billing-blik-num {
+            color: #38bdf8 !important;
+        }
+        [data-theme="haaland-dark"] .billing-blik-badge {
+            background: #082f49 !important;
+            color: #7dd3fc !important;
+            border: 1px solid rgba(14, 116, 144, 0.6) !important;
+        }
+        [data-theme="haaland-dark"] .billing-blik-btn:hover .billing-blik-badge {
+            background: #38bdf8 !important;
+            color: #080d18 !important;
+        }
+        [data-theme="haaland-dark"] .billing-copy-title-btn {
+            background: #1e293b !important;
+            color: #38bdf8 !important;
+            border-color: rgba(56, 189, 248, 0.3) !important;
+        }
+        [data-theme="haaland-dark"] .billing-details-box {
+            background-color: #080d18 !important;
+            border-color: rgba(56, 189, 248, 0.25) !important;
+        }
+
+        /* 2. Haaland Light */
+        [data-theme="haaland-light"] .my-billing-hero-card,
+        [data-theme="haaland-light"] .my-billing-profile-box {
+            background: #ffffff !important;
+            background-image: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%) !important;
+            border-color: #bae6fd !important;
+            color: #0f172a !important;
+            box-shadow: 0 4px 18px rgba(2, 132, 199, 0.08) !important;
+        }
+        [data-theme="haaland-light"] .billing-hero-title,
+        [data-theme="haaland-light"] .billing-strong-text {
+            color: #0f172a !important;
+            font-weight: 800 !important;
+        }
+        [data-theme="haaland-light"] .billing-hero-desc,
+        [data-theme="haaland-light"] .billing-sub-label {
+            color: #334155 !important;
+        }
+        [data-theme="haaland-light"] .billing-accent-text {
+            color: #047857 !important;
+        }
+        [data-theme="haaland-light"] .billing-due-text {
+            color: #b91c1c !important;
+        }
+        [data-theme="haaland-light"] .billing-transfer-box {
+            background-color: #f8fafc !important;
+            color: #075985 !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="haaland-light"] .billing-link-copy {
+            color: #0369a1 !important;
+        }
+        [data-theme="haaland-light"] .billing-blik-btn {
+            background: #ffffff !important;
+            border: 1px solid rgba(3, 105, 161, 0.45) !important;
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] .billing-blik-btn:hover {
+            border-color: #0369a1 !important;
+            background: #f0f9ff !important;
+        }
+        [data-theme="haaland-light"] .billing-blik-label,
+        [data-theme="haaland-light"] .billing-blik-num {
+            color: #0369a1 !important;
+        }
+        [data-theme="haaland-light"] .billing-blik-badge {
+            background: #e0f2fe !important;
+            color: #075985 !important;
+            border: 1px solid #7dd3fc !important;
+        }
+        [data-theme="haaland-light"] .billing-blik-btn:hover .billing-blik-badge {
+            background: #0369a1 !important;
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] .billing-copy-title-btn {
+            background: #e0f2fe !important;
+            color: #0369a1 !important;
+            border-color: #bae6fd !important;
+        }
+        [data-theme="haaland-light"] .billing-details-box {
+            background-color: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+        }
+
+        /* 3. Mercurial Dark */
+        [data-theme="mercurial-dark"] .my-billing-hero-card,
+        [data-theme="mercurial-dark"] .my-billing-profile-box {
+            background: linear-gradient(135deg, #08080c 0%, #161722 100%) !important;
+            border-color: rgba(255, 23, 131, 0.45) !important;
+            color: #f8fafc !important;
+            box-shadow: 0 4px 20px rgba(255, 23, 131, 0.15) !important;
+        }
+        [data-theme="mercurial-dark"] .billing-hero-title,
+        [data-theme="mercurial-dark"] .billing-strong-text {
+            color: #ffffff !important;
+        }
+        [data-theme="mercurial-dark"] .billing-hero-desc,
+        [data-theme="mercurial-dark"] .billing-sub-label {
+            color: #a1a1aa !important;
+        }
+        [data-theme="mercurial-dark"] .billing-accent-text {
+            color: #ff1783 !important;
+        }
+        [data-theme="mercurial-dark"] .billing-due-text {
+            color: #ff4b9b !important;
+        }
+        [data-theme="mercurial-dark"] .billing-transfer-box {
+            background-color: #050508 !important;
+            color: #ffe4e6 !important;
+            border-color: rgba(255, 23, 131, 0.3) !important;
+        }
+        [data-theme="mercurial-dark"] .billing-link-copy {
+            color: #ff1783 !important;
+        }
+        [data-theme="mercurial-dark"] .billing-blik-btn {
+            background: #0a0a0f !important;
+            border: 1px solid rgba(255, 23, 131, 0.45) !important;
+            color: #f8fafc !important;
+        }
+        [data-theme="mercurial-dark"] .billing-blik-btn:hover {
+            border-color: #ff1783 !important;
+            background: #14121d !important;
+        }
+        [data-theme="mercurial-dark"] .billing-blik-label,
+        [data-theme="mercurial-dark"] .billing-blik-num {
+            color: #ff1783 !important;
+        }
+        [data-theme="mercurial-dark"] .billing-blik-badge {
+            background: #500724 !important;
+            color: #fbcfe8 !important;
+            border: 1px solid rgba(157, 23, 77, 0.6) !important;
+        }
+        [data-theme="mercurial-dark"] .billing-blik-btn:hover .billing-blik-badge {
+            background: #ff1783 !important;
+            color: #0a0a0f !important;
+        }
+        [data-theme="mercurial-dark"] .billing-copy-title-btn {
+            background: #21222e !important;
+            color: #ff4b9b !important;
+            border-color: rgba(255, 23, 131, 0.3) !important;
+        }
+        [data-theme="mercurial-dark"] .billing-details-box {
+            background-color: #050508 !important;
+            border-color: rgba(255, 23, 131, 0.25) !important;
+        }
+
+        /* 4. Mercurial Light */
+        [data-theme="mercurial-light"] .my-billing-hero-card,
+        [data-theme="mercurial-light"] .my-billing-profile-box {
+            background: #ffffff !important;
+            background-image: linear-gradient(135deg, #fff5f8 0%, #ffffff 100%) !important;
+            border-color: #fbcfe8 !important;
+            color: #18181b !important;
+            box-shadow: 0 4px 18px rgba(225, 29, 72, 0.08) !important;
+        }
+        [data-theme="mercurial-light"] .billing-hero-title,
+        [data-theme="mercurial-light"] .billing-strong-text {
+            color: #18181b !important;
+            font-weight: 800 !important;
+        }
+        [data-theme="mercurial-light"] .billing-hero-desc,
+        [data-theme="mercurial-light"] .billing-sub-label {
+            color: #3f3f46 !important;
+        }
+        [data-theme="mercurial-light"] .billing-accent-text {
+            color: #047857 !important;
+        }
+        [data-theme="mercurial-light"] .billing-due-text {
+            color: #b91c1c !important;
+        }
+        [data-theme="mercurial-light"] .billing-transfer-box {
+            background-color: #fff1f5 !important;
+            color: #9f1239 !important;
+            border-color: #fbcfe8 !important;
+        }
+        [data-theme="mercurial-light"] .billing-link-copy {
+            color: #be123c !important;
+        }
+        [data-theme="mercurial-light"] .billing-blik-btn {
+            background: #ffffff !important;
+            border: 1px solid rgba(190, 18, 60, 0.45) !important;
+            color: #18181b !important;
+        }
+        [data-theme="mercurial-light"] .billing-blik-btn:hover {
+            border-color: #be123c !important;
+            background: #fff5f8 !important;
+        }
+        [data-theme="mercurial-light"] .billing-blik-label,
+        [data-theme="mercurial-light"] .billing-blik-num {
+            color: #be123c !important;
+        }
+        [data-theme="mercurial-light"] .billing-blik-badge {
+            background: #ffe4e6 !important;
+            color: #9f1239 !important;
+            border: 1px solid #fda4af !important;
+        }
+        [data-theme="mercurial-light"] .billing-blik-btn:hover .billing-blik-badge {
+            background: #be123c !important;
+            color: #ffffff !important;
+        }
+        [data-theme="mercurial-light"] .billing-copy-title-btn {
+            background: #ffe4e6 !important;
+            color: #be123c !important;
+            border-color: #fecdd3 !important;
+        }
+        [data-theme="mercurial-light"] .billing-details-box {
+            background-color: #fff1f5 !important;
+            border-color: #fce7f3 !important;
+        }
+
+        /* 5. Classic Dark */
+        [data-theme="classic"] .my-billing-hero-card,
+        [data-theme="classic"] .my-billing-profile-box {
+            background: linear-gradient(135deg, #070a12 0%, #11192c 100%) !important;
+            border-color: rgba(16, 185, 129, 0.4) !important;
+            color: #f1f5f9 !important;
+        }
+        [data-theme="classic"] .billing-hero-title,
+        [data-theme="classic"] .billing-strong-text {
+            color: #ffffff !important;
+        }
+        [data-theme="classic"] .billing-hero-desc,
+        [data-theme="classic"] .billing-sub-label {
+            color: #94a3b8 !important;
+        }
+        [data-theme="classic"] .billing-accent-text {
+            color: #10b981 !important;
+        }
+        [data-theme="classic"] .billing-due-text {
+            color: #fb7185 !important;
+        }
+        [data-theme="classic"] .billing-transfer-box {
+            background-color: #05080f !important;
+            color: #6ee7b7 !important;
+            border-color: rgba(16, 185, 129, 0.3) !important;
+        }
+        [data-theme="classic"] .billing-link-copy {
+            color: #10b981 !important;
+        }
+        [data-theme="classic"] .billing-blik-btn {
+            background: #020617 !important;
+            border: 1px solid rgba(16, 185, 129, 0.4) !important;
+            color: #f1f5f9 !important;
+        }
+        [data-theme="classic"] .billing-blik-btn:hover {
+            border-color: #10b981 !important;
+            background: #0b1329 !important;
+        }
+        [data-theme="classic"] .billing-blik-label,
+        [data-theme="classic"] .billing-blik-num {
+            color: #34d399 !important;
+        }
+        [data-theme="classic"] .billing-blik-badge {
+            background: #022c22 !important;
+            color: #6ee7b7 !important;
+            border: 1px solid rgba(6, 95, 70, 0.8) !important;
+        }
+        [data-theme="classic"] .billing-blik-btn:hover .billing-blik-badge {
+            background: #10b981 !important;
+            color: #022c22 !important;
+        }
+        [data-theme="classic"] .billing-copy-title-btn {
+            background: #1e293b !important;
+            color: #6ee7b7 !important;
+            border-color: rgba(16, 185, 129, 0.3) !important;
+        }
+        [data-theme="classic"] .billing-details-box {
+            background-color: #05080f !important;
+            border-color: rgba(16, 185, 129, 0.25) !important;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            -webkit-tap-highlight-color: transparent; 
+            background-color: #070a12;
+            transition: background-color 0.25s ease-in-out;
+        }
+        
+        .ios-safe-header {
+            padding-top: max(14px, env(safe-area-inset-top, 14px));
+            padding-left: max(16px, env(safe-area-inset-left, 16px));
+            padding-right: max(16px, env(safe-area-inset-right, 16px));
+        }
+
+        .ios-safe-bottom {
+            padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
+            padding-left: max(12px, env(safe-area-inset-left, 12px));
+            padding-right: max(12px, env(safe-area-inset-right, 12px));
+        }
+
+        .ios-safe-modal-overlay {
+            padding-top: max(24px, calc(env(safe-area-inset-top, 24px) + 16px));
+            padding-bottom: max(20px, calc(env(safe-area-inset-bottom, 20px) + 16px));
+            padding-left: max(14px, env(safe-area-inset-left, 14px));
+            padding-right: max(14px, env(safe-area-inset-right, 14px));
+        }
+
+        /* Eliminacja 300ms opóźnienia dotyku (tap delay) i zoomu dwuklikiem */
+        button, a, input, select, textarea, [role="button"], .cursor-pointer, .tab-btn {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Płynne przewijanie bez blokowania scrollowania strony głównej */
+        .overflow-y-auto {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: auto;
+        }
+
+        /* Kontenery poziome (tabele rankingów, karuzele, filtry) nie przechwytują ani nie blokują pionowego scrolla */
+        .overflow-x-auto:not(.overflow-y-auto) {
+            overflow-y: hidden;
+            overscroll-behavior: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: manipulation;
+        }
+
+        /* Poziome karuzele dat i filtrów: izoluj tylko krawędź poziomą bez blokowania pionowego scrolla */
+        #matchDatesContainer,
+        #archiveMonthFilters,
+        #typerCategoryBar {
+            overscroll-behavior-x: contain;
+            overscroll-behavior-y: auto;
+        }
+
+        /* Izolacja scrolla (brak przeciekania na tło) wyłącznie na modalach i dolnej szufladzie kuponu */
+        [role="dialog"],
+        [role="dialog"].overflow-y-auto {
+            overscroll-behavior-y: contain;
+        }
+        [role="dialog"] > div.overflow-y-auto {
+            max-height: min(82dvh, 100%);
+            overscroll-behavior-y: contain;
+        }
+        @media (min-width: 640px) {
+            [role="dialog"] > div.overflow-y-auto {
+                max-height: min(86dvh, 100%);
+            }
+        }
+        #themePickerModal > div.overflow-y-auto {
+            max-height: min(90dvh, 100%);
+        }
+        #archivedMatchModal > div.overflow-y-auto {
+            max-height: min(85dvh, 100%);
+        }
+        #typerDrawerBackdrop {
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+        #fullSlipDrawer {
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior-y: contain;
+        }
+        #drawerItemsList {
+            overscroll-behavior-y: contain;
+        }
+
+        /* Blokada wymuszonego zoomu w Safari (iOS) przy focusie na polach (tylko iOS WebKit, aby na Androidzie selecty nie ucinały nazwisk) */
+        @supports (-webkit-touch-callout: none) {
+            @media screen and (max-width: 768px) {
+                input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+                select,
+                textarea {
+                    font-size: 16px !important;
+                }
+            }
+        }
+
+        /* Natychmiastowy dotykowy feedback (Zero Latency Feel) */
+        button:active:not(:disabled),
+        .tab-btn:active,
+        [role="button"]:active:not(:disabled) {
+            transform: scale(0.96);
+            opacity: 0.9;
+            transition: transform 0.05s ease, opacity 0.05s ease;
+        }
+
+        /* Ergonomiczne podświetlenie aktywnej zakładki (iOS / Material 3) */
+        .tab-btn {
+            border-radius: 14px;
+            transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tab-btn.tab-active {
+            background: rgba(16, 185, 129, 0.15) !important;
+            color: #34d399 !important;
+            box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.35);
+        }
+        .tab-btn.tab-active .tab-icon {
+            transform: scale(1.15);
+        }
+        .tab-btn.tab-active .tab-text {
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .tab-icon {
+            transition: transform 0.18s ease;
+        }
+
+        /* Dynamiczne jednostki viewportu dla okien modalnych */
+        .max-h-modal {
+            max-height: 90vh;
+            max-height: 90dvh;
+        }
+
+        ::-webkit-scrollbar { width: 3px; height: 3px; }
+        ::-webkit-scrollbar-track { background: #070a12; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"] { -moz-appearance: textfield; }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.98) translateY(6px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeInScale 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* ================= KARTA MECZOWA PRZEDMECZOWA (PEŁNA INTEGRACJA Z MOTYWAMI) ================= */
+        /* 1. PRZYCISKI AKCJI */
+        #tab-teams .matchday-action-btn,
+        #tab-teams .team-swap-btn {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+            border: 1px solid #334155 !important;
+        }
+        #tab-teams .matchday-action-btn:hover,
+        #tab-teams .team-swap-btn:hover {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+        }
+        #tab-teams .matchday-copy-btn {
+            background-color: rgba(14, 165, 233, 0.18) !important;
+            color: #38bdf8 !important;
+            border: 1px solid rgba(56, 189, 248, 0.5) !important;
+        }
+        #tab-teams .matchday-copy-btn:hover {
+            background-color: rgba(14, 165, 233, 0.3) !important;
+            color: #ffffff !important;
+        }
+
+        /* Przyciski w motywach jasnych */
+        [data-theme="haaland-light"] #tab-teams .matchday-action-btn,
+        [data-theme="haaland-light"] #tab-teams .team-swap-btn,
+        [data-theme="mercurial-light"] #tab-teams .matchday-action-btn,
+        [data-theme="mercurial-light"] #tab-teams .team-swap-btn {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
+        }
+        [data-theme="haaland-light"] #tab-teams .matchday-action-btn:hover,
+        [data-theme="haaland-light"] #tab-teams .team-swap-btn:hover,
+        [data-theme="mercurial-light"] #tab-teams .matchday-action-btn:hover,
+        [data-theme="mercurial-light"] #tab-teams .team-swap-btn:hover {
+            background-color: #f8fafc !important;
+            color: #0284c7 !important;
+            border-color: #94a3b8 !important;
+        }
+        [data-theme="haaland-light"] #tab-teams .matchday-copy-btn,
+        [data-theme="mercurial-light"] #tab-teams .matchday-copy-btn {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+            border: 1px solid #0284c7 !important;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25) !important;
+        }
+        [data-theme="haaland-light"] #tab-teams .matchday-copy-btn:hover,
+        [data-theme="mercurial-light"] #tab-teams .matchday-copy-btn:hover {
+            background-color: #0369a1 !important;
+            color: #ffffff !important;
+        }
+
+        /* ========================================================================= */
+        /* A. MOTYW CIEMNY KARTY (Haaland Dark / Mercurial Dark / Classic) */
+        /* ========================================================================= */
+        #teamsCourtView .matchday-card-container,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-card-container,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-card-container {
+            background: linear-gradient(180deg, #0d1527 0%, #060913 100%) !important;
+            background-color: #060913 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+            color: #f1f5f9 !important;
+        }
+
+        #teamsCourtView .matchday-header,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-header,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-header {
+            background: transparent !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+        }
+        #teamsCourtView .matchday-title,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-title,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-title {
+            color: #ffffff !important;
+            font-weight: 900 !important;
+        }
+        #teamsCourtView .matchday-subtitle,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-subtitle,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-subtitle {
+            color: #94a3b8 !important;
+        }
+        #teamsCourtView .matchday-date,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-date,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-date {
+            color: #ffffff !important;
+            font-weight: 700 !important;
+        }
+        #teamsCourtView .matchday-location,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-location,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-location {
+            color: #cbd5e1 !important;
+        }
+        #teamsCourtView .matchday-time-badge,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-time-badge,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-time-badge {
+            background-color: rgba(6, 78, 59, 0.85) !important;
+            color: #34d399 !important;
+            border: 1px solid rgba(16, 185, 129, 0.45) !important;
+        }
+
+        /* Drużyna Ciemna (Dark Card) */
+        #teamsCourtView .matchday-dark-header,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-dark-header,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-dark-header {
+            background: linear-gradient(90deg, #020617 0%, #0f172a 100%) !important;
+            border: 1px solid #334155 !important;
+        }
+        #teamsCourtView #matchdayDarkTitle,
+        [data-theme="haaland-dark"] #teamsCourtView #matchdayDarkTitle,
+        [data-theme="mercurial-dark"] #teamsCourtView #matchdayDarkTitle {
+            color: #ffffff !important;
+            font-weight: 900 !important;
+        }
+        #teamsCourtView .matchday-dark-badge,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-dark-badge,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-dark-badge {
+            background-color: #020617 !important;
+            color: #cbd5e1 !important;
+            border: 1px solid #475569 !important;
+        }
+        /* Base styles for matchday cards and chips (also protects html2canvas export from font clipping) */
+        .player-chip-dark,
+        .player-chip-light {
+            min-height: 36px !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+        .player-chip-dark .player-first-name {
+            color: #ffffff !important;
+            font-weight: 900 !important;
+            font-size: 11px !important;
+            line-height: 1.15 !important;
+            word-break: break-word !important;
+            overflow-wrap: break-word !important;
+        }
+        .player-chip-dark .player-last-name {
+            color: #93c5fd !important;
+            font-weight: 700 !important;
+            font-size: 9.5px !important;
+            line-height: 1.15 !important;
+            word-break: break-word !important;
+            overflow-wrap: break-word !important;
+        }
+        .player-chip-light .player-first-name {
+            color: #090d16 !important;
+            font-weight: 900 !important;
+            font-size: 11px !important;
+            line-height: 1.15 !important;
+            word-break: break-word !important;
+            overflow-wrap: break-word !important;
+        }
+        .player-chip-light .player-last-name {
+            color: #334155 !important;
+            font-weight: 700 !important;
+            font-size: 9.5px !important;
+            line-height: 1.15 !important;
+            word-break: break-word !important;
+            overflow-wrap: break-word !important;
+        }
+        .matchday-dark-badge,
+        .matchday-light-badge {
+            display: inline-flex !important;
+            align-items: center !important;
+            line-height: 1.35 !important;
+            padding-top: 3px !important;
+            padding-bottom: 3px !important;
+        }
+        #teamsCourtView .player-chip-dark,
+        [data-theme="haaland-dark"] #teamsCourtView .player-chip-dark,
+        [data-theme="mercurial-dark"] #teamsCourtView .player-chip-dark {
+            background-color: #090e1a !important;
+            border: 1px solid #1e293b !important;
+        }
+        #teamsCourtView .player-chip-dark .player-first-name,
+        [data-theme="haaland-dark"] #teamsCourtView .player-chip-dark .player-first-name,
+        [data-theme="mercurial-dark"] #teamsCourtView .player-chip-dark .player-first-name {
+            color: #ffffff !important;
+            font-weight: 900 !important;
+        }
+        #teamsCourtView .player-chip-dark .player-last-name,
+        [data-theme="haaland-dark"] #teamsCourtView .player-chip-dark .player-last-name,
+        [data-theme="mercurial-dark"] #teamsCourtView .player-chip-dark .player-last-name {
+            color: #93c5fd !important;
+            font-weight: 700 !important;
+        }
+        #teamsCourtView .player-chip-dark .player-avatar,
+        [data-theme="haaland-dark"] #teamsCourtView .player-chip-dark .player-avatar,
+        [data-theme="mercurial-dark"] #teamsCourtView .player-chip-dark .player-avatar {
+            background-color: #0f172a !important;
+            border: 1px solid #334155 !important;
+            color: #cbd5e1 !important;
+        }
+        #teamsCourtView .player-chip-dark-empty,
+        [data-theme="haaland-dark"] #teamsCourtView .player-chip-dark-empty,
+        [data-theme="mercurial-dark"] #teamsCourtView .player-chip-dark-empty {
+            background-color: rgba(2, 6, 23, 0.4) !important;
+            border: 1px dashed #334155 !important;
+            color: #64748b !important;
+        }
+
+        /* VS Separator (Dark Card) */
+        #teamsCourtView .matchday-vs-badge,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-vs-badge,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-vs-badge {
+            background-color: #0f172a !important;
+            color: #94a3b8 !important;
+            border: 1px solid #334155 !important;
+        }
+        #teamsCourtView .matchday-divider,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-divider,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-divider {
+            border-color: #1e293b !important;
+        }
+
+        /* Drużyna Jasna (Dark Card) */
+        #teamsCourtView .matchday-light-header,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-light-header,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-light-header {
+            background: linear-gradient(90deg, #ffffff 0%, #f1f5f9 100%) !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        #teamsCourtView #matchdayLightTitle,
+        [data-theme="haaland-dark"] #teamsCourtView #matchdayLightTitle,
+        [data-theme="mercurial-dark"] #teamsCourtView #matchdayLightTitle {
+            color: #0f172a !important;
+            font-weight: 900 !important;
+        }
+        #teamsCourtView .matchday-light-badge,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-light-badge,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-light-badge {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        #teamsCourtView .player-chip-light,
+        [data-theme="haaland-dark"] #teamsCourtView .player-chip-light,
+        [data-theme="mercurial-dark"] #teamsCourtView .player-chip-light {
+            background-color: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12) !important;
+        }
+        #teamsCourtView .player-chip-light .player-first-name,
+        [data-theme="haaland-dark"] #teamsCourtView .player-chip-light .player-first-name,
+        [data-theme="mercurial-dark"] #teamsCourtView .player-chip-light .player-first-name {
+            color: #090d16 !important;
+            font-weight: 900 !important;
+        }
+        #teamsCourtView .player-chip-light .player-last-name,
+        [data-theme="haaland-dark"] #teamsCourtView .player-chip-light .player-last-name,
+        [data-theme="mercurial-dark"] #teamsCourtView .player-chip-light .player-last-name {
+            color: #334155 !important;
+            font-weight: 700 !important;
+        }
+        #teamsCourtView .player-chip-light .player-avatar,
+        [data-theme="haaland-dark"] #teamsCourtView .player-chip-light .player-avatar,
+        [data-theme="mercurial-dark"] #teamsCourtView .player-chip-light .player-avatar {
+            background-color: #f1f5f9 !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #0f172a !important;
+            font-weight: 700 !important;
+        }
+        #teamsCourtView .player-chip-light-empty,
+        [data-theme="haaland-dark"] #teamsCourtView .player-chip-light-empty,
+        [data-theme="mercurial-dark"] #teamsCourtView .player-chip-light-empty {
+            background-color: rgba(255, 255, 255, 0.75) !important;
+            border: 1px dashed #cbd5e1 !important;
+            color: #475569 !important;
+        }
+
+        /* Stat Box (Dark Card) */
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-stat-box,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-stat-box,
+        html.dark #teamsCourtView .matchday-stat-box {
+            background: linear-gradient(180deg, #0d1527 0%, #060913 100%) !important;
+            border: 1px solid rgba(56, 189, 248, 0.3) !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+        }
+        [data-theme="haaland-dark"] #teamsCourtView #matchdayFactCategory,
+        [data-theme="mercurial-dark"] #teamsCourtView #matchdayFactCategory,
+        html.dark #teamsCourtView #matchdayFactCategory {
+            color: #38bdf8 !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-dark"] #teamsCourtView #matchdayFactBadge,
+        [data-theme="mercurial-dark"] #teamsCourtView #matchdayFactBadge,
+        html.dark #teamsCourtView #matchdayFactBadge {
+            background: rgba(56, 189, 248, 0.2) !important;
+            color: #7dd3fc !important;
+            border: 1px solid rgba(56, 189, 248, 0.3) !important;
+        }
+        [data-theme="haaland-dark"] #teamsCourtView #matchdayFactText,
+        [data-theme="mercurial-dark"] #teamsCourtView #matchdayFactText,
+        html.dark #teamsCourtView #matchdayFactText {
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            font-size: 11.5px !important;
+            line-height: 1.35 !important;
+        }
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-progress-bg,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-progress-bg,
+        html.dark #teamsCourtView .matchday-progress-bg {
+            background-color: #1e293b !important;
+        }
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-progress-sky,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-progress-sky,
+        html.dark #teamsCourtView .matchday-progress-sky {
+            background: linear-gradient(90deg, #0ea5e9, #38bdf8) !important;
+            background-color: #38bdf8 !important;
+        }
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-progress-amber,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-progress-amber,
+        html.dark #teamsCourtView .matchday-progress-amber {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24) !important;
+            background-color: #fbbf24 !important;
+        }
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-progress-emerald,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-progress-emerald,
+        html.dark #teamsCourtView .matchday-progress-emerald {
+            background: linear-gradient(90deg, #10b981, #34d399) !important;
+            background-color: #34d399 !important;
+        }
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-progress-slate,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-progress-slate,
+        html.dark #teamsCourtView .matchday-progress-slate {
+            background-color: #475569 !important;
+        }
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-stat-left-sky,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-stat-left-sky,
+        html.dark #teamsCourtView .matchday-stat-left-sky {
+            color: #7dd3fc !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-stat-right-amber,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-stat-right-amber,
+        html.dark #teamsCourtView .matchday-stat-right-amber {
+            color: #fde047 !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-stat-left-emerald,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-stat-left-emerald,
+        html.dark #teamsCourtView .matchday-stat-left-emerald {
+            color: #6ee7b7 !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-stat-right-slate,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-stat-right-slate,
+        html.dark #teamsCourtView .matchday-stat-right-slate {
+            color: #94a3b8 !important;
+            font-weight: 900 !important;
+        }
+
+        /* Stopka (Dark Card) */
+        #teamsCourtView .matchday-footer,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-footer,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-footer {
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+        #teamsCourtView .matchday-footer-left,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-footer-left,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-footer-left {
+            color: #94a3b8 !important;
+        }
+        #teamsCourtView .matchday-footer-right,
+        [data-theme="haaland-dark"] #teamsCourtView .matchday-footer-right,
+        [data-theme="mercurial-dark"] #teamsCourtView .matchday-footer-right {
+            color: #fbbf24 !important;
+            font-weight: 700 !important;
+        }
+
+        /* ========================================================================= */
+        /* B. MOTYW JASNY KARTY (Haaland Light / Mercurial Light) */
+        /* ========================================================================= */
+        [data-theme="haaland-light"] #teamsCourtView .matchday-card-container,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-card-container {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.04) !important;
+            color: #0f172a !important;
+        }
+
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-card-container {
+            border-color: #fbcfe8 !important;
+            box-shadow: 0 10px 30px -5px rgba(225, 29, 72, 0.08), 0 0 0 1px rgba(225, 29, 72, 0.04) !important;
+        }
+
+        /* Header (Light Card) */
+        [data-theme="haaland-light"] #teamsCourtView .matchday-header,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-header {
+            background: transparent !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-title,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-title {
+            color: #0f172a !important;
+            font-weight: 900 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-subtitle,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-subtitle {
+            color: #64748b !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-date,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-date {
+            color: #0f172a !important;
+            font-weight: 800 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-location,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-location {
+            color: #64748b !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-time-badge,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-time-badge {
+            background-color: #ecfdf5 !important;
+            color: #059669 !important;
+            border: 1px solid #a7f3d0 !important;
+        }
+
+        /* Drużyna Ciemna (Light Card - Czyste czarne kafelki na jasnym tle) */
+        [data-theme="haaland-light"] #teamsCourtView .matchday-dark-header,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-dark-header {
+            background: linear-gradient(90deg, #090d16 0%, #1e293b 100%) !important;
+            border: 1px solid #0f172a !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView #matchdayDarkTitle,
+        [data-theme="mercurial-light"] #teamsCourtView #matchdayDarkTitle {
+            color: #ffffff !important;
+            font-weight: 900 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-dark-badge,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-dark-badge {
+            background-color: #000000 !important;
+            color: #cbd5e1 !important;
+            border: 1px solid #334155 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .player-chip-dark,
+        [data-theme="mercurial-light"] #teamsCourtView .player-chip-dark {
+            background-color: #090d16 !important;
+            border: 1px solid #1e293b !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .player-chip-dark .player-first-name,
+        [data-theme="mercurial-light"] #teamsCourtView .player-chip-dark .player-first-name {
+            color: #ffffff !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-light"] #teamsCourtView .player-chip-dark .player-last-name,
+        [data-theme="mercurial-light"] #teamsCourtView .player-chip-dark .player-last-name {
+            color: #93c5fd !important;
+            font-weight: 700 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .player-chip-dark .player-avatar,
+        [data-theme="mercurial-light"] #teamsCourtView .player-chip-dark .player-avatar {
+            background-color: #1e293b !important;
+            border: 1px solid #334155 !important;
+            color: #cbd5e1 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .player-chip-dark-empty,
+        [data-theme="mercurial-light"] #teamsCourtView .player-chip-dark-empty {
+            background-color: #f8fafc !important;
+            border: 1px dashed #cbd5e1 !important;
+            color: #94a3b8 !important;
+        }
+
+        /* VS Separator (Light Card) */
+        [data-theme="haaland-light"] #teamsCourtView .matchday-vs-badge,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-vs-badge {
+            background-color: #f1f5f9 !important;
+            color: #64748b !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-divider,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-divider {
+            border-color: #e2e8f0 !important;
+        }
+
+        /* Drużyna Jasna (Light Card - Eleganckie białe kafelki) */
+        [data-theme="haaland-light"] #teamsCourtView .matchday-light-header,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-light-header {
+            background: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView #matchdayLightTitle,
+        [data-theme="mercurial-light"] #teamsCourtView #matchdayLightTitle {
+            color: #0f172a !important;
+            font-weight: 900 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-light-badge,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-light-badge {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .player-chip-light,
+        [data-theme="mercurial-light"] #teamsCourtView .player-chip-light {
+            background-color: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .player-chip-light .player-first-name,
+        [data-theme="mercurial-light"] #teamsCourtView .player-chip-light .player-first-name {
+            color: #090d16 !important;
+            font-weight: 900 !important;
+        }
+        [data-theme="haaland-light"] #teamsCourtView .player-chip-light .player-last-name,
+        [data-theme="mercurial-light"] #teamsCourtView .player-chip-light .player-last-name {
+            color: #334155 !important;
+            font-weight: 700 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .player-chip-light .player-avatar,
+        [data-theme="mercurial-light"] #teamsCourtView .player-chip-light .player-avatar {
+            background-color: #f1f5f9 !important;
+            border: 1px solid #e2e8f0 !important;
+            color: #0f172a !important;
+            font-weight: 700 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .player-chip-light-empty,
+        [data-theme="mercurial-light"] #teamsCourtView .player-chip-light-empty {
+            background-color: #ffffff !important;
+            border: 1px dashed #e2e8f0 !important;
+            color: #94a3b8 !important;
+        }
+
+        /* Stat Box (Light Card) */
+        [data-theme="haaland-light"] #teamsCourtView .matchday-stat-box,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-stat-box,
+        html.light #teamsCourtView .matchday-stat-box {
+            background: #f8fafc !important;
+            background-color: #f8fafc !important;
+            background-image: none !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-stat-box > div:first-child,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-stat-box > div:first-child,
+        html.light #teamsCourtView .matchday-stat-box > div:first-child {
+            border-bottom: 1px solid #e2e8f0 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView #matchdayFactCategory,
+        [data-theme="mercurial-light"] #teamsCourtView #matchdayFactCategory,
+        html.light #teamsCourtView #matchdayFactCategory {
+            color: #0284c7 !important;
+            font-weight: 900 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView #matchdayFactBadge,
+        [data-theme="mercurial-light"] #teamsCourtView #matchdayFactBadge,
+        html.light #teamsCourtView #matchdayFactBadge {
+            background: #e0f2fe !important;
+            background-color: #e0f2fe !important;
+            color: #0369a1 !important;
+            border: 1px solid #bae6fd !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView #matchdayFactText,
+        [data-theme="mercurial-light"] #teamsCourtView #matchdayFactText,
+        html.light #teamsCourtView #matchdayFactText {
+            color: #0f172a !important;
+            font-weight: 700 !important;
+            font-size: 11.5px !important;
+            line-height: 1.35 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-progress-bg,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-progress-bg,
+        html.light #teamsCourtView .matchday-progress-bg {
+            background: #e2e8f0 !important;
+            background-color: #e2e8f0 !important;
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-progress-sky,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-progress-sky,
+        html.light #teamsCourtView .matchday-progress-sky {
+            background: #0ea5e9 !important;
+            background-color: #0ea5e9 !important;
+            background-image: none !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-progress-amber,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-progress-amber,
+        html.light #teamsCourtView .matchday-progress-amber {
+            background: #f59e0b !important;
+            background-color: #f59e0b !important;
+            background-image: none !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-progress-emerald,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-progress-emerald,
+        html.light #teamsCourtView .matchday-progress-emerald {
+            background: #10b981 !important;
+            background-color: #10b981 !important;
+            background-image: none !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-progress-slate,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-progress-slate,
+        html.light #teamsCourtView .matchday-progress-slate {
+            background: #94a3b8 !important;
+            background-color: #94a3b8 !important;
+            background-image: none !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-stat-left-sky,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-stat-left-sky,
+        html.light #teamsCourtView .matchday-stat-left-sky {
+            color: #0284c7 !important;
+            font-weight: 900 !important;
+            text-shadow: none !important;
+            filter: none !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-stat-right-amber,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-stat-right-amber,
+        html.light #teamsCourtView .matchday-stat-right-amber {
+            color: #b45309 !important;
+            font-weight: 900 !important;
+            text-shadow: none !important;
+            filter: none !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-stat-left-emerald,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-stat-left-emerald,
+        html.light #teamsCourtView .matchday-stat-left-emerald {
+            color: #047857 !important;
+            font-weight: 900 !important;
+            text-shadow: none !important;
+            filter: none !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-stat-right-slate,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-stat-right-slate,
+        html.light #teamsCourtView .matchday-stat-right-slate {
+            color: #475569 !important;
+            font-weight: 900 !important;
+            text-shadow: none !important;
+            filter: none !important;
+        }
+
+        /* Stopka (Light Card) */
+        [data-theme="haaland-light"] #teamsCourtView .matchday-footer,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-footer,
+        html.light #teamsCourtView .matchday-footer {
+            background: transparent !important;
+            background-color: transparent !important;
+            border-top: 1px solid #e2e8f0 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-footer-left,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-footer-left,
+        html.light #teamsCourtView .matchday-footer-left {
+            color: #475569 !important;
+            font-weight: 700 !important;
+        }
+
+        [data-theme="haaland-light"] #teamsCourtView .matchday-footer-right,
+        [data-theme="mercurial-light"] #teamsCourtView .matchday-footer-right,
+        html.light #teamsCourtView .matchday-footer-right {
+            color: #b45309 !important;
+            font-weight: 800 !important;
+        }
+
+        /* Stylizowane Boisko Siatkarskie */
+        .volleyball-court,
+        [data-theme="haaland-light"] .volleyball-court,
+        [data-theme="mercurial-light"] .volleyball-court {
+            background: linear-gradient(180deg, #0d1627 0%, #070c18 100%) !important;
+            border: 2px solid #38bdf8 !important;
+            color: #ffffff !important;
+            position: relative;
+        }
+        .volleyball-court [class*="bg-slate-950"],
+        [data-theme="haaland-light"] .volleyball-court [class*="bg-slate-950"],
+        [data-theme="mercurial-light"] .volleyball-court [class*="bg-slate-950"] {
+            background-color: rgba(2, 6, 23, 0.9) !important;
+            border-color: #334155 !important;
+            color: #ffffff !important;
+        }
+        .volleyball-court [class*="bg-slate-900"],
+        [data-theme="haaland-light"] .volleyball-court [class*="bg-slate-900"],
+        [data-theme="mercurial-light"] .volleyball-court [class*="bg-slate-900"] {
+            background-color: rgba(15, 23, 42, 0.9) !important;
+            border-color: rgba(245, 158, 11, 0.4) !important;
+            color: #ffffff !important;
+        }
+        .volleyball-court [class*="bg-amber-950"],
+        [data-theme="haaland-light"] .volleyball-court [class*="bg-amber-950"],
+        [data-theme="mercurial-light"] .volleyball-court [class*="bg-amber-950"] {
+            background-color: rgba(69, 26, 3, 0.85) !important;
+            border-color: rgba(217, 119, 6, 0.8) !important;
+            color: #fef08a !important;
+        }
+        .volleyball-court .text-white,
+        [data-theme="haaland-light"] .volleyball-court .text-white,
+        [data-theme="mercurial-light"] .volleyball-court .text-white {
+            color: #ffffff !important;
+        }
+        .volleyball-court .text-amber-200,
+        [data-theme="haaland-light"] .volleyball-court .text-amber-200,
+        [data-theme="mercurial-light"] .volleyball-court .text-amber-200 {
+            color: #fef08a !important;
+        }
+        .volleyball-court .text-amber-300,
+        [data-theme="haaland-light"] .volleyball-court .text-amber-300,
+        [data-theme="mercurial-light"] .volleyball-court .text-amber-300 {
+            color: #fde047 !important;
+        }
+        .volleyball-court .text-amber-400,
+        [data-theme="haaland-light"] .volleyball-court .text-amber-400,
+        [data-theme="mercurial-light"] .volleyball-court .text-amber-400 {
+            color: #fbbf24 !important;
+        }
+        .volleyball-court .text-slate-200,
+        [data-theme="haaland-light"] .volleyball-court .text-slate-200,
+        [data-theme="mercurial-light"] .volleyball-court .text-slate-200 {
+            color: #e2e8f0 !important;
+        }
+        .volleyball-court .text-slate-300,
+        [data-theme="haaland-light"] .volleyball-court .text-slate-300,
+        [data-theme="mercurial-light"] .volleyball-court .text-slate-300 {
+            color: #cbd5e1 !important;
+        }
+        .volleyball-court .text-slate-600,
+        [data-theme="haaland-light"] .volleyball-court .text-slate-600,
+        [data-theme="mercurial-light"] .volleyball-court .text-slate-600 {
+            color: #64748b !important;
+        }
+        .volleyball-court .court-net span,
+        [data-theme="haaland-light"] .volleyball-court .court-net span,
+        [data-theme="mercurial-light"] .volleyball-court .court-net span {
+            background-color: #020617 !important;
+            border-color: #475569 !important;
+            color: #e2e8f0 !important;
+        }
+        .court-net {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #f8fafc;
+            box-shadow: 0 0 12px rgba(255,255,255,0.7);
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        .court-attack-line-top {
+            position: absolute;
+            top: 30%;
+            left: 0;
+            right: 0;
+            border-top: 1px dashed rgba(56, 189, 248, 0.35);
+        }
+        .court-attack-line-bottom {
+            position: absolute;
+            bottom: 30%;
+            left: 0;
+            right: 0;
+            border-top: 1px dashed rgba(56, 189, 248, 0.35);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ================= MOBILE OPTIMIZATIONS & OVERFLOW BLOCK ================= */
+        html {
+            overflow-x: clip;
+        }
+        body {
+            overflow-x: clip;
+            position: relative;
+            width: 100%;
+        }
+
+        .scrollbar-none, .no-scrollbar {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .scrollbar-none::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Kontrast text-cyan w jasnych motywach (haaland-light & mercurial-light) */
+        [data-theme="haaland-light"] .text-cyan-400,
+        [data-theme="haaland-light"] .text-cyan-300,
+        [data-theme="mercurial-light"] .text-cyan-400,
+        [data-theme="mercurial-light"] .text-cyan-300 {
+            color: #0891b2 !important;
+        }
+
+        /* Clean UI Polish (iOS / Revolut style) */
+        [data-theme="haaland-light"] .border-slate-800,
+        [data-theme="haaland-light"] .border-slate-800\/80,
+        [data-theme="haaland-light"] .border-slate-800\/70,
+        [data-theme="haaland-light"] .border-slate-800\/60,
+        [data-theme="haaland-light"] .border-slate-800\/50 {
+            border-color: #e2e8f0 !important;
+        }
+        [data-theme="mercurial-light"] .border-slate-800,
+        [data-theme="mercurial-light"] .border-slate-800\/80,
+        [data-theme="mercurial-light"] .border-slate-800\/70,
+        [data-theme="mercurial-light"] .border-slate-800\/60,
+        [data-theme="mercurial-light"] .border-slate-800\/50 {
+            border-color: #fce7f3 !important;
+        }
+
+        /* ================= GABLOTA OSIĄGNIĘĆ & ODZNAKI (CROSS-THEME SUPPORT) ================= */
+        .gablota-badge-card {
+            background-color: #111a2e !important;
+            background-image: none !important;
+            box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.35) !important;
+            transition: all 0.2s ease;
+        }
+        [data-theme="haaland-dark"] .gablota-badge-card {
+            background-color: #151f33 !important;
+            background-image: none !important;
+        }
+        [data-theme="mercurial-dark"] .gablota-badge-card {
+            background-color: #12121b !important;
+            background-image: none !important;
+        }
+        [data-theme="classic"] .gablota-badge-card {
+            background-color: #0f172a !important;
+            background-image: none !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.04) !important;
+        }
+        [data-theme="mercurial-light"] .gablota-badge-card {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            box-shadow: 0 4px 12px -2px rgba(255, 23, 131, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04) !important;
+        }
+
+        /* Wymóg, Ikona i Przyciski graczy wewnątrz kart w jasnych motywach */
+        [data-theme="haaland-light"] .gablota-badge-card .gablota-req-box,
+        [data-theme="mercurial-light"] .gablota-badge-card .gablota-req-box {
+            background-color: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+            color: #334155 !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card .gablota-icon-box,
+        [data-theme="mercurial-light"] .gablota-badge-card .gablota-icon-box {
+            background-color: #f1f5f9 !important;
+            border-color: #e2e8f0 !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card button,
+        [data-theme="mercurial-light"] .gablota-badge-card button {
+            background-color: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card button:hover,
+        [data-theme="mercurial-light"] .gablota-badge-card button:hover {
+            background-color: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        /* Wsparcie kolorów badgePill w jasnych motywach */
+        [data-theme="haaland-light"] [class*="bg-purple-950"],
+        [data-theme="mercurial-light"] [class*="bg-purple-950"] {
+            background-color: #f3e8ff !important;
+            color: #7e22ce !important;
+            border-color: #e9d5ff !important;
+        }
+        [data-theme="haaland-light"] [class*="bg-orange-950"],
+        [data-theme="mercurial-light"] [class*="bg-orange-950"] {
+            background-color: #ffedd5 !important;
+            color: #c2410c !important;
+            border-color: #fed7aa !important;
+        }
+        [data-theme="haaland-light"] [class*="bg-teal-950"],
+        [data-theme="mercurial-light"] [class*="bg-teal-950"] {
+            background-color: #ccfbf1 !important;
+            color: #0f766e !important;
+            border-color: #99f6e4 !important;
+        }
+        [data-theme="haaland-light"] [class*="bg-cyan-950"],
+        [data-theme="mercurial-light"] [class*="bg-cyan-950"] {
+            background-color: #cffafe !important;
+            color: #0e7490 !important;
+            border-color: #a5f3fc !important;
+        }
+        [data-theme="haaland-light"] [class*="bg-fuchsia-950"],
+        [data-theme="mercurial-light"] [class*="bg-fuchsia-950"] {
+            background-color: #fae8ff !important;
+            color: #a21caf !important;
+            border-color: #f0abfc !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-legenda,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-legenda {
+            border-color: #f59e0b !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-elitarna,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-elitarna {
+            border-color: #a855f7 !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-mistrzowska,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-mistrzowska {
+            border-color: #f97316 !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-wyzwanie,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-wyzwanie {
+            border-color: #14b8a6 !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-prestiz,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-prestiz {
+            border-color: #06b6d4 !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-kariera,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-kariera {
+            border-color: #d946ef !important;
+        }
+        [data-theme="haaland-light"] .gablota-badge-card.badge-tier-pocieszenie,
+        [data-theme="mercurial-light"] .gablota-badge-card.badge-tier-pocieszenie {
+            border-color: #f43f5e !important;
+        }
+
+        /* ================= ZAKŁADKA SKŁADKI (#tab-billing) — SEMANTYCZNY KONTRAST WE WSZYSTKICH MOTYWACH ================= */
+        /* Ukrycie natywnej strzałki <details> w Safari iOS i Chrome */
+        #tab-billing details > summary {
+            list-style: none;
+        }
+        #tab-billing details > summary::-webkit-details-marker {
+            display: none;
+        }
+        #tab-billing details > summary::marker {
+            display: none;
+            content: "";
+        }
+
+        /* 1. Baza ciemna (classic / haaland-dark / mercurial-dark) */
+        #tab-billing .billing-dashboard-card {
+            background: linear-gradient(135deg, #0c1220 0%, #0f172a 60%, rgba(6, 78, 59, 0.35) 100%) !important;
+            border-color: rgba(30, 41, 59, 0.9) !important;
+        }
+        [data-theme="haaland-dark"] #tab-billing .billing-dashboard-card {
+            background: linear-gradient(135deg, #151f33 0%, #0f1a2e 65%, rgba(6, 78, 59, 0.32) 100%) !important;
+            border-color: rgba(56, 189, 248, 0.25) !important;
+        }
+        [data-theme="mercurial-dark"] #tab-billing .billing-dashboard-card {
+            background: linear-gradient(135deg, #111218 0%, #15141e 65%, rgba(6, 78, 59, 0.28) 100%) !important;
+            border-color: rgba(255, 23, 131, 0.25) !important;
+        }
+        #tab-billing .billing-dashboard-icon {
+            background-color: rgba(16, 185, 129, 0.16) !important;
+            border: 1px solid rgba(16, 185, 129, 0.35) !important;
+            color: #34d399 !important;
+        }
+        #tab-billing .billing-admin-copy-btn {
+            background-color: #070a12 !important;
+            color: #e2e8f0 !important;
+            border: 1px solid rgba(71, 85, 105, 0.8) !important;
+        }
+        #tab-billing .billing-admin-copy-btn:hover {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+        }
+        #tab-billing .billing-progress-track {
+            background-color: #020617 !important;
+            border: 1px solid rgba(51, 65, 85, 0.85) !important;
+        }
+        #tab-billing .billing-progress-fill {
+            background: linear-gradient(90deg, #10b981 0%, #2dd4bf 100%) !important;
+        }
+        #tab-billing .billing-paid-amount {
+            color: #34d399 !important;
+        }
+        #tab-billing .billing-cost-amount {
+            color: #cbd5e1 !important;
+        }
+        #tab-billing .billing-outstanding-amount {
+            color: #fb7185 !important;
+        }
+        #tab-billing .billing-outstanding-amount.billing-outstanding-zero {
+            color: #34d399 !important;
+        }
+        #tab-billing .billing-meta-text {
+            color: #94a3b8 !important;
+        }
+        #tab-billing .billing-overpaid-chip {
+            background-color: rgba(14, 165, 233, 0.16) !important;
+            color: #7dd3fc !important;
+            border: 1px solid rgba(56, 189, 248, 0.4) !important;
+        }
+        #tab-billing .billing-prev-banner {
+            background-color: rgba(245, 158, 11, 0.12) !important;
+            border-color: rgba(245, 158, 11, 0.38) !important;
+        }
+        #tab-billing .billing-prev-banner-text {
+            color: #fde68a !important;
+        }
+        #tab-billing .billing-prev-banner-btn {
+            background-color: #f59e0b !important;
+            color: #020617 !important;
+            border: 1px solid #fbbf24 !important;
+        }
+        #tab-billing .billing-prev-banner-btn:hover {
+            background-color: #fbbf24 !important;
+        }
+
+        /* Filtry (ciemne motywy) */
+        #tab-billing .billing-filter-btn {
+            border-width: 1px !important;
+            border-style: solid !important;
+        }
+        #tab-billing .billing-filter-inactive {
+            background-color: #070a12 !important;
+            color: #cbd5e1 !important;
+            border-color: rgba(51, 65, 85, 0.85) !important;
+        }
+        #tab-billing .billing-filter-inactive:hover {
+            background-color: #11192c !important;
+            color: #ffffff !important;
+        }
+        #tab-billing .billing-filter-unpaid-inactive {
+            background-color: #070a12 !important;
+            color: #fda4af !important;
+            border-color: rgba(244, 63, 94, 0.35) !important;
+        }
+        #tab-billing .billing-filter-unpaid-inactive:hover {
+            background-color: rgba(136, 19, 55, 0.25) !important;
+        }
+        #tab-billing .billing-filter-paid-inactive {
+            background-color: #070a12 !important;
+            color: #6ee7b7 !important;
+            border-color: rgba(16, 185, 129, 0.35) !important;
+        }
+        #tab-billing .billing-filter-paid-inactive:hover {
+            background-color: rgba(6, 78, 59, 0.25) !important;
+        }
+        #tab-billing .billing-filter-all-active {
+            background: #10b981 !important;
+            color: #022c22 !important;
+            border-color: #10b981 !important;
+        }
+        [data-theme="haaland-dark"] #tab-billing .billing-filter-all-active {
+            background: #38bdf8 !important;
+            color: #082f49 !important;
+            border-color: #38bdf8 !important;
+        }
+        [data-theme="mercurial-dark"] #tab-billing .billing-filter-all-active {
+            background: #ff1783 !important;
+            color: #08080c !important;
+            border-color: #ff4b9b !important;
+        }
+        #tab-billing .billing-filter-unpaid-active {
+            background: #dc2626 !important;
+            color: #ffffff !important;
+            border-color: #ef4444 !important;
+        }
+        #tab-billing .billing-filter-paid-active {
+            background: #10b981 !important;
+            color: #022c22 !important;
+            border-color: #34d399 !important;
+        }
+        #tab-billing .billing-filter-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        #tab-billing .billing-filter-dot-unpaid {
+            background-color: #fb7185 !important;
+        }
+        #tab-billing .billing-filter-unpaid-active .billing-filter-dot-unpaid {
+            background-color: #ffffff !important;
+        }
+        #tab-billing .billing-filter-dot-paid {
+            background-color: #34d399 !important;
+        }
+        #tab-billing .billing-filter-paid-active .billing-filter-dot-paid {
+            background-color: #022c22 !important;
+        }
+
+        /* Karty graczy, pigułki i szufladki (ciemne motywy) */
+        #tab-billing .billing-player-card {
+            background-color: #070a12 !important;
+            border: 1px solid rgba(30, 41, 59, 0.9) !important;
+        }
+        #tab-billing .billing-player-card-me {
+            background-color: rgba(6, 78, 59, 0.16) !important;
+            border-color: rgba(16, 185, 129, 0.65) !important;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3) !important;
+        }
+        #tab-billing .billing-card-summary {
+            background-color: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+        #tab-billing .billing-card-summary:hover {
+            background-color: rgba(30, 41, 59, 0.45) !important;
+        }
+        #tab-billing .billing-card-body {
+            background-color: rgba(15, 23, 42, 0.45) !important;
+            border-top: 1px solid rgba(30, 41, 59, 0.75) !important;
+        }
+        #tab-billing .billing-player-name {
+            color: #f8fafc !important;
+        }
+        #tab-billing .billing-player-name-me {
+            color: #6ee7b7 !important;
+        }
+        #tab-billing .billing-ty-badge {
+            background-color: rgba(16, 185, 129, 0.18) !important;
+            color: #6ee7b7 !important;
+            border: 1px solid rgba(16, 185, 129, 0.45) !important;
+        }
+        #tab-billing .billing-guest-badge {
+            background-color: #0f172a !important;
+            color: #cbd5e1 !important;
+            border: 1px solid rgba(51, 65, 85, 0.8) !important;
+        }
+        #tab-billing .billing-chevron {
+            color: #94a3b8 !important;
+        }
+        #tab-billing .billing-pill-paid {
+            background-color: rgba(16, 185, 129, 0.14) !important;
+            color: #34d399 !important;
+            border: 1px solid rgba(16, 185, 129, 0.45) !important;
+        }
+        #tab-billing .billing-pill-paid .billing-pill-dot {
+            background-color: #34d399 !important;
+        }
+        #tab-billing .billing-pill-unpaid {
+            background-color: rgba(244, 63, 94, 0.15) !important;
+            color: #fda4af !important;
+            border: 1px solid rgba(244, 63, 94, 0.45) !important;
+        }
+        #tab-billing .billing-pill-unpaid .billing-pill-dot {
+            background-color: #fb7185 !important;
+        }
+        #tab-billing .billing-pill-partial {
+            background-color: rgba(245, 158, 11, 0.15) !important;
+            color: #fcd34d !important;
+            border: 1px solid rgba(245, 158, 11, 0.45) !important;
+        }
+        #tab-billing .billing-pill-partial .billing-pill-dot {
+            background-color: #fbbf24 !important;
+        }
+        #tab-billing .billing-pill-overpaid {
+            background-color: rgba(14, 165, 233, 0.16) !important;
+            color: #7dd3fc !important;
+            border: 1px solid rgba(56, 189, 248, 0.45) !important;
+        }
+        #tab-billing .billing-pill-overpaid .billing-pill-dot {
+            background-color: #38bdf8 !important;
+        }
+        #tab-billing .billing-balance-box {
+            background-color: rgba(7, 10, 18, 0.85) !important;
+            border: 1px solid rgba(30, 41, 59, 0.85) !important;
+        }
+        #tab-billing .billing-balance-label {
+            color: #94a3b8 !important;
+        }
+        #tab-billing .billing-balance-val {
+            color: #e2e8f0 !important;
+        }
+        #tab-billing .billing-paid-input-wrap {
+            background-color: #070a12 !important;
+            border: 1px solid rgba(51, 65, 85, 0.9) !important;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        #tab-billing .billing-paid-input-wrap:focus-within {
+            border-color: #10b981 !important;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2) !important;
+        }
+        #tab-billing .billing-paid-input {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            color: #34d399 !important;
+            outline: none !important;
+        }
+        #tab-billing .billing-paid-input:disabled {
+            opacity: 0.55;
+        }
+        #tab-billing .billing-btn-pay {
+            background: #10b981 !important;
+            color: #022c22 !important;
+            border: 1px solid #34d399 !important;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22) !important;
+        }
+        #tab-billing .billing-btn-pay:hover {
+            background: #34d399 !important;
+        }
+        #tab-billing .billing-btn-pay:disabled,
+        #tab-billing .billing-btn-reset:disabled {
+            opacity: 0.55;
+            pointer-events: none;
+        }
+        #tab-billing .billing-btn-reset {
+            background-color: #0f172a !important;
+            color: #cbd5e1 !important;
+            border: 1px solid rgba(71, 85, 105, 0.85) !important;
+        }
+        #tab-billing .billing-btn-reset:hover {
+            background-color: #1e293b !important;
+            color: #fda4af !important;
+            border-color: rgba(244, 63, 94, 0.5) !important;
+        }
+        #tab-billing .billing-btn-secondary {
+            background-color: #0f172a !important;
+            color: #e2e8f0 !important;
+            border: 1px solid rgba(71, 85, 105, 0.85) !important;
+        }
+        #tab-billing .billing-btn-secondary:hover {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+        }
+        #tab-billing .billing-profile-link {
+            color: #93c5fd !important;
+        }
+        #tab-billing .billing-profile-link:hover {
+            color: #bfdbfe !important;
+        }
+        #tab-billing .billing-admin-divider {
+            border-top: 1px solid rgba(51, 65, 85, 0.55) !important;
+        }
+
+        /* 2. Motywy jasne (haaland-light & mercurial-light) — pełny kontrast WCAG AA >= 4.5:1 i semantyczna zieleń */
+        [data-theme="haaland-light"] #tab-billing .billing-dashboard-card {
+            background: #ffffff !important;
+            background-image: none !important;
+            border-color: #bae6fd !important;
+            box-shadow: 0 4px 20px -2px rgba(14, 165, 233, 0.08) !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-dashboard-card {
+            background: #ffffff !important;
+            background-image: none !important;
+            border-color: #fbcfe8 !important;
+            box-shadow: 0 4px 20px -2px rgba(225, 29, 72, 0.08) !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-dashboard-icon,
+        [data-theme="mercurial-light"] #tab-billing .billing-dashboard-icon {
+            background-color: #dcfce7 !important;
+            border-color: #86efac !important;
+            color: #166534 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-admin-copy-btn,
+        [data-theme="mercurial-light"] #tab-billing .billing-admin-copy-btn {
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-admin-copy-btn:hover {
+            background-color: #e0f2fe !important;
+            color: #075985 !important;
+            border-color: #7dd3fc !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-admin-copy-btn:hover {
+            background-color: #fff1f5 !important;
+            color: #9f1239 !important;
+            border-color: #fbcfe8 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-progress-track,
+        [data-theme="mercurial-light"] #tab-billing .billing-progress-track {
+            background-color: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-progress-fill,
+        [data-theme="mercurial-light"] #tab-billing .billing-progress-fill {
+            background: linear-gradient(90deg, #047857 0%, #10b981 100%) !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-paid-amount,
+        [data-theme="mercurial-light"] #tab-billing .billing-paid-amount,
+        [data-theme="haaland-light"] #tab-billing .billing-outstanding-amount.billing-outstanding-zero,
+        [data-theme="mercurial-light"] #tab-billing .billing-outstanding-amount.billing-outstanding-zero {
+            color: #047857 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-cost-amount,
+        [data-theme="mercurial-light"] #tab-billing .billing-cost-amount {
+            color: #1e293b !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-outstanding-amount,
+        [data-theme="mercurial-light"] #tab-billing .billing-outstanding-amount {
+            color: #b91c1c !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-meta-text,
+        [data-theme="mercurial-light"] #tab-billing .billing-meta-text {
+            color: #475569 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-overpaid-chip,
+        [data-theme="mercurial-light"] #tab-billing .billing-overpaid-chip {
+            background-color: #e0f2fe !important;
+            color: #075985 !important;
+            border-color: #7dd3fc !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-prev-banner,
+        [data-theme="mercurial-light"] #tab-billing .billing-prev-banner {
+            background-color: #fffbeb !important;
+            border-color: #fcd34d !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-prev-banner-text,
+        [data-theme="mercurial-light"] #tab-billing .billing-prev-banner-text {
+            color: #92400e !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-prev-banner-btn,
+        [data-theme="mercurial-light"] #tab-billing .billing-prev-banner-btn {
+            background-color: #d97706 !important;
+            color: #ffffff !important;
+            border-color: #b45309 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-prev-banner-btn:hover,
+        [data-theme="mercurial-light"] #tab-billing .billing-prev-banner-btn:hover {
+            background-color: #b45309 !important;
+        }
+
+        /* Filtry (jasne motywy) */
+        [data-theme="haaland-light"] #tab-billing .billing-filter-inactive,
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-inactive {
+            background-color: #f8fafc !important;
+            color: #334155 !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-filter-inactive:hover,
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-inactive:hover {
+            background-color: #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-filter-unpaid-inactive,
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-unpaid-inactive {
+            background-color: #fff1f2 !important;
+            color: #991b1b !important;
+            border-color: #fecdd3 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-filter-unpaid-inactive:hover,
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-unpaid-inactive:hover {
+            background-color: #ffe4e6 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-filter-paid-inactive,
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-paid-inactive {
+            background-color: #f0fdf4 !important;
+            color: #166534 !important;
+            border-color: #bbf7d0 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-filter-paid-inactive:hover,
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-paid-inactive:hover {
+            background-color: #dcfce7 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-filter-all-active {
+            background: #0369a1 !important;
+            color: #ffffff !important;
+            border-color: #0369a1 !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-all-active {
+            background: #be123c !important;
+            color: #ffffff !important;
+            border-color: #be123c !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-filter-unpaid-active,
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-unpaid-active {
+            background: #dc2626 !important;
+            color: #ffffff !important;
+            border-color: #b91c1c !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-filter-paid-active,
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-paid-active {
+            background: #047857 !important;
+            color: #ffffff !important;
+            border-color: #065f46 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-filter-dot-unpaid,
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-dot-unpaid {
+            background-color: #dc2626 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-filter-unpaid-active .billing-filter-dot-unpaid,
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-unpaid-active .billing-filter-dot-unpaid {
+            background-color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-filter-dot-paid,
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-dot-paid {
+            background-color: #047857 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-filter-paid-active .billing-filter-dot-paid,
+        [data-theme="mercurial-light"] #tab-billing .billing-filter-paid-active .billing-filter-dot-paid {
+            background-color: #ffffff !important;
+        }
+
+        /* Karty graczy, pigułki i kontrolki (jasne motywy) */
+        [data-theme="haaland-light"] #tab-billing .billing-player-card,
+        [data-theme="mercurial-light"] #tab-billing .billing-player-card {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-player-card {
+            border-color: #fce7f3 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-player-card-me {
+            background-color: #f0f9ff !important;
+            border-color: #38bdf8 !important;
+            box-shadow: 0 0 0 1px rgba(2, 132, 199, 0.25) !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-player-card-me {
+            background-color: #fff5f8 !important;
+            border-color: #f472b6 !important;
+            box-shadow: 0 0 0 1px rgba(190, 18, 60, 0.22) !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-card-summary:hover {
+            background-color: #f8fafc !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-card-summary:hover {
+            background-color: #fff1f5 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-card-body {
+            background-color: #f8fafc !important;
+            border-top-color: #e2e8f0 !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-card-body {
+            background-color: #fff1f5 !important;
+            border-top-color: #fce7f3 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-player-name,
+        [data-theme="mercurial-light"] #tab-billing .billing-player-name {
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-player-name-me {
+            color: #075985 !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-player-name-me {
+            color: #9f1239 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-ty-badge {
+            background-color: #e0f2fe !important;
+            color: #075985 !important;
+            border-color: #7dd3fc !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-ty-badge {
+            background-color: #fce7f3 !important;
+            color: #9d174d !important;
+            border-color: #f9a8d4 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-guest-badge,
+        [data-theme="mercurial-light"] #tab-billing .billing-guest-badge {
+            background-color: #f1f5f9 !important;
+            color: #475569 !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-chevron,
+        [data-theme="mercurial-light"] #tab-billing .billing-chevron {
+            color: #475569 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-pill-paid,
+        [data-theme="mercurial-light"] #tab-billing .billing-pill-paid {
+            background-color: #dcfce7 !important;
+            color: #166534 !important;
+            border-color: #86efac !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-pill-paid .billing-pill-dot,
+        [data-theme="mercurial-light"] #tab-billing .billing-pill-paid .billing-pill-dot {
+            background-color: #15803d !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-pill-unpaid,
+        [data-theme="mercurial-light"] #tab-billing .billing-pill-unpaid {
+            background-color: #fee2e2 !important;
+            color: #991b1b !important;
+            border-color: #fca5a5 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-pill-unpaid .billing-pill-dot,
+        [data-theme="mercurial-light"] #tab-billing .billing-pill-unpaid .billing-pill-dot {
+            background-color: #dc2626 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-pill-partial,
+        [data-theme="mercurial-light"] #tab-billing .billing-pill-partial {
+            background-color: #fef3c7 !important;
+            color: #92400e !important;
+            border-color: #fcd34d !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-pill-partial .billing-pill-dot,
+        [data-theme="mercurial-light"] #tab-billing .billing-pill-partial .billing-pill-dot {
+            background-color: #d97706 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-pill-overpaid,
+        [data-theme="mercurial-light"] #tab-billing .billing-pill-overpaid {
+            background-color: #e0f2fe !important;
+            color: #075985 !important;
+            border-color: #7dd3fc !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-pill-overpaid .billing-pill-dot,
+        [data-theme="mercurial-light"] #tab-billing .billing-pill-overpaid .billing-pill-dot {
+            background-color: #0284c7 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-balance-box,
+        [data-theme="mercurial-light"] #tab-billing .billing-balance-box {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-balance-box {
+            border-color: #fbcfe8 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-balance-label,
+        [data-theme="mercurial-light"] #tab-billing .billing-balance-label {
+            color: #475569 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-balance-val,
+        [data-theme="mercurial-light"] #tab-billing .billing-balance-val {
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-paid-input-wrap,
+        [data-theme="mercurial-light"] #tab-billing .billing-paid-input-wrap {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-paid-input-wrap:focus-within,
+        [data-theme="mercurial-light"] #tab-billing .billing-paid-input-wrap:focus-within {
+            border-color: #047857 !important;
+            box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.16) !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-paid-input,
+        [data-theme="mercurial-light"] #tab-billing .billing-paid-input {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            color: #047857 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-btn-pay,
+        [data-theme="mercurial-light"] #tab-billing .billing-btn-pay {
+            background: #047857 !important;
+            color: #ffffff !important;
+            border-color: #065f46 !important;
+            box-shadow: 0 2px 8px rgba(4, 120, 87, 0.25) !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-btn-pay:hover,
+        [data-theme="mercurial-light"] #tab-billing .billing-btn-pay:hover {
+            background: #065f46 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-btn-reset,
+        [data-theme="mercurial-light"] #tab-billing .billing-btn-reset {
+            background-color: #ffffff !important;
+            color: #334155 !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-btn-reset:hover,
+        [data-theme="mercurial-light"] #tab-billing .billing-btn-reset:hover {
+            background-color: #fee2e2 !important;
+            color: #991b1b !important;
+            border-color: #fca5a5 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-btn-secondary,
+        [data-theme="mercurial-light"] #tab-billing .billing-btn-secondary {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-btn-secondary:hover,
+        [data-theme="mercurial-light"] #tab-billing .billing-btn-secondary:hover {
+            background-color: #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-profile-link {
+            color: #0369a1 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-profile-link:hover {
+            color: #075985 !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-profile-link {
+            color: #be123c !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-profile-link:hover {
+            color: #9f1239 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing .billing-admin-divider {
+            border-top-color: #cbd5e1 !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing .billing-admin-divider {
+            border-top-color: #f9a8d4 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing #billingSearchInput,
+        [data-theme="mercurial-light"] #tab-billing #billingSearchInput {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="haaland-light"] #tab-billing #billingSearchInput::placeholder,
+        [data-theme="mercurial-light"] #tab-billing #billingSearchInput::placeholder {
+            color: #64748b !important;
+            opacity: 1;
+        }
+        [data-theme="haaland-light"] #tab-billing #billingSearchInput:focus {
+            border-color: #0369a1 !important;
+        }
+        [data-theme="mercurial-light"] #tab-billing #billingSearchInput:focus {
+            border-color: #be123c !important;
+        }
+
+        /* ================= PROFIL GRACZA, KARTA GRACZA I MODALE KONTA (JASNE MOTYWY) ================= */
+        [data-theme="haaland-light"] #tab-profile .profile-subtab-active,
+        [data-theme="haaland-light"] #tab-profile .profile-subtab-active span,
+        [data-theme="mercurial-light"] #tab-profile .profile-subtab-active,
+        [data-theme="mercurial-light"] #tab-profile .profile-subtab-active span {
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] #tab-profile .profile-kpi-box,
+        [data-theme="haaland-light"] #playerCardModal .profile-kpi-box {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="mercurial-light"] #tab-profile .profile-kpi-box,
+        [data-theme="mercurial-light"] #playerCardModal .profile-kpi-box {
+            background-color: #fff5f8 !important;
+            border-color: #fbcfe8 !important;
+        }
+        [data-theme="haaland-light"] #tab-profile .profile-setting-tile,
+        [data-theme="haaland-light"] #tab-profile .profile-typer-card,
+        [data-theme="haaland-light"] #playerCardModal .profile-typer-card {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] #tab-profile .profile-setting-tile:hover,
+        [data-theme="haaland-light"] #tab-profile .profile-typer-card:hover,
+        [data-theme="haaland-light"] #playerCardModal .profile-typer-card:hover {
+            background-color: #f0f9ff !important;
+            border-color: #38bdf8 !important;
+        }
+        [data-theme="mercurial-light"] #tab-profile .profile-setting-tile,
+        [data-theme="mercurial-light"] #tab-profile .profile-typer-card,
+        [data-theme="mercurial-light"] #playerCardModal .profile-typer-card {
+            background-color: #fff5f8 !important;
+            border-color: #fbcfe8 !important;
+            color: #18181b !important;
+        }
+        [data-theme="mercurial-light"] #tab-profile .profile-setting-tile:hover,
+        [data-theme="mercurial-light"] #tab-profile .profile-typer-card:hover,
+        [data-theme="mercurial-light"] #playerCardModal .profile-typer-card:hover {
+            background-color: #ffe4ec !important;
+            border-color: #f472b6 !important;
+        }
+
+        /* ================= RANKING, REKORDY, STATY, ARCHIWUM I GENERATOR MIESIĄCA (JASNE MOTYWY) ================= */
+        [data-theme="haaland-light"] #tab-halloffame .hof-subtab-active,
+        [data-theme="haaland-light"] #tab-halloffame .hof-subtab-active span,
+        [data-theme="haaland-light"] #tab-halloffame .hof-year-active,
+        [data-theme="haaland-light"] #tab-profile .hof-year-active,
+        [data-theme="haaland-light"] #playerCardModal .hof-year-active,
+        [data-theme="haaland-light"] #tab-halloffame .hof-adv-tab-active,
+        [data-theme="haaland-light"] #tab-halloffame .hof-adv-tab-active span,
+        [data-theme="haaland-light"] #tab-halloffame .hof-archive-pill-active,
+        [data-theme="haaland-light"] #tab-halloffame .hof-archive-pill-active span,
+        [data-theme="mercurial-light"] #tab-halloffame .hof-subtab-active,
+        [data-theme="mercurial-light"] #tab-halloffame .hof-subtab-active span,
+        [data-theme="mercurial-light"] #tab-halloffame .hof-year-active,
+        [data-theme="mercurial-light"] #tab-profile .hof-year-active,
+        [data-theme="mercurial-light"] #playerCardModal .hof-year-active,
+        [data-theme="mercurial-light"] #tab-halloffame .hof-adv-tab-active,
+        [data-theme="mercurial-light"] #tab-halloffame .hof-adv-tab-active span,
+        [data-theme="mercurial-light"] #tab-halloffame .hof-archive-pill-active,
+        [data-theme="mercurial-light"] #tab-halloffame .hof-archive-pill-active span {
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-card {
+            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+            border-color: #0284c7 !important;
+        }
+        [data-theme="mercurial-light"] .new-year-welcome-card {
+            background: linear-gradient(135deg, #db2777 0%, #ec4899 100%) !important;
+            border-color: #db2777 !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-card .new-year-welcome-title,
+        [data-theme="mercurial-light"] .new-year-welcome-card .new-year-welcome-title {
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-card .new-year-welcome-sub,
+        [data-theme="mercurial-light"] .new-year-welcome-card .new-year-welcome-sub {
+            color: rgba(255, 255, 255, 0.92) !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-card .new-year-welcome-chip {
+            background-color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.85) !important;
+            color: #0f172a !important;
+        }
+        [data-theme="mercurial-light"] .new-year-welcome-card .new-year-welcome-chip {
+            background-color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.85) !important;
+            color: #18181b !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-card .new-year-welcome-chip strong,
+        [data-theme="mercurial-light"] .new-year-welcome-card .new-year-welcome-chip strong {
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-btn-primary,
+        [data-theme="mercurial-light"] .new-year-welcome-btn-primary {
+            background-color: #0f172a !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        }
+        [data-theme="haaland-light"] .new-year-welcome-btn-secondary,
+        [data-theme="mercurial-light"] .new-year-welcome-btn-secondary {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: rgba(255, 255, 255, 0.9) !important;
+        }
+        [data-theme="haaland-light"] #tab-halloffame .hof-archive-pill-active .hof-archive-pill-count,
+        [data-theme="mercurial-light"] #tab-halloffame .hof-archive-pill-active .hof-archive-pill-count {
+            background-color: rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.35) !important;
+        }
+        [data-theme="haaland-light"] #tab-halloffame .hof-record-card {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="mercurial-light"] #tab-halloffame .hof-record-card {
+            background-color: #ffffff !important;
+            border-color: #fbcfe8 !important;
+        }
+        [data-theme="haaland-light"] #tab-halloffame .hof-record-card button,
+        [data-theme="haaland-light"] #recordKingMvpCard button {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="mercurial-light"] #tab-halloffame .hof-record-card button,
+        [data-theme="mercurial-light"] #recordKingMvpCard button {
+            background-color: #fff5f8 !important;
+            border-color: #fbcfe8 !important;
+            color: #18181b !important;
+        }
+        [data-theme="haaland-light"] #addMonthModal label,
+        [data-theme="mercurial-light"] #addMonthModal label {
+            color: #334155 !important;
+        }
+
+        /* ================= MECZ, SKŁADY, MVP I MODALE (JASNE MOTYWY) ================= */
+        [data-theme="haaland-light"] #matchSubtabSquadBtn.bg-gradient-to-r,
+        [data-theme="haaland-light"] #matchSubtabSquadBtn.bg-gradient-to-r span,
+        [data-theme="haaland-light"] #matchSubtabDetailsBtn.bg-gradient-to-r,
+        [data-theme="haaland-light"] #matchSubtabDetailsBtn.bg-gradient-to-r span,
+        [data-theme="haaland-light"] #matchDatesContainer button.shadow-md,
+        [data-theme="haaland-light"] #matchDatesContainer button.shadow-md > span,
+        [data-theme="haaland-light"] #viewModeListBtn.bg-indigo-600,
+        [data-theme="haaland-light"] #viewModeListBtn.bg-indigo-600 span,
+        [data-theme="haaland-light"] #viewModeCourtBtn.bg-indigo-600,
+        [data-theme="haaland-light"] #viewModeCourtBtn.bg-indigo-600 span,
+        [data-theme="haaland-light"] #scoreModal button.bg-emerald-500,
+        [data-theme="haaland-light"] #scoreModal button.bg-emerald-500 span,
+        [data-theme="haaland-light"] #guestSignupModal button.bg-emerald-500,
+        [data-theme="haaland-light"] #guestSignupModal button.bg-emerald-500 span,
+        [data-theme="haaland-light"] #dedicatedMvpModal button.bg-emerald-500,
+        [data-theme="haaland-light"] #dedicatedMvpModal button.bg-emerald-500 span,
+        [data-theme="mercurial-light"] #matchSubtabSquadBtn.bg-gradient-to-r,
+        [data-theme="mercurial-light"] #matchSubtabSquadBtn.bg-gradient-to-r span,
+        [data-theme="mercurial-light"] #matchSubtabDetailsBtn.bg-gradient-to-r,
+        [data-theme="mercurial-light"] #matchSubtabDetailsBtn.bg-gradient-to-r span,
+        [data-theme="mercurial-light"] #matchDatesContainer button.shadow-md,
+        [data-theme="mercurial-light"] #matchDatesContainer button.shadow-md > span,
+        [data-theme="mercurial-light"] #viewModeListBtn.bg-indigo-600,
+        [data-theme="mercurial-light"] #viewModeListBtn.bg-indigo-600 span,
+        [data-theme="mercurial-light"] #viewModeCourtBtn.bg-indigo-600,
+        [data-theme="mercurial-light"] #viewModeCourtBtn.bg-indigo-600 span,
+        [data-theme="mercurial-light"] #scoreModal button.bg-emerald-500,
+        [data-theme="mercurial-light"] #scoreModal button.bg-emerald-500 span,
+        [data-theme="mercurial-light"] #guestSignupModal button.bg-emerald-500,
+        [data-theme="mercurial-light"] #guestSignupModal button.bg-emerald-500 span,
+        [data-theme="mercurial-light"] #dedicatedMvpModal button.bg-emerald-500,
+        [data-theme="mercurial-light"] #dedicatedMvpModal button.bg-emerald-500 span {
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] #matchSubtabMvpBtn.bg-gradient-to-r,
+        [data-theme="haaland-light"] #matchSubtabMvpBtn.bg-gradient-to-r span,
+        [data-theme="haaland-light"] #tab-matches button[class*="from-amber-"],
+        [data-theme="haaland-light"] #tab-matches button[class*="from-amber-"] span,
+        [data-theme="haaland-light"] #dedicatedMvpModal button[class*="from-amber-"],
+        [data-theme="haaland-light"] #dedicatedMvpModal button[class*="from-amber-"] span,
+        [data-theme="mercurial-light"] #matchSubtabMvpBtn.bg-gradient-to-r,
+        [data-theme="mercurial-light"] #matchSubtabMvpBtn.bg-gradient-to-r span,
+        [data-theme="mercurial-light"] #tab-matches button[class*="from-amber-"],
+        [data-theme="mercurial-light"] #tab-matches button[class*="from-amber-"] span,
+        [data-theme="mercurial-light"] #dedicatedMvpModal button[class*="from-amber-"],
+        [data-theme="mercurial-light"] #dedicatedMvpModal button[class*="from-amber-"] span {
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] #scoreModal label,
+        [data-theme="haaland-light"] #guestSignupModal label,
+        [data-theme="haaland-light"] #dedicatedMvpModal label,
+        [data-theme="haaland-light"] #accountEditModal label,
+        [data-theme="mercurial-light"] #scoreModal label,
+        [data-theme="mercurial-light"] #guestSignupModal label,
+        [data-theme="mercurial-light"] #dedicatedMvpModal label,
+        [data-theme="mercurial-light"] #accountEditModal label {
+            color: #334155 !important;
+        }
+
+        /* ================= TYPER: SUBTABY, CTA KUPONU I FILTR LAT (JASNE MOTYWY) ================= */
+        [data-theme="haaland-light"] #tab-typer button[id^="typerSubtabBtn-"].bg-gradient-to-r,
+        [data-theme="haaland-light"] #tab-typer button[id^="typerSubtabBtn-"].bg-gradient-to-r span,
+        [data-theme="haaland-light"] #stickyMiniSlip button[class*="from-emerald-"],
+        [data-theme="haaland-light"] #stickyMiniSlip button[class*="from-emerald-"] span,
+        [data-theme="haaland-light"] #fullSlipDrawer button[class*="from-emerald-"],
+        [data-theme="haaland-light"] #fullSlipDrawer button[class*="from-emerald-"] span,
+        [data-theme="haaland-light"] #btnLiveSubmitSlip,
+        [data-theme="haaland-light"] #btnLiveSubmitSlip span,
+        [data-theme="haaland-light"] #typerYearFilterBar .typer-year-active,
+        [data-theme="mercurial-light"] #tab-typer button[id^="typerSubtabBtn-"].bg-gradient-to-r,
+        [data-theme="mercurial-light"] #tab-typer button[id^="typerSubtabBtn-"].bg-gradient-to-r span,
+        [data-theme="mercurial-light"] #stickyMiniSlip button[class*="from-emerald-"],
+        [data-theme="mercurial-light"] #stickyMiniSlip button[class*="from-emerald-"] span,
+        [data-theme="mercurial-light"] #fullSlipDrawer button[class*="from-emerald-"],
+        [data-theme="mercurial-light"] #fullSlipDrawer button[class*="from-emerald-"] span,
+        [data-theme="mercurial-light"] #btnLiveSubmitSlip,
+        [data-theme="mercurial-light"] #btnLiveSubmitSlip span,
+        [data-theme="mercurial-light"] #typerYearFilterBar .typer-year-active {
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] #btn-mode-ako.bg-gradient-to-r,
+        [data-theme="haaland-light"] #live-btn-mode-ako.bg-gradient-to-r,
+        [data-theme="mercurial-light"] #btn-mode-ako.bg-gradient-to-r,
+        [data-theme="mercurial-light"] #live-btn-mode-ako.bg-gradient-to-r {
+            color: #0f172a !important;
+        }
+        [data-theme="haaland-light"] #tab-typer label,
+        [data-theme="mercurial-light"] #tab-typer label {
+            color: #334155 !important;
+        }
+        [data-theme="haaland-light"] #headerShareBtn,
+        [data-theme="haaland-light"] #headerShareBtn span,
+        [data-theme="mercurial-light"] #headerShareBtn,
+        [data-theme="mercurial-light"] #headerShareBtn span {
+            color: #ffffff !important;
+        }
+        [data-theme="haaland-light"] .typer-podium-first,
+        [data-theme="mercurial-light"] .typer-podium-first {
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+            background-image: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.16) !important;
+        }
+        [data-theme="haaland-light"] .app-progress-track[class*="bg-slate-"],
+        [data-theme="mercurial-light"] .app-progress-track[class*="bg-slate-"] {
+            background-color: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+        }
