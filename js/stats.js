@@ -34,6 +34,10 @@
                     return {
                         winImpactRanking: [],
                         duoRanking: [],
+                        duoAntiRanking: [],
+                        duoAllMin3: [],
+                        duoMinMatches: 3,
+                        duoPlayers: [],
                         kryptoniteRanking: [],
                         clutchRanking: [],
                         setBalanceRanking: [],
@@ -50,6 +54,7 @@
                 const clutchStats = {};     // name -> { clutchWon: 0, clutchTotal: 0 }
                 const setStats = {};        // name -> { won: 0, lost: 0 }
                 const pointStats = {};      // name -> { won: 0, lost: 0, sets: 0 }
+                let scoredMatchesCount = 0;
 
                 const ensurePlayer = (p) => {
                     if (!p) return;
@@ -77,6 +82,7 @@
 
                         const outcome = parseMatchOutcome(m.score);
                         if (!outcome || !outcome.winner) continue;
+                        scoredMatchesCount++;
 
                         const matchSetsA = outcome.sDark;
                         const matchSetsB = outcome.sLight;
@@ -224,35 +230,76 @@
                     })
                     .sort((a, b) => b.winPct - a.winPct || b.won - a.won || b.played - a.played || a.name.localeCompare(b.name, 'pl'));
 
-                // 2. Ranking Najlepszych Duetów (min. 3 wspólne mecze)
-                const duoRanking = Object.values(duoStats)
-                    .filter(d => d.together >= 3)
-                    .map(d => {
-                        const winPct = d.together > 0 ? Math.round((d.wins / d.together) * 100) : 0;
-                        return {
-                            p1: d.p1,
-                            p2: d.p2,
-                            together: d.together,
-                            wins: d.wins,
-                            losses: d.together - d.wins,
-                            winPct
-                        };
-                    })
-                    .sort((a, b) => b.winPct - a.winPct || b.wins - a.wins || b.together - a.together);
+                // 2. Ranking Najlepszych Duetów (adaptacyjny próg meczów + wygładzone sortowanie bayesowskie)
+                const mapDuoEntry = (d) => {
+                    const losses = d.together - d.wins;
+                    const winPct = d.together > 0 ? Math.round((d.wins / d.together) * 100) : 0;
+                    const bayesScore = (d.wins + 1.5) / (d.together + 3);
+                    const antiBayesScore = (losses + 1.5) / (d.together + 3);
+                    return {
+                        p1: d.p1,
+                        p2: d.p2,
+                        together: d.together,
+                        wins: d.wins,
+                        losses,
+                        winPct,
+                        bayesScore,
+                        antiBayesScore
+                    };
+                };
 
-                // Najlepszy duet per gracz (spójny z Ranking -> Duety: najpierw min. 3 mecze, fallback min. 2 mecze)
+                const compareBestDuos = (a, b) =>
+                    b.bayesScore - a.bayesScore ||
+                    b.winPct - a.winPct ||
+                    b.wins - a.wins ||
+                    b.together - a.together ||
+                    a.p1.localeCompare(b.p1, 'pl') ||
+                    a.p2.localeCompare(b.p2, 'pl');
+
+                const compareAntiDuos = (a, b) =>
+                    b.antiBayesScore - a.antiBayesScore ||
+                    a.winPct - b.winPct ||
+                    b.losses - a.losses ||
+                    b.together - a.together ||
+                    a.p1.localeCompare(b.p1, 'pl') ||
+                    a.p2.localeCompare(b.p2, 'pl');
+
+                const duoAllMin3 = Object.values(duoStats)
+                    .filter(d => d.together >= 3)
+                    .map(mapDuoEntry)
+                    .sort(compareBestDuos);
+
+                const targetDuoMin = Math.min(7, Math.max(3, Math.floor(scoredMatchesCount / 5) + 1));
+                let duoMinMatches = targetDuoMin;
+                while (duoMinMatches > 3 && duoAllMin3.filter(d => d.together >= duoMinMatches && d.wins >= d.losses).length < 5) {
+                    duoMinMatches--;
+                }
+
+                const duoRanking = duoAllMin3
+                    .filter(d => d.together >= duoMinMatches && d.wins >= d.losses)
+                    .sort(compareBestDuos);
+
+                const duoAntiRanking = duoAllMin3
+                    .filter(d => d.together >= duoMinMatches && d.losses > d.wins)
+                    .sort(compareAntiDuos);
+
+                const duoPlayers = Array.from(new Set(duoAllMin3.flatMap(d => [d.p1, d.p2])))
+                    .sort((a, b) => a.localeCompare(b, 'pl'));
+
+                // Najlepszy duet per gracz (spójny z Ranking -> Duety: wygładzone sortowanie, najpierw min. 3 mecze, fallback min. 2 mecze)
                 const playerBestPartnerMap = {};
                 const comparePartnerCand = (a, b) =>
-                    b.winPct - a.winPct || b.wins - a.wins || b.together - a.together || a.name.localeCompare(b.name, 'pl');
+                    b.bayesScore - a.bayesScore || b.winPct - a.winPct || b.wins - a.wins || b.together - a.together || a.name.localeCompare(b.name, 'pl');
 
                 const perPlayerDuos = {};
                 Object.values(duoStats).forEach(d => {
                     if (d.together < 2) return;
                     const winPct = Math.round((d.wins / d.together) * 100);
+                    const bayesScore = (d.wins + 1.5) / (d.together + 3);
                     if (!perPlayerDuos[d.p1]) perPlayerDuos[d.p1] = [];
                     if (!perPlayerDuos[d.p2]) perPlayerDuos[d.p2] = [];
-                    perPlayerDuos[d.p1].push({ name: d.p2, together: d.together, wins: d.wins, losses: d.together - d.wins, winPct });
-                    perPlayerDuos[d.p2].push({ name: d.p1, together: d.together, wins: d.wins, losses: d.together - d.wins, winPct });
+                    perPlayerDuos[d.p1].push({ name: d.p2, together: d.together, wins: d.wins, losses: d.together - d.wins, winPct, bayesScore });
+                    perPlayerDuos[d.p2].push({ name: d.p1, together: d.together, wins: d.wins, losses: d.together - d.wins, winPct, bayesScore });
                 });
                 Object.entries(perPlayerDuos).forEach(([pName, list]) => {
                     const tier3 = list.filter(item => item.together >= 3).sort(comparePartnerCand);
@@ -421,6 +468,10 @@
                 return {
                     winImpactRanking,
                     duoRanking,
+                    duoAntiRanking,
+                    duoAllMin3,
+                    duoMinMatches,
+                    duoPlayers,
                     kryptoniteRanking,
                     clutchRanking,
                     setBalanceRanking,
@@ -434,6 +485,10 @@
                 return {
                     winImpactRanking: [],
                     duoRanking: [],
+                    duoAntiRanking: [],
+                    duoAllMin3: [],
+                    duoMinMatches: 3,
+                    duoPlayers: [],
                     kryptoniteRanking: [],
                     clutchRanking: [],
                     setBalanceRanking: [],
@@ -1058,6 +1113,8 @@
 
         let currentAdvancedStatsTab = 'winimpact';
         let currentPointsSortMode = 'diff';
+        let currentDuosFilterPlayer = '';
+        let showAllDuosExpanded = false;
 
         function switchAdvancedStatsSubTab(tabName) {
             currentAdvancedStatsTab = tabName;
@@ -1066,6 +1123,17 @@
 
         function setPointsSortMode(mode) {
             currentPointsSortMode = mode;
+            renderAdvancedStatsSection(true);
+        }
+
+        function setDuosFilterPlayer(playerName) {
+            currentDuosFilterPlayer = String(playerName || '').trim();
+            showAllDuosExpanded = false;
+            renderAdvancedStatsSection(true);
+        }
+
+        function toggleShowAllDuos() {
+            showAllDuosExpanded = !showAllDuosExpanded;
             renderAdvancedStatsSection(true);
         }
 
@@ -1135,18 +1203,103 @@
                     </div>
                 `;
             } else if (currentAdvancedStatsTab === 'duos') {
-                const list = stats.duoRanking;
+                const duoMinMatches = stats.duoMinMatches || 3;
+                const duoPlayers = stats.duoPlayers || [];
+                const activePlayerFilter = currentDuosFilterPlayer || '';
+                const isPlayerFiltered = Boolean(activePlayerFilter);
+                const isMyFilterActive = Boolean(loggedPlayer && activePlayerFilter === loggedPlayer);
+
+                const fullList = isPlayerFiltered
+                    ? (stats.duoAllMin3 || []).filter(d => d.p1 === activePlayerFilter || d.p2 === activePlayerFilter)
+                    : (stats.duoRanking || []);
+
+                const defaultLimit = 10;
+                const hasMoreDuos = fullList.length > defaultLimit;
+                const visibleList = showAllDuosExpanded ? fullList : fullList.slice(0, defaultLimit);
+                const antiTop = !isPlayerFiltered ? (stats.duoAntiRanking || []).slice(0, 3) : [];
+                const minBadgeText = isPlayerFiltered ? 'Min. 3 mecze' : `Min. ${pluralizeMatches(duoMinMatches)}`;
+
+                const selectPlayers = (activePlayerFilter && !duoPlayers.includes(activePlayerFilter))
+                    ? [activePlayerFilter, ...duoPlayers]
+                    : duoPlayers;
+
+                const renderDuoRow = (item, idx, isAnti = false) => {
+                    const isMeRow = (item.p1 === loggedPlayer || item.p2 === loggedPlayer);
+                    const pctCls = isAnti
+                        ? 'text-rose-400'
+                        : (item.winPct >= 50 ? 'text-emerald-400' : 'text-rose-400');
+                    const rankText = isAnti ? `${idx + 1}.` : renderRankMedal(idx);
+                    const rankCls = isAnti ? 'text-rose-400' : rankColor(idx);
+
+                    const partnerName = isPlayerFiltered
+                        ? (item.p1 === activePlayerFilter ? item.p2 : item.p1)
+                        : null;
+
+                    const duoCellHtml = isPlayerFiltered ? `
+                        <button type="button" onclick="openPlayerCardModal(${toInlineArgument(partnerName)})" class="flex items-center gap-1.5 min-w-0 text-left group">
+                            <span class="shrink-0">${getPlayerAvatarHtml(partnerName, 'xs')}</span>
+                            <span class="font-bold ${partnerName === loggedPlayer ? 'text-emerald-300' : 'text-white'} group-hover:text-emerald-300 whitespace-normal break-words leading-tight text-[11.5px] sm:text-xs">${escapeHtml(partnerName)}</span>
+                        </button>
+                    ` : `
+                        <div class="flex items-center gap-x-1 gap-y-0.5 flex-wrap text-[11.5px] sm:text-xs">
+                            <button type="button" onclick="openPlayerCardModal(${toInlineArgument(item.p1)})" class="font-bold ${item.p1 === loggedPlayer ? 'text-emerald-300' : 'text-white'} hover:text-emerald-300 whitespace-normal break-words leading-tight text-left">${escapeHtml(item.p1)}</button>
+                            <span class="text-slate-500 font-bold">&amp;</span>
+                            <button type="button" onclick="openPlayerCardModal(${toInlineArgument(item.p2)})" class="font-bold ${item.p2 === loggedPlayer ? 'text-emerald-300' : 'text-white'} hover:text-emerald-300 whitespace-normal break-words leading-tight text-left">${escapeHtml(item.p2)}</button>
+                        </div>
+                    `;
+
+                    return `
+                        <tr class="hover:bg-slate-800/50 transition ${isMeRow ? 'bg-emerald-950/25' : ''}">
+                            <td class="py-2 px-1.5 text-center font-bold font-mono ${rankCls}">${rankText}</td>
+                            <td class="py-2 px-1.5 sm:px-2 min-w-0">${duoCellHtml}</td>
+                            <td class="py-2 px-1.5 text-center font-mono text-[10.5px] sm:text-[11px] text-slate-300 whitespace-nowrap">
+                                <span class="text-emerald-400 font-bold">${item.wins}W</span>–<span class="text-rose-400 font-bold">${item.losses}L</span>
+                                <span class="text-[9.5px] text-slate-500 block leading-tight">${pluralizeMatches(item.together)}</span>
+                            </td>
+                            <td class="py-2 px-1.5 sm:px-2 text-right font-mono font-black ${pctCls} text-xs sm:text-sm whitespace-nowrap">${item.winPct}%</td>
+                        </tr>
+                    `;
+                };
+
                 subTabContentHtml = `
                     <div class="space-y-2.5">
+                        <!-- Info + Adaptacyjny próg -->
                         <div class="flex items-center justify-between flex-wrap gap-1.5 text-[11px] text-slate-400 bg-slate-950/60 border border-slate-800/80 rounded-xl px-2.5 py-1.5">
-                            <span>Skuteczność par grających razem w jednej drużynie</span>
-                            <span class="text-[9.5px] text-slate-400 font-bold bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-md shrink-0">Min. 3 mecze</span>
+                            <span class="whitespace-normal break-words leading-snug">${isPlayerFiltered ? `Pary z udziałem: <strong class="text-white">${escapeHtml(activePlayerFilter)}</strong>` : 'TOP zgrane pary (ważone liczbą meczów)'}</span>
+                            <span class="text-[9.5px] text-slate-400 font-bold bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap">${escapeHtml(minBadgeText)}</span>
                         </div>
-                        ${list.length === 0 ? `
-                            <div class="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-5 text-center space-y-1">
+
+                        <!-- Filtry: TOP 10 / Moje + pełnoszerokościowy wybór gracza -->
+                        <div class="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-2 items-center">
+                            ${loggedPlayer ? `
+                                <div class="inline-flex rounded-xl bg-slate-950/80 border border-slate-800 p-0.5 text-[11px] font-bold w-full sm:w-auto">
+                                    <button type="button" onclick="setDuosFilterPlayer('')" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition whitespace-nowrap cursor-pointer ${!isPlayerFiltered ? 'hof-adv-tab-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white'}">
+                                        🏆 TOP 10
+                                    </button>
+                                    <button type="button" onclick="setDuosFilterPlayer(${toInlineArgument(loggedPlayer)})" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition whitespace-nowrap cursor-pointer ${isMyFilterActive ? 'hof-adv-tab-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white'}">
+                                        👤 Moje
+                                    </button>
+                                </div>
+                            ` : ''}
+                            <div class="relative min-w-0">
+                                <select id="duosPlayerFilterSelect" onchange="setDuosFilterPlayer(this.value)" aria-label="Filtruj duety według gracza" class="w-full min-w-0 appearance-none bg-slate-950/90 border border-slate-800 text-xs font-semibold text-white rounded-xl pl-3 pr-9 py-2 focus:outline-none focus:border-emerald-500 cursor-pointer">
+                                    <option value="">-- Wszyscy (TOP 10) --</option>
+                                    ${selectPlayers.map(p => `<option value="${escapeHtml(p)}" ${p === activePlayerFilter ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+                                </select>
+                                <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">▼</span>
+                            </div>
+                        </div>
+
+                        ${visibleList.length === 0 ? `
+                            <div class="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-5 text-center space-y-2">
                                 <span class="text-2xl block">🤝</span>
                                 <strong class="text-xs text-slate-300 font-bold block">Za mało wspólnych meczów</strong>
-                                <p class="text-[11px] text-slate-500">Wymagane min. 3 mecze rozegrane w jednej drużynie (${escapeHtml(periodLabel)}).</p>
+                                <p class="text-[11px] text-slate-500">${isPlayerFiltered ? `Wymagane min. 3 wspólne mecze dla gracza ${escapeHtml(activePlayerFilter)} (${escapeHtml(periodLabel)}).` : `Wymagane min. ${pluralizeMatches(duoMinMatches)} w jednej drużynie (${escapeHtml(periodLabel)}).`}</p>
+                                ${isPlayerFiltered ? `
+                                    <button type="button" onclick="setDuosFilterPlayer('')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition active:scale-95 cursor-pointer">
+                                        ← Wróć do TOP 10
+                                    </button>
+                                ` : ''}
                             </div>
                         ` : `
                             <div class="overflow-x-auto rounded-xl border border-slate-800">
@@ -1154,36 +1307,48 @@
                                     <thead class="bg-slate-950 text-slate-400 uppercase font-bold text-[9px] tracking-wider border-b border-slate-800">
                                         <tr>
                                             <th class="py-2 px-1.5 text-center w-7">#</th>
-                                            <th class="py-2 px-1.5 sm:px-2 text-left">Duet</th>
+                                            <th class="py-2 px-1.5 sm:px-2 text-left">${isPlayerFiltered ? 'Partner' : 'Duet'}</th>
                                             <th class="py-2 px-1.5 text-center whitespace-nowrap">Bilans</th>
                                             <th class="py-2 px-1.5 sm:px-2 text-right font-extrabold text-emerald-400 whitespace-nowrap">Win %</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-slate-800/60 bg-slate-900/60">
-                                        ${list.map((item, idx) => {
-                                            const isMeRow = (item.p1 === loggedPlayer || item.p2 === loggedPlayer);
-                                            return `
-                                                <tr class="hover:bg-slate-800/50 transition ${isMeRow ? 'bg-emerald-950/25' : ''}">
-                                                    <td class="py-2 px-1.5 text-center font-bold font-mono ${rankColor(idx)}">${renderRankMedal(idx)}</td>
-                                                    <td class="py-2 px-1.5 sm:px-2 min-w-0">
-                                                        <div class="flex items-center gap-x-1 gap-y-0.5 flex-wrap text-[11.5px] sm:text-xs">
-                                                            <button type="button" onclick="openPlayerCardModal(${toInlineArgument(item.p1)})" class="font-bold ${item.p1 === loggedPlayer ? 'text-emerald-300' : 'text-white'} hover:text-emerald-300 whitespace-normal break-words leading-tight text-left">${escapeHtml(item.p1)}</button>
-                                                            <span class="text-slate-500 font-bold">&amp;</span>
-                                                            <button type="button" onclick="openPlayerCardModal(${toInlineArgument(item.p2)})" class="font-bold ${item.p2 === loggedPlayer ? 'text-emerald-300' : 'text-white'} hover:text-emerald-300 whitespace-normal break-words leading-tight text-left">${escapeHtml(item.p2)}</button>
-                                                        </div>
-                                                    </td>
-                                                    <td class="py-2 px-1.5 text-center font-mono text-[10.5px] sm:text-[11px] text-slate-300 whitespace-nowrap">
-                                                        <span class="text-emerald-400 font-bold">${item.wins}W</span>–<span class="text-rose-400 font-bold">${item.losses}L</span>
-                                                        <span class="text-[9.5px] text-slate-500 block leading-tight">${pluralizeMatches(item.together)}</span>
-                                                    </td>
-                                                    <td class="py-2 px-1.5 sm:px-2 text-right font-mono font-black text-emerald-400 text-xs sm:text-sm whitespace-nowrap">${item.winPct}%</td>
-                                                </tr>
-                                            `;
-                                        }).join('')}
+                                        ${visibleList.map((item, idx) => renderDuoRow(item, idx, false)).join('')}
                                     </tbody>
                                 </table>
                             </div>
+                            ${hasMoreDuos ? `
+                                <button type="button" onclick="toggleShowAllDuos()" class="w-full py-2 px-3 rounded-xl bg-slate-950/70 hover:bg-slate-900 border border-slate-800 text-[11px] font-bold text-slate-300 hover:text-white transition active:scale-[0.99] cursor-pointer">
+                                    ${showAllDuosExpanded ? 'Zwiń do TOP 10 ▲' : `Pokaż więcej (${visibleList.length} z ${fullList.length}) ▼`}
+                                </button>
+                            ` : ''}
                         `}
+
+                        ${antiTop.length > 0 ? `
+                            <div class="pt-1.5 space-y-2">
+                                <div class="flex items-center justify-between gap-2 px-1">
+                                    <span class="text-[11px] font-black text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+                                        <span>😅</span> <span>Lepiej nie razem</span>
+                                    </span>
+                                    <span class="text-[9.5px] font-mono font-bold text-rose-300 bg-rose-950/60 border border-rose-900/60 px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap">TOP ${antiTop.length}</span>
+                                </div>
+                                <div class="overflow-x-auto rounded-xl border border-rose-900/50">
+                                    <table class="w-full text-left text-xs text-slate-300">
+                                        <thead class="bg-slate-950 text-slate-400 uppercase font-bold text-[9px] tracking-wider border-b border-rose-900/40">
+                                            <tr>
+                                                <th class="py-2 px-1.5 text-center w-7">#</th>
+                                                <th class="py-2 px-1.5 sm:px-2 text-left">Duet</th>
+                                                <th class="py-2 px-1.5 text-center whitespace-nowrap">Bilans</th>
+                                                <th class="py-2 px-1.5 sm:px-2 text-right font-extrabold text-rose-400 whitespace-nowrap">Win %</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-800/60 bg-slate-900/60">
+                                            ${antiTop.map((item, idx) => renderDuoRow(item, idx, true)).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        ` : ''}
                     </div>
                 `;
             } else if (currentAdvancedStatsTab === 'kryptonite') {
