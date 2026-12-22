@@ -193,7 +193,7 @@
             const subtabSquadCount = document.getElementById('matchSubtabSquadCount');
             if (subtabSquadCount) subtabSquadCount.innerText = `${mainPlayers.length}/${playingLimit}`;
 
-            const validVotesCount = mainPlayers.filter(p => Boolean(currentMatch.votes && currentMatch.votes[p])).length;
+            const validVotesCount = Object.keys(getValidMatchMvpVotes(currentMatch)).length;
             const isMvpDone = isMvpVotingFinished(currentMatch);
             const subtabMvpLabel = document.getElementById('matchSubtabMvpLabel');
             if (subtabMvpLabel) {
@@ -305,7 +305,7 @@
             if (postMatchMvpStrip) {
                 if (isPostPhase && mainPlayers.length > 0) {
                     const isAttendee = Boolean(loggedPlayer && mainPlayers.includes(loggedPlayer));
-                    const hasVoted = Boolean(loggedPlayer && currentMatch.votes && currentMatch.votes[loggedPlayer]);
+                    const hasVoted = Boolean(loggedPlayer && getValidMatchMvpVotes(currentMatch)[loggedPlayer]);
                     const mvpWinners = isMvpDone ? getMatchMvpWinners(currentMatch) : [];
 
                     if (phase === 'post_mvp') {
@@ -913,7 +913,8 @@
         }
 
         function addSpecificPlayerToMatch(name) {
-            if (!name) return;
+            const cleanName = normalizePlayerName(name);
+            if (!cleanName) return;
             if (isMatchActionPending) return;
             isMatchActionPending = true;
 
@@ -935,8 +936,10 @@
             }
 
             let rejectionReason = null;
+            let resolvedName = cleanName;
             atomicStateTransaction((state) => {
                 rejectionReason = null;
+                resolvedName = cleanName;
                 const m = state.months?.[targetMonth]?.matches?.[targetMatchIndex];
                 if (!m) {
                     rejectionReason = 'missing_match';
@@ -950,28 +953,38 @@
                     }
                 }
                 if (!Array.isArray(m.attendees)) m.attendees = [];
-                if (m.attendees.includes(name)) {
+                if (!Array.isArray(state.all_players)) state.all_players = [];
+
+                const existingDirName = state.all_players.find(
+                    p => typeof p === 'string' && p.localeCompare(cleanName, 'pl', { sensitivity: 'base' }) === 0
+                );
+                const canonicalName = existingDirName || cleanName;
+                resolvedName = canonicalName;
+
+                const alreadyInMatch = m.attendees.some(
+                    p => typeof p === 'string' && p.localeCompare(canonicalName, 'pl', { sensitivity: 'base' }) === 0
+                );
+                if (alreadyInMatch) {
                     rejectionReason = 'already_signed';
                     return false;
                 }
 
-                m.attendees.push(name);
-                if (!Array.isArray(state.all_players)) state.all_players = [];
-                if (!state.all_players.includes(name)) {
-                    state.all_players.push(name);
+                m.attendees.push(canonicalName);
+                if (!existingDirName) {
+                    state.all_players.push(canonicalName);
                     if (!state.player_skills) state.player_skills = {};
-                    state.player_skills[name] = 3;
+                    state.player_skills[canonicalName] = 3;
                 }
                 return state;
             }, (success, err) => {
                 isMatchActionPending = false;
                 if (success) {
                     renderCurrentView();
-                    showToast(`Zapisano: ${name} ✅`);
+                    showToast(`Zapisano: ${resolvedName} ✅`);
                 } else if (err) {
                     showToast(`Błąd zapisu: ${err.message || 'spróbuj ponownie'}`);
                 } else if (rejectionReason === 'already_signed') {
-                    showToast(`${name} jest już na liście tego meczu.`);
+                    showToast(`${resolvedName} jest już na liście tego meczu.`);
                 } else if (rejectionReason === 'missing_match') {
                     renderCurrentView();
                     showToast('Nie znaleziono wybranego meczu. Odświeżono listę.');
@@ -1058,17 +1071,39 @@
                 showToast("Tylko Organizator może wypisywać innych graczy! 🔒");
                 return;
             }
-            if (!confirm(`Czy na pewno usunąć z listy gracza: ${name}?`)) return;
-            isMatchActionPending = true;
-
             const targetMonth = AppState.currentMonth;
             const targetMatchIndex = AppState.currentMatchIndex;
+            const currentMatch = AppState.months?.[targetMonth]?.matches?.[targetMatchIndex];
+            if (!currentMatch) return;
+
+            const currentPhase = getMatchLifecyclePhase(currentMatch);
+            if (!isAdmin && (currentMatch.isCancelled || isMatchFinished(currentMatch) || currentPhase === 'live' || currentPhase === 'post_mvp' || currentPhase === 'finished')) {
+                showToast("Nie można się wypisać — mecz jest odwołany, już trwa albo się odbył. 🔒");
+                return;
+            }
+
+            if (!confirm(`Czy na pewno usunąć z listy gracza: ${name}?`)) return;
+            const affectsPlayingSquad = getMatchPlayingSquad(currentMatch).includes(name)
+                || Boolean(currentMatch.teams && ((currentMatch.teams.dark || []).includes(name) || (currentMatch.teams.light || []).includes(name)));
+            if (affectsPlayingSquad && !confirmSquadChangeWithActiveBets(currentMatch, `Wypisanie gracza ${name}`)) return;
+
+            isMatchActionPending = true;
             let wasInMainSquad = false;
             let firstReserve = null;
+            let rejectionReason = null;
 
             atomicStateTransaction((state) => {
+                rejectionReason = null;
                 const m = state.months?.[targetMonth]?.matches?.[targetMatchIndex];
                 if (!m || !Array.isArray(m.attendees)) return false;
+
+                if (!isAdmin) {
+                    const remotePhase = getMatchLifecyclePhase(m);
+                    if (m.isCancelled || isMatchFinished(m) || remotePhase === 'live' || remotePhase === 'post_mvp' || remotePhase === 'finished') {
+                        rejectionReason = 'locked_phase';
+                        return false;
+                    }
+                }
 
                 const oldAttendees = m.attendees;
                 const playingLimit = getMatchPlayingLimit(m);
@@ -1084,13 +1119,21 @@
                 if (m.votes && m.votes[name]) {
                     delete m.votes[name];
                 }
+                if (m.specialVotes && m.specialVotes[name]) {
+                    delete m.specialVotes[name];
+                }
+                if (m.mvpTieBreak && m.mvpTieBreak.votes && m.mvpTieBreak.votes[name]) {
+                    delete m.mvpTieBreak.votes[name];
+                }
+                let squadAffected = wasInMainSquad;
                 if (m.teams) {
                     const wasInTeams = (Array.isArray(m.teams.dark) && m.teams.dark.includes(name)) || (Array.isArray(m.teams.light) && m.teams.light.includes(name));
                     if (Array.isArray(m.teams.dark)) m.teams.dark = m.teams.dark.filter(p => p !== name);
                     if (Array.isArray(m.teams.light)) m.teams.light = m.teams.light.filter(p => p !== name);
-                    if (wasInTeams && typeof invalidateMatchPreLockOddsCache === 'function') {
-                        invalidateMatchPreLockOddsCache(m);
-                    }
+                    if (wasInTeams) squadAffected = true;
+                }
+                if (squadAffected && typeof invalidateMatchPreLockOddsCache === 'function') {
+                    invalidateMatchPreLockOddsCache(m);
                 }
                 return state;
             }, (success) => {
@@ -1102,6 +1145,9 @@
                     } else {
                         showToast(`Wypisano: ${name}`);
                     }
+                } else if (rejectionReason === 'locked_phase') {
+                    renderCurrentView();
+                    showToast("Nie można się wypisać — mecz jest odwołany, już trwa albo się odbył. 🔒");
                 }
             });
         }
@@ -1114,6 +1160,7 @@
                 if (!currentMatch) return;
 
                 if (!confirm(`Czy na pewno wyczyścić cały skład na mecz ${currentMatch.date}? Wszyscy gracze zostaną wypisani.`)) return;
+                if (!confirmSquadChangeWithActiveBets(currentMatch, 'Wyczyszczenie całego składu')) return;
 
                 commitProfileCloudMutation((stateObj) => {
                     const m = stateObj.months?.[targetMonth]?.matches?.[targetMatchIndex];
@@ -1264,6 +1311,12 @@
                     return;
                 }
 
+                const nextExtraPreview = (typeof targetCount === 'number')
+                    ? Math.max(0, Math.min(availableExtraPreview, targetCount))
+                    : (currentExtraPreview > 0 ? 0 : availableExtraPreview);
+                if (nextExtraPreview === currentExtraPreview) return;
+                if (!confirmSquadChangeWithActiveBets(currentMatch, 'Zmiana limitu składu meczowego')) return;
+
                 let newExtra = 0;
                 commitProfileCloudMutation((stateObj) => {
                     const m = stateObj.months?.[targetMonth]?.matches?.[targetMatchIndex];
@@ -1276,8 +1329,22 @@
                     } else {
                         newExtra = currentExtra > 0 ? 0 : availableExtra;
                     }
+                    if (newExtra === currentExtra) return false;
                     if (newExtra > 0) m.extraPlayingCount = newExtra;
                     else delete m.extraPlayingCount;
+
+                    const activeSquad = getMatchPlayingSquad(m);
+                    if (m.teams) {
+                        if (Array.isArray(m.teams.dark)) {
+                            m.teams.dark = m.teams.dark.filter(p => activeSquad.includes(p));
+                        }
+                        if (Array.isArray(m.teams.light)) {
+                            m.teams.light = m.teams.light.filter(p => activeSquad.includes(p));
+                        }
+                    }
+                    if (typeof invalidateMatchPreLockOddsCache === 'function') {
+                        invalidateMatchPreLockOddsCache(m);
+                    }
                     return stateObj;
                 }, {
                     onDone: (ok) => {

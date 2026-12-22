@@ -134,17 +134,36 @@
                 lastScheduledPendingMatchKey = null;
             }
 
-            // Automatyczne przejście fazowe (np. piątek 19:45 -> LIVE, 21:45 -> PO MECZU)
+            // Automatyczne przejście fazowe (np. piątek 19:45 -> LIVE, 20:00 -> blokada Typera, 21:45 -> PO MECZU)
             const phase = getMatchLifecyclePhase(currentMatch);
-            const phaseKey = `${matchKey}::${phase}`;
+            const isTyperLockedNow = (typeof isMatchBettingLocked === 'function') ? isMatchBettingLocked(currentMatch) : false;
+            const phaseKey = `${matchKey}::${phase}::${isTyperLockedNow ? '1' : '0'}`;
             const phaseChangedOnSameMatch = Boolean(
                 lastRenderedMatchPhaseKey &&
                 lastRenderedMatchPhaseKey.startsWith(`${matchKey}::`) &&
                 lastRenderedMatchPhaseKey !== phaseKey
             );
             lastRenderedMatchPhaseKey = phaseKey;
-            if (phaseChangedOnSameMatch && !didAutoUnlockRender && currentActiveTab === 'matches') {
-                renderMatchesTab();
+            if (phaseChangedOnSameMatch) {
+                const activeEl = document.activeElement;
+                const isEditingMvp = Boolean(
+                    activeEl &&
+                    (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT' || activeEl.tagName === 'TEXTAREA') &&
+                    activeEl.closest &&
+                    activeEl.closest('#mvpCardSection, #dedicatedMvpModal')
+                );
+                if (!didAutoUnlockRender && currentActiveTab === 'matches') {
+                    renderMatchesTab();
+                    if (!isEditingMvp && typeof renderIntegratedMvpCard === 'function') {
+                        renderIntegratedMvpCard();
+                    }
+                } else if (currentActiveTab === 'typer' && typeof renderTyperTab === 'function') {
+                    renderTyperTab();
+                }
+                const dedModal = document.getElementById('dedicatedMvpModal');
+                if (dedModal && !dedModal.classList.contains('hidden') && !isEditingMvp && typeof renderDedicatedMvpModal === 'function') {
+                    renderDedicatedMvpModal();
+                }
             }
 
             if (!labelEl || !valueEl) return;
@@ -346,11 +365,12 @@
             try {
                 localStorage.setItem('siatka_user_selected_month', mName);
                 const url = new URL(window.location.href);
-                if (url.searchParams.has('match') || url.searchParams.has('mvp') || url.searchParams.has('vote') || url.searchParams.has('glosuj')) {
+                if (url.searchParams.has('match') || url.searchParams.has('mvp') || url.searchParams.has('vote') || url.searchParams.has('glosuj') || url.searchParams.has('date')) {
                     url.searchParams.delete('match');
                     url.searchParams.delete('mvp');
                     url.searchParams.delete('vote');
                     url.searchParams.delete('glosuj');
+                    url.searchParams.delete('date');
                     window.history.replaceState({}, document.title, url.toString());
                 }
             } catch(e) {}
@@ -380,8 +400,20 @@
                 return `<div class="text-xs text-slate-500 py-0.5 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span><span>Jeszcze nie wpisano wyniku spotkania</span></div>`;
             }
 
+            const resolveIsADark = (teamAName, teamBName) => {
+                const darkName = String(match?.teams?.darkName || '').trim().toLowerCase();
+                const lightName = String(match?.teams?.lightName || '').trim().toLowerCase();
+                const aLow = String(teamAName || '').trim().toLowerCase();
+                const bLow = String(teamBName || '').trim().toLowerCase();
+                if (darkName && aLow === darkName) return true;
+                if (lightName && aLow === lightName) return false;
+                if (darkName && bLow === darkName) return false;
+                if (lightName && bLow === lightName) return true;
+                return !aLow.includes('jasn') && (aLow.includes('ciemn') || !bLow.includes('ciemn'));
+            };
+
             // Pattern: "Drużyna Ciemna 1 : 3 Drużyna Jasna (25:21, 23:25, 25:18, 25:20)"
-            const matchWithSets = scoreStr.match(/^(.*?)\s+(\d+)\s*:\s*(\d+)\s+(.*?)\s*\((.*?)\)$/);
+            const matchWithSets = scoreStr.match(/^(.*?)\s+(\d+)\s*:\s*(\d+)\s+(.*?)\s*\(([^()]*)\)\s*$/);
             if (matchWithSets) {
                 const teamA = matchWithSets[1].trim();
                 const scoreA = matchWithSets[2].trim();
@@ -427,7 +459,7 @@
                         const darkProb = oddsObj.darkProb !== undefined ? oddsObj.darkProb : 50;
                         const lightProb = oddsObj.lightProb !== undefined ? oddsObj.lightProb : 50;
 
-                        const isADark = !teamA.toLowerCase().includes('jasn') && (teamA.toLowerCase().includes('ciemn') || !teamB.toLowerCase().includes('ciemn'));
+                        const isADark = resolveIsADark(teamA, teamB);
                         const oddsA = isADark ? darkOdds : lightOdds;
                         const probA = isADark ? darkProb : lightProb;
                         const oddsB = isADark ? lightOdds : darkOdds;
@@ -511,7 +543,7 @@
                         const darkProb = oddsObj.darkProb !== undefined ? oddsObj.darkProb : 50;
                         const lightProb = oddsObj.lightProb !== undefined ? oddsObj.lightProb : 50;
 
-                        const isADark = !teamA.toLowerCase().includes('jasn') && (teamA.toLowerCase().includes('ciemn') || !teamB.toLowerCase().includes('ciemn'));
+                        const isADark = resolveIsADark(teamA, teamB);
                         const oddsA = isADark ? darkOdds : lightOdds;
                         const probA = isADark ? darkProb : lightProb;
                         const oddsB = isADark ? lightOdds : darkOdds;

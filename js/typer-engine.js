@@ -233,7 +233,10 @@
                 sDark = parseInt(score.dark, 10);
                 sLight = parseInt(score.light, 10);
             } else if (typeof score === 'string') {
-                const m = score.match(/(\d+)\s*:\s*(\d+)/);
+                const withoutSets = score.replace(/\s*\(([^()]*)\)\s*$/, '').trim();
+                const m = withoutSets.match(/(?:^|\s)(\d+)\s+:\s+(\d+)(?:\s|$)/)
+                    || withoutSets.match(/(?:^|\s)(\d+)\s*:\s*(\d+)(?:\s|$)/)
+                    || withoutSets.match(/(\d+)\s*:\s*(\d+)/);
                 if (m) {
                     sDark = parseInt(m[1], 10);
                     sLight = parseInt(m[2], 10);
@@ -1179,7 +1182,9 @@
                 spec_streak_set1: '1. Set (Smaczek)',
                 spec_rookie_mvp: 'Nowy Król MVP',
                 spec_close_sets: 'Mecz na żyletki',
-                spec_loser_mvp: 'MVP z przegranej ekipy'
+                spec_loser_mvp: 'MVP z przegranej ekipy',
+                spec_mvp_landslide: 'Wyraźny Król MVP',
+                spec_four_winners: '4 różnych laureatów'
             };
 
             for (let pass = 0; pass < 4; pass++) {
@@ -2441,7 +2446,9 @@
                 setTimeout(() => pinEl?.focus(), 180);
                 return false;
             }
-            if (!verifyPin(pinVal, pinHash) && !verifyAdminPin(pinVal)) {
+            const usedOwnPin = verifyPin(pinVal, pinHash);
+            const usedAdminPin = !usedOwnPin && verifyAdminPin(pinVal);
+            if (!usedOwnPin && !usedAdminPin) {
                 setInlineAuthError('typerGuestPinError', `Nieprawidłowy kod PIN dla gracza ${voter}.`);
                 showToast(`🔒 Nieprawidłowy kod PIN dla ${voter}!`);
                 if (typerIsDrawerOpen) toggleTyperSlipDrawer(false);
@@ -2450,14 +2457,19 @@
                 return false;
             }
             setInlineAuthError('typerGuestPinError', '');
-            loggedPlayer = voter;
-            localStorage.setItem('siatka_active_player', voter);
-            if (voter === ORGANIZER_NAME || verifyAdminPin(pinVal)) {
-                isAdmin = true;
-                localStorage.setItem('siatka_is_admin', 'true');
+            if (usedOwnPin) {
+                loggedPlayer = voter;
+                localStorage.setItem('siatka_active_player', voter);
+                if (voter === ORGANIZER_NAME) {
+                    isAdmin = true;
+                    localStorage.setItem('siatka_is_admin', 'true');
+                } else {
+                    isAdmin = false;
+                    localStorage.removeItem('siatka_is_admin');
+                }
+                sessionStorage.removeItem('siatka_guest_mode');
+                checkUserAuthSession();
             }
-            sessionStorage.removeItem('siatka_guest_mode');
-            checkUserAuthSession();
             return true;
         }
 
@@ -2468,7 +2480,9 @@
                 return;
             }
             if (verifyTyperGuestPinIfNeeded(voter)) {
-                showToast(`Zalogowano jako ${voter}! 🔓`);
+                showToast(loggedPlayer === voter
+                    ? `Zalogowano jako ${voter}! 🔓`
+                    : `Autoryzowano jednorazowo (PIN Organizatora) 🔓`);
                 renderTyperTab();
             }
         }
@@ -2623,6 +2637,12 @@
                 return;
             }
 
+            const canUseCloudTx = Boolean(db && isOnlineSync && hasLoadedRemoteState && typeof atomicStateTransaction === 'function');
+            if (db && !canUseCloudTx) {
+                showToast("Brak połączenia z bazą — poczekaj na diodę LIVE i spróbuj ponownie.");
+                return;
+            }
+
             const isModifying = Boolean(currentMatch.predictions && currentMatch.predictions[voter]);
             const preview = calculateTyperSlipPreview(items, typerSlipMode);
             const finalPayout = (typerSlipMode === 'ako') ? preview.finalAko : preview.singleMaxPayout;
@@ -2676,7 +2696,7 @@
                 }
             };
 
-            if (db && isOnlineSync && hasLoadedRemoteState && typeof atomicStateTransaction === 'function') {
+            if (canUseCloudTx) {
                 const snapSafe = snapshot ? stripUndefinedForFirebase(snapshot) : null;
                 const oddsSafe = frozenOdds ? stripUndefinedForFirebase(frozenOdds) : null;
                 const expectedTeamsSig = currentRenderedTyperMarkets?.teamsSig || getMatchTeamsSignature(currentMatch, true);
@@ -2728,7 +2748,7 @@
                         showToast("Nie udało się zapisać kuponu w chmurze. Sprawdź połączenie i spróbuj ponownie.");
                     }
                 });
-            } else {
+            } else if (!db) {
                 if (!currentMatch.predictions) currentMatch.predictions = {};
                 currentMatch.predictions[voter] = newPrediction;
                 syncState();
@@ -2749,6 +2769,11 @@
                 renderTyperTab();
                 return;
             }
+            const canUseCloudTx = Boolean(db && isOnlineSync && hasLoadedRemoteState && typeof atomicStateTransaction === 'function');
+            if (db && !canUseCloudTx) {
+                showToast("Brak połączenia z bazą — poczekaj na diodę LIVE i spróbuj ponownie.");
+                return;
+            }
             if (!verifyTyperGuestPinIfNeeded(playerName)) return;
             if (!confirm(`Czy na pewno wycofać kupon gracza ${playerName} na ten mecz?`)) return;
 
@@ -2761,7 +2786,7 @@
                 showToast(`Wycofano kupon dla ${playerName}.`);
             };
 
-            if (db && isOnlineSync && hasLoadedRemoteState && typeof atomicStateTransaction === 'function') {
+            if (canUseCloudTx) {
                 let removeRejectedLocked = false;
                 isTyperActionPending = true;
                 atomicStateTransaction((remoteState) => {
@@ -2788,7 +2813,7 @@
                         showToast("Nie udało się wycofać kuponu w chmurze. Sprawdź połączenie i spróbuj ponownie.");
                     }
                 });
-            } else {
+            } else if (!db) {
                 delete currentMatch.predictions[playerName];
                 if (Object.keys(currentMatch.predictions).length === 0 && typeof invalidateMatchPreLockOddsCache === 'function') {
                     invalidateMatchPreLockOddsCache(currentMatch);
@@ -2837,21 +2862,12 @@
             const mvpFinished = Boolean(match && typeof isMvpVotingFinished === 'function' && isMvpVotingFinished(match));
             const mvpWinners = (mvpFinished && typeof getMatchMvpWinners === 'function') ? getMatchMvpWinners(match) : [];
 
-            const mvpVoteCounts = {};
-            let totalMvpVotes = 0;
-            let maxMvpVotes = 0;
-            if (mvpFinished && match?.votes && typeof match.votes === 'object') {
-                const validAttendees = (typeof getMatchPlayingSquad === 'function') ? getMatchPlayingSquad(match) : [];
-                const filterBySquad = validAttendees.length > 0;
-                Object.entries(match.votes).forEach(([voterName, nom]) => {
-                    if (filterBySquad && !validAttendees.includes(voterName)) return;
-                    if (nom) {
-                        mvpVoteCounts[nom] = (mvpVoteCounts[nom] || 0) + 1;
-                        totalMvpVotes++;
-                        if (mvpVoteCounts[nom] > maxMvpVotes) maxMvpVotes = mvpVoteCounts[nom];
-                    }
-                });
-            }
+            const mvpTallyInfo = (mvpFinished && typeof getMatchMvpTally === 'function')
+                ? getMatchMvpTally(match)
+                : { tally: {}, totalVotes: 0, maxVotes: 0 };
+            const mvpVoteCounts = mvpTallyInfo.tally || {};
+            const totalMvpVotes = mvpTallyInfo.totalVotes || 0;
+            const maxMvpVotes = mvpTallyInfo.maxVotes || 0;
 
             const specialAwards = (mvpFinished && typeof getMatchSpecialAwardWinners === 'function')
                 ? getMatchSpecialAwardWinners(match)
@@ -3157,7 +3173,7 @@
                     });
                     const winKeys = Object.keys(winCatCount);
                     if (winKeys.length === 0) return makeRes('push', 1.00);
-                    const allDistinct = winKeys.every(w => winCatCount[w] === 1);
+                    const allDistinct = winKeys.length === 4 && winKeys.every(w => winCatCount[w] === 1);
                     return makeRes((item.choiceId === 'yes') === allDistinct ? 'won' : 'lost');
                 }
 
@@ -3642,23 +3658,11 @@
                         }
                     }
                     if (typeof isMvpVotingFinished === 'function' && isMvpVotingFinished(m)) {
-                        if (m.votes && typeof m.votes === 'object') {
-                            const validAtt = (typeof getMatchPlayingSquad === 'function') ? getMatchPlayingSquad(m) : [];
-                            const filterSq = validAtt.length > 0;
-                            const vCnt = {};
-                            let totV = 0;
-                            let maxV = 0;
-                            Object.entries(m.votes).forEach(([vn, nom]) => {
-                                if (filterSq && !validAtt.includes(vn)) return;
-                                if (nom) {
-                                    vCnt[nom] = (vCnt[nom] || 0) + 1;
-                                    totV++;
-                                    if (vCnt[nom] > maxV) maxV = vCnt[nom];
-                                }
-                            });
-                            if (totV > 0) {
+                        if (typeof getMatchMvpTally === 'function') {
+                            const mvpTally = getMatchMvpTally(m);
+                            if (mvpTally.totalVotes > 0) {
                                 mvpVoteMatchCount++;
-                                if ((maxV * 5) > (totV * 2)) mvpLandslideHits++;
+                                if ((mvpTally.maxVotes * 5) > (mvpTally.totalVotes * 2)) mvpLandslideHits++;
                             }
                         }
                         if (typeof getMatchSpecialAwardWinners === 'function') {
@@ -3676,7 +3680,8 @@
                                 fourWinnersMatchCount++;
                                 const winCnt = {};
                                 cats.forEach(c => (aw?.[c]?.winners || []).forEach(w => { winCnt[w] = (winCnt[w] || 0) + 1; }));
-                                if (Object.values(winCnt).every(cnt => cnt === 1)) fourWinnersHits++;
+                                const winKeys = Object.keys(winCnt);
+                                if (winKeys.length === 4 && winKeys.every(w => winCnt[w] === 1)) fourWinnersHits++;
                             }
                         }
                     }

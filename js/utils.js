@@ -225,7 +225,7 @@
             return guess1;
         }
 
-        function getLocalDateKey(date = getAuthoritativeNow()) {
+        function getLeagueDateParts(date = getAuthoritativeNow()) {
             try {
                 const fmt = new Intl.DateTimeFormat('en-US', {
                     timeZone: LEAGUE_TIMEZONE,
@@ -235,16 +235,28 @@
                 });
                 const parts = {};
                 fmt.formatToParts(date).forEach(p => {
-                    if (p.type !== 'literal') parts[p.type] = p.value;
+                    if (p.type !== 'literal') parts[p.type] = parseInt(p.value, 10);
                 });
-                if (parts.year && parts.month && parts.day) {
-                    return `${parts.year}-${parts.month}-${parts.day}`;
+                if (Number.isFinite(parts.year) && Number.isFinite(parts.month) && Number.isFinite(parts.day)) {
+                    return {
+                        year: parts.year,
+                        month: parts.month,
+                        monthIndex: parts.month - 1,
+                        day: parts.day
+                    };
                 }
             } catch (e) {}
-            const year = date.getFullYear();
-            const month = String(date.getMonth() + 1).padStart(2, '0');
-            const day = String(date.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
+            return {
+                year: date.getFullYear(),
+                month: date.getMonth() + 1,
+                monthIndex: date.getMonth(),
+                day: date.getDate()
+            };
+        }
+
+        function getLocalDateKey(date = getAuthoritativeNow()) {
+            const p = getLeagueDateParts(date);
+            return `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
         }
 
         function isValidDateKey(value) {
@@ -339,9 +351,9 @@
 
         function findCurrentCalendarMonthKey(stateObj = AppState) {
             const monthsObj = stateObj?.months || {};
-            const now = (typeof getAuthoritativeNow === 'function') ? getAuthoritativeNow() : new Date();
-            const curYear = now.getFullYear();
-            const curMonthIdx = now.getMonth();
+            const nowParts = getLeagueDateParts(getAuthoritativeNow());
+            const curYear = nowParts.year;
+            const curMonthIdx = nowParts.monthIndex;
             const baseName = POLISH_MONTHS[curMonthIdx];
             if (!baseName) return null;
 
@@ -396,8 +408,7 @@
         }
 
         function getCurrentSeasonYear() {
-            const now = (typeof getAuthoritativeNow === 'function') ? getAuthoritativeNow() : new Date();
-            return String(now.getFullYear());
+            return String(getLeagueDateParts(getAuthoritativeNow()).year);
         }
 
         function getDefaultSeasonYear(stateObj = AppState) {
@@ -451,8 +462,8 @@
                 }
                 return { year: nextYear, monthIndex: nextMonthIdx };
             }
-            const now = new Date();
-            return { year: now.getFullYear(), monthIndex: now.getMonth() };
+            const nowParts = getLeagueDateParts(getAuthoritativeNow());
+            return { year: nowParts.year, monthIndex: nowParts.monthIndex };
         }
 
         function openAddMonthModal() {
@@ -672,37 +683,121 @@
             return hasAttendees && Boolean(match.date && match.date < todayStr);
         }
 
+        function confirmSquadChangeWithActiveBets(match, actionLabel = 'Zmiana składów') {
+            if (!match || !match.predictions || typeof match.predictions !== 'object') return true;
+            const betsCount = Object.keys(match.predictions).length;
+            if (betsCount === 0) return true;
+            if (typeof isMatchBettingLocked === 'function' && isMatchBettingLocked(match)) return true;
+            const kuponWord = betsCount === 1
+                ? 'kupon'
+                : ((betsCount % 10 >= 2 && betsCount % 10 <= 4 && !(betsCount % 100 >= 12 && betsCount % 100 <= 14)) ? 'kupony' : 'kuponów');
+            return confirm(`⚠️ Na ten mecz postawiono już ${betsCount} ${kuponWord} w Typerze.\n\n${actionLabel} unieważni/zmieni obecny snapshot kursów przedmeczowych. Kontynuować?`);
+        }
+
+        function getValidMatchMvpVotes(match) {
+            const validVotes = {};
+            if (!match || !match.votes || typeof match.votes !== 'object') return validVotes;
+            const squad = getMatchPlayingSquad(match);
+            const filterBySquad = squad.length > 0;
+            Object.entries(match.votes).forEach(([voterName, nominee]) => {
+                if (!nominee || typeof nominee !== 'string') return;
+                if (nominee === voterName) return;
+                if (filterBySquad && (!squad.includes(voterName) || !squad.includes(nominee))) return;
+                validVotes[voterName] = nominee;
+            });
+            return validVotes;
+        }
+
+        function getMatchMvpTally(match) {
+            const validVotes = getValidMatchMvpVotes(match);
+            const tally = {};
+            Object.values(validVotes).forEach(nom => {
+                tally[nom] = (tally[nom] || 0) + 1;
+            });
+            let maxVotes = 0;
+            let leaders = [];
+            Object.entries(tally).forEach(([nom, count]) => {
+                if (count > maxVotes) {
+                    maxVotes = count;
+                    leaders = [nom];
+                } else if (count === maxVotes && maxVotes > 0) {
+                    leaders.push(nom);
+                }
+            });
+            return {
+                validVotes,
+                tally,
+                totalVotes: Object.keys(validVotes).length,
+                maxVotes,
+                leaders
+            };
+        }
+
+        function getValidMatchMvpRunoffState(match) {
+            if (!match || !match.mvpTieBreak || !Array.isArray(match.mvpTieBreak.candidates) || match.mvpTieBreak.candidates.length < 2) {
+                return null;
+            }
+            const squad = getMatchPlayingSquad(match);
+            const candidates = match.mvpTieBreak.candidates.slice();
+            const eligibleVoters = squad.filter(p => !candidates.includes(p));
+            const rawTbVotes = (match.mvpTieBreak.votes && typeof match.mvpTieBreak.votes === 'object') ? match.mvpTieBreak.votes : {};
+            const validVotes = {};
+            eligibleVoters.forEach(voter => {
+                const nom = rawTbVotes[voter];
+                if (nom && candidates.includes(nom)) {
+                    validVotes[voter] = nom;
+                }
+            });
+            const tally = {};
+            candidates.forEach(c => { tally[c] = 0; });
+            Object.values(validVotes).forEach(nom => {
+                tally[nom] = (tally[nom] || 0) + 1;
+            });
+            let maxVotes = 0;
+            let leaders = [];
+            Object.entries(tally).forEach(([nom, cnt]) => {
+                if (cnt > maxVotes) {
+                    maxVotes = cnt;
+                    leaders = [nom];
+                } else if (cnt === maxVotes && maxVotes > 0) {
+                    leaders.push(nom);
+                }
+            });
+            const votesCast = Object.keys(validVotes).length;
+            const isFinished = match.mvpTieBreak.closed === true || eligibleVoters.length === 0 || votesCast >= eligibleVoters.length;
+            return {
+                candidates,
+                eligibleVoters,
+                validVotes,
+                votesCast,
+                tally,
+                maxVotes,
+                leaders,
+                isFinished,
+                closed: match.mvpTieBreak.closed === true,
+                adminDecidedWinner: match.mvpTieBreak.adminDecidedWinner || null
+            };
+        }
+
         function isMvpVotingFinished(match) {
             if (!match || match.isCancelled) return false;
             const attendees = getMatchPlayingSquad(match);
             if (attendees.length === 0) return false;
-            if (match.mvpClosed === true) return true;
 
-            const votesCount = attendees.filter(p => Boolean(match.votes && match.votes[p])).length;
-            const isMainRoundDone = (votesCount >= attendees.length && attendees.length > 0);
-            if (!isMainRoundDone) return false;
-
-            // Sprawdzenie czy aktywna jest dogrywka (runoff tie-break)
-            if (match.mvpTieBreak && Array.isArray(match.mvpTieBreak.candidates) && match.mvpTieBreak.candidates.length > 1) {
-                if (match.mvpTieBreak.closed === true) return true;
-                const eligibleVoters = attendees.filter(p => !match.mvpTieBreak.candidates.includes(p));
-                if (eligibleVoters.length === 0) return true;
-                const tbVotes = match.mvpTieBreak.votes || {};
-                const tbCount = eligibleVoters.filter(p => Boolean(tbVotes[p])).length;
-                return tbCount >= eligibleVoters.length;
+            // 1. Aktywna lub zapisana dogrywka (runoff tie-break) MUSI być sprawdzana przed ogólnym mvpClosed!
+            const runoff = getValidMatchMvpRunoffState(match);
+            if (runoff) {
+                return runoff.isFinished;
             }
 
-            if (match.date >= '2026-10-17') {
-                const votes = match.votes || {};
-                const tally = {};
-                Object.values(votes).forEach(nom => { tally[nom] = (tally[nom] || 0) + 1; });
-                let maxV = 0;
-                let leaders = [];
-                Object.entries(tally).forEach(([nom, count]) => {
-                    if (count > maxV) { maxV = count; leaders = [nom]; }
-                    else if (count === maxV && maxV > 0) { leaders.push(nom); }
-                });
-                if (leaders.length > 1 && maxV > 0) {
+            const { totalVotes, maxVotes, leaders } = getMatchMvpTally(match);
+            const isMainRoundDone = match.mvpClosed === true || (totalVotes >= attendees.length && attendees.length > 0);
+            if (!isMainRoundDone) return false;
+
+            // 2. Od 2026-10-17 remis na szczycie wymaga dogrywki (o ile są uprawnieni głosujący spoza liderów)
+            if (match.date >= '2026-10-17' && leaders.length > 1 && maxVotes > 0) {
+                const eligibleVoters = attendees.filter(p => !leaders.includes(p));
+                if (eligibleVoters.length > 0) {
                     return false;
                 }
             }
@@ -714,42 +809,22 @@
             if (!match || match.isCancelled) return [];
             if (!isMvpVotingFinished(match)) return [];
 
-            // 1. Zwycięzca dogrywki, jeśli dogrywka miała miejsce
-            if (match.mvpTieBreak && Array.isArray(match.mvpTieBreak.candidates) && match.mvpTieBreak.candidates.length > 1) {
-                if (match.mvpTieBreak.adminDecidedWinner) return [match.mvpTieBreak.adminDecidedWinner];
-                const tbVotes = match.mvpTieBreak.votes || {};
-                const tbTally = {};
-                match.mvpTieBreak.candidates.forEach(c => { tbTally[c] = 0; });
-                Object.entries(tbVotes).forEach(([voter, nominee]) => {
-                    if (match.mvpTieBreak.candidates.includes(nominee)) {
-                        tbTally[nominee] = (tbTally[nominee] || 0) + 1;
-                    }
-                });
-                let maxTb = -1;
-                let tbLeaders = [];
-                Object.entries(tbTally).forEach(([nom, cnt]) => {
-                    if (cnt > maxTb) { maxTb = cnt; tbLeaders = [nom]; }
-                    else if (cnt === maxTb) { tbLeaders.push(nom); }
-                });
-                if (tbLeaders.length === 1 && maxTb > 0) return [tbLeaders[0]];
-                return tbLeaders.length ? [tbLeaders[0]] : [];
+            // 1. Wynik dogrywki, jeśli dogrywka miała miejsce
+            const runoff = getValidMatchMvpRunoffState(match);
+            if (runoff) {
+                if (runoff.adminDecidedWinner) return [runoff.adminDecidedWinner];
+                if (runoff.maxVotes === 0 || runoff.leaders.length === 0) return [];
+                return runoff.leaders;
             }
 
-            // 2. Standardowe głosowanie
-            const votes = match.votes || {};
-            const tally = {};
-            Object.values(votes).forEach(nom => { tally[nom] = (tally[nom] || 0) + 1; });
-            let maxV = 0;
-            let leaders = [];
-            Object.entries(tally).forEach(([nom, count]) => {
-                if (count > maxV) { maxV = count; leaders = [nom]; }
-                else if (count === maxV && maxV > 0) { leaders.push(nom); }
-            });
-            if (maxV === 0 || leaders.length === 0) return [];
+            // 2. Standardowe głosowanie (przefiltrowane przez getMatchMvpTally)
+            const { maxVotes, leaders } = getMatchMvpTally(match);
+            if (maxVotes === 0 || leaders.length === 0) return [];
 
-            // Od 2026-10-17 obowiązuje dogrywka (runoff) – jeśli brak dogrywki lub jest remis w toku, brak pojedynczego zwycięzcy
             if (match.date >= '2026-10-17') {
-                return leaders.length === 1 ? [leaders[0]] : [];
+                if (leaders.length === 1) return [leaders[0]];
+                const eligibleVoters = getMatchPlayingSquad(match).filter(p => !leaders.includes(p));
+                return eligibleVoters.length === 0 ? leaders : [];
             }
             // Przed 2026-10-17: jeśli był remis w głosowaniu zasadniczym, obaj liderzy zostają MVP ex aequo
             return leaders;
@@ -811,11 +886,10 @@
         function getDaysSinceDate(dateStr) {
             if (!isValidDateKey(dateStr)) return 999;
             const [y, m, d] = dateStr.split('-').map(Number);
-            const matchDate = new Date(y, m - 1, d);
-            const now = getAuthoritativeNow();
-            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            const diffTime = today.getTime() - matchDate.getTime();
-            return Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const matchUtc = Date.UTC(y, m - 1, d);
+            const todayParts = getLeagueDateParts(getAuthoritativeNow());
+            const todayUtc = Date.UTC(todayParts.year, todayParts.month - 1, todayParts.day);
+            return Math.round((todayUtc - matchUtc) / (1000 * 60 * 60 * 24));
         }
 
         function isMatchFinished(match) {
@@ -1019,9 +1093,9 @@
             const banner = document.getElementById('newYearWelcomeBanner');
             if (!banner) return;
 
-            const now = (typeof getAuthoritativeNow === 'function') ? getAuthoritativeNow() : new Date();
-            const curYear = now.getFullYear();
-            const curMonth = now.getMonth(); // 0 = styczeń
+            const nowParts = getLeagueDateParts(getAuthoritativeNow());
+            const curYear = nowParts.year;
+            const curMonth = nowParts.monthIndex; // 0 = styczeń
             const yearStr = String(curYear);
             const prevYearStr = String(curYear - 1);
 
@@ -1041,14 +1115,20 @@
                 : null;
 
             const champChips = [];
-            if (prevSummary?.hallChampion) {
-                champChips.push(`<span class="new-year-welcome-chip inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-950/80 border border-amber-500/35 text-[10.5px] font-bold text-amber-200 whitespace-normal break-words leading-tight">🥇 Mistrz ${escapeHtml(prevYearStr)}: <strong class="text-white">${escapeHtml(prevSummary.hallChampion.name)}</strong></span>`);
+            const hallChampNames = prevSummary?.hallChampions?.length
+                ? prevSummary.hallChampions.map(c => c.name)
+                : (prevSummary?.hallChampion ? [prevSummary.hallChampion.name] : []);
+            if (hallChampNames.length) {
+                champChips.push(`<span class="new-year-welcome-chip inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-950/80 border border-amber-500/35 text-[10.5px] font-bold text-amber-200 whitespace-normal break-words leading-tight">🥇 Mistrz ${escapeHtml(prevYearStr)}: <strong class="text-white">${escapeHtml(hallChampNames.join(', '))}</strong></span>`);
             }
             if (prevSummary?.mvpKings?.length) {
                 champChips.push(`<span class="new-year-welcome-chip inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-950/80 border border-amber-500/35 text-[10.5px] font-bold text-amber-200 whitespace-normal break-words leading-tight">👑 Król MVP: <strong class="text-white">${escapeHtml(prevSummary.mvpKings.join(', '))}</strong></span>`);
             }
-            if (prevSummary?.typerKing) {
-                champChips.push(`<span class="new-year-welcome-chip inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-950/80 border border-fuchsia-500/35 text-[10.5px] font-bold text-fuchsia-200 whitespace-normal break-words leading-tight">🎯 Król Typera: <strong class="text-white">${escapeHtml(prevSummary.typerKing.playerName)}</strong></span>`);
+            const typerKingNames = prevSummary?.typerKings?.length
+                ? prevSummary.typerKings.map(k => k.playerName)
+                : (prevSummary?.typerKing ? [prevSummary.typerKing.playerName] : []);
+            if (typerKingNames.length) {
+                champChips.push(`<span class="new-year-welcome-chip inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-950/80 border border-fuchsia-500/35 text-[10.5px] font-bold text-fuchsia-200 whitespace-normal break-words leading-tight">🎯 Król Typera: <strong class="text-white">${escapeHtml(typerKingNames.join(', '))}</strong></span>`);
             }
 
             const badgesCount = (typeof getBadgeDefinitionsForYear === 'function') ? getBadgeDefinitionsForYear(yearStr).length : 28;
@@ -1118,8 +1198,7 @@
             }
 
             const attendees = getMatchPlayingSquad(latest.match);
-            const votes = latest.match.votes || {};
-            const totalVotes = Object.keys(votes).length;
+            const { validVotes: votes, totalVotes, maxVotes } = getMatchMvpTally(latest.match);
             const isAttendee = Boolean(loggedPlayer && attendees.includes(loggedPlayer));
             const hasVoted = Boolean(loggedPlayer && votes[loggedPlayer]);
 
@@ -1195,17 +1274,12 @@
                     `;
                 }
             } else {
-                const tally = {};
-                attendees.forEach(p => tally[p] = 0);
-                Object.values(votes).forEach(candidate => {
-                    if (tally[candidate] !== undefined) tally[candidate]++;
-                });
-                let maxV = 0, winners = [];
-                Object.entries(tally).forEach(([k, v]) => {
-                    if (v > maxV) { maxV = v; winners = [k]; }
-                    else if (v === maxV && maxV > 0) { winners.push(k); }
-                });
+                const winners = getMatchMvpWinners(latest.match);
+                const runoff = getValidMatchMvpRunoffState(latest.match);
                 const winnerDisplay = winners.length > 0 ? winners.join(' & ') : 'Zakończone';
+                const badgeDetail = runoff
+                    ? (runoff.maxVotes > 0 ? `⚡ ${pluralizeVotes(runoff.maxVotes)}` : '⚡ Dogrywka')
+                    : (maxVotes > 0 ? pluralizeVotes(maxVotes) : '');
 
                 bannerEl.innerHTML = `
                     <div class="bg-gradient-to-r from-amber-500/15 via-purple-950/20 to-slate-900 border border-amber-500/30 rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-3 shadow-md relative">
@@ -1218,8 +1292,8 @@
                                 </div>
                                 <div class="flex items-center gap-1.5 mt-1 flex-wrap">
                                     <span class="text-[11px] text-slate-300">Oficjalny MVP:</span>
-                                    <strong class="text-amber-300 font-black text-xs sm:text-sm whitespace-nowrap">${escapeHtml(winnerDisplay)}</strong>
-                                    <span class="text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.2 rounded whitespace-nowrap">${pluralizeVotes(maxV)}</span>
+                                    <strong class="text-amber-300 font-black text-xs sm:text-sm whitespace-normal break-words">${escapeHtml(winnerDisplay)}</strong>
+                                    ${badgeDetail ? `<span class="text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.2 rounded whitespace-nowrap">${badgeDetail}</span>` : ''}
                                 </div>
                             </div>
                         </div>
@@ -1262,7 +1336,7 @@
             }
             const targetTab = urlParams.get('tab');
             const targetSubtab = urlParams.get('subtab');
-            const targetMatchDate = urlParams.get('match') || urlParams.get('mvp') || urlParams.get('vote') || urlParams.get('glosuj');
+            const targetMatchDate = urlParams.get('match') || urlParams.get('mvp') || urlParams.get('vote') || urlParams.get('glosuj') || urlParams.get('date');
             const isMvpLink = urlParams.has('mvp') || urlParams.has('vote') || urlParams.has('glosuj');
 
             // Jeśli użytkownik wszedł z bezpośredniego linku do głosowania na MVP:
@@ -1320,7 +1394,7 @@
 
             const targetModal = urlParams.get('modal');
             if (targetModal === 'score') {
-                setTimeout(() => { if (typeof openScoreModal === 'function') openScoreModal(); }, 200);
+                setTimeout(() => { if (typeof editMatchScorePrompt === 'function') editMatchScorePrompt(); }, 200);
             } else if (targetModal === 'settings') {
                 setTimeout(() => { if (typeof openGroupSettingsModal === 'function') openGroupSettingsModal(); }, 200);
             } else if (targetModal === 'guest') {
@@ -1354,7 +1428,7 @@
 
             // 1. Jeśli w adresie URL przekazano konkretną datę meczu (np. z linku Messengera do MVP lub meczu)
             const urlParams = new URLSearchParams(window.location.search);
-            const targetMatchDate = urlParams.get('match') || urlParams.get('mvp') || urlParams.get('vote') || urlParams.get('glosuj');
+            const targetMatchDate = urlParams.get('match') || urlParams.get('mvp') || urlParams.get('vote') || urlParams.get('glosuj') || urlParams.get('date');
             const isMvpLink = urlParams.has('mvp') || urlParams.has('vote') || urlParams.has('glosuj') || urlParams.get('subtab') === 'mvp';
 
             if (targetMatchDate) {
@@ -1385,6 +1459,7 @@
                                 cleanUrl.searchParams.delete('mvp');
                                 cleanUrl.searchParams.delete('vote');
                                 cleanUrl.searchParams.delete('glosuj');
+                                cleanUrl.searchParams.delete('date');
                                 window.history.replaceState({}, document.title, cleanUrl.toString());
                             } catch(e) {}
                         }
@@ -1400,7 +1475,8 @@
                 const isFinished = isMvpVotingFinished(latestPlayed.match);
                 const attendees = getMatchPlayingSquad(latestPlayed.match);
                 const isAttendee = Boolean(loggedPlayer && attendees.includes(loggedPlayer));
-                const hasVoted = Boolean(loggedPlayer && latestPlayed.match.votes && latestPlayed.match.votes[loggedPlayer]);
+                const validLatestVotes = getValidMatchMvpVotes(latestPlayed.match);
+                const hasVoted = Boolean(loggedPlayer && validLatestVotes[loggedPlayer]);
 
                 // W piątek po meczu i całą sobotę (daysAgo <= 1): priorytet ma wczorajszy mecz!
                 // W niedzielę (daysAgo === 2): priorytet jeśli głosowanie jest w toku lub gracz jeszcze nie głosował

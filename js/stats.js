@@ -138,7 +138,7 @@
 
                         // 3 & 4. Bilans małych setów, małych punktów oraz Mistrz 5. Setów (Tie-break 3:2 / 2:3)
                         const scoreStr = typeof m.score === 'string' ? m.score : '';
-                        const parenMatch = scoreStr.match(/\((.*?)\)/);
+                        const parenMatch = scoreStr.match(/\(([^()]*)\)\s*$/);
                         const isFiveSetMatch = (matchSetsA === 3 && matchSetsB === 2) || (matchSetsA === 2 && matchSetsB === 3);
                         let tieBreakDarkWon = darkWonMatch;
 
@@ -448,8 +448,17 @@
         // ================= WYRÓŻNIENIA MECZOWE & TYTUŁY SEZONOWE =================
         function getGenderTitle(playerName, maleTitle, femaleTitle) {
             if (!playerName) return maleTitle;
-            const firstName = playerName.trim().split(/\s+/)[0].toLowerCase();
-            if (firstName === 'kuba') return maleTitle;
+            if (typeof detectFemalePlayer === 'function') {
+                return detectFemalePlayer(playerName) ? femaleTitle : maleTitle;
+            }
+            if (AppState?.player_genders && AppState.player_genders[playerName]) {
+                return AppState.player_genders[playerName] === 'F' ? femaleTitle : maleTitle;
+            }
+            const clean = String(playerName).replace(/\(.*?\)/g, '').trim();
+            if (!clean) return maleTitle;
+            const firstName = clean.split(/\s+/)[0].toLowerCase();
+            const maleExceptions = ['kuba', 'jakub', 'barnaba', 'kosma', 'jarema', 'bonawentura'];
+            if (maleExceptions.includes(firstName)) return maleTitle;
             if (firstName.endsWith('a')) return femaleTitle;
             return maleTitle;
         }
@@ -491,11 +500,23 @@
             }
         }
 
+        const lastSpecialAwardSelectCtxByPrefix = {};
+
         function populateSpecialAwardSelects(match, voter, prefix = '') {
             if (!match) return;
             const attendees = getMatchPlayingSquad(match);
             const availableCandidates = attendees.filter(p => !voter || p !== voter);
             const existingVotes = (voter && match.specialVotes && typeof match.specialVotes === 'object') ? (match.specialVotes[voter] || {}) : {};
+
+            const ctxMonth = (prefix === 'ded' && window.dedicatedMvpMatchInfo?.monthName)
+                ? window.dedicatedMvpMatchInfo.monthName
+                : AppState.currentMonth;
+            const ctxIdx = (prefix === 'ded' && window.dedicatedMvpMatchInfo?.matchIndex !== undefined)
+                ? window.dedicatedMvpMatchInfo.matchIndex
+                : AppState.currentMatchIndex;
+            const ctxKey = `${ctxMonth}_${ctxIdx}_${match.date || ''}::${voter || ''}`;
+            const ctxChanged = (lastSpecialAwardSelectCtxByPrefix[prefix] !== ctxKey);
+            lastSpecialAwardSelectCtxByPrefix[prefix] = ctxKey;
 
             const awards = [
                 { id: prefix === 'ded' ? 'dedVoteAwardBlock' : 'voteAwardBlock', key: 'block' },
@@ -508,11 +529,12 @@
                 const select = document.getElementById(a.id);
                 if (!select) return;
                 const savedVal = (existingVotes[a.key] && availableCandidates.includes(existingVotes[a.key])) ? existingVotes[a.key] : '';
-                const curVal = (select.value && availableCandidates.includes(select.value)) ? select.value : '';
+                const curVal = (!ctxChanged && select.value && availableCandidates.includes(select.value)) ? select.value : '';
                 const currentVal = curVal || savedVal;
                 select.innerHTML = `<option value="">-- Pomiń --</option>` + availableCandidates.map(p => {
                     return `<option value="${escapeHtml(p)}" ${p === currentVal ? 'selected' : ''}>${escapeHtml(p)}</option>`;
                 }).join('');
+                select.value = currentVal;
             });
 
             handleSpecialAwardChange(prefix);
@@ -522,8 +544,9 @@
             const badgeId = prefix === 'ded' ? 'dedAwardsCounterBadge' : 'awardsCounterBadge';
             const badgeEl = document.getElementById(badgeId);
             const hasSelected = badgeEl && !badgeEl.classList.contains('hidden');
-            if (detailsEl && hasSelected) {
-                detailsEl.open = true;
+            if (detailsEl) {
+                if (hasSelected) detailsEl.open = true;
+                else if (ctxChanged) detailsEl.open = false;
             }
         }
 
@@ -576,8 +599,6 @@
 
         let activeMvpCategory = 'mvp';
         let isMvpVotersViewMode = false;
-        let archivedActiveCategory = 'mvp';
-        let archivedIsVotersViewMode = false;
 
         function setMvpActiveCategory(cat) {
             activeMvpCategory = cat;
@@ -590,26 +611,35 @@
             renderIntegratedMvpCard();
         }
 
-        function setArchivedActiveCategory(cat, dateStr, monthName = null) {
-            archivedActiveCategory = cat;
-            archivedIsVotersViewMode = false;
-            openArchivedMatchModal(dateStr, monthName);
-        }
-
-        function toggleArchivedVotersViewMode(dateStr, monthName = null) {
-            archivedIsVotersViewMode = !archivedIsVotersViewMode;
-            openArchivedMatchModal(dateStr, monthName);
-        }
-
         function renderMatchVotingBreakdownHtml(match, activeCat = 'mvp', isVotersMode = false, isArchived = false) {
             if (!match || !isMvpVotingFinished(match)) return '';
             const attendees = getMatchPlayingSquad(match);
-            const votes = match.votes || {};
-            const specVotes = match.specialVotes || {};
+            const votes = getValidMatchMvpVotes(match);
+            const rawSpecVotes = (match.specialVotes && typeof match.specialVotes === 'object') ? match.specialVotes : {};
+            const specVotes = {};
+            Object.entries(rawSpecVotes).forEach(([voter, vObj]) => {
+                if (!attendees.includes(voter) || !vObj || typeof vObj !== 'object') return;
+                const cleanObj = {};
+                ['block', 'spike', 'defense', 'serve'].forEach(cat => {
+                    const cand = vObj[cat];
+                    if (cand && cand !== voter && attendees.includes(cand)) {
+                        cleanObj[cat] = cand;
+                    }
+                });
+                specVotes[voter] = cleanObj;
+            });
 
             const isArekApp = (typeof isFemalePlayer === 'function');
             const femaleAttendees = isArekApp ? attendees.filter(p => isFemalePlayer(p)) : [];
             const hasFemaleMvp = isArekApp && femaleAttendees.length >= 2 && Boolean(match.votesWomen);
+            const validWomenVotes = {};
+            if (hasFemaleMvp && match.votesWomen && typeof match.votesWomen === 'object') {
+                Object.entries(match.votesWomen).forEach(([voter, nom]) => {
+                    if (attendees.includes(voter) && nom && nom !== voter && femaleAttendees.includes(nom)) {
+                        validWomenVotes[voter] = nom;
+                    }
+                });
+            }
 
             const cats = [
                 { key: 'mvp', title: isArekApp ? 'MTV Spotkania' : 'MVP Spotkania', icon: '🏆', short: isArekApp ? 'MTV' : 'MVP' },
@@ -621,9 +651,7 @@
             ];
 
             const currentCatMeta = cats.find(c => c.key === activeCat) || cats[0];
-            const toggleFn = isArchived 
-                ? `toggleArchivedVotersViewMode('${escapeHtml(match.date)}')` 
-                : `toggleMvpVotersViewMode()`;
+            const toggleFn = `toggleMvpVotersViewMode()`;
 
             const gridColsClass = cats.length === 6 ? 'grid-cols-6' : 'grid-cols-5';
 
@@ -631,9 +659,7 @@
                 <div class="grid ${gridColsClass} gap-1 p-0.5 bg-slate-900 border border-slate-800/80 rounded-xl text-center">
                     ${cats.map(c => {
                         const isActive = (c.key === currentCatMeta.key);
-                        const onclickStr = isArchived 
-                            ? `setArchivedActiveCategory('${c.key}', '${escapeHtml(match.date)}')` 
-                            : `setMvpActiveCategory('${c.key}')`;
+                        const onclickStr = `setMvpActiveCategory('${c.key}')`;
                         return `
                             <button type="button" onclick="${onclickStr}" class="py-1 px-0.5 rounded-lg text-[9.5px] sm:text-[10px] font-black transition cursor-pointer ${isActive ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-400 hover:text-white'}">
                                 <span class="block text-xs">${c.icon}</span> ${c.short}
@@ -647,7 +673,7 @@
                 const votersListHtml = attendees.map(player => {
                     const mvpChoice = votes[player] || '—';
                     const s = specVotes[player] || {};
-                    const womenChoice = hasFemaleMvp ? (match.votesWomen?.[player] || '—') : null;
+                    const womenChoice = hasFemaleMvp ? (validWomenVotes[player] || '—') : null;
                     return `
                         <div class="bg-slate-900/90 border border-slate-800/80 rounded-xl px-2.5 py-1.5 text-xs space-y-1">
                             <div class="flex items-center justify-between gap-x-2 gap-y-0.5 flex-wrap border-b border-slate-800/60 pb-1">
@@ -694,8 +720,7 @@
                     votersMap[nominee].push(voter);
                 });
             } else if (currentCatMeta.key === 'mvpWomen') {
-                const vW = match.votesWomen || {};
-                Object.entries(vW).forEach(([voter, nominee]) => {
+                Object.entries(validWomenVotes).forEach(([voter, nominee]) => {
                     if (!nominee) return;
                     tallies[nominee] = (tallies[nominee] || 0) + 1;
                     if (!votersMap[nominee]) votersMap[nominee] = [];
@@ -807,9 +832,7 @@
                                 const winStr = winCount > 0 ? info.winners.map(w => escapeHtml(w)).join(' & ') : '—';
                                 const voteStr = info.maxVotes > 0 ? pluralizeVotes(info.maxVotes) : '';
                                 const isActive = (activeCat === c.key);
-                                const onclickStr = isArchived 
-                                    ? `setArchivedActiveCategory('${c.key}', '${escapeHtml(match.date)}')` 
-                                    : `setMvpActiveCategory('${c.key}')`;
+                                const onclickStr = `setMvpActiveCategory('${c.key}')`;
                                 return `
                                     <div onclick="${onclickStr}" class="award-card cursor-pointer ${isActive ? 'bg-amber-950/40 border-amber-400 ring-1 ring-amber-400/50' : 'bg-slate-950/80 hover:bg-slate-800/80 border-slate-800/80'} border p-1.5 rounded-xl flex flex-col justify-between transition active:scale-95 shadow-sm">
                                         <div class="flex items-center justify-between flex-wrap gap-x-1 gap-y-0.5 text-[9px] text-slate-400 font-bold">
@@ -846,9 +869,7 @@
                                 const winCount = info.winners.length;
                                 const voteStr = info.maxVotes > 0 ? pluralizeVotes(info.maxVotes) : '';
                                 const isActive = (activeCat === c.key);
-                                const onclickStr = isArchived 
-                                    ? `setArchivedActiveCategory('${c.key}', '${escapeHtml(match.date)}')` 
-                                    : `setMvpActiveCategory('${c.key}')`;
+                                const onclickStr = `setMvpActiveCategory('${c.key}')`;
 
                                 let winnersHtml = '<div class="text-xs font-black text-slate-500 leading-tight">Brak nominacji</div>';
                                 if (winCount === 1) {

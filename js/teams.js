@@ -55,6 +55,7 @@
                 showToast("Gracz musi znajdować się w składzie głównym tego meczu.");
                 return;
             }
+            if (!confirmSquadChangeWithActiveBets(currentMatch, `Przypisanie gracza ${playerName}`)) return;
 
             let rejectMsg = '';
             let teamTitle = targetTeamKey === 'dark' ? 'Drużyna Ciemna' : 'Drużyna Jasna';
@@ -119,6 +120,7 @@
             const targetMatchIndex = AppState.currentMatchIndex;
             const currentMatch = AppState.months[targetMonth]?.matches?.[targetMatchIndex];
             if (!currentMatch || !currentMatch.teams) return;
+            if (!confirmSquadChangeWithActiveBets(currentMatch, `Usunięcie gracza ${playerName} z drużyny`)) return;
 
             commitProfileCloudMutation((stateObj) => {
                 const m = stateObj.months?.[targetMonth]?.matches?.[targetMatchIndex];
@@ -221,6 +223,7 @@
                 showToast("Potrzebujesz min. 2 graczy w składzie głównym do losowania.");
                 return;
             }
+            if (!confirmSquadChangeWithActiveBets(currentMatch, 'Wylosowanie nowych składów')) return;
 
             const skills = AppState.player_skills || {};
             const p1 = "Kuba Parszewski";
@@ -495,6 +498,7 @@
             }
 
             if (!confirm("Czy na pewno zresetować podział na drużyny? Wszyscy gracze wrócą do puli nieprzypisanych.")) return;
+            if (!confirmSquadChangeWithActiveBets(currentMatch, 'Zresetowanie podziału drużyn')) return;
             commitProfileCloudMutation((stateObj) => {
                 const m = stateObj.months?.[targetMonth]?.matches?.[targetMatchIndex];
                 if (!m) return false;
@@ -1645,7 +1649,9 @@
             }
             const targetMonth = AppState.currentMonth;
             const targetMatchIndex = AppState.currentMatchIndex;
-            if (!AppState.months?.[targetMonth]?.matches?.[targetMatchIndex]) return;
+            const currentMatch = AppState.months?.[targetMonth]?.matches?.[targetMatchIndex];
+            if (!currentMatch) return;
+            if (!confirmSquadChangeWithActiveBets(currentMatch, 'Zamiana kolorów drużyn')) return;
 
             commitProfileCloudMutation((stateObj) => {
                 const m = stateObj.months?.[targetMonth]?.matches?.[targetMatchIndex];

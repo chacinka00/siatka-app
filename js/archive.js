@@ -6,32 +6,6 @@
             renderArchiveTab();
         }
 
-        function parseMatchSetsScore(scoreStr) {
-            if (!scoreStr) return null;
-            const matchWithSets = scoreStr.match(/^(.*?)\s+(\d+)\s*:\s*(\d+)\s+(.*?)\s*\((.*?)\)$/);
-            if (matchWithSets) {
-                return {
-                    setsA: parseInt(matchWithSets[2].trim(), 10),
-                    setsB: parseInt(matchWithSets[3].trim(), 10)
-                };
-            }
-            const matchSimple = scoreStr.match(/\s(\d+)\s*:\s*(\d+)\s/);
-            if (matchSimple) {
-                return {
-                    setsA: parseInt(matchSimple[1], 10),
-                    setsB: parseInt(matchSimple[2], 10)
-                };
-            }
-            const bareMatch = scoreStr.split('(')[0].match(/(\d+)\s*:\s*(\d+)/);
-            if (bareMatch) {
-                return {
-                    setsA: parseInt(bareMatch[1], 10),
-                    setsB: parseInt(bareMatch[2], 10)
-                };
-            }
-            return null;
-        }
-
         function renderArchiveTab(stateObj = null) {
             const container = document.getElementById('archiveMatchesList');
             if (!container) return;
@@ -158,21 +132,11 @@
                 const attendees = getMatchPlayingSquad(m);
                 const teams = m.teams || null;
                 const isFinished = isMvpVotingFinished(m);
-                const votes = m.votes || {};
-
                 const mvpWinners = isFinished ? getMatchMvpWinners(m) : [];
                 const wonViaTieBreak = Boolean(isFinished && m.mvpTieBreak && Array.isArray(m.mvpTieBreak.candidates) && m.mvpTieBreak.candidates.length > 1);
-                const mvpTally = {};
-                const filterVotesBySquad = attendees.length > 0;
-                let totalVotes = 0;
-                Object.entries(votes).forEach(([voterName, nom]) => {
-                    if (filterVotesBySquad && !attendees.includes(voterName)) return;
-                    if (!nom) return;
-                    mvpTally[nom] = (mvpTally[nom] || 0) + 1;
-                    totalVotes++;
-                });
-                let maxV = 0;
-                Object.values(mvpTally).forEach(c => { if (c > maxV) maxV = c; });
+                const mvpTallyInfo = getMatchMvpTally(m);
+                const totalVotes = mvpTallyInfo.totalVotes;
+                const maxV = mvpTallyInfo.maxVotes;
                 const mvpPct = totalVotes > 0 ? Math.round((maxV / totalVotes) * 100) : 0;
 
                 // Wyróżnienia specjalne (spójne ikony 🧱 🔨 🐟 🚀)
@@ -363,20 +327,11 @@
             const playingLimit = getMatchPlayingLimit(targetMatch);
 
             const isFinished = isMvpVotingFinished(targetMatch);
-            const votes = targetMatch.votes || {};
-            const tally = {};
-            const filterVotesBySquad = mainSquad.length > 0;
-            let totalVotes = 0;
-            Object.entries(votes).forEach(([voterName, nom]) => {
-                if (filterVotesBySquad && !mainSquad.includes(voterName)) return;
-                if (!nom) return;
-                tally[nom] = (tally[nom] || 0) + 1;
-                totalVotes++;
-            });
-            const sortedNominees = Object.entries(tally).sort((a, b) => b[1] - a[1]);
-            const maxV = sortedNominees.length > 0 ? sortedNominees[0][1] : 0;
+            const mvpTallyInfo = getMatchMvpTally(targetMatch);
+            const tally = mvpTallyInfo.tally;
+            const totalVotes = mvpTallyInfo.totalVotes;
+            const maxV = mvpTallyInfo.maxVotes;
             const mvpWinners = isFinished ? getMatchMvpWinners(targetMatch) : [];
-            const mvpWinner = mvpWinners.length === 1 ? mvpWinners[0] : (mvpWinners.length > 1 ? mvpWinners.join(' & ') : null);
 
             const teams = targetMatch.teams || null;
             const darkName = teams?.darkName || "Drużyna Ciemna";
@@ -400,7 +355,7 @@
                     darkWon = outcome.winner === 'dark';
                     lightWon = outcome.winner === 'light';
                 }
-                const parenMatch = String(targetMatch.score).match(/\((.*?)\)/);
+                const parenMatch = String(targetMatch.score).match(/\(([^()]*)\)\s*$/);
                 const setsDetails = parenMatch ? parenMatch[1].trim() : '';
                 if (setsDetails) {
                     let sumPtsA = 0;

@@ -1,26 +1,18 @@
         // ================= ZINTEGROWANA KARTA MVP (BEZPOŚREDNIO NA STRONIE GŁÓWNEJ) =================
+        let lastIntegratedMvpMatchKey = '';
+        let lastIntegratedMvpSelectCtxKey = '';
+
         function ensureMvpTieBreakInMatch(m) {
             if (!m || m.isCancelled || !m.date || m.date < '2026-10-17') return false;
             if (m.mvpTieBreak && Array.isArray(m.mvpTieBreak.candidates) && m.mvpTieBreak.candidates.length > 1) return true;
             const squad = getMatchPlayingSquad(m);
             if (!squad.length) return false;
-            const votes = m.votes || {};
-            const validCast = squad.filter(p => Boolean(votes[p])).length;
-            const isMainDone = (validCast >= squad.length) || m.mvpClosed === true;
+            const { totalVotes, maxVotes, leaders } = getMatchMvpTally(m);
+            const isMainDone = (totalVotes >= squad.length) || m.mvpClosed === true;
             if (!isMainDone) return false;
-            const tally = {};
-            squad.forEach(p => { tally[p] = 0; });
-            squad.forEach(voter => {
-                const nom = votes[voter];
-                if (nom && tally[nom] !== undefined) tally[nom]++;
-            });
-            let maxV = 0;
-            let leaders = [];
-            Object.entries(tally).forEach(([name, cnt]) => {
-                if (cnt > maxV) { maxV = cnt; leaders = [name]; }
-                else if (cnt === maxV && maxV > 0) leaders.push(name);
-            });
-            if (leaders.length > 1 && maxV > 0) {
+            if (leaders.length > 1 && maxVotes > 0) {
+                const eligibleVoters = squad.filter(p => !leaders.includes(p));
+                if (eligibleVoters.length === 0) return false;
                 m.mvpTieBreak = { candidates: leaders, votes: {}, closed: false };
                 return true;
             }
@@ -99,13 +91,10 @@
             const attendees = getMatchPlayingSquad(currentMatch);
             const todayStr = getLocalDateKey();
 
-            // Odczyt wyłącznie ważnych głosów obecnych graczy (bez mutowania stanu i syncState w trakcie renderowania!)
-            const rawVotes = (currentMatch.votes && typeof currentMatch.votes === 'object') ? currentMatch.votes : {};
-            const votes = {};
-            attendees.forEach(p => {
-                if (rawVotes[p]) votes[p] = rawVotes[p];
-            });
-            const totalVotesCast = Object.keys(votes).length;
+            // Odczyt wyłącznie ważnych głosów obecnych graczy (jedna funkcja prawdy z utils.js, bez mutacji!)
+            const mvpTallyInfo = getMatchMvpTally(currentMatch);
+            const votes = mvpTallyInfo.validVotes;
+            const totalVotesCast = mvpTallyInfo.totalVotes;
             const isFinished = isMvpVotingFinished(currentMatch);
 
             const copyLinkBtn = document.getElementById('mvpCopyLinkBtn');
@@ -193,38 +182,35 @@
                 return;
             }
 
-            // 2. Zliczanie głosów 1. rundy
-            const tally = {};
-            attendees.forEach(p => { tally[p] = 0; });
-            Object.values(votes).forEach(candidate => {
-                if (tally[candidate] !== undefined) tally[candidate]++;
-            });
-
-            let maxVotes = 0;
-            let leaders = [];
-            Object.entries(tally).forEach(([name, count]) => {
-                if (count > maxVotes) {
-                    maxVotes = count;
-                    leaders = [name];
-                } else if (count === maxVotes && maxVotes > 0) {
-                    leaders.push(name);
-                }
-            });
+            // 2. Zliczanie głosów 1. rundy (jedna funkcja prawdy z utils.js)
+            const maxVotes = mvpTallyInfo.maxVotes;
+            const leaders = mvpTallyInfo.leaders;
 
             // Stan dogrywki (bez mutowania AppState i bez syncState podczas renderowania!)
             const isMainRoundFinished = (totalVotesCast >= attendees.length && attendees.length > 0) || currentMatch.mvpClosed === true;
-            const isTieRunoffApplicable = (currentMatch.date >= '2026-10-17') && (leaders.length > 1) && (maxVotes > 0) && isMainRoundFinished;
-            const storedTieBreak = (currentMatch.mvpTieBreak && Array.isArray(currentMatch.mvpTieBreak.candidates) && currentMatch.mvpTieBreak.candidates.length > 1)
-                ? currentMatch.mvpTieBreak
-                : null;
-            const effectiveTieBreak = storedTieBreak || (isTieRunoffApplicable ? { candidates: leaders, votes: {}, closed: false } : null);
+            const storedRunoff = getValidMatchMvpRunoffState(currentMatch);
+            const pendingTieEligible = attendees.filter(p => !leaders.includes(p));
+            const isTieRunoffApplicable = !storedRunoff && (currentMatch.date >= '2026-10-17') && (leaders.length > 1) && (maxVotes > 0) && isMainRoundFinished && pendingTieEligible.length > 0;
+            const effectiveRunoff = storedRunoff || (isTieRunoffApplicable ? {
+                candidates: leaders,
+                eligibleVoters: pendingTieEligible,
+                validVotes: {},
+                votesCast: 0,
+                tally: Object.fromEntries(leaders.map(c => [c, 0])),
+                maxVotes: 0,
+                leaders: [],
+                isFinished: false,
+                closed: false,
+                adminDecidedWinner: null
+            } : null);
 
-            const hasActiveTieBreak = Boolean(effectiveTieBreak);
-            const tbCandidates = hasActiveTieBreak ? effectiveTieBreak.candidates : [];
-            const tbEligible = hasActiveTieBreak ? attendees.filter(p => !tbCandidates.includes(p)) : [];
-            const tbVotes = hasActiveTieBreak ? (effectiveTieBreak.votes || {}) : {};
-            const tbCount = hasActiveTieBreak ? tbEligible.filter(p => Boolean(tbVotes[p])).length : 0;
-            const isTbFinished = hasActiveTieBreak && (effectiveTieBreak.closed === true || (tbCount >= tbEligible.length && tbEligible.length > 0));
+            const hasActiveTieBreak = Boolean(effectiveRunoff);
+            const tbCandidates = hasActiveTieBreak ? effectiveRunoff.candidates : [];
+            const tbEligible = hasActiveTieBreak ? effectiveRunoff.eligibleVoters : [];
+            const tbVotes = hasActiveTieBreak ? effectiveRunoff.validVotes : {};
+            const tbTally = hasActiveTieBreak ? effectiveRunoff.tally : {};
+            const tbCount = hasActiveTieBreak ? effectiveRunoff.votesCast : 0;
+            const isTbFinished = hasActiveTieBreak && effectiveRunoff.isFinished;
 
             // 3. Widoczność formularza rundy 1 vs banerów vs dogrywki
             if (hasActiveTieBreak && !isTbFinished) {
@@ -278,6 +264,8 @@
             }
 
             // 4. Voter Select (runda 1 — zawsze z zachowaniem pełnego stylu appearance-none pr-9)
+            const matchSelectKey = `${AppState.currentMonth}_${AppState.currentMatchIndex}_${currentMatch.date || ''}`;
+            const matchChangedForSelects = (matchSelectKey !== lastIntegratedMvpMatchKey);
             if (loggedPlayer && attendees.includes(loggedPlayer)) {
                 if (voterSelectContainer) {
                     const hasVoted = Boolean(votes[loggedPlayer]);
@@ -295,7 +283,8 @@
                     `;
                 }
             } else if (voterSelectContainer) {
-                const currentSelectedVal = document.getElementById('voterSelect')?.value || '';
+                const rawPrevVoter = matchChangedForSelects ? '' : (document.getElementById('voterSelect')?.value || '');
+                const currentSelectedVal = (rawPrevVoter && attendees.includes(rawPrevVoter) && !votes[rawPrevVoter]) ? rawPrevVoter : '';
                 voterSelectContainer.innerHTML = `
                     <label for="voterSelect" class="block text-[11px] text-slate-400 mb-1">1. Kim jesteś? (Wybierz siebie ze składu):</label>
                     <div class="relative">
@@ -316,14 +305,19 @@
                 `;
             }
 
-            // 5. Nominee Select & Special Awards (runda 1)
+            // 5. Nominee Select & Special Awards (runda 1 — czyść stare wybory przy zmianie meczu lub głosującego)
             const currentVoter = (loggedPlayer && attendees.includes(loggedPlayer)) ? loggedPlayer : (document.getElementById('voterSelect')?.value || '');
+            const selectCtxKey = `${AppState.currentMonth}_${AppState.currentMatchIndex}::${currentVoter}`;
+            const selectCtxChanged = matchChangedForSelects || (selectCtxKey !== lastIntegratedMvpSelectCtxKey);
+            lastIntegratedMvpMatchKey = matchSelectKey;
+            lastIntegratedMvpSelectCtxKey = selectCtxKey;
             if (nomineeSelect) {
-                const curNominee = nomineeSelect.value || '';
+                const curNominee = selectCtxChanged ? '' : (nomineeSelect.value || '');
                 const availableCandidates = attendees.filter(p => !currentVoter || p !== currentVoter);
                 nomineeSelect.innerHTML = `<option value="">-- Wybierz kandydata na MVP --</option>` + availableCandidates.map(p => {
                     return `<option value="${escapeHtml(p)}" ${p === curNominee ? 'selected' : ''}>${escapeHtml(p)}</option>`;
                 }).join('');
+                if (selectCtxChanged) nomineeSelect.value = '';
             }
             populateSpecialAwardSelects(currentMatch, currentVoter, '');
 
@@ -332,6 +326,7 @@
             }
 
             // 6. Admin Bar Controls
+            const canReopenRunoff = hasActiveTieBreak && isTbFinished && tbCount < tbEligible.length && totalVotesCast >= attendees.length;
             if (isAdmin && attendees.length > 0) {
                 if (adminBar) adminBar.classList.remove('hidden');
                 if (toggleFinalizeBtn) {
@@ -341,6 +336,9 @@
                     } else if (!isFinished) {
                         toggleFinalizeBtn.innerText = `👑 Zakończ i odkryj (${totalVotesCast}/${attendees.length})`;
                         toggleFinalizeBtn.className = "bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-[11px] transition shrink-0 active:scale-95 shadow-md shadow-amber-500/20";
+                    } else if (canReopenRunoff) {
+                        toggleFinalizeBtn.innerText = "🔓 Wznów dogrywkę";
+                        toggleFinalizeBtn.className = "bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-700/70 font-bold px-3 py-1.5 rounded-xl text-[11px] transition shrink-0 active:scale-95";
                     } else if (totalVotesCast < attendees.length) {
                         toggleFinalizeBtn.innerText = "🔓 Wznów głosowanie";
                         toggleFinalizeBtn.className = "bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-3 py-1.5 rounded-xl text-[11px] transition shrink-0 active:scale-95";
@@ -354,8 +352,12 @@
                         adminStatusLabel.innerText = `Trwa dogrywka (${tbCount}/${tbEligible.length})`;
                     } else if (!isFinished) {
                         adminStatusLabel.innerText = `Głosowanie tajne (${totalVotesCast}/${attendees.length})`;
+                    } else if (canReopenRunoff) {
+                        adminStatusLabel.innerText = `Dogrywka zamknięta przed czasem (${tbCount}/${tbEligible.length})`;
                     } else if (totalVotesCast < attendees.length) {
                         adminStatusLabel.innerText = `Zamknięte przed czasem (${totalVotesCast}/${attendees.length})`;
+                    } else if (hasActiveTieBreak) {
+                        adminStatusLabel.innerText = `Dogrywka zakończona (${tbCount}/${tbEligible.length})\u00A0✅`;
                     } else {
                         adminStatusLabel.innerText = `Komplet głosów (${totalVotesCast}/${attendees.length})\u00A0✅`;
                     }
@@ -366,7 +368,7 @@
 
             // 7. Hero & Results: Finished vs Active Runoff vs Secret Voting
             if (isFinished) {
-                const tbWinner = hasActiveTieBreak ? getMatchMvpWinner(currentMatch) : (leaders.length === 1 ? leaders[0] : null);
+                const officialWinners = getMatchMvpWinners(currentMatch);
                 const isMvpActive = (activeMvpCategory === 'mvp');
 
                 if (mvpWinnerContainer) {
@@ -376,15 +378,27 @@
                         : "cursor-pointer bg-slate-950/80 hover:bg-slate-900 border border-slate-800 rounded-2xl p-3.5 text-center space-y-1 relative overflow-hidden transition";
                 }
 
-                if (hasActiveTieBreak && tbWinner) {
-                    if (winnerHeaderLabel) winnerHeaderLabel.innerHTML = `OFICJALNY MVP SPOTKANIA (DOGRYWKA&nbsp;⚡)&nbsp;🏆`;
-                    const tbWinVotes = Object.values(tbVotes).filter(v => v === tbWinner).length;
-                    if (winnerName) winnerName.innerHTML = `<span class="inline-flex items-center gap-2">${getPlayerAvatarHtml(tbWinner, 'sm')} 👑 ${escapeHtml(tbWinner)}</span>`;
-                    if (winnerVotes) winnerVotes.innerHTML = `<span class="text-amber-300 font-bold">Wygrana po dogrywce!</span> W dogrywce: ${pluralizeVotes(tbWinVotes)} (remis w 1. rundzie: ${pluralizeVotes(maxVotes)}).`;
+                if (hasActiveTieBreak) {
+                    if (officialWinners.length === 1) {
+                        const tbWinner = officialWinners[0];
+                        const tbWinVotes = tbTally[tbWinner] || 0;
+                        if (winnerHeaderLabel) winnerHeaderLabel.innerHTML = `OFICJALNY MVP SPOTKANIA (DOGRYWKA&nbsp;⚡)&nbsp;🏆`;
+                        if (winnerName) winnerName.innerHTML = `<span class="inline-flex items-center gap-2">${getPlayerAvatarHtml(tbWinner, 'sm')} 👑 ${escapeHtml(tbWinner)}</span>`;
+                        if (winnerVotes) winnerVotes.innerHTML = `<span class="text-amber-300 font-bold">Wygrana po dogrywce!</span> W dogrywce: ${pluralizeVotes(tbWinVotes)} (remis w 1. rundzie: ${pluralizeVotes(maxVotes)}).`;
+                    } else if (officialWinners.length > 1) {
+                        const tbTieVotes = effectiveRunoff.maxVotes || 0;
+                        if (winnerHeaderLabel) winnerHeaderLabel.innerHTML = `OFICJALNI MVP SPOTKANIA (DOGRYWKA&nbsp;⚡ · EX AEQUO)&nbsp;🏆`;
+                        if (winnerName) winnerName.innerHTML = `<span class="inline-flex items-center gap-2 flex-wrap justify-center">👑 ${officialWinners.map(w => `<span class="inline-flex items-center gap-1">${getPlayerAvatarHtml(w, 'xs')} ${escapeHtml(w)}</span>`).join(' &amp; ')}</span>`;
+                        if (winnerVotes) winnerVotes.innerHTML = `<span class="text-amber-300 font-bold">Remis w dogrywce (ex aequo)!</span> Po ${pluralizeVotes(tbTieVotes)} w dogrywce (1. runda: ${pluralizeVotes(maxVotes)}).`;
+                    } else {
+                        if (winnerHeaderLabel) winnerHeaderLabel.innerHTML = `DOGRYWKA MVP ZAKOŃCZONA`;
+                        if (winnerName) winnerName.innerText = "Brak głosów w dogrywce";
+                        if (winnerVotes) winnerVotes.innerText = `Dogrywka zamknięta bez rozstrzygnięcia (remis po ${pluralizeVotes(maxVotes)} w 1. rundzie).`;
+                    }
                 } else {
                     const isExAequoPreTieBreak = (currentMatch.date < '2026-10-17') && (leaders.length > 1) && (maxVotes > 0);
                     if (winnerHeaderLabel) {
-                        winnerHeaderLabel.innerHTML = isExAequoPreTieBreak 
+                        winnerHeaderLabel.innerHTML = (leaders.length > 1 && maxVotes > 0)
                             ? `OFICJALNI MVP SPOTKANIA&nbsp;🏆` 
                             : `OFICJALNY MVP SPOTKANIA&nbsp;🏆`;
                     }
@@ -396,10 +410,10 @@
                             winnerName.innerHTML = `<span class="inline-flex items-center gap-2">${getPlayerAvatarHtml(leaders[0], 'sm')} 👑 ${escapeHtml(leaders[0])}</span>`;
                             winnerVotes.innerText = `${pluralizeVotes(maxVotes)} (${Math.round((maxVotes / (totalVotesCast || 1)) * 100)}% poparcia)`;
                         } else if (isExAequoPreTieBreak) {
-                            winnerName.innerHTML = `<span class="inline-flex items-center gap-2 flex-wrap justify-center">👑 ${leaders.map(l => `<span class="inline-flex items-center gap-1">${getPlayerAvatarHtml(l, 'xs')} ${escapeHtml(l)}</span>`).join(' & ')}</span>`;
+                            winnerName.innerHTML = `<span class="inline-flex items-center gap-2 flex-wrap justify-center">👑 ${leaders.map(l => `<span class="inline-flex items-center gap-1">${getPlayerAvatarHtml(l, 'xs')} ${escapeHtml(l)}</span>`).join(' &amp; ')}</span>`;
                             winnerVotes.innerText = `Po ${pluralizeVotes(maxVotes)} (${Math.round((maxVotes / (totalVotesCast || 1)) * 100)}% poparcia)`;
                         } else {
-                            winnerName.innerHTML = `<span class="inline-flex items-center gap-2 flex-wrap justify-center">👑 ${leaders.map(l => `<span class="inline-flex items-center gap-1">${getPlayerAvatarHtml(l, 'xs')} ${escapeHtml(l)}</span>`).join(' & ')}</span>`;
+                            winnerName.innerHTML = `<span class="inline-flex items-center gap-2 flex-wrap justify-center">👑 ${leaders.map(l => `<span class="inline-flex items-center gap-1">${getPlayerAvatarHtml(l, 'xs')} ${escapeHtml(l)}</span>`).join(' &amp; ')}</span>`;
                             winnerVotes.innerText = `Po ${pluralizeVotes(maxVotes)}`;
                         }
                     }
@@ -417,8 +431,8 @@
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 ${tbCandidates.map(c => {
-                                    const cnt = Object.values(tbVotes).filter(v => v === c).length;
-                                    const isTbWinner = (tbWinner === c);
+                                    const cnt = tbTally[c] || 0;
+                                    const isTbWinner = officialWinners.includes(c);
                                     return `
                                         <div class="bg-slate-950/90 p-2.5 rounded-xl border ${isTbWinner ? 'border-amber-400 bg-amber-950/40 ring-1 ring-amber-400/50' : 'border-slate-800'} flex items-center justify-between gap-2">
                                             <div class="flex items-center gap-2 min-w-0">
@@ -711,8 +725,8 @@
                     <div class="text-center py-6 space-y-3">
                         <div class="text-3xl">⚠️</div>
                         <p class="text-xs text-slate-300">Nie znaleziono meczu powiązanego z tym linkiem.</p>
-                        <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xs transition">
-                            Zamknij okno 👋
+                        <button type="button" onclick="exitDedicatedMvpToApp()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xs transition">
+                            Wróć do aplikacji 👋
                         </button>
                     </div>
                 `;
@@ -722,8 +736,9 @@
             const match = info.match;
             if (dateBadge) dateBadge.innerText = `Mecz: ${match.date}`;
             const attendees = getMatchPlayingSquad(match);
-            const votes = match.votes || {};
-            const totalVotes = attendees.filter(p => Boolean(votes[p])).length;
+            const dedTallyInfo = getMatchMvpTally(match);
+            const votes = dedTallyInfo.validVotes;
+            const totalVotes = dedTallyInfo.totalVotes;
             const isFinished = isMvpVotingFinished(match);
 
             if (match.isCancelled) {
@@ -738,8 +753,8 @@
                                 Głosowanie na MVP dla terminu <strong class="text-white">${escapeHtml(match.date)}</strong> jest wyłączone.
                             </p>
                         </div>
-                        <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
-                            Zamknij okno 👋
+                        <button type="button" onclick="exitDedicatedMvpToApp()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
+                            Wróć do aplikacji 👋
                         </button>
                     </div>
                 `;
@@ -760,66 +775,78 @@
                                 ${isToday ? `Głosowanie rusza po meczu (godz. <strong class="text-amber-400 font-mono">${escapeHtml(endTimeStr)}</strong>) lub po wpisaniu wyniku.` : `Głosowanie dla meczu <strong class="text-white">${escapeHtml(match.date)}</strong> rusza po zakończeniu gry lub wpisaniu wyniku.`}&nbsp;🏐
                             </p>
                         </div>
-                        <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
-                            Zamknij okno 👋
+                        <button type="button" onclick="exitDedicatedMvpToApp()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
+                            Wróć do aplikacji 👋
                         </button>
                     </div>
                 `;
                 return;
             }
 
-            // Obliczenie głosów z 1. rundy (tylko obecni uczestnicy)
-            const tally = {};
-            attendees.forEach(p => { tally[p] = 0; });
-            attendees.forEach(voterName => {
-                const candidate = votes[voterName];
-                if (candidate && tally[candidate] !== undefined) tally[candidate]++;
-            });
-            let maxVotes = 0;
-            let leaders = [];
-            Object.entries(tally).forEach(([name, count]) => {
-                if (count > maxVotes) {
-                    maxVotes = count;
-                    leaders = [name];
-                } else if (count === maxVotes && maxVotes > 0) {
-                    leaders.push(name);
-                }
-            });
+            // Obliczenie głosów z 1. rundy (jedna funkcja prawdy z utils.js)
+            const maxVotes = dedTallyInfo.maxVotes;
+            const leaders = dedTallyInfo.leaders;
 
             // Stan dogrywki (spójny z kartą zintegrowaną)
             const isMainRoundFinished = (totalVotes >= attendees.length && attendees.length > 0) || match.mvpClosed === true;
-            const isTieRunoffApplicable = (match.date >= '2026-10-17') && (leaders.length > 1) && (maxVotes > 0) && isMainRoundFinished;
-            const storedTieBreak = (match.mvpTieBreak && Array.isArray(match.mvpTieBreak.candidates) && match.mvpTieBreak.candidates.length > 1)
-                ? match.mvpTieBreak
-                : null;
-            const effectiveTieBreak = storedTieBreak || (isTieRunoffApplicable ? { candidates: leaders, votes: {}, closed: false } : null);
-            const hasActiveTieBreak = Boolean(effectiveTieBreak);
-            const tbCandidates = hasActiveTieBreak ? effectiveTieBreak.candidates : [];
-            const tbEligible = hasActiveTieBreak ? attendees.filter(p => !tbCandidates.includes(p)) : [];
-            const tbVotes = hasActiveTieBreak ? (effectiveTieBreak.votes || {}) : {};
-            const tbCount = hasActiveTieBreak ? tbEligible.filter(p => Boolean(tbVotes[p])).length : 0;
-            const isTbFinished = hasActiveTieBreak && (effectiveTieBreak.closed === true || (tbCount >= tbEligible.length && tbEligible.length > 0));
+            const storedRunoff = getValidMatchMvpRunoffState(match);
+            const pendingTieEligible = attendees.filter(p => !leaders.includes(p));
+            const isTieRunoffApplicable = !storedRunoff && (match.date >= '2026-10-17') && (leaders.length > 1) && (maxVotes > 0) && isMainRoundFinished && pendingTieEligible.length > 0;
+            const effectiveRunoff = storedRunoff || (isTieRunoffApplicable ? {
+                candidates: leaders,
+                eligibleVoters: pendingTieEligible,
+                validVotes: {},
+                votesCast: 0,
+                tally: Object.fromEntries(leaders.map(c => [c, 0])),
+                maxVotes: 0,
+                leaders: [],
+                isFinished: false,
+                closed: false,
+                adminDecidedWinner: null
+            } : null);
+            const hasActiveTieBreak = Boolean(effectiveRunoff);
+            const tbCandidates = hasActiveTieBreak ? effectiveRunoff.candidates : [];
+            const tbEligible = hasActiveTieBreak ? effectiveRunoff.eligibleVoters : [];
+            const tbVotes = hasActiveTieBreak ? effectiveRunoff.validVotes : {};
+            const tbTally = hasActiveTieBreak ? effectiveRunoff.tally : {};
+            const tbCount = hasActiveTieBreak ? effectiveRunoff.votesCast : 0;
+            const isTbFinished = hasActiveTieBreak && effectiveRunoff.isFinished;
 
             // SCENARIUSZ 1: Głosowanie już zakończone (widoczne dla każdego z linkiem)
             if (isFinished) {
                 const officialWinners = getMatchMvpWinners(match);
-                const finalWinners = officialWinners.length ? officialWinners : leaders;
-                const wonViaRunoff = hasActiveTieBreak && officialWinners.length === 1;
-                const tbWinVotes = wonViaRunoff ? Object.values(tbVotes).filter(v => v === officialWinners[0]).length : 0;
-                const winnerHtml = finalWinners.length > 0
-                    ? finalWinners.map(w => `<span class="inline-flex items-center gap-1.5">${getPlayerAvatarHtml(w, 'xs')}<span class="whitespace-normal break-words leading-tight">${escapeHtml(w)}</span></span>`).join(' <span class="text-amber-400">&amp;</span> ')
-                    : 'Brak głosów';
-                const winnerVotesStr = wonViaRunoff
+                const wonViaRunoffSingle = hasActiveTieBreak && officialWinners.length === 1;
+                const tiedInRunoff = hasActiveTieBreak && officialWinners.length > 1;
+                const emptyRunoff = hasActiveTieBreak && officialWinners.length === 0;
+                const finalWinners = officialWinners;
+                const tbWinVotes = wonViaRunoffSingle ? (tbTally[officialWinners[0]] || 0) : (tiedInRunoff ? (effectiveRunoff.maxVotes || 0) : 0);
+                const winnerHtml = emptyRunoff
+                    ? 'Brak głosów w dogrywce'
+                    : (finalWinners.length > 0
+                        ? finalWinners.map(w => `<span class="inline-flex items-center gap-1.5">${getPlayerAvatarHtml(w, 'xs')}<span class="whitespace-normal break-words leading-tight">${escapeHtml(w)}</span></span>`).join(' <span class="text-amber-400">&amp;</span> ')
+                        : 'Brak głosów');
+                const winnerVotesStr = wonViaRunoffSingle
                     ? `Dogrywka: ${pluralizeVotes(tbWinVotes)} (1. runda: ${pluralizeVotes(maxVotes)})`
-                    : (maxVotes > 0 ? `${pluralizeVotes(maxVotes)} (${Math.round((maxVotes / (totalVotes || 1)) * 100)}%)` : '');
+                    : (tiedInRunoff
+                        ? `Remis w dogrywce (ex aequo): po ${pluralizeVotes(tbWinVotes)} (1. runda: ${pluralizeVotes(maxVotes)})`
+                        : (emptyRunoff
+                            ? `Zamknięto bez głosów w dogrywce (1. runda po ${pluralizeVotes(maxVotes)})`
+                            : (maxVotes > 0 ? `${finalWinners.length > 1 ? 'Po ' : ''}${pluralizeVotes(maxVotes)} (${Math.round((maxVotes / (totalVotes || 1)) * 100)}%)` : '')));
+                const runoffBadgeHtml = wonViaRunoffSingle
+                    ? `<span class="text-[9.5px] font-black uppercase tracking-wider text-amber-200 bg-amber-500/20 border border-amber-400/40 px-2 py-0.5 rounded-full">⚡ Dogrywka</span>`
+                    : (tiedInRunoff
+                        ? `<span class="text-[9.5px] font-black uppercase tracking-wider text-amber-200 bg-amber-500/20 border border-amber-400/40 px-2 py-0.5 rounded-full">⚡ Dogrywka · Ex aequo</span>`
+                        : (emptyRunoff
+                            ? `<span class="text-[9.5px] font-black uppercase tracking-wider text-slate-300 bg-slate-800 border border-slate-700 px-2 py-0.5 rounded-full">⚡ Dogrywka</span>`
+                            : ''));
 
                 contentArea.innerHTML = `
                     <div class="space-y-4 py-2 animate-fade-in">
                         <div class="bg-gradient-to-br from-amber-500/20 via-amber-950/30 to-slate-900 border border-amber-500/40 p-4 rounded-2xl text-center space-y-2 shadow-lg shadow-amber-500/10">
                             <span class="text-3xl block animate-bounce">👑</span>
                             <div class="flex items-center justify-center gap-1.5 flex-wrap">
-                                <span class="text-[10px] uppercase tracking-wider font-extrabold text-amber-300">MVP Meczu</span>
-                                ${wonViaRunoff ? `<span class="text-[9.5px] font-black uppercase tracking-wider text-amber-200 bg-amber-500/20 border border-amber-400/40 px-2 py-0.5 rounded-full">⚡ Dogrywka</span>` : ''}
+                                <span class="text-[10px] uppercase tracking-wider font-extrabold text-amber-300">${finalWinners.length > 1 ? 'MVP Meczu (Ex aequo)' : 'MVP Meczu'}</span>
+                                ${runoffBadgeHtml}
                             </div>
                             <div class="text-lg font-black text-white flex items-center justify-center flex-wrap gap-1.5">${winnerHtml}</div>
                             ${winnerVotesStr ? `<div class="text-xs font-bold text-amber-400 font-mono">${winnerVotesStr}</div>` : ''}
@@ -829,8 +856,8 @@
                             <p class="text-xs text-slate-300 font-medium">Głosowanie zostało oficjalnie zakończone.&nbsp;🎉</p>
                         </div>
                         <div class="pt-1">
-                            <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
-                                Zamknij okno 👋
+                            <button type="button" onclick="exitDedicatedMvpToApp()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
+                                Wróć do aplikacji 👋
                             </button>
                         </div>
                     </div>
@@ -849,8 +876,8 @@
                                 Prawo głosu na MVP mają wyłącznie gracze obecni w składzie tego meczu.
                             </p>
                         </div>
-                        <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
-                            Zamknij okno 👋
+                        <button type="button" onclick="exitDedicatedMvpToApp()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
+                            Wróć do aplikacji 👋
                         </button>
                     </div>
                 `;
@@ -861,8 +888,8 @@
                 contentArea.innerHTML = `
                     <div class="text-center py-6 space-y-2">
                         <p class="text-xs text-slate-400">Brak zapisanych graczy na ten mecz.</p>
-                        <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xs transition">
-                            Zamknij okno 👋
+                        <button type="button" onclick="exitDedicatedMvpToApp()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xs transition">
+                            Wróć do aplikacji 👋
                         </button>
                     </div>
                 `;
@@ -885,8 +912,8 @@
                             <div class="text-sm font-black text-amber-300 uppercase tracking-wider">Jesteś w dogrywce MVP!</div>
                             <p class="text-xs text-slate-300">Decydują pozostali gracze ze składu (${tbCount} / ${tbEligible.length}).</p>
                         </div>
-                        <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
-                            Zamknij okno 👋
+                        <button type="button" onclick="exitDedicatedMvpToApp()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
+                            Wróć do aplikacji 👋
                         </button>
                     `;
                 } else if (hasVotedTb) {
@@ -896,7 +923,7 @@
                             <div class="text-sm font-black text-emerald-300 uppercase tracking-wider">Głos w dogrywce zapisany</div>
                             <p class="text-xs text-slate-300">Twój typ: <strong class="text-amber-300">${escapeHtml(tbVotes[activeUser])}</strong> (${tbCount} / ${tbEligible.length}).</p>
                         </div>
-                        <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
+                        <button type="button" onclick="exitDedicatedMvpToApp()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition border border-slate-700">
                             Wróć do aplikacji 👋
                         </button>
                     `;
@@ -1141,8 +1168,8 @@
                 if (nomineeSection) nomineeSection.classList.add('hidden');
                 if (submitSection) {
                     submitSection.innerHTML = `
-                        <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition">
-                            Zamknij okno 👋
+                        <button type="button" onclick="exitDedicatedMvpToApp()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-2xl text-xs transition">
+                            Wróć do aplikacji 👋
                         </button>
                     `;
                 }
@@ -1232,6 +1259,10 @@
                 setInlineAuthError('dedMvpFormError', 'Głosować mogą wyłącznie uczestnicy tego spotkania.');
                 return;
             }
+            if (match.mvpClosed === true || isMvpVotingFinished(match)) {
+                setInlineAuthError('dedMvpFormError', 'Głosowanie w 1. rundzie dla tego meczu zostało już zamknięte.');
+                return;
+            }
             if (match.votes && match.votes[voter]) {
                 setInlineAuthError('dedMvpFormError', `${voter} już oddał(a) głos na MVP w tym meczu.`);
                 return;
@@ -1240,13 +1271,18 @@
                 setInlineAuthError('dedMvpFormError', 'Wybierz zawodnika, na którego oddajesz głos na MVP.');
                 return;
             }
+            if (!attendees.includes(nominee)) {
+                setInlineAuthError('dedMvpFormError', 'Wybrany kandydat nie znajduje się w składzie tego meczu.');
+                return;
+            }
             if (voter === nominee) {
                 setInlineAuthError('dedMvpFormError', 'Nie możesz głosować na samego siebie.');
                 return;
             }
 
-            // Weryfikacja PIN dla niezalogowanego gracza
+            // Weryfikacja PIN dla niezalogowanego gracza (PIN admina tylko autoryzuje akcję, nie zmienia zalogowanego profilu)
             const playerPinHash = AppState.player_pins?.[voter];
+            let shouldSwitchSessionToVoter = false;
             if (playerPinHash && loggedPlayer !== voter) {
                 const pinEl = document.getElementById('dedicatedMvpPinInput');
                 const pinInput = pinEl?.value?.trim();
@@ -1255,9 +1291,14 @@
                     pinEl?.focus();
                     return;
                 }
-                if (!verifyPin(pinInput, playerPinHash) && !verifyAdminPin(pinInput)) {
+                const usedOwnPin = verifyPin(pinInput, playerPinHash);
+                const usedAdminPin = !usedOwnPin && verifyAdminPin(pinInput);
+                if (!usedOwnPin && !usedAdminPin) {
                     setInlineAuthError('dedMvpFormError', `Nieprawidłowy kod PIN dla gracza ${voter}.`);
                     return;
+                }
+                if (usedOwnPin) {
+                    shouldSwitchSessionToVoter = true;
                 }
             }
 
@@ -1267,14 +1308,23 @@
             let isNowCompleted = false;
             let startedTieBreak = false;
             let alreadyVotedInCloud = false;
+            let closedInCloud = false;
             let totalVotes = 0;
             let attendeesCount = 0;
 
             atomicStateTransaction((state) => {
                 alreadyVotedInCloud = false;
+                closedInCloud = false;
                 startedTieBreak = false;
                 const m = state.months?.[targetMonth]?.matches?.[targetMatchIndex];
-                if (!m) return false;
+                if (!m || m.isCancelled || !isMatchFinished(m)) return false;
+                if (m.mvpClosed === true) {
+                    closedInCloud = true;
+                    return false;
+                }
+                const squad = getMatchPlayingSquad(m);
+                if (!squad.includes(voter) || !squad.includes(nominee) || voter === nominee) return false;
+
                 if (!m.votes || typeof m.votes !== 'object') m.votes = {};
                 if (m.votes[voter]) {
                     alreadyVotedInCloud = true;
@@ -1284,7 +1334,6 @@
 
                 // Zapis wyróżnień meczowych w poddrzewie match.specialVotes
                 if (!m.specialVotes || typeof m.specialVotes !== 'object') m.specialVotes = {};
-                const squad = getMatchPlayingSquad(m);
                 const sanitizeAwardNominee = (cand) => (cand && cand !== voter && squad.includes(cand)) ? cand : "";
                 m.specialVotes[voter] = {
                     block: sanitizeAwardNominee(blockNominee),
@@ -1294,7 +1343,7 @@
                 };
 
                 attendeesCount = squad.length;
-                const validVotesCount = squad.filter(p => Boolean(m.votes && m.votes[p])).length;
+                const validVotesCount = getMatchMvpTally(m).totalVotes;
                 totalVotes = validVotesCount;
                 isNowCompleted = validVotesCount >= attendeesCount && attendeesCount > 0;
                 if (isNowCompleted) {
@@ -1305,6 +1354,19 @@
             }, (success) => {
                 isMatchActionPending = false;
                 if (success) {
+                    if (shouldSwitchSessionToVoter) {
+                        loggedPlayer = voter;
+                        localStorage.setItem('siatka_active_player', voter);
+                        if (voter === ORGANIZER_NAME) {
+                            isAdmin = true;
+                            localStorage.setItem('siatka_is_admin', 'true');
+                        } else {
+                            isAdmin = false;
+                            localStorage.removeItem('siatka_is_admin');
+                        }
+                        sessionStorage.removeItem('siatka_guest_mode');
+                        checkUserAuthSession();
+                    }
                     if (window.dedicatedMvpMatchInfo && AppState.months?.[targetMonth]?.matches?.[targetMatchIndex]) {
                         window.dedicatedMvpMatchInfo.match = AppState.months[targetMonth].matches[targetMatchIndex];
                     }
@@ -1347,7 +1409,7 @@
                                         Oddano <strong class="text-white font-bold">${totalVotes} / ${attendeesCount}</strong> głosów uczestników.
                                     </div>
                                     <div class="pt-1">
-                                        <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" class="w-full bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-black py-3.5 rounded-2xl text-xs transition shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2">
+                                        <button type="button" onclick="exitDedicatedMvpToApp()" class="w-full bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-black py-3.5 rounded-2xl text-xs transition shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2">
                                             <span>Wróć do aplikacji</span>
                                             <span>👋</span>
                                         </button>
@@ -1361,6 +1423,9 @@
                     renderProfileTab();
                 } else if (alreadyVotedInCloud) {
                     setInlineAuthError('dedMvpFormError', `${voter} już oddał(a) głos na ten mecz.`);
+                    renderDedicatedMvpModal();
+                } else if (closedInCloud) {
+                    setInlineAuthError('dedMvpFormError', 'Głosowanie w 1. rundzie zostało już zamknięte.');
                     renderDedicatedMvpModal();
                 } else {
                     setInlineAuthError('dedMvpFormError', 'Nie udało się zapisać głosu w chmurze. Sprawdź połączenie i spróbuj ponownie.');
@@ -1406,12 +1471,13 @@
 
             const nomineeSelect = document.getElementById('nomineeSelect');
             if (nomineeSelect) {
-                const curNom = nomineeSelect.value || '';
                 const availableCandidates = attendees.filter(p => !selectedPlayer || p !== selectedPlayer);
                 nomineeSelect.innerHTML = `<option value="">-- Wybierz kandydata na MVP --</option>` + availableCandidates.map(p => {
-                    return `<option value="${escapeHtml(p)}" ${p === curNom && p !== selectedPlayer ? 'selected' : ''}>${escapeHtml(p)}</option>`;
+                    return `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`;
                 }).join('');
+                nomineeSelect.value = '';
             }
+            lastIntegratedMvpSelectCtxKey = `${AppState.currentMonth}_${AppState.currentMatchIndex}::${selectedPlayer}`;
             populateSpecialAwardSelects(currentMatch, selectedPlayer, '');
         }
 
@@ -1439,6 +1505,10 @@
             if (!isMatchFinished(currentMatch)) {
                 const endTimeStr = AppState.settings?.gameEndTime || "21:45";
                 setInlineAuthError('mvpFormError', `Głosowanie rusza po meczu (godz. ${endTimeStr}) lub po wpisaniu wyniku.`);
+                return;
+            }
+            if (currentMatch.mvpClosed === true || isMvpVotingFinished(currentMatch)) {
+                setInlineAuthError('mvpFormError', 'Głosowanie w 1. rundzie dla tego meczu zostało już zamknięte.');
                 return;
             }
 
@@ -1470,13 +1540,18 @@
                 setInlineAuthError('mvpFormError', 'Wybierz zawodnika, na którego oddajesz głos na MVP.');
                 return;
             }
+            if (!attendees.includes(nominee)) {
+                setInlineAuthError('mvpFormError', 'Wybrany kandydat nie znajduje się w składzie tego meczu.');
+                return;
+            }
             if (voter === nominee) {
                 setInlineAuthError('mvpFormError', 'Nie możesz głosować na samego siebie.');
                 return;
             }
 
-            // Weryfikacja PIN dla niezalogowanego gracza
+            // Weryfikacja PIN dla niezalogowanego gracza (PIN admina tylko autoryzuje głos, nie nadpisuje sesji!)
             const playerPinHash = AppState.player_pins?.[voter];
+            let shouldSwitchSessionToVoter = false;
             if (playerPinHash && loggedPlayer !== voter) {
                 const pinInput = document.getElementById('mvpVoterPinInput')?.value?.trim();
                 if (!pinInput) {
@@ -1484,18 +1559,15 @@
                     document.getElementById('mvpVoterPinInput')?.focus();
                     return;
                 }
-                if (!verifyPin(pinInput, playerPinHash) && !verifyAdminPin(pinInput)) {
+                const usedOwnPin = verifyPin(pinInput, playerPinHash);
+                const usedAdminPin = !usedOwnPin && verifyAdminPin(pinInput);
+                if (!usedOwnPin && !usedAdminPin) {
                     setInlineAuthError('mvpFormError', `Nieprawidłowy kod PIN dla gracza ${voter}.`);
                     return;
                 }
-                loggedPlayer = voter;
-                localStorage.setItem('siatka_active_player', voter);
-                if (voter === ORGANIZER_NAME || verifyAdminPin(pinInput)) {
-                    isAdmin = true;
-                    localStorage.setItem('siatka_is_admin', 'true');
+                if (usedOwnPin) {
+                    shouldSwitchSessionToVoter = true;
                 }
-                sessionStorage.removeItem('siatka_guest_mode');
-                checkUserAuthSession();
             }
 
             isMatchActionPending = true;
@@ -1504,14 +1576,23 @@
             let isNowCompleted = false;
             let startedTieBreak = false;
             let alreadyVotedInCloud = false;
+            let closedInCloud = false;
             let totalVotes = 0;
             let attendeesCount = 0;
 
             atomicStateTransaction((state) => {
                 alreadyVotedInCloud = false;
+                closedInCloud = false;
                 startedTieBreak = false;
                 const m = state.months?.[targetMonth]?.matches?.[targetMatchIndex];
-                if (!m) return false;
+                if (!m || m.isCancelled || !isMatchFinished(m)) return false;
+                if (m.mvpClosed === true) {
+                    closedInCloud = true;
+                    return false;
+                }
+                const squad = getMatchPlayingSquad(m);
+                if (!squad.includes(voter) || !squad.includes(nominee) || voter === nominee) return false;
+
                 if (!m.votes || typeof m.votes !== 'object') m.votes = {};
                 if (m.votes[voter]) {
                     alreadyVotedInCloud = true;
@@ -1520,7 +1601,6 @@
                 m.votes[voter] = nominee;
 
                 if (!m.specialVotes || typeof m.specialVotes !== 'object') m.specialVotes = {};
-                const squad = getMatchPlayingSquad(m);
                 const sanitizeAwardNominee = (cand) => (cand && cand !== voter && squad.includes(cand)) ? cand : "";
                 m.specialVotes[voter] = {
                     block: sanitizeAwardNominee(blockNominee),
@@ -1530,7 +1610,7 @@
                 };
 
                 attendeesCount = squad.length;
-                const validVotesCount = squad.filter(p => Boolean(m.votes && m.votes[p])).length;
+                const validVotesCount = getMatchMvpTally(m).totalVotes;
                 totalVotes = validVotesCount;
                 isNowCompleted = validVotesCount >= attendeesCount && attendeesCount > 0;
                 if (isNowCompleted) {
@@ -1541,6 +1621,19 @@
             }, (success) => {
                 isMatchActionPending = false;
                 if (success) {
+                    if (shouldSwitchSessionToVoter) {
+                        loggedPlayer = voter;
+                        localStorage.setItem('siatka_active_player', voter);
+                        if (voter === ORGANIZER_NAME) {
+                            isAdmin = true;
+                            localStorage.setItem('siatka_is_admin', 'true');
+                        } else {
+                            isAdmin = false;
+                            localStorage.removeItem('siatka_is_admin');
+                        }
+                        sessionStorage.removeItem('siatka_guest_mode');
+                        checkUserAuthSession();
+                    }
                     if (startedTieBreak) {
                         showToast('Remis na szczycie! Ruszyła dogrywka o MVP! ⚡👑');
                     } else if (isNowCompleted) {
@@ -1570,6 +1663,9 @@
                 } else if (alreadyVotedInCloud) {
                     setInlineAuthError('mvpFormError', `${voter} już oddał(a) głos na ten mecz.`);
                     renderIntegratedMvpCard();
+                } else if (closedInCloud) {
+                    setInlineAuthError('mvpFormError', 'Głosowanie w 1. rundzie zostało już zamknięte.');
+                    renderIntegratedMvpCard();
                 } else {
                     setInlineAuthError('mvpFormError', 'Nie udało się zapisać głosu w chmurze. Spróbuj ponownie.');
                 }
@@ -1591,21 +1687,26 @@
                 currentMatch = AppState.months?.[targetMonth]?.matches?.[targetMatchIndex] || window.dedicatedMvpMatchInfo.match;
             }
             if (!currentMatch) return;
+            if (currentMatch.isCancelled) {
+                setInlineAuthError(errId, 'Ten mecz został odwołany — głosowanie jest wyłączone.');
+                return;
+            }
+            if (!isMatchFinished(currentMatch)) {
+                const endTimeStr = AppState.settings?.gameEndTime || "21:45";
+                setInlineAuthError(errId, `Głosowanie rusza po meczu (godz. ${endTimeStr}) lub po wpisaniu wyniku.`);
+                return;
+            }
+            if (currentMatch.mvpTieBreak?.closed === true || isMvpVotingFinished(currentMatch)) {
+                setInlineAuthError(errId, 'Dogrywka MVP dla tego meczu została już zakończona.');
+                return;
+            }
 
             const attendees = getMatchPlayingSquad(currentMatch);
-            let tbCandidates = (currentMatch.mvpTieBreak && Array.isArray(currentMatch.mvpTieBreak.candidates) && currentMatch.mvpTieBreak.candidates.length > 1)
-                ? currentMatch.mvpTieBreak.candidates
-                : [];
+            const storedRunoff = getValidMatchMvpRunoffState(currentMatch);
+            let tbCandidates = storedRunoff ? storedRunoff.candidates : [];
             if (!tbCandidates.length && currentMatch.date >= '2026-10-17') {
-                const votes = currentMatch.votes || {};
-                const tally = {};
-                attendees.forEach(p => { tally[p] = 0; });
-                attendees.forEach(v => { if (votes[v] && tally[votes[v]] !== undefined) tally[votes[v]]++; });
-                let maxV = 0;
-                Object.entries(tally).forEach(([n, c]) => {
-                    if (c > maxV) { maxV = c; tbCandidates = [n]; }
-                    else if (c === maxV && maxV > 0) tbCandidates.push(n);
-                });
+                const { maxVotes, leaders } = getMatchMvpTally(currentMatch);
+                if (maxVotes > 0 && leaders.length > 1) tbCandidates = leaders;
             }
             if (tbCandidates.length < 2) {
                 setInlineAuthError(errId, 'Dogrywka nie jest aktywna dla tego meczu.');
@@ -1639,6 +1740,7 @@
             }
 
             const playerPinHash = AppState.player_pins?.[voter];
+            let shouldSwitchSessionToVoter = false;
             if (playerPinHash && loggedPlayer !== voter) {
                 const pinId = isDedicated ? 'dedRunoffPinInput' : 'mvpRunoffPinInput';
                 const pinEl = document.getElementById(pinId);
@@ -1648,25 +1750,41 @@
                     pinEl?.focus();
                     return;
                 }
-                if (!verifyPin(pinInput, playerPinHash) && !verifyAdminPin(pinInput)) {
+                const usedOwnPin = verifyPin(pinInput, playerPinHash);
+                const usedAdminPin = !usedOwnPin && verifyAdminPin(pinInput);
+                if (!usedOwnPin && !usedAdminPin) {
                     setInlineAuthError(errId, `Nieprawidłowy kod PIN dla gracza ${voter}.`);
                     return;
+                }
+                if (usedOwnPin) {
+                    shouldSwitchSessionToVoter = true;
                 }
             }
 
             isMatchActionPending = true;
             let alreadyVotedTb = false;
+            let closedTbInCloud = false;
             let tbDoneNow = false;
             let tbVotesTotal = 0;
             let tbEligibleTotal = 0;
 
             atomicStateTransaction((state) => {
                 alreadyVotedTb = false;
+                closedTbInCloud = false;
                 tbDoneNow = false;
                 const m = state.months?.[targetMonth]?.matches?.[targetMatchIndex];
-                if (!m) return false;
+                if (!m || m.isCancelled || !isMatchFinished(m)) return false;
                 if (!m.mvpTieBreak || !Array.isArray(m.mvpTieBreak.candidates) || m.mvpTieBreak.candidates.length < 2) {
                     if (!ensureMvpTieBreakInMatch(m)) return false;
+                }
+                if (m.mvpTieBreak.closed === true) {
+                    closedTbInCloud = true;
+                    return false;
+                }
+                const squad = getMatchPlayingSquad(m);
+                const candidates = m.mvpTieBreak.candidates;
+                if (!squad.includes(voter) || candidates.includes(voter) || !candidates.includes(nominee)) {
+                    return false;
                 }
                 if (!m.mvpTieBreak.votes || typeof m.mvpTieBreak.votes !== 'object') {
                     m.mvpTieBreak.votes = {};
@@ -1677,12 +1795,10 @@
                 }
                 m.mvpTieBreak.votes[voter] = nominee;
 
-                const squad = getMatchPlayingSquad(m);
-                const eligible = squad.filter(p => !m.mvpTieBreak.candidates.includes(p));
-                const tbVotesCount = eligible.filter(p => Boolean(m.mvpTieBreak.votes[p])).length;
-                tbVotesTotal = tbVotesCount;
-                tbEligibleTotal = eligible.length;
-                if (tbVotesCount >= eligible.length && eligible.length > 0) {
+                const runoffAfter = getValidMatchMvpRunoffState(m);
+                tbVotesTotal = runoffAfter ? runoffAfter.votesCast : 0;
+                tbEligibleTotal = runoffAfter ? runoffAfter.eligibleVoters.length : 0;
+                if (runoffAfter && tbVotesTotal >= tbEligibleTotal && tbEligibleTotal > 0) {
                     m.mvpTieBreak.closed = true;
                     m.mvpClosed = true;
                     tbDoneNow = true;
@@ -1691,6 +1807,19 @@
             }, (success) => {
                 isMatchActionPending = false;
                 if (success) {
+                    if (shouldSwitchSessionToVoter) {
+                        loggedPlayer = voter;
+                        localStorage.setItem('siatka_active_player', voter);
+                        if (voter === ORGANIZER_NAME) {
+                            isAdmin = true;
+                            localStorage.setItem('siatka_is_admin', 'true');
+                        } else {
+                            isAdmin = false;
+                            localStorage.removeItem('siatka_is_admin');
+                        }
+                        sessionStorage.removeItem('siatka_guest_mode');
+                        checkUserAuthSession();
+                    }
                     if (typeof confetti === 'function') {
                         confetti({
                             particleCount: tbDoneNow ? 120 : 80,
@@ -1714,6 +1843,10 @@
                     setInlineAuthError(errId, `${voter} już oddał(a) głos w dogrywce.`);
                     if (isDedicated) renderDedicatedMvpModal();
                     renderIntegratedMvpCard();
+                } else if (closedTbInCloud) {
+                    setInlineAuthError(errId, 'Dogrywka MVP została już zakończona.');
+                    if (isDedicated) renderDedicatedMvpModal();
+                    renderIntegratedMvpCard();
                 } else {
                     setInlineAuthError(errId, 'Nie udało się zapisać głosu w dogrywce. Spróbuj ponownie.');
                 }
@@ -1728,17 +1861,23 @@
                 if (!currentMatch) return;
 
                 const attendees = getMatchPlayingSquad(currentMatch);
-                const totalVotesCast = attendees.filter(p => Boolean(currentMatch.votes && currentMatch.votes[p])).length;
-                const hasRunoff = Boolean(currentMatch.mvpTieBreak && Array.isArray(currentMatch.mvpTieBreak.candidates) && currentMatch.mvpTieBreak.candidates.length > 1);
+                const totalVotesCast = getMatchMvpTally(currentMatch).totalVotes;
+                const runoff = getValidMatchMvpRunoffState(currentMatch);
+                const hasRunoff = Boolean(runoff);
                 const isFinished = isMvpVotingFinished(currentMatch);
 
                 let mode = '';
-                if (hasRunoff && !currentMatch.mvpTieBreak.closed) {
+                if (hasRunoff && !runoff.isFinished) {
                     mode = 'close_runoff';
                 } else if (!isFinished) {
                     mode = 'close_main';
+                } else if (hasRunoff && runoff.isFinished && runoff.votesCast < runoff.eligibleVoters.length && totalVotesCast >= attendees.length) {
+                    mode = 'reopen_runoff';
                 } else if (totalVotesCast < attendees.length) {
-                    mode = 'reopen';
+                    if (hasRunoff) {
+                        if (!confirm(`⚠️ Wznowienie 1. rundy usunie dotychczasową dogrywkę (oddane głosy: ${runoff.votesCast}/${runoff.eligibleVoters.length}), aby przeliczyć wyniki na nowo. Kontynuować?`)) return;
+                    }
+                    mode = 'reopen_main';
                 } else {
                     if (!confirm("⚠️ Czy na pewno całkowicie zresetować głosy na ten mecz i otworzyć głosowanie od nowa?")) return;
                     mode = 'reset';
@@ -1755,9 +1894,12 @@
                     } else if (mode === 'close_main') {
                         m.mvpClosed = true;
                         openedTieBreak = ensureMvpTieBreakInMatch(m);
-                    } else if (mode === 'reopen') {
-                        m.mvpClosed = false;
+                    } else if (mode === 'reopen_runoff') {
                         if (m.mvpTieBreak) m.mvpTieBreak.closed = false;
+                        m.mvpClosed = true;
+                    } else if (mode === 'reopen_main') {
+                        m.mvpClosed = false;
+                        if (m.mvpTieBreak) delete m.mvpTieBreak;
                     } else if (mode === 'reset') {
                         m.votes = {};
                         if (m.specialVotes) m.specialVotes = {};
@@ -1785,8 +1927,10 @@
                                 }
                                 showToast("Odkryto wyniki MVP dla wszystkich! 👑");
                             }
-                        } else if (mode === 'reopen') {
-                            showToast("Wznowiono tajne głosowanie MVP! 🗳️");
+                        } else if (mode === 'reopen_runoff') {
+                            showToast("Wznowiono dogrywkę MVP! ⚡");
+                        } else if (mode === 'reopen_main') {
+                            showToast("Wznowiono tajne głosowanie 1. rundy MVP! 🗳️");
                         } else if (mode === 'reset') {
                             showToast("Zresetowano wszystkie głosy tego meczu! 🗳️");
                         }

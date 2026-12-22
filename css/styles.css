@@ -953,11 +953,6 @@
             border-color: #f59e0b !important;
             box-shadow: 0 4px 18px -2px rgba(245, 158, 11, 0.22) !important;
         }
-        [data-theme="haaland-light"] #recordKingMvpCard #recordKingMvp,
-        [data-theme="mercurial-light"] #recordKingMvpCard #recordKingMvp {
-            color: #78350f !important;
-            font-weight: 900 !important;
-        }
         [data-theme="haaland-light"] #recordKingMvpCard #recordKingMvpBadge,
         [data-theme="mercurial-light"] #recordKingMvpCard #recordKingMvpBadge {
             background-color: #ffffff !important;
@@ -2072,6 +2067,8 @@
             overscroll-behavior: contain;
         }
         #fullSlipDrawer {
+            max-height: 88vh;
+            max-height: 88dvh;
             overflow-x: hidden;
             overflow-y: auto;
             overscroll-behavior-y: contain;

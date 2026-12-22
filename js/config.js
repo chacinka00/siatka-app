@@ -20,6 +20,7 @@
             '08-15': '15 Sierpnia',
             '11-01': 'Wszystkich Świętych',
             '11-11': '11 Listopada',
+            '12-24': 'Wigilia',
             '12-25': 'Boże Narodzenie',
             '12-26': '2. dzień Świąt'
         };

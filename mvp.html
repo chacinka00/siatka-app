@@ -9,28 +9,38 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="🏆 Głosowanie na MVP Meczu">
     <meta property="og:description" content="Oddaj swój tajny głos na MVP spotkania siatkówki! 🏐">
+    <meta property="og:image" content="assets/logo.jpg?v=2">
     <meta property="og:site_name" content="Siatkówka Piątek">
     <meta name="description" content="Oddaj swój tajny głos na MVP spotkania siatkówki! 🏐">
     <meta name="theme-color" content="#f59e0b">
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg?v=2">
+    <link rel="apple-touch-icon" href="assets/logo.jpg?v=2">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="🏆 Głosowanie na MVP Meczu">
     <meta name="twitter:description" content="Oddaj swój tajny głos na MVP spotkania siatkówki! 🏐">
+    <meta name="twitter:image" content="assets/logo.jpg?v=2">
 
     <script>
         // Błyskawiczne przekierowanie do dedykowanego panelu głosowania w aplikacji
         (function() {
             var search = window.location.search || '';
             var target = './index.html';
-            if (search.indexOf('mvp=') !== -1) {
-                target += search;
-            } else if (search.indexOf('date=') !== -1) {
-                var match = search.match(/date=([^&]+)/);
-                target += '?mvp=' + (match ? match[1] : 'latest');
-            } else {
-                target += '?mvp=latest';
+            var val = '';
+            try {
+                var params = new URLSearchParams(search);
+                if (params.has('mvp')) {
+                    target += search;
+                    window.location.replace(target);
+                    return;
+                }
+                val = params.get('vote') || params.get('glosuj') || params.get('date') || '';
+            } catch (e) {
+                var m = search.match(/(?:^|[?&])(?:mvp|vote|glosuj|date)=([^&]+)/);
+                val = m ? decodeURIComponent(m[1]) : '';
             }
+            target += '?mvp=' + encodeURIComponent(val || 'latest');
             window.location.replace(target);
         })();
     </script>

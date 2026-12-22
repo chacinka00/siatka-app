@@ -1,7 +1,24 @@
         // ================= TAB 5: BILLING =================
         const openBillingDetails = new Set();
         const pendingBillingUpdates = new Set();
+        const queuedBillingActions = new Map();
         let pendingDeferredBillingRender = false;
+
+        function flushQueuedBillingAction(lockKey) {
+            const nextAction = queuedBillingActions.get(lockKey);
+            if (!nextAction) return;
+            queuedBillingActions.delete(lockKey);
+            setTimeout(() => {
+                if (nextAction.type === 'full') {
+                    setFullPayment(nextAction.playerName, null, nextAction.targetMonth);
+                } else if (nextAction.type === 'amount') {
+                    updatePlayerPaidAmount(nextAction.playerName, nextAction.amountStr, null, {
+                        targetMonth: nextAction.targetMonth,
+                        isResetButton: nextAction.isResetButton
+                    });
+                }
+            }, 0);
+        }
 
         function handleBillingDetailsToggle(detailsEl) {
             if (!detailsEl) return;
@@ -21,7 +38,7 @@
                 const stillEditingInput = Boolean(
                     activeEl && listEl && listEl.contains(activeEl) && activeEl.classList.contains('billing-paid-input')
                 );
-                if (!stillEditingInput && pendingDeferredBillingRender && pendingBillingUpdates.size === 0) {
+                if (!stillEditingInput && pendingDeferredBillingRender && pendingBillingUpdates.size === 0 && queuedBillingActions.size === 0) {
                     pendingDeferredBillingRender = false;
                     renderBilling();
                 }
@@ -199,7 +216,10 @@
         }
 
         function copyTransferTitle(playerName) {
-            const title = `Siatka ${playerName} ${AppState.currentMonth}`;
+            const monthLabel = (typeof getMonthDisplayLabel === 'function')
+                ? getMonthDisplayLabel(AppState.currentMonth)
+                : AppState.currentMonth;
+            const title = `Siatka ${playerName} ${monthLabel}`;
             copyToClipboard(title, `Skopiowano tytuł przelewu: "${title}" 📋`);
         }
 
@@ -675,7 +695,7 @@
             }).join('');
         }
 
-        function updatePlayerPaidAmount(pName, amountStr, controlEl = null) {
+        function updatePlayerPaidAmount(pName, amountStr, controlEl = null, opts = null) {
             if (!isAdmin) {
                 showToast("Tylko Organizator może edytować wpłaty! 🔒");
                 renderBilling(true);
@@ -688,7 +708,9 @@
                 }
                 return;
             }
-            const targetMonth = (controlEl && controlEl.dataset && controlEl.dataset.billingMonth) || AppState.currentMonth;
+            const targetMonth = (opts && opts.targetMonth)
+                || (controlEl && controlEl.dataset && controlEl.dataset.billingMonth)
+                || AppState.currentMonth;
             const currentBilling = calculateMonthlyBilling(targetMonth);
             const prevPaid = Object.prototype.hasOwnProperty.call(currentBilling.playersMap, playerName)
                 ? currentBilling.playersMap[playerName].paid
@@ -704,18 +726,32 @@
                 return;
             }
 
+            const isResetButton = Boolean(
+                (opts && opts.isResetButton) ||
+                (controlEl && (controlEl.tagName === 'BUTTON' || controlEl.classList?.contains('billing-btn-reset')))
+            );
+
             const lockKey = `${targetMonth}::${playerName}`;
             if (pendingBillingUpdates.has(lockKey)) {
-                if (controlEl && controlEl.tagName === 'INPUT') {
-                    controlEl.value = prevPaid.toFixed(2);
-                    controlEl.dataset.savedValue = prevPaid.toFixed(2);
+                if (isResetButton) {
+                    queuedBillingActions.set(lockKey, {
+                        type: 'amount',
+                        playerName,
+                        amountStr: val,
+                        targetMonth,
+                        isResetButton: true
+                    });
+                    showToast("Zapisuję poprzednią zmianę — za chwilę wyzeruję wpłatę… ⏳");
+                } else {
+                    if (controlEl && controlEl.tagName === 'INPUT') {
+                        controlEl.value = prevPaid.toFixed(2);
+                        controlEl.dataset.savedValue = prevPaid.toFixed(2);
+                    }
+                    showToast("Trwa zapis poprzedniej kwoty — spróbuj ponownie za sekundę. ⏳");
                 }
                 return;
             }
 
-            const isResetButton = Boolean(
-                controlEl && (controlEl.tagName === 'BUTTON' || controlEl.classList?.contains('billing-btn-reset'))
-            );
             const needsMigration = billingEntryNeedsMigration(AppState.months?.[targetMonth]?.rozliczenia, playerName);
             if (val === prevPaid && !isResetButton && !needsMigration) {
                 if (controlEl && controlEl.tagName === 'INPUT') {
@@ -736,6 +772,7 @@
                 return state;
             }, (success, err) => {
                 pendingBillingUpdates.delete(lockKey);
+                const hasQueuedNext = queuedBillingActions.has(lockKey);
                 if (!success) {
                     if (controlEl) {
                         controlEl.disabled = false;
@@ -744,8 +781,9 @@
                             controlEl.dataset.savedValue = prevPaid.toFixed(2);
                         }
                     }
-                    if (!err) showToast("Dane rozliczenia zmieniły się — odświeżono widok.");
+                    if (!err && !hasQueuedNext) showToast("Dane rozliczenia zmieniły się — odświeżono widok.");
                     renderBilling();
+                    flushQueuedBillingAction(lockKey);
                     return;
                 }
                 if (controlEl) {
@@ -757,25 +795,38 @@
                 }
                 renderBilling();
                 if (currentActiveTab === 'profile') renderProfileTab();
-                const toastMonth = (typeof getMonthDisplayLabel === 'function')
-                    ? getMonthDisplayLabel(targetMonth)
-                    : targetMonth;
-                showToast(val === 0
-                    ? `Wyzerowano wpłatę: ${playerName} (${toastMonth})`
-                    : `Zapisano ${val.toFixed(2)} zł: ${playerName} (${toastMonth})`);
+                if (!hasQueuedNext) {
+                    const toastMonth = (typeof getMonthDisplayLabel === 'function')
+                        ? getMonthDisplayLabel(targetMonth)
+                        : targetMonth;
+                    showToast(val === 0
+                        ? `Wyzerowano wpłatę: ${playerName} (${toastMonth})`
+                        : `Zapisano ${val.toFixed(2)} zł: ${playerName} (${toastMonth})`);
+                }
+                flushQueuedBillingAction(lockKey);
             });
         }
 
-        function setFullPayment(pName, btnEl = null) {
+        function setFullPayment(pName, btnEl = null, targetMonthOverride = null) {
             if (!isAdmin) {
                 showToast("Tylko Organizator może zatwierdzać wpłaty! 🔒");
                 return;
             }
             const playerName = String(pName ?? '').trim();
             if (!playerName) return;
-            const targetMonth = (btnEl && btnEl.dataset && btnEl.dataset.billingMonth) || AppState.currentMonth;
+            const targetMonth = targetMonthOverride
+                || (btnEl && btnEl.dataset && btnEl.dataset.billingMonth)
+                || AppState.currentMonth;
             const lockKey = `${targetMonth}::${playerName}`;
-            if (pendingBillingUpdates.has(lockKey)) return;
+            if (pendingBillingUpdates.has(lockKey)) {
+                queuedBillingActions.set(lockKey, {
+                    type: 'full',
+                    playerName,
+                    targetMonth
+                });
+                showToast("Zapisuję poprzednią kwotę — za chwilę oznaczę jako opłacone… ⏳");
+                return;
+            }
 
             pendingBillingUpdates.add(lockKey);
             if (btnEl) btnEl.disabled = true;
@@ -797,19 +848,24 @@
                 return state;
             }, (success, err) => {
                 pendingBillingUpdates.delete(lockKey);
+                const hasQueuedNext = queuedBillingActions.has(lockKey);
                 if (!success) {
                     if (btnEl) btnEl.disabled = false;
-                    if (!err) showToast("Dane rozliczenia zmieniły się — odświeżono widok.");
+                    if (!err && !hasQueuedNext) showToast("Dane rozliczenia zmieniły się — odświeżono widok.");
                     renderBilling();
+                    flushQueuedBillingAction(lockKey);
                     return;
                 }
                 if (btnEl) btnEl.disabled = false;
                 renderBilling();
                 if (currentActiveTab === 'profile') renderProfileTab();
-                const toastMonth = (typeof getMonthDisplayLabel === 'function')
-                    ? getMonthDisplayLabel(targetMonth)
-                    : targetMonth;
-                showToast(`Opłacono ${committedVal.toFixed(2)} zł: ${playerName} (${toastMonth}) ✅`);
+                if (!hasQueuedNext) {
+                    const toastMonth = (typeof getMonthDisplayLabel === 'function')
+                        ? getMonthDisplayLabel(targetMonth)
+                        : targetMonth;
+                    showToast(`Opłacono ${committedVal.toFixed(2)} zł: ${playerName} (${toastMonth}) ✅`);
+                }
+                flushQueuedBillingAction(lockKey);
             });
         }
 
@@ -835,13 +891,15 @@
 
             debtors.sort((a, b) => b.due - a.due || a.name.localeCompare(b.name, 'pl'));
 
+            const monthLabel = (typeof getMonthDisplayLabel === 'function')
+                ? getMonthDisplayLabel(AppState.currentMonth)
+                : AppState.currentMonth;
             const blikPhone = String(AppState.settings?.blikPhone || "517 077 482");
-            const msg = `📢 ROZLICZENIE SIATKÓWKI - ${AppState.currentMonth.toUpperCase()} 🏐\n\n` +
-                        `Siema ekipa! Przypominajka o składkach za halę. Do opłacenia pozostało:\n` +
-                        debtors.map(d => `• ${d.name} - ${d.due.toFixed(2)} zł`).join('\n') +
-                        `\n\n💸 BLIK na numer: ${blikPhone} (w tytule: Imię Nazwisko Siatka)\n` +
-                        `Dzięki za szybkie przelewy! 🔥`;
+            const msg = `Składki za halę – ${monthLabel} 🏐\n\n` +
+                        debtors.map(d => `• ${d.name} – ${d.due.toFixed(2)} zł`).join('\n') +
+                        `\n\nBLIK: ${blikPhone}\n` +
+                        `Tytuł: Siatka [Imię Nazwisko] ${monthLabel}`;
 
-            copyToClipboard(msg, "Skopiowano listę do opłacenia! Gotowa do wklejenia na Messengera 📋");
+            copyToClipboard(msg, "Skopiowano listę do opłacenia 📋");
         }
 

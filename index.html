@@ -1139,7 +1139,7 @@
     <div id="typerDrawerBackdrop" onclick="toggleTyperSlipDrawer(false)" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[55] hidden transition-opacity duration-300 opacity-0 pointer-events-none"></div>
 
     <!-- KOMPAKTOWY MINI-KUPON (Sticky Mini-Slip Bar - Pojawia się TYLKO gdy wybrano typy, unosi się nad dolnym paskiem z-[45]) -->
-    <div id="stickyMiniSlip" style="bottom: calc(72px + env(safe-area-inset-bottom, 16px));" class="fixed left-3 right-3 max-w-lg mx-auto themed-slip border rounded-2xl p-2 px-3 backdrop-blur-md flex items-center justify-between gap-2 transition-all duration-300 transform translate-y-36 z-[45] shadow-2xl pointer-events-auto hidden">
+    <div id="stickyMiniSlip" style="bottom: calc(80px + env(safe-area-inset-bottom, 0px));" class="fixed left-3 right-3 max-w-lg mx-auto themed-slip border rounded-2xl p-2 px-3 backdrop-blur-md flex items-center justify-between gap-2 transition-all duration-300 transform translate-y-36 z-[45] shadow-2xl pointer-events-auto hidden">
         <div onclick="toggleTyperSlipDrawer(true)" class="flex items-center gap-2 min-w-0 cursor-pointer flex-1">
             <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-sm flex items-center justify-center shrink-0 shadow-sm">
                 🎟️
@@ -1166,7 +1166,7 @@
     </div>
 
     <!-- ROZWIJANA SZUFLADA KUPONU (Bottom Sheet z-[60] - Ponad dolnym paskiem nawigacji i z bezpiecznym dolnym marginesem) -->
-    <div id="fullSlipDrawer" style="padding-bottom: max(24px, env(safe-area-inset-bottom, 24px)); max-height: calc(88vh);" class="fixed inset-x-0 bottom-0 max-w-lg mx-auto themed-slip border-t border-slate-700/80 rounded-t-3xl shadow-2xl transition-transform duration-300 ease-out transform translate-y-full z-[60] flex flex-col hidden pointer-events-auto">
+    <div id="fullSlipDrawer" style="padding-bottom: max(24px, env(safe-area-inset-bottom, 24px));" class="fixed inset-x-0 bottom-0 max-w-lg mx-auto themed-slip border-t border-slate-700/80 rounded-t-3xl shadow-2xl transition-transform duration-300 ease-out transform translate-y-full z-[60] flex flex-col hidden pointer-events-auto">
         <!-- Uchwyt i nagłówek -->
         <div class="p-4 pb-2.5 border-b border-slate-800 shrink-0">
             <div class="w-12 h-1 bg-slate-600/70 rounded-full mx-auto mb-3 cursor-pointer" onclick="toggleTyperSlipDrawer(false)"></div>
@@ -1222,7 +1222,7 @@
     <div id="dedicatedMvpModal" role="dialog" aria-modal="true" aria-labelledby="dedicatedMvpModalTitle" onclick="if(event.target === this) exitDedicatedMvpToApp()" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[100] flex items-center justify-center ios-safe-modal-overlay hidden overflow-y-auto">
         <div class="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border border-amber-500/30 rounded-3xl p-4 sm:p-6 max-w-sm w-full space-y-4 shadow-2xl animate-fade-in relative my-auto max-h-[82dvh] sm:max-h-[86dvh] overflow-y-auto">
             <!-- Close button for direct exit to main app -->
-            <button type="button" onclick="exitDedicatedMvpToApp(); window.close();" aria-label="Zamknij" class="absolute top-4 right-4 text-white hover:text-rose-400 font-black text-sm w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-700 flex items-center justify-center transition cursor-pointer shadow-md z-10">✕</button>
+            <button type="button" onclick="exitDedicatedMvpToApp()" aria-label="Zamknij" class="absolute top-4 right-4 text-white hover:text-rose-400 font-black text-sm w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-700 flex items-center justify-center transition cursor-pointer shadow-md z-10">✕</button>
 
             <!-- Header -->
             <div class="text-center space-y-1.5 pb-2 border-b border-slate-800/80">

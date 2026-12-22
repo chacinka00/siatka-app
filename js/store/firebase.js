@@ -124,17 +124,31 @@
 
                 if (window.firebase?.auth) {
                     let authInitiated = false;
+                    let authRetryBound = false;
+                    const attemptAnonymousSignIn = () => {
+                        if (firebase.auth().currentUser) return;
+                        firebase.auth().signInAnonymously().catch(authErr => {
+                            console.error("Błąd logowania anonimowego:", authErr);
+                            isOnlineSync = false;
+                            setSyncStatus('error');
+                            if (!authRetryBound) {
+                                authRetryBound = true;
+                                window.addEventListener('online', () => {
+                                    if (!firebase.auth().currentUser) {
+                                        setSyncStatus('connecting');
+                                        attemptAnonymousSignIn();
+                                    }
+                                });
+                            }
+                        });
+                    };
                     firebase.auth().onAuthStateChanged((user) => {
                         if (user) {
                             console.info("Firebase Auth aktywny (UID:", user.uid, ")");
                             setupDatabaseListeners();
                         } else if (!authInitiated) {
                             authInitiated = true;
-                            firebase.auth().signInAnonymously().catch(authErr => {
-                                console.error("Błąd logowania anonimowego:", authErr);
-                                isOnlineSync = false;
-                                setSyncStatus('error');
-                            });
+                            attemptAnonymousSignIn();
                         }
                     });
                 } else {
@@ -181,13 +195,19 @@
         }
 
         function ensureValidState(fromCloud = false) {
-            if (!AppState.all_players || !Array.isArray(AppState.all_players) || AppState.all_players.length === 0) {
-                AppState.all_players = JSON.parse(JSON.stringify(INITIAL_STATE.all_players || []));
+            const isCloudAuthoritative = Boolean(fromCloud || hasLoadedRemoteState);
+
+            if (!Array.isArray(AppState.all_players) || (!isCloudAuthoritative && AppState.all_players.length === 0)) {
+                AppState.all_players = isCloudAuthoritative
+                    ? []
+                    : JSON.parse(JSON.stringify(INITIAL_STATE.all_players || []));
             }
             AppState.all_players = [...new Set(AppState.all_players.map(normalizePlayerName).filter(Boolean))];
 
             if (!AppState.player_pins || typeof AppState.player_pins !== 'object') {
-                AppState.player_pins = JSON.parse(JSON.stringify(INITIAL_STATE.player_pins || {}));
+                AppState.player_pins = isCloudAuthoritative
+                    ? {}
+                    : JSON.parse(JSON.stringify(INITIAL_STATE.player_pins || {}));
             }
             if (!AppState.player_pins[ORGANIZER_NAME] || !/^[0-9a-f]{64}$/i.test(AppState.player_pins[ORGANIZER_NAME])) {
                 AppState.player_pins[ORGANIZER_NAME] = ADMIN_PIN_HASH;
@@ -200,44 +220,57 @@
                 }
             });
 
-            if (!AppState.base_games || typeof AppState.base_games !== 'object' || Object.keys(AppState.base_games).length === 0) {
-                AppState.base_games = JSON.parse(JSON.stringify(INITIAL_STATE.base_games || {}));
+            if (!AppState.base_games || typeof AppState.base_games !== 'object' || (!isCloudAuthoritative && Object.keys(AppState.base_games).length === 0)) {
+                AppState.base_games = isCloudAuthoritative
+                    ? {}
+                    : JSON.parse(JSON.stringify(INITIAL_STATE.base_games || {}));
             }
 
             if (!AppState.months || typeof AppState.months !== 'object') {
-                AppState.months = JSON.parse(JSON.stringify(INITIAL_STATE.months));
+                AppState.months = isCloudAuthoritative
+                    ? {}
+                    : JSON.parse(JSON.stringify(INITIAL_STATE.months));
             }
 
-            const isCloudAuthoritative = Boolean(fromCloud || hasLoadedRemoteState);
-            Object.keys(INITIAL_STATE.months).forEach(mName => {
-                if (!AppState.months[mName]) {
-                    AppState.months[mName] = JSON.parse(JSON.stringify(INITIAL_STATE.months[mName]));
-                } else {
-                    const currentMatches = AppState.months[mName].matches || [];
-                    const initMatches = INITIAL_STATE.months[mName].matches || [];
-                    
-                    initMatches.forEach(initM => {
-                        const existingM = currentMatches.find(m => m.date === initM.date);
-                        if (!existingM) {
-                            currentMatches.push(JSON.parse(JSON.stringify(initM)));
-                        } else if (!Array.isArray(existingM.attendees)) {
-                            existingM.attendees = [];
-                        }
-                    });
-                    currentMatches.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-                    AppState.months[mName].matches = currentMatches;
+            if (!isCloudAuthoritative) {
+                Object.keys(INITIAL_STATE.months).forEach(mName => {
+                    if (!AppState.months[mName]) {
+                        AppState.months[mName] = JSON.parse(JSON.stringify(INITIAL_STATE.months[mName]));
+                    } else {
+                        const currentMatches = Array.isArray(AppState.months[mName].matches) ? AppState.months[mName].matches : [];
+                        const initMatches = INITIAL_STATE.months[mName].matches || [];
 
-                    if (!AppState.months[mName].rozliczenia || typeof AppState.months[mName].rozliczenia !== 'object' || Array.isArray(AppState.months[mName].rozliczenia)) {
-                        AppState.months[mName].rozliczenia = isCloudAuthoritative
-                            ? {}
-                            : JSON.parse(JSON.stringify(INITIAL_STATE.months[mName].rozliczenia || {}));
+                        initMatches.forEach(initM => {
+                            const existingM = currentMatches.find(m => m && m.date === initM.date);
+                            if (!existingM) {
+                                currentMatches.push(JSON.parse(JSON.stringify(initM)));
+                            } else if (!Array.isArray(existingM.attendees)) {
+                                existingM.attendees = [];
+                            }
+                        });
+                        currentMatches.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+                        AppState.months[mName].matches = currentMatches;
+
+                        if (!AppState.months[mName].rozliczenia || typeof AppState.months[mName].rozliczenia !== 'object' || Array.isArray(AppState.months[mName].rozliczenia)) {
+                            AppState.months[mName].rozliczenia = JSON.parse(JSON.stringify(INITIAL_STATE.months[mName].rozliczenia || {}));
+                        }
                     }
-                }
-            });
+                });
+            }
+
             Object.keys(AppState.months).forEach(mName => {
-                if (AppState.months[mName]) {
-                    AppState.months[mName].rozliczenia = sanitizeRozliczeniaObject(AppState.months[mName].rozliczenia);
+                const mObj = AppState.months[mName];
+                if (!mObj || typeof mObj !== 'object') return;
+                if (!Array.isArray(mObj.matches)) {
+                    mObj.matches = (mObj.matches && typeof mObj.matches === 'object') ? Object.values(mObj.matches).filter(Boolean) : [];
                 }
+                mObj.matches.forEach(m => {
+                    if (m && !Array.isArray(m.attendees)) m.attendees = [];
+                });
+                if (!mObj.rozliczenia || typeof mObj.rozliczenia !== 'object' || Array.isArray(mObj.rozliczenia)) {
+                    mObj.rozliczenia = {};
+                }
+                mObj.rozliczenia = sanitizeRozliczeniaObject(mObj.rozliczenia);
             });
             // Ensure settings object exists
             if (!AppState.settings || typeof AppState.settings !== 'object') {
@@ -258,7 +291,9 @@
             });
 
             if (!AppState.player_avatars || typeof AppState.player_avatars !== 'object') {
-                AppState.player_avatars = JSON.parse(JSON.stringify(INITIAL_STATE.player_avatars || {}));
+                AppState.player_avatars = isCloudAuthoritative
+                    ? {}
+                    : JSON.parse(JSON.stringify(INITIAL_STATE.player_avatars || {}));
             }
 
             const sortedMonths = getSortedMonths(AppState);
@@ -284,9 +319,11 @@
                     console.warn('Sync pominięty: brak załadowanego stanu zdalnego lub brak aktywnego połączenia online. Pomijanie nadpisania chmury.');
                     return;
                 }
-                db.ref('siatka_master_state').set(AppState).catch(error => {
+                const cloudPayload = { ...AppState };
+                delete cloudPayload.currentMonth;
+                delete cloudPayload.currentMatchIndex;
+                db.ref('siatka_master_state').set(cloudPayload).catch(error => {
                     console.warn('Firebase write fallback:', error);
-                    isOnlineSync = false;
                     setSyncStatus('error');
                     showToast('Zapisano lokalnie — błąd synchronizacji z chmurą.');
                 });

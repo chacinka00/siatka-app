@@ -27,7 +27,10 @@
                     currentActiveTab === 'billing' ||
                     !wasLongSleep ||
                     isAnyAppModalOpen() ||
-                    pendingBillingUpdates.size > 0
+                    pendingBillingUpdates.size > 0 ||
+                    (typeof isMatchActionPending !== 'undefined' && isMatchActionPending) ||
+                    (typeof isTyperActionPending !== 'undefined' && isTyperActionPending) ||
+                    (currentActiveTab === 'typer' && typeof isTyperUserInteracting === 'function' && isTyperUserInteracting())
                 ) {
                     return;
                 }

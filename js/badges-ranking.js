@@ -312,7 +312,7 @@
                 desc: "Wygrana 3:2 po przegrywaniu 0:2 w setach"
             },
 
-            // --- LIGA TYPERÓW 2027 (9) ---
+            // --- LIGA TYPERÓW 2027 (10) ---
             {
                 id: "ako_king", category: "typer", icon: "🎰", name: "Król Tasiemek",
                 tier: "legendary", tierLabel: "Legenda",
@@ -574,9 +574,9 @@
                     const mWinners = getMatchMvpWinners(m);
                     if (mWinners.includes(playerName)) {
                         mvpWins++;
-                        const votesMap = m.votes || {};
-                        const totalVotes = Object.keys(votesMap).length;
-                        const playerVotes = Object.values(votesMap).filter(v => v === playerName).length;
+                        const mvpTally = getMatchMvpTally(m);
+                        const totalVotes = mvpTally.totalVotes;
+                        const playerVotes = mvpTally.tally[playerName] || 0;
                         const minVotesReq = use2027Rules ? 6 : 4;
                         const minPctReq = use2027Rules ? 0.65 : 0.55;
                         if (totalVotes >= minVotesReq && (playerVotes / totalVotes) >= minPctReq) {
@@ -702,7 +702,7 @@
 
                 // Analiza setów (Remontada + Sety na przewagi)
                 const scoreStr = typeof m.score === 'string' ? m.score : '';
-                const parenMatch = scoreStr.match(/\((.*?)\)/);
+                const parenMatch = scoreStr.match(/\(([^()]*)\)\s*$/);
                 if (parenMatch && parenMatch[1].trim()) {
                     const setStrings = parenMatch[1].split(',');
                     const validSets = [];
@@ -716,10 +716,14 @@
                     }
                     if (use2027Rules) {
                         validSets.forEach((st, idx) => {
-                            const hi = Math.max(st.pDark, st.pLight);
-                            const lo = Math.min(st.pDark, st.pLight);
-                            const isFifth = (idx === 4) || (isTieBreak && idx === validSets.length - 1 && hi <= 22);
-                            const isDeuce = isFifth ? (hi >= 16 && lo >= 14) : (hi >= 26 && lo >= 24);
+                            const isDeuce = (typeof isSetDeuceScore === 'function')
+                                ? isSetDeuceScore({ scoreA: st.pDark, scoreB: st.pLight }, idx)
+                                : (() => {
+                                    const hi = Math.max(st.pDark, st.pLight);
+                                    const lo = Math.min(st.pDark, st.pLight);
+                                    if (idx === 4) return (hi > 15 && lo >= 14 && (hi <= 24 || lo >= 24 || (hi - lo) === 2));
+                                    return hi >= 26 && lo >= 24;
+                                })();
                             if (isDeuce && ((isDark && st.darkWon) || (isLight && st.lightWon))) {
                                 deuceSetsWon++;
                             }
@@ -762,10 +766,13 @@
                 || ((typeof calculatePlayerStreaks === 'function') ? calculatePlayerStreaks(playerName, stateObj) : { current: 0, max: 0 });
             const bestIronStreak = Math.max(pStreaks.max || 0, pStreaks.current || 0);
 
-            // 6. Liga Typerów
-            const typerRecord = (typeof calculatePlayerTyperRecord === 'function')
-                ? calculatePlayerTyperRecord(playerName, stateObj)
-                : { exactSets: 0, lostBets: 0, totalBets: 0, totalPoints: 0, bestWinStreak: 0, bestLossStreak: 0, accuracy: 0, superkursHits: 0, mvpHits: 0, h2hHits: 0, bestAko3LegsWin: null };
+            // 6. Liga Typerów (wykorzystuje cache z sharedCtx, jeśli dostępny)
+            const emptyTyperRecord = { exactSets: 0, lostBets: 0, totalBets: 0, wonBets: 0, totalPoints: 0, bestWinStreak: 0, bestLossStreak: 0, accuracy: 0, superkursHits: 0, mvpHits: 0, h2hHits: 0, bestAko3LegsWin: null };
+            const typerRecord = sharedCtx?.typerRecordsMap
+                ? (sharedCtx.typerRecordsMap[playerName] || emptyTyperRecord)
+                : ((typeof calculatePlayerTyperRecord === 'function')
+                    ? calculatePlayerTyperRecord(playerName, stateObj)
+                    : emptyTyperRecord);
 
             if (!use2027Rules) {
                 // === KLASYCZNY ZESTAW 2026 (12 ODZNAK — HISTORIA NIENARUSZONA) ===
@@ -1014,7 +1021,7 @@
                 });
             }
 
-            // Liga Typerów 2027 (9)
+            // Liga Typerów 2027 (10)
             if (typerRecord.bestAko3LegsWin && typerRecord.bestAko3LegsWin.odds >= 8.0) {
                 badges.push({
                     id: "ako_king", category: "typer", icon: "🎰", name: "Król Tasiemek",
@@ -1141,9 +1148,11 @@
             const seasonAwards = sharedCtx?.seasonAwards
                 || ((typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(stateObj) : null);
             const totalSpecAwards = seasonAwards?.playerStats?.[playerName]?.totalWins || 0;
-            const careerTyper = (typeof calculatePlayerTyperRecord === 'function')
-                ? calculatePlayerTyperRecord(playerName, stateObj)
-                : { totalPoints: 0 };
+            const careerTyper = sharedCtx?.typerRecordsMap
+                ? (sharedCtx.typerRecordsMap[playerName] || { totalPoints: 0 })
+                : ((typeof calculatePlayerTyperRecord === 'function')
+                    ? calculatePlayerTyperRecord(playerName, stateObj)
+                    : { totalPoints: 0 });
 
             // 1. 6 Kamieni Milowych Kariery (All-Time) + postęp dla Karty Gracza / Profilu
             const careerMilestonesProgress = [
@@ -1431,12 +1440,12 @@
             }
 
             if (isPhotoAvatarValue(avatarVal)) {
-                return `<img src="${avatarVal}" alt="${escapeHtml(playerName)}" class="${sizeClass} ${imgRadius} object-cover ${borderClass} shadow-sm shrink-0 select-none ${extraClasses}">`;
+                return `<img src="${escapeHtml(avatarVal)}" alt="${escapeHtml(playerName)}" class="${sizeClass} ${imgRadius} object-cover ${borderClass} shadow-sm shrink-0 select-none ${extraClasses}">`;
             }
 
             if (avatarVal && typeof avatarVal === 'string' && !isPhotoAvatarValue(avatarVal)) {
                 const emojiTextSize = size === 'lg' ? 'text-2xl' : (size === 'md' ? 'text-base' : (size === 'xs' ? 'text-[11px]' : 'text-xs'));
-                return `<div class="${sizeClass} ${imgRadius} flex items-center justify-center bg-slate-800 border ${borderClass} select-none shrink-0 shadow-sm leading-none ${extraClasses}"><span class="${emojiTextSize}">${avatarVal}</span></div>`;
+                return `<div class="${sizeClass} ${imgRadius} flex items-center justify-center bg-slate-800 border ${borderClass} select-none shrink-0 shadow-sm leading-none ${extraClasses}"><span class="${emojiTextSize}">${escapeHtml(avatarVal)}</span></div>`;
             }
 
             // Domyślne: Inicjały
@@ -1658,7 +1667,7 @@
                 const hasBase = Object.values(yrState.base_games || {}).some(v => Number(v) > 0);
                 if (heldCount < 3 && !hasBase) return;
 
-                // 1. Podium Hall of Fame (Frekwencja / mecze, tiebreak wygrane)
+                // 1. Podium Hall of Fame (Frekwencja / mecze, tiebreak wygrane — obsługa remisów ex aequo!)
                 const hofBoard = Array.from(allPlayersSet).map(p => {
                     const base = Number(yrState.base_games?.[p] || 0);
                     const total = base + (appCounts[p] || 0);
@@ -1667,28 +1676,36 @@
                 }).filter(r => r.total > 0)
                   .sort((a, b) => b.total - a.total || b.totalWins - a.totalWins || a.name.localeCompare(b.name, 'pl'));
 
-                const hallChampion = hofBoard[0] || null;
-                if (hofBoard[0]) {
-                    addTrophy(hofBoard[0].name, {
-                        year: yr, key: `hof1_${yr}`, icon: '🥇', tier: 'gold',
-                        label: `Mistrz Hali ${yr}`,
-                        desc: `1. miejsce Hall of Fame ${yr} (${pluralizeMatches(hofBoard[0].total)})`
-                    });
-                }
-                if (hofBoard[1]) {
-                    addTrophy(hofBoard[1].name, {
-                        year: yr, key: `hof2_${yr}`, icon: '🥈', tier: 'silver',
-                        label: `Wicemistrz ${yr}`,
-                        desc: `2. miejsce Hall of Fame ${yr} (${pluralizeMatches(hofBoard[1].total)})`
-                    });
-                }
-                if (hofBoard[2]) {
-                    addTrophy(hofBoard[2].name, {
-                        year: yr, key: `hof3_${yr}`, icon: '🥉', tier: 'bronze',
-                        label: `Top 3 ${yr}`,
-                        desc: `3. miejsce Hall of Fame ${yr} (${pluralizeMatches(hofBoard[2].total)})`
-                    });
-                }
+                const hallChampions = [];
+                let prevHofRow = null;
+                let currentHofRank = 0;
+                hofBoard.forEach((row, idx) => {
+                    if (!prevHofRow || row.total !== prevHofRow.total || row.totalWins !== prevHofRow.totalWins) {
+                        currentHofRank = idx + 1;
+                    }
+                    prevHofRow = row;
+                    if (currentHofRank === 1) {
+                        hallChampions.push(row);
+                        addTrophy(row.name, {
+                            year: yr, key: `hof1_${yr}`, icon: '🥇', tier: 'gold',
+                            label: `Mistrz Hali ${yr}`,
+                            desc: `1. miejsce Hall of Fame ${yr} (${pluralizeMatches(row.total)})`
+                        });
+                    } else if (currentHofRank === 2) {
+                        addTrophy(row.name, {
+                            year: yr, key: `hof2_${yr}`, icon: '🥈', tier: 'silver',
+                            label: `Wicemistrz ${yr}`,
+                            desc: `2. miejsce Hall of Fame ${yr} (${pluralizeMatches(row.total)})`
+                        });
+                    } else if (currentHofRank === 3) {
+                        addTrophy(row.name, {
+                            year: yr, key: `hof3_${yr}`, icon: '🥉', tier: 'bronze',
+                            label: `Top 3 ${yr}`,
+                            desc: `3. miejsce Hall of Fame ${yr} (${pluralizeMatches(row.total)})`
+                        });
+                    }
+                });
+                const hallChampion = hallChampions[0] || null;
 
                 // 2. Król MVP sezonu (obsługuje remisy!)
                 let maxMvp = 0;
@@ -1704,23 +1721,29 @@
                     });
                 });
 
-                // 3. Król Typera sezonu
+                // 3. Król Typera sezonu (obsługuje remisy punktowe!)
                 const typerBoard = (typeof calculateTyperLeaderboard === 'function') ? calculateTyperLeaderboard(yrState) : [];
-                const typerKing = (typerBoard.length > 0 && typerBoard[0].totalPoints > 0) ? typerBoard[0] : null;
-                if (typerKing) {
-                    addTrophy(typerKing.playerName, {
+                const topTyperPts = (typerBoard.length > 0 && typerBoard[0].totalPoints > 0) ? typerBoard[0].totalPoints : 0;
+                const typerKings = topTyperPts > 0
+                    ? typerBoard.filter(r => r.totalPoints === topTyperPts)
+                    : [];
+                typerKings.forEach(tk => {
+                    addTrophy(tk.playerName, {
                         year: yr, key: `typer_${yr}`, icon: '🎯', tier: 'purple',
                         label: `Król Typera ${yr}`,
-                        desc: `1. miejsce w Lidze Typerów ${yr} (${typerKing.totalPoints.toFixed(2)} pkt)`
+                        desc: `1. miejsce w Lidze Typerów ${yr} (${tk.totalPoints.toFixed(2)} pkt)`
                     });
-                }
+                });
+                const typerKing = typerKings[0] || null;
 
                 summaries[yr] = {
                     year: yr,
                     hallChampion,
+                    hallChampions,
                     mvpKings,
                     maxMvp,
-                    typerKing
+                    typerKing,
+                    typerKings
                 };
             });
 
@@ -1812,13 +1835,34 @@
             const advStats = (typeof calculateAdvancedMatchStats === 'function') ? calculateAdvancedMatchStats(yearState) : null;
             const seasonAwards = (typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(yearState) : null;
             const pStreak = (typeof calculatePlayerStreaks === 'function') ? calculatePlayerStreaks(playerName, yearState) : { current: 0, max: 0 };
+            const typerCache = buildTyperRecordsCacheMap(yearState);
             const sharedCtx = {
                 state: yearState,
                 yearKey: effYear,
                 advStats,
                 seasonAwards,
-                allStreaks: { [playerName]: pStreak }
+                allStreaks: { [playerName]: pStreak },
+                typerBoard: typerCache.board,
+                typerRecordsMap: typerCache.byPlayer
             };
+            if (effYear === 'all') {
+                sharedCtx.yearStatesMap = {};
+                sharedCtx.yearCtxMap = {};
+                const yrs = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(yearState) : [];
+                yrs.forEach(yr => {
+                    const yState = buildFilteredStateForYear(yr, yearState);
+                    const yTyperCache = buildTyperRecordsCacheMap(yState);
+                    sharedCtx.yearStatesMap[yr] = yState;
+                    sharedCtx.yearCtxMap[yr] = {
+                        state: yState,
+                        yearKey: yr,
+                        seasonAwards: (typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(yState) : null,
+                        allStreaks: { [playerName]: (typeof calculatePlayerStreaks === 'function') ? calculatePlayerStreaks(playerName, yState) : { current: 0, max: 0 } },
+                        typerBoard: yTyperCache.board,
+                        typerRecordsMap: yTyperCache.byPlayer
+                    };
+                });
+            }
             const badgeInfo = calculatePlayerBadges(playerName, sharedCtx);
             const career = calculatePlayerCareerOutcomes(playerName, null, yearState);
             const pAdv = advStats?.playerAdvMap?.[playerName] || null;
@@ -1826,14 +1870,13 @@
             const pAwards = seasonAwards?.playerStats?.[playerName] || null;
 
             let typerSummary = null;
-            if (typeof calculateTyperLeaderboard === 'function') {
-                const board = calculateTyperLeaderboard(yearState);
-                const idx = board.findIndex(r => r.playerName === playerName);
+            if (typerCache.board.length > 0) {
+                const idx = typerCache.board.findIndex(r => r.playerName === playerName);
                 if (idx !== -1) {
-                    typerSummary = { ...board[idx], rank: idx + 1, totalTypers: board.length };
+                    typerSummary = { ...typerCache.board[idx], rank: idx + 1, totalTypers: typerCache.board.length };
                 }
             } else if (typeof calculatePlayerTyperRecord === 'function') {
-                const rec = calculatePlayerTyperRecord(playerName, yearState);
+                const rec = typerCache.byPlayer[playerName] || calculatePlayerTyperRecord(playerName, yearState);
                 if (rec && (rec.totalBets > 0 || rec.pendingBets > 0 || rec.totalPoints > 0)) {
                     typerSummary = { ...rec, rank: null, totalTypers: 0 };
                 }
@@ -2449,7 +2492,7 @@
                     let totalMargin = 0;
                     const validSets = [];
 
-                    const parenMatch = String(m.score).match(/\((.*?)\)/);
+                    const parenMatch = String(m.score).match(/\(([^()]*)\)\s*$/);
                     if (parenMatch && parenMatch[1].trim()) {
                         parenMatch[1].split(',').forEach(sStr => {
                             const parts = sStr.trim().split(':');
@@ -2465,13 +2508,17 @@
 
                     validSets.forEach((st, idx) => {
                         const hi = Math.max(st.a, st.b);
+                        const lo = Math.min(st.a, st.b);
                         const isFifth = (idx === 4) || (isTieBreak && idx === validSets.length - 1 && hi <= 22);
                         if (isFifth) {
                             fifthSetMargin = Math.abs(st.a - st.b);
-                            if (hi >= 16) deuceSetsCount++;
-                        } else if (hi >= 26) {
-                            deuceSetsCount++;
                         }
+                        const isDeuce = (typeof isSetDeuceScore === 'function')
+                            ? isSetDeuceScore({ scoreA: st.a, scoreB: st.b }, idx)
+                            : (idx === 4
+                                ? (hi > 15 && lo >= 14 && (hi <= 24 || lo >= 24 || (hi - lo) === 2))
+                                : (hi >= 26 && lo >= 24));
+                        if (isDeuce) deuceSetsCount++;
                     });
 
                     const candidate = {
@@ -2719,7 +2766,7 @@
                                 ${bestAkoRecord ? `
                                     <div>
                                         ${renderRecordPlayerChipsHtml([bestAkoRecord.playerName], 'text-purple-200')}
-                                        <p class="text-[10px] text-slate-400 font-mono mt-1 leading-tight">${bestAkoRecord.legs} ${((bestAkoRecord.legs % 10 >= 2 && bestAkoRecord.legs % 10 <= 4) && !(bestAkoRecord.legs % 100 >= 12 && bestAkoRecord.legs % 100 <= 14)) ? 'zdarzenia' : 'zdarzeń'} • ${escapeHtml(formatShortDate(bestAkoRecord.date))}${bestAkoRecord.boosted ? ' • Boost' : ''}</p>
+                                        <p class="text-[10px] text-slate-400 font-mono mt-1 leading-tight">${bestAkoRecord.legs} ${bestAkoRecord.legs === 1 ? 'zdarzenie' : (((bestAkoRecord.legs % 10 >= 2 && bestAkoRecord.legs % 10 <= 4) && !(bestAkoRecord.legs % 100 >= 12 && bestAkoRecord.legs % 100 <= 14)) ? 'zdarzenia' : 'zdarzeń')} • ${escapeHtml(formatShortDate(bestAkoRecord.date))}${bestAkoRecord.boosted ? ' • Boost' : ''}</p>
                                     </div>
                                 ` : '<span class="text-xs font-bold text-slate-500 block pt-1">Brak trafionej tasiemki</span>'}
                             </div>
@@ -2824,12 +2871,24 @@
             renderBadgesGallery();
         }
 
+        function buildTyperRecordsCacheMap(stateObj) {
+            const board = (typeof calculateTyperLeaderboard === 'function') ? calculateTyperLeaderboard(stateObj) : [];
+            const byPlayer = {};
+            board.forEach(rec => {
+                if (rec && rec.playerName) byPlayer[rec.playerName] = rec;
+            });
+            return { board, byPlayer };
+        }
+
         function buildSharedBadgesContext(stateObj, yearKey) {
+            const rootTyper = buildTyperRecordsCacheMap(stateObj);
             const ctx = {
                 state: stateObj,
                 yearKey: String(yearKey || 'all'),
                 seasonAwards: (typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(stateObj) : null,
-                allStreaks: (typeof getAllPlayersStreaks === 'function') ? getAllPlayersStreaks(stateObj) : {}
+                allStreaks: (typeof getAllPlayersStreaks === 'function') ? getAllPlayersStreaks(stateObj) : {},
+                typerBoard: rootTyper.board,
+                typerRecordsMap: rootTyper.byPlayer
             };
             if (ctx.yearKey === 'all') {
                 ctx.yearStatesMap = {};
@@ -2837,12 +2896,15 @@
                 const yrs = (typeof getAvailableRankingYears === 'function') ? getAvailableRankingYears(stateObj) : [];
                 yrs.forEach(yr => {
                     const yState = buildFilteredStateForYear(yr, stateObj);
+                    const yTyper = buildTyperRecordsCacheMap(yState);
                     ctx.yearStatesMap[yr] = yState;
                     ctx.yearCtxMap[yr] = {
                         state: yState,
                         yearKey: yr,
                         seasonAwards: (typeof calculateSeasonSpecialAwards === 'function') ? calculateSeasonSpecialAwards(yState) : null,
-                        allStreaks: (typeof getAllPlayersStreaks === 'function') ? getAllPlayersStreaks(yState) : {}
+                        allStreaks: (typeof getAllPlayersStreaks === 'function') ? getAllPlayersStreaks(yState) : {},
+                        typerBoard: yTyper.board,
+                        typerRecordsMap: yTyper.byPlayer
                     };
                 });
             }
@@ -2934,12 +2996,37 @@
                 `;
             }
 
+            const def2026Map = {};
+            const def2027Map = {};
+            (ALL_BADGES_DEFINITIONS || []).forEach(d => { if (d && d.id) def2026Map[d.id] = d; });
+            (BADGES_2027_DEFINITIONS || []).forEach(d => { if (d && d.id) def2027Map[d.id] = d; });
+
             const renderBadgeCard = (def) => {
                 const holders = badgeHoldersMap[def.id] || [];
                 const holdersCount = holders.length;
                 const iHaveIt = Boolean(loggedPlayer && holders.some(h => h.name === loggedPlayer));
                 const holdersWord = holdersCount === 1 ? 'osoba' : (holdersCount >= 2 && holdersCount <= 4 ? 'osoby' : 'osób');
                 const tierStyle = getStandardBadgeTierStyle(def);
+
+                let seasonRulePillHtml = '';
+                let descHtml = `<p class="text-[11px] text-slate-300 font-medium leading-snug mt-1 whitespace-normal break-words">${escapeHtml(def.desc)}</p>`;
+                if (isCareerMode && !def.isCareerMilestone) {
+                    const d26 = def2026Map[def.id];
+                    const d27 = def2027Map[def.id];
+                    if (d26 && d27 && d26.desc !== d27.desc) {
+                        seasonRulePillHtml = `<span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-amber-700/60 shrink-0 whitespace-nowrap">Progi 26/27+</span>`;
+                        descHtml = `
+                            <div class="mt-1 space-y-0.5 text-[10.5px] leading-snug">
+                                <p class="text-slate-300 font-medium whitespace-normal break-words"><span class="font-mono font-black text-amber-300">2026:</span> ${escapeHtml(d26.desc)}</p>
+                                <p class="text-slate-300 font-medium whitespace-normal break-words"><span class="font-mono font-black text-sky-300">2027+:</span> ${escapeHtml(d27.desc)}</p>
+                            </div>
+                        `;
+                    } else if (d26 && !d27) {
+                        seasonRulePillHtml = `<span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-amber-950/70 text-amber-300 border border-amber-800/60 shrink-0 whitespace-nowrap">Tylko 2026</span>`;
+                    } else if (!d26 && d27) {
+                        seasonRulePillHtml = `<span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-sky-950/70 text-sky-300 border border-sky-800/60 shrink-0 whitespace-nowrap">Od 2027</span>`;
+                    }
+                }
 
                 return `
                     <div class="gablota-badge-card border ${tierStyle.borderClass} rounded-2xl p-3.5 sm:p-4 shadow-lg space-y-2.5 transition-all">
@@ -2954,9 +3041,10 @@
                                         <span class="text-[8.5px] uppercase font-black px-1.5 py-0.5 rounded-full border shrink-0 ${tierStyle.badgePillClass}">
                                             ${escapeHtml(def.tierLabel)}
                                         </span>
+                                        ${seasonRulePillHtml}
                                         ${iHaveIt ? '<span class="text-[8.5px] font-black px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">✓ Masz</span>' : ''}
                                     </div>
-                                    <p class="text-[11px] text-slate-300 font-medium leading-snug mt-1 whitespace-normal break-words">${escapeHtml(def.desc)}</p>
+                                    ${descHtml}
                                 </div>
                             </div>
                             <span class="shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-950/80 border border-slate-800 whitespace-nowrap ${holdersCount > 0 ? 'text-amber-300 border-amber-900/60' : 'text-slate-500'}">
@@ -3036,6 +3124,7 @@
                     </div>
                 `
                 : `
+                    ${isCareerMode ? '<p class="text-[11px] text-slate-400 px-1 leading-snug">Wybrane odznaki mają różne progi w sezonie 2026 i od 2027 — różnice zaznaczono na kartach.</p>' : ''}
                     ${categoryFilterHtml}
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         ${filteredSeasonalDefs.map(renderBadgeCard).join('')}

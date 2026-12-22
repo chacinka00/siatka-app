@@ -115,17 +115,16 @@
             const latestPlayed = getLatestPlayedMatchInfo();
             const latestMatch = latestPlayed?.match || null;
             const latestAttendees = latestMatch ? getMatchPlayingSquad(latestMatch) : [];
+            const latestRunoff = latestMatch ? getValidMatchMvpRunoffState(latestMatch) : null;
+            const latestValidVotes = latestMatch ? getValidMatchMvpVotes(latestMatch) : {};
             const isLatestMvpOpen = Boolean(latestMatch && !isMvpVotingFinished(latestMatch) && latestAttendees.includes(loggedPlayer));
-            const needsMainMvpVote = isLatestMvpOpen && !latestMatch.votes?.[loggedPlayer];
+            const needsMainMvpVote = isLatestMvpOpen && !latestRunoff && latestMatch.mvpClosed !== true && !latestValidVotes[loggedPlayer];
             const needsRunoffVote = Boolean(
                 isLatestMvpOpen &&
-                !needsMainMvpVote &&
-                latestMatch.mvpTieBreak &&
-                Array.isArray(latestMatch.mvpTieBreak.candidates) &&
-                latestMatch.mvpTieBreak.candidates.length > 1 &&
-                latestMatch.mvpTieBreak.closed !== true &&
-                !latestMatch.mvpTieBreak.candidates.includes(loggedPlayer) &&
-                !latestMatch.mvpTieBreak.votes?.[loggedPlayer]
+                latestRunoff &&
+                !latestRunoff.isFinished &&
+                latestRunoff.eligibleVoters.includes(loggedPlayer) &&
+                !latestRunoff.validVotes[loggedPlayer]
             );
             const needsMvpAction = needsMainMvpVote || needsRunoffVote;
 
@@ -675,7 +674,7 @@
                     }
                     loggedPlayer = name;
                     localStorage.setItem('siatka_active_player', name);
-                    if (name === ORGANIZER_NAME || verifyAdminPin(pin)) {
+                    if (name === ORGANIZER_NAME) {
                         isAdmin = true;
                         localStorage.setItem('siatka_is_admin', 'true');
                     } else {
@@ -709,7 +708,7 @@
         function finishPlayerLoginSession(name, pin, toastMsg) {
             loggedPlayer = name;
             localStorage.setItem('siatka_active_player', name);
-            if (name === ORGANIZER_NAME || verifyAdminPin(pin)) {
+            if (name === ORGANIZER_NAME) {
                 isAdmin = true;
                 localStorage.setItem('siatka_is_admin', 'true');
             } else {
@@ -749,7 +748,7 @@
                 commitProfileCloudMutation((stateObj) => {
                     remoteConflict = false;
                     const remoteExisting = stateObj.player_pins?.[cleanName];
-                    if (remoteExisting && !verifyPin(cleanPin, remoteExisting) && !verifyAdminPin(cleanPin)) {
+                    if (remoteExisting && !verifyPin(cleanPin, remoteExisting)) {
                         remoteConflict = true;
                         return false;
                     }
@@ -770,14 +769,18 @@
                 return;
             }
 
-            if (verifyPin(cleanPin, existingPin) || verifyAdminPin(cleanPin)) {
-                if (!/^[0-9a-f]{64}$/i.test(existingPin) && !verifyAdminPin(cleanPin)) {
+            const matchedOwnPin = verifyPin(cleanPin, existingPin);
+            const isOrganizerMasterMatch = (cleanName === ORGANIZER_NAME && verifyAdminPin(cleanPin));
+            if (matchedOwnPin || isOrganizerMasterMatch) {
+                if (matchedOwnPin && !/^[0-9a-f]{64}$/i.test(existingPin)) {
                     commitProfileCloudMutation((stateObj) => {
                         stateObj.player_pins[cleanName] = hashPin(cleanPin);
                         return stateObj;
                     }, { requireCloud: false });
                 }
                 finishPlayerLoginSession(cleanName, cleanPin, `Witaj ponownie, ${cleanName}! 👋`);
+            } else if (cleanName !== ORGANIZER_NAME && verifyAdminPin(cleanPin)) {
+                setInlineAuthError(errorElId, 'PIN Organizatora nie loguje na cudzy profil. Zaloguj się jako Organizator lub użyj „Resetuj PIN” w panelu admina.');
             } else {
                 setInlineAuthError(errorElId, 'Nieprawidłowy kod PIN. Jeśli zapomniałeś, poproś Michała o reset.');
             }
@@ -856,10 +859,19 @@
         function openAccountEditModal(mode, targetPlayer = null) {
             const modal = document.getElementById('accountEditModal');
             if (!modal) return;
+            const isAdminMode = (mode === 'match-cost' || mode === 'team-name' || mode === 'rename-admin');
+            if (isAdminMode && !isAdmin) {
+                showToast('Tylko Organizator może wykonać tę operację! 🔒');
+                return;
+            }
             const isUtilityMode = (mode === 'match-cost' || mode === 'team-name');
             const subject = isUtilityMode ? (targetPlayer || '') : (targetPlayer || loggedPlayer);
             if (!isUtilityMode && !subject) {
                 showToast('Zaloguj się najpierw na swój profil.');
+                return;
+            }
+            if ((mode === 'rename-self' || mode === 'rename-admin') && subject === ORGANIZER_NAME) {
+                showToast('Nazwa konta Organizatora jest powiązana z rolą admina i nie może zostać zmieniona. 🔒');
                 return;
             }
 
@@ -989,6 +1001,10 @@
             }
 
             if (mode === 'match-cost') {
+                if (!isAdmin) {
+                    setInlineAuthError('accountEditError', 'Tylko Organizator może zmieniać koszt meczu.');
+                    return;
+                }
                 const targetMonth = AppState.currentMonth;
                 const targetMatchIndex = AppState.currentMatchIndex;
                 const defaultCost = getDefaultHallCost();
@@ -1021,6 +1037,10 @@
             }
 
             if (mode === 'team-name') {
+                if (!isAdmin) {
+                    setInlineAuthError('accountEditError', 'Tylko Organizator może zmieniać nazwę drużyny.');
+                    return;
+                }
                 const teamKey = targetPlayer === 'light' ? 'light' : 'dark';
                 const targetMonth = AppState.currentMonth;
                 const targetMatchIndex = AppState.currentMatchIndex;
@@ -1033,8 +1053,29 @@
                     const m = stateObj.months?.[targetMonth]?.matches?.[targetMatchIndex];
                     if (!m) return false;
                     const teams = ensureMatchTeamsObject(m);
+                    const oldTeamName = teamKey === 'dark'
+                        ? (teams.darkName || 'Drużyna Ciemna')
+                        : (teams.lightName || 'Drużyna Jasna');
                     if (teamKey === 'dark') teams.darkName = clean;
                     else teams.lightName = clean;
+
+                    if (typeof m.score === 'string' && m.score.trim() && oldTeamName && oldTeamName !== clean) {
+                        const rawScore = m.score.trim();
+                        const trailingSetsMatch = rawScore.match(/^(.*?)\s*(\(([^()]*)\))\s*$/);
+                        const mainPart = trailingSetsMatch ? trailingSetsMatch[1].trim() : rawScore;
+                        const setsPart = trailingSetsMatch ? ` ${trailingSetsMatch[2]}` : '';
+                        const scoreSplit = mainPart.match(/^(.*?)\s+(\d+\s*:\s*\d+)\s+(.*?)$/);
+                        if (scoreSplit) {
+                            let leftName = scoreSplit[1].trim();
+                            const midScore = scoreSplit[2].trim();
+                            let rightName = scoreSplit[3].trim();
+                            if (teamKey === 'dark' && leftName === oldTeamName) leftName = clean;
+                            else if (teamKey === 'light' && rightName === oldTeamName) rightName = clean;
+                            else if (teamKey === 'dark' && rightName === oldTeamName) rightName = clean;
+                            else if (teamKey === 'light' && leftName === oldTeamName) leftName = clean;
+                            m.score = `${leftName} ${midScore} ${rightName}${setsPart}`;
+                        }
+                    }
                     return stateObj;
                 }, {
                     onDone: (ok) => {
@@ -1049,6 +1090,18 @@
             }
 
             const oldName = normalizePlayerName(targetPlayer);
+            if (mode === 'rename-admin' && !isAdmin) {
+                setInlineAuthError('accountEditError', 'Tylko Organizator może edytować nazwy innych graczy.');
+                return;
+            }
+            if (mode === 'rename-self' && (!loggedPlayer || oldName !== loggedPlayer)) {
+                setInlineAuthError('accountEditError', 'Możesz zmienić wyłącznie nazwę własnego profilu.');
+                return;
+            }
+            if (oldName === ORGANIZER_NAME) {
+                setInlineAuthError('accountEditError', 'Nazwa konta Organizatora jest powiązana z rolą admina i nie może zostać zmieniona.');
+                return;
+            }
             const newName = normalizePlayerName(document.getElementById('accountEditNameInput')?.value || '');
             if (!newName || newName.length < 2) {
                 setInlineAuthError('accountEditError', 'Podaj imię i nazwisko (min. 2 znaki).');
@@ -1084,6 +1137,7 @@
 
         function renamePlayerInState(stateObj, oldName, newName) {
             if (!stateObj || !oldName || !newName || oldName === newName) return false;
+            if (oldName === ORGANIZER_NAME) return false;
             if (!Array.isArray(stateObj.all_players)) stateObj.all_players = [];
 
             const duplicate = stateObj.all_players.some(
@@ -1277,6 +1331,11 @@
                 if (onDone) onDone(false, 'noop');
                 return false;
             }
+            if (oldName === ORGANIZER_NAME) {
+                showToast('Nazwa konta Organizatora jest powiązana z rolą admina i nie może zostać zmieniona. 🔒');
+                if (onDone) onDone(false, 'organizer_protected');
+                return false;
+            }
 
             let duplicateConflict = false;
             commitProfileCloudMutation((stateObj) => {
@@ -1435,6 +1494,10 @@
         }
 
         function updatePlayerSkill(playerName, ratingVal) {
+            if (!isAdmin) {
+                showToast('Tylko Organizator może oceniać umiejętności graczy! 🔒');
+                return;
+            }
             if (!AppState.player_skills) AppState.player_skills = {};
             const newRating = parseInt(ratingVal, 10) || 3;
             AppState.player_skills[playerName] = newRating;
@@ -1600,9 +1663,23 @@
                 reader.onload = e => {
                     try {
                         const parsed = JSON.parse(e.target.result);
-                        if (parsed && typeof parsed === 'object' && typeof parsed.months === 'object') {
+                        const isValidBackup = Boolean(
+                            parsed &&
+                            typeof parsed === 'object' &&
+                            !Array.isArray(parsed) &&
+                            parsed.months &&
+                            typeof parsed.months === 'object' &&
+                            !Array.isArray(parsed.months) &&
+                            Array.isArray(parsed.all_players)
+                        );
+                        if (isValidBackup) {
+                            const monthsCount = Object.keys(parsed.months).length;
+                            const playersCount = parsed.all_players.length;
+                            if (!confirm(`Zaimportować bazę danych i nadpisać stan w chmurze?\n\n• Miesiące: ${monthsCount}\n• Gracze: ${playersCount}`)) {
+                                return;
+                            }
                             AppState = parsed;
-                            ensureValidState();
+                            ensureValidState(true);
                             hasInitiallySelectedMonth = false;
                             hasUserManuallySelectedMonth = false;
                             autoSelectUpcomingMatchOnLoad();
@@ -1610,7 +1687,7 @@
                             renderCurrentView(true);
                             showToast("Zaimportowano bazę danych ✅");
                         } else {
-                            showToast("Niepoprawny format pliku JSON.");
+                            showToast("Niepoprawny format pliku JSON (wymagane obiekty months i tablica all_players).");
                         }
                     } catch(err) { 
                         showToast("Błąd odczytu pliku JSON."); 
@@ -1677,11 +1754,14 @@
                             `Przywrócić tę kopię i wysłać do chmury Firebase?`;
                 if (confirm(msg)) {
                     AppState = parsed;
-                    ensureValidState();
+                    ensureValidState(true);
                     hasLoadedRemoteState = true;
                     isOnlineSync = true;
                     if (db) {
-                        db.ref('siatka_master_state').set(AppState).then(() => {
+                        const cloudPayload = { ...AppState };
+                        delete cloudPayload.currentMonth;
+                        delete cloudPayload.currentMatchIndex;
+                        db.ref('siatka_master_state').set(cloudPayload).then(() => {
                             showToast("Przywrócono kopię z telefonu do chmury 🎉");
                         }).catch(e => {
                             showToast("Błąd zapisu w chmurze: " + (e.message || e));
@@ -1735,7 +1815,7 @@
         function parseExistingScoreString(scoreStr) {
             if (!scoreStr || typeof scoreStr !== 'string' || !scoreStr.includes('(')) return [];
             try {
-                const match = scoreStr.match(/\((.*?)\)/);
+                const match = scoreStr.match(/\(([^()]*)\)\s*$/);
                 if (!match) return [];
                 const setsParts = match[1].split(',').map(s => s.trim());
                 const result = [];
@@ -1901,6 +1981,10 @@
         }
 
         function saveFormattedScore() {
+            if (!isAdmin) {
+                showToast('Tylko Organizator może zapisywać wynik meczu! 🔒');
+                return;
+            }
             setInlineAuthError('scoreModalError', '');
             const targetMonth = AppState.currentMonth;
             const targetMatchIndex = AppState.currentMatchIndex;
@@ -1934,6 +2018,10 @@
         }
 
         function clearMatchScore() {
+            if (!isAdmin) {
+                showToast('Tylko Organizator może usuwać wynik meczu! 🔒');
+                return;
+            }
             if (!confirm("Czy na pewno wyczyścić wynik tego meczu?")) return;
             const targetMonth = AppState.currentMonth;
             const targetMatchIndex = AppState.currentMatchIndex;
@@ -2168,9 +2256,30 @@
                 showToast("Tylko Organizator może zmieniać ustawienia! 🔒");
                 return;
             }
-            const warmupTime = (document.getElementById('editWarmupTimeInput')?.value || "19:45").trim();
-            const startTime = (document.getElementById('editStartTimeInput')?.value || "20:00").trim();
-            const gameEndTime = (document.getElementById('editEndTimeInput')?.value || "21:45").trim();
+            const parseTimeHm = (raw) => {
+                const m = String(raw || '').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
+                if (!m) return null;
+                const h = parseInt(m[1], 10);
+                const min = parseInt(m[2], 10);
+                return {
+                    formatted: `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`,
+                    totalMin: h * 60 + min
+                };
+            };
+            const pWarm = parseTimeHm(document.getElementById('editWarmupTimeInput')?.value || "19:45");
+            const pStart = parseTimeHm(document.getElementById('editStartTimeInput')?.value || "20:00");
+            const pEnd = parseTimeHm(document.getElementById('editEndTimeInput')?.value || "21:45");
+            if (!pWarm || !pStart || !pEnd) {
+                showToast("Wpisz poprawne godziny w formacie HH:MM (np. 19:45, 20:00, 21:45).");
+                return;
+            }
+            if (pWarm.totalMin > pStart.totalMin || pStart.totalMin >= pEnd.totalMin) {
+                showToast("Godziny muszą być w kolejności: rozgrzewka ≤ start < koniec.");
+                return;
+            }
+            const warmupTime = pWarm.formatted;
+            const startTime = pStart.formatted;
+            const gameEndTime = pEnd.formatted;
             const hallAddress = (document.getElementById('editHallAddressInput')?.value || "ul. Myśliborska 25 (hala)").trim();
             const rawHallCost = String(document.getElementById('editHallCostInput')?.value ?? '').trim();
             const parsedHallCost = rawHallCost === '' ? 250 : parseMoneyInput(rawHallCost);
@@ -2181,8 +2290,34 @@
             const hallCost = parsedHallCost;
             const blikPhone = (document.getElementById('editBlikPhoneInput')?.value || "517 077 482").trim();
 
-            const activeMonthAtSave = AppState.currentMonth;
+            const oldHallCost = getDefaultHallCost(AppState);
+            const todayStr = getLocalDateKey();
+            const shouldUpdateFutureMatchCost = (m, prevDefaultCost) => {
+                if (!m || m.isCancelled) return false;
+                if (isMatchHeld(m, todayStr) || isMatchFinished(m)) return false;
+                if (m.cost === undefined || m.cost === null || m.cost === '') return true;
+                const numCost = Number(m.cost);
+                return Number.isFinite(numCost) && roundMoney(numCost) === roundMoney(prevDefaultCost);
+            };
+
+            const isCostChanging = roundMoney(hallCost) !== roundMoney(oldHallCost);
+            if (isCostChanging) {
+                let affectedCount = 0;
+                Object.values(AppState.months || {}).forEach(mData => {
+                    (mData?.matches || []).forEach(m => {
+                        if (shouldUpdateFutureMatchCost(m, oldHallCost)) affectedCount++;
+                    });
+                });
+                if (affectedCount > 0) {
+                    const confirmMsg = `Zmieniasz domyślny koszt hali z ${oldHallCost} zł na ${hallCost} zł.\n\nZaktualizowana zostanie stawka dla ${pluralizeMatches(affectedCount)} (przyszłe, nieodbyte mecze z dotychczasową stawką domyślną).\nRozegrane mecze oraz mecze z własną ceną pozostaną bez zmian. Zapisać?`;
+                    if (!confirm(confirmMsg)) return;
+                }
+            }
+
+            let updatedMatchesCount = 0;
             commitProfileCloudMutation((stateObj) => {
+                updatedMatchesCount = 0;
+                const prevDefault = getDefaultHallCost(stateObj);
                 if (!stateObj.settings || typeof stateObj.settings !== 'object') {
                     stateObj.settings = {};
                 }
@@ -2193,19 +2328,14 @@
                 stateObj.settings.hallCost = hallCost;
                 stateObj.settings.blikPhone = blikPhone;
 
-                // Zaktualizuj mecze od bieżącego miesiąca w przód (chronologicznie przez lata, z pominięciem meczów bezkosztowych 0 zł)
-                if (stateObj.months && typeof stateObj.months === 'object') {
-                    const monthKeys = (typeof getSortedMonths === 'function')
-                        ? getSortedMonths(stateObj)
-                        : Object.keys(stateObj.months);
-                    const curIdx = monthKeys.indexOf(activeMonthAtSave);
-                    const targetMonths = curIdx >= 0 ? monthKeys.slice(curIdx) : [activeMonthAtSave];
-                    targetMonths.forEach(mName => {
-                        const mData = stateObj.months[mName];
+                // Aktualizuj wyłącznie mecze nieodwołane i nieodbyte bez własnej (indywidualnej) stawki
+                if (roundMoney(hallCost) !== roundMoney(prevDefault) && stateObj.months && typeof stateObj.months === 'object') {
+                    Object.values(stateObj.months).forEach(mData => {
                         if (mData && Array.isArray(mData.matches)) {
                             mData.matches.forEach(m => {
-                                if (m && m.cost !== 0) {
+                                if (shouldUpdateFutureMatchCost(m, prevDefault)) {
                                     m.cost = hallCost;
+                                    updatedMatchesCount++;
                                 }
                             });
                         }
@@ -2218,7 +2348,9 @@
                     if (!ok) return;
                     closeGroupSettingsModal();
                     renderCurrentView(true);
-                    showToast("Zapisano ustawienia hali i rozliczeń 💾");
+                    showToast(updatedMatchesCount > 0
+                        ? `Zapisano ustawienia (zaktualizowano ${pluralizeMatches(updatedMatchesCount)}) 💾`
+                        : "Zapisano ustawienia hali i rozliczeń 💾");
                 }
             });
         }
