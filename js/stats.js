@@ -39,6 +39,11 @@
                         duoMinMatches: 3,
                         duoPlayers: [],
                         kryptoniteRanking: [],
+                        kryptoniteAllMin3: [],
+                        favoriteRivalsAllMin3: [],
+                        kryptoniteMinMatches: 3,
+                        kryptonitePlayers: [],
+                        kryptoniteNemesisLeaders: [],
                         clutchRanking: [],
                         setBalanceRanking: [],
                         pointBalanceRanking: [],
@@ -311,47 +316,103 @@
                     }
                 });
 
-                // 3. Ranking Kryptonitów (Koszmar)
-                // Warunek: st.against >= 3 && st.losses > 0 && (st.losses >= 2 || lossPct >= 50)
+                // 3. Ranking Kryptonitów (Koszmar) — prawdziwe koszmary (losses > wins), adaptacyjny próg + wygładzanie bayesowskie
                 const playerKryptoniteMap = {};
-                const kryptonitePairs = [];
+                const kryptoniteAllMin3 = [];
+                const favoriteRivalsAllMin3 = [];
+
+                const compareKryptonites = (a, b) =>
+                    b.bayesLossScore - a.bayesLossScore ||
+                    b.lossPct - a.lossPct ||
+                    b.losses - a.losses ||
+                    b.against - a.against ||
+                    a.victim.localeCompare(b.victim, 'pl') ||
+                    a.rival.localeCompare(b.rival, 'pl');
+
+                const compareFavoriteRivals = (a, b) =>
+                    b.bayesWinScore - a.bayesWinScore ||
+                    b.winPct - a.winPct ||
+                    b.wins - a.wins ||
+                    b.against - a.against ||
+                    a.rival.localeCompare(b.rival, 'pl');
 
                 Object.entries(h2hStats).forEach(([victim, oppMap]) => {
-                    let worstRival = null;
+                    const victimKryptos = [];
                     Object.entries(oppMap).forEach(([opp, st]) => {
-                        if (st.against >= 3 && st.losses > 0) {
+                        if (st.against < 3) return;
+                        if (st.losses > st.wins) {
                             const lossPct = Math.round((st.losses / st.against) * 100);
-                            if (st.losses >= 2 || lossPct >= 50) {
-                                const entry = {
-                                    victim,
-                                    rival: opp,
-                                    against: st.against,
-                                    losses: st.losses,
-                                    wins: st.wins,
-                                    lossPct
-                                };
-                                kryptonitePairs.push(entry);
-
-                                if (!worstRival) {
-                                    worstRival = entry;
-                                } else if (
-                                    entry.lossPct > worstRival.lossPct ||
-                                    (entry.lossPct === worstRival.lossPct && entry.losses > worstRival.losses) ||
-                                    (entry.lossPct === worstRival.lossPct && entry.losses === worstRival.losses && entry.against > worstRival.against)
-                                ) {
-                                    worstRival = entry;
-                                }
-                            }
+                            const bayesLossScore = (st.losses + 1.5) / (st.against + 3);
+                            const entry = {
+                                victim,
+                                rival: opp,
+                                against: st.against,
+                                losses: st.losses,
+                                wins: st.wins,
+                                lossPct,
+                                bayesLossScore
+                            };
+                            kryptoniteAllMin3.push(entry);
+                            victimKryptos.push(entry);
+                        } else if (st.wins > st.losses) {
+                            const winPct = Math.round((st.wins / st.against) * 100);
+                            const bayesWinScore = (st.wins + 1.5) / (st.against + 3);
+                            favoriteRivalsAllMin3.push({
+                                player: victim,
+                                rival: opp,
+                                against: st.against,
+                                wins: st.wins,
+                                losses: st.losses,
+                                winPct,
+                                bayesWinScore
+                            });
                         }
                     });
-                    if (worstRival) {
-                        playerKryptoniteMap[victim] = worstRival;
+                    if (victimKryptos.length > 0) {
+                        victimKryptos.sort(compareKryptonites);
+                        playerKryptoniteMap[victim] = victimKryptos[0];
                     }
                 });
 
-                const kryptoniteRanking = kryptonitePairs.sort((a, b) => 
-                    b.lossPct - a.lossPct || b.losses - a.losses || b.against - a.against || a.victim.localeCompare(b.victim, 'pl')
-                );
+                kryptoniteAllMin3.sort(compareKryptonites);
+                favoriteRivalsAllMin3.sort(compareFavoriteRivals);
+
+                const targetKryptoMin = Math.min(7, Math.max(3, Math.floor(scoredMatchesCount / 5) + 1));
+                let kryptoniteMinMatches = targetKryptoMin;
+                while (kryptoniteMinMatches > 3 && kryptoniteAllMin3.filter(e => e.against >= kryptoniteMinMatches).length < 5) {
+                    kryptoniteMinMatches--;
+                }
+
+                const kryptoniteRanking = kryptoniteAllMin3
+                    .filter(e => e.against >= kryptoniteMinMatches)
+                    .sort(compareKryptonites);
+
+                const kryptonitePlayers = Array.from(new Set([
+                    ...kryptoniteAllMin3.map(e => e.victim),
+                    ...favoriteRivalsAllMin3.map(e => e.player)
+                ])).sort((a, b) => a.localeCompare(b, 'pl'));
+
+                // Postrach Hali: gracze będący głównym koszmarem dla największej liczby osób
+                const nemesisCountMap = {};
+                Object.values(playerKryptoniteMap).forEach(entry => {
+                    if (!entry || !entry.rival) return;
+                    if (!nemesisCountMap[entry.rival]) {
+                        nemesisCountMap[entry.rival] = { rival: entry.rival, victims: [], totalWins: 0, totalAgainst: 0 };
+                    }
+                    nemesisCountMap[entry.rival].victims.push(entry.victim);
+                    nemesisCountMap[entry.rival].totalWins += entry.losses;
+                    nemesisCountMap[entry.rival].totalAgainst += entry.against;
+                });
+                const kryptoniteNemesisLeaders = Object.values(nemesisCountMap)
+                    .filter(item => item.victims.length >= 2)
+                    .map(item => ({
+                        rival: item.rival,
+                        victimsCount: item.victims.length,
+                        totalWins: item.totalWins,
+                        totalAgainst: item.totalAgainst,
+                        winPct: item.totalAgainst > 0 ? Math.round((item.totalWins / item.totalAgainst) * 100) : 0
+                    }))
+                    .sort((a, b) => b.victimsCount - a.victimsCount || b.winPct - a.winPct || b.totalWins - a.totalWins || a.rival.localeCompare(b.rival, 'pl'));
 
                 // 4. Ranking Mistrza Piątych Setów (Clutch Player, min. 2 tie-breaki)
                 const clutchRanking = Object.entries(clutchStats)
@@ -473,6 +534,11 @@
                     duoMinMatches,
                     duoPlayers,
                     kryptoniteRanking,
+                    kryptoniteAllMin3,
+                    favoriteRivalsAllMin3,
+                    kryptoniteMinMatches,
+                    kryptonitePlayers,
+                    kryptoniteNemesisLeaders,
                     clutchRanking,
                     setBalanceRanking,
                     pointBalanceRanking,
@@ -490,6 +556,11 @@
                     duoMinMatches: 3,
                     duoPlayers: [],
                     kryptoniteRanking: [],
+                    kryptoniteAllMin3: [],
+                    favoriteRivalsAllMin3: [],
+                    kryptoniteMinMatches: 3,
+                    kryptonitePlayers: [],
+                    kryptoniteNemesisLeaders: [],
                     clutchRanking: [],
                     setBalanceRanking: [],
                     pointBalanceRanking: [],
@@ -1115,6 +1186,8 @@
         let currentPointsSortMode = 'diff';
         let currentDuosFilterPlayer = '';
         let showAllDuosExpanded = false;
+        let currentKryptoniteFilterPlayer = '';
+        let showAllKryptonitesExpanded = false;
 
         function switchAdvancedStatsSubTab(tabName) {
             currentAdvancedStatsTab = tabName;
@@ -1134,6 +1207,17 @@
 
         function toggleShowAllDuos() {
             showAllDuosExpanded = !showAllDuosExpanded;
+            renderAdvancedStatsSection(true);
+        }
+
+        function setKryptoniteFilterPlayer(playerName) {
+            currentKryptoniteFilterPlayer = String(playerName || '').trim();
+            showAllKryptonitesExpanded = false;
+            renderAdvancedStatsSection(true);
+        }
+
+        function toggleShowAllKryptonites() {
+            showAllKryptonitesExpanded = !showAllKryptonitesExpanded;
             renderAdvancedStatsSection(true);
         }
 
@@ -1352,18 +1436,68 @@
                     </div>
                 `;
             } else if (currentAdvancedStatsTab === 'kryptonite') {
-                const list = stats.kryptoniteRanking;
+                const kryptoMinMatches = stats.kryptoniteMinMatches || 3;
+                const kryptoPlayers = stats.kryptonitePlayers || [];
+                const activePlayerFilter = currentKryptoniteFilterPlayer || '';
+                const isPlayerFiltered = Boolean(activePlayerFilter);
+                const isMyFilterActive = Boolean(loggedPlayer && activePlayerFilter === loggedPlayer);
+
+                const fullList = isPlayerFiltered
+                    ? (stats.kryptoniteAllMin3 || []).filter(item => item.victim === activePlayerFilter)
+                    : (stats.kryptoniteRanking || []);
+
+                const defaultLimit = 10;
+                const hasMoreKryptos = fullList.length > defaultLimit;
+                const visibleList = showAllKryptonitesExpanded ? fullList : fullList.slice(0, defaultLimit);
+                const favRivalsTop = isPlayerFiltered
+                    ? (stats.favoriteRivalsAllMin3 || []).filter(item => item.player === activePlayerFilter).slice(0, 3)
+                    : [];
+                const nemesisTop = !isPlayerFiltered ? (stats.kryptoniteNemesisLeaders || []).slice(0, 3) : [];
+                const minBadgeText = isPlayerFiltered ? 'Min. 3 mecze H2H' : `Min. ${pluralizeMatches(kryptoMinMatches)} H2H`;
+
+                const selectPlayers = (activePlayerFilter && !kryptoPlayers.includes(activePlayerFilter))
+                    ? [activePlayerFilter, ...kryptoPlayers]
+                    : kryptoPlayers;
+
                 subTabContentHtml = `
                     <div class="space-y-2.5">
+                        <!-- Info + Adaptacyjny próg -->
                         <div class="flex items-center justify-between flex-wrap gap-1.5 text-[11px] text-slate-400 bg-slate-950/60 border border-slate-800/80 rounded-xl px-2.5 py-1.5">
-                            <span>Najtrudniejszy rywal po drugiej stronie siatki</span>
-                            <span class="text-[9.5px] text-slate-400 font-bold bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-md shrink-0">Min. 3 mecze H2H</span>
+                            <span class="whitespace-normal break-words leading-snug">${isPlayerFiltered ? `Koszmary gracza: <strong class="text-white">${escapeHtml(activePlayerFilter)}</strong>` : 'Najtrudniejsi rywale po drugiej stronie siatki'}</span>
+                            <span class="text-[9.5px] text-slate-400 font-bold bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap">${escapeHtml(minBadgeText)}</span>
                         </div>
-                        ${list.length === 0 ? `
-                            <div class="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-5 text-center space-y-1">
+
+                        <!-- Filtry: TOP 10 / Moje + pełnoszerokościowy wybór gracza -->
+                        <div class="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-2 items-center">
+                            ${loggedPlayer ? `
+                                <div class="inline-flex rounded-xl bg-slate-950/80 border border-slate-800 p-0.5 text-[11px] font-bold w-full sm:w-auto">
+                                    <button type="button" onclick="setKryptoniteFilterPlayer('')" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition whitespace-nowrap cursor-pointer ${!isPlayerFiltered ? 'hof-adv-tab-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white'}">
+                                        🥊 TOP 10
+                                    </button>
+                                    <button type="button" onclick="setKryptoniteFilterPlayer(${toInlineArgument(loggedPlayer)})" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition whitespace-nowrap cursor-pointer ${isMyFilterActive ? 'hof-adv-tab-active bg-emerald-500 text-slate-950 font-black shadow-sm' : 'text-slate-400 hover:text-white'}">
+                                        👤 Moje
+                                    </button>
+                                </div>
+                            ` : ''}
+                            <div class="relative min-w-0">
+                                <select id="kryptonitePlayerFilterSelect" onchange="setKryptoniteFilterPlayer(this.value)" aria-label="Filtruj koszmary według gracza" class="w-full min-w-0 appearance-none bg-slate-950/90 border border-slate-800 text-xs font-semibold text-white rounded-xl pl-3 pr-9 py-2 focus:outline-none focus:border-emerald-500 cursor-pointer">
+                                    <option value="">-- Wszyscy (TOP 10) --</option>
+                                    ${selectPlayers.map(p => `<option value="${escapeHtml(p)}" ${p === activePlayerFilter ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+                                </select>
+                                <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">▼</span>
+                            </div>
+                        </div>
+
+                        ${visibleList.length === 0 ? `
+                            <div class="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-5 text-center space-y-2">
                                 <span class="text-2xl block">🥊</span>
                                 <strong class="text-xs text-slate-300 font-bold block">Brak kryptonitów</strong>
-                                <p class="text-[11px] text-slate-500">Wymagane min. 3 mecze przeciwko sobie i min. 50% porażek (${escapeHtml(periodLabel)}).</p>
+                                <p class="text-[11px] text-slate-500">${isPlayerFiltered ? `Gracz ${escapeHtml(activePlayerFilter)} nie ma rywala z ponad 50% porażek (min. 3 mecze H2H, ${escapeHtml(periodLabel)}).` : `Wymagane min. ${pluralizeMatches(kryptoMinMatches)} H2H i ponad 50% porażek (${escapeHtml(periodLabel)}).`}</p>
+                                ${isPlayerFiltered ? `
+                                    <button type="button" onclick="setKryptoniteFilterPlayer('')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition active:scale-95 cursor-pointer">
+                                        ← Wróć do TOP 10
+                                    </button>
+                                ` : ''}
                             </div>
                         ` : `
                             <div class="overflow-x-auto rounded-xl border border-slate-800">
@@ -1371,24 +1505,30 @@
                                     <thead class="bg-slate-950 text-slate-400 uppercase font-bold text-[9px] tracking-wider border-b border-slate-800">
                                         <tr>
                                             <th class="py-2 px-1.5 text-center w-7">#</th>
-                                            <th class="py-2 px-1.5 sm:px-2 text-left">Gracz → Koszmar</th>
+                                            <th class="py-2 px-1.5 sm:px-2 text-left">${isPlayerFiltered ? 'Koszmar (rywal)' : 'Gracz → Koszmar'}</th>
                                             <th class="py-2 px-1.5 text-center whitespace-nowrap">H2H</th>
                                             <th class="py-2 px-1.5 sm:px-2 text-right font-extrabold text-rose-400 whitespace-nowrap">% por.</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-slate-800/60 bg-slate-900/60">
-                                        ${list.map((item, idx) => {
+                                        ${visibleList.map((item, idx) => {
                                             const isMeRow = (item.victim === loggedPlayer || item.rival === loggedPlayer);
+                                            const pairCellHtml = isPlayerFiltered ? `
+                                                <button type="button" onclick="openPlayerCardModal(${toInlineArgument(item.rival)})" class="flex items-center gap-1.5 min-w-0 text-left group">
+                                                    <span class="shrink-0">${getPlayerAvatarHtml(item.rival, 'xs')}</span>
+                                                    <span class="font-bold text-rose-300 group-hover:text-rose-200 whitespace-normal break-words leading-tight text-[11.5px] sm:text-xs">${escapeHtml(item.rival)}</span>
+                                                </button>
+                                            ` : `
+                                                <div class="flex items-center gap-x-1 gap-y-0.5 flex-wrap text-[11.5px] sm:text-xs">
+                                                    <button type="button" onclick="openPlayerCardModal(${toInlineArgument(item.victim)})" class="font-bold ${item.victim === loggedPlayer ? 'text-emerald-300' : 'text-white'} hover:text-emerald-300 whitespace-normal break-words leading-tight text-left">${escapeHtml(item.victim)}</button>
+                                                    <span class="text-rose-400 font-bold">→</span>
+                                                    <button type="button" onclick="openPlayerCardModal(${toInlineArgument(item.rival)})" class="font-bold text-rose-300 hover:text-rose-200 whitespace-normal break-words leading-tight text-left">${escapeHtml(item.rival)}</button>
+                                                </div>
+                                            `;
                                             return `
                                                 <tr class="hover:bg-slate-800/50 transition ${isMeRow ? 'bg-emerald-950/25' : ''}">
                                                     <td class="py-2 px-1.5 text-center font-bold font-mono ${rankColor(idx)}">${renderRankMedal(idx)}</td>
-                                                    <td class="py-2 px-1.5 sm:px-2 min-w-0">
-                                                        <div class="flex items-center gap-x-1 gap-y-0.5 flex-wrap text-[11.5px] sm:text-xs">
-                                                            <button type="button" onclick="openPlayerCardModal(${toInlineArgument(item.victim)})" class="font-bold ${item.victim === loggedPlayer ? 'text-emerald-300' : 'text-white'} hover:text-emerald-300 whitespace-normal break-words leading-tight text-left">${escapeHtml(item.victim)}</button>
-                                                            <span class="text-rose-400 font-bold">→</span>
-                                                            <button type="button" onclick="openPlayerCardModal(${toInlineArgument(item.rival)})" class="font-bold text-rose-300 hover:text-rose-200 whitespace-normal break-words leading-tight text-left">${escapeHtml(item.rival)}</button>
-                                                        </div>
-                                                    </td>
+                                                    <td class="py-2 px-1.5 sm:px-2 min-w-0">${pairCellHtml}</td>
                                                     <td class="py-2 px-1.5 text-center font-mono text-[10.5px] sm:text-[11px] text-slate-300 whitespace-nowrap">
                                                         <span class="text-emerald-400 font-bold">${item.wins}W</span>–<span class="text-rose-400 font-bold">${item.losses}L</span>
                                                         <span class="text-[9.5px] text-slate-500 block leading-tight">${pluralizeMatches(item.against)}</span>
@@ -1400,7 +1540,97 @@
                                     </tbody>
                                 </table>
                             </div>
+                            ${hasMoreKryptos ? `
+                                <button type="button" onclick="toggleShowAllKryptonites()" class="w-full py-2 px-3 rounded-xl bg-slate-950/70 hover:bg-slate-900 border border-slate-800 text-[11px] font-bold text-slate-300 hover:text-white transition active:scale-[0.99] cursor-pointer">
+                                    ${showAllKryptonitesExpanded ? 'Zwiń do TOP 10 ▲' : `Pokaż więcej (${visibleList.length} z ${fullList.length}) ▼`}
+                                </button>
+                            ` : ''}
                         `}
+
+                        ${isPlayerFiltered && favRivalsTop.length > 0 ? `
+                            <div class="pt-1.5 space-y-2">
+                                <div class="flex items-center justify-between gap-2 px-1">
+                                    <span class="text-[11px] font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                                        <span>🎯</span> <span>Ulubieni rywale</span>
+                                    </span>
+                                    <span class="text-[9.5px] font-mono font-bold text-emerald-300 bg-emerald-950/60 border border-emerald-900/60 px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap">TOP ${favRivalsTop.length}</span>
+                                </div>
+                                <div class="overflow-x-auto rounded-xl border border-emerald-900/50">
+                                    <table class="w-full text-left text-xs text-slate-300">
+                                        <thead class="bg-slate-950 text-slate-400 uppercase font-bold text-[9px] tracking-wider border-b border-emerald-900/40">
+                                            <tr>
+                                                <th class="py-2 px-1.5 text-center w-7">#</th>
+                                                <th class="py-2 px-1.5 sm:px-2 text-left">Rywal</th>
+                                                <th class="py-2 px-1.5 text-center whitespace-nowrap">H2H</th>
+                                                <th class="py-2 px-1.5 sm:px-2 text-right font-extrabold text-emerald-400 whitespace-nowrap">Win %</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-800/60 bg-slate-900/60">
+                                            ${favRivalsTop.map((item, idx) => `
+                                                <tr class="hover:bg-slate-800/50 transition">
+                                                    <td class="py-2 px-1.5 text-center font-bold font-mono text-emerald-400">${idx + 1}.</td>
+                                                    <td class="py-2 px-1.5 sm:px-2 min-w-0">
+                                                        <button type="button" onclick="openPlayerCardModal(${toInlineArgument(item.rival)})" class="flex items-center gap-1.5 min-w-0 text-left group">
+                                                            <span class="shrink-0">${getPlayerAvatarHtml(item.rival, 'xs')}</span>
+                                                            <span class="font-bold text-white group-hover:text-emerald-300 whitespace-normal break-words leading-tight text-[11.5px] sm:text-xs">${escapeHtml(item.rival)}</span>
+                                                        </button>
+                                                    </td>
+                                                    <td class="py-2 px-1.5 text-center font-mono text-[10.5px] sm:text-[11px] text-slate-300 whitespace-nowrap">
+                                                        <span class="text-emerald-400 font-bold">${item.wins}W</span>–<span class="text-rose-400 font-bold">${item.losses}L</span>
+                                                        <span class="text-[9.5px] text-slate-500 block leading-tight">${pluralizeMatches(item.against)}</span>
+                                                    </td>
+                                                    <td class="py-2 px-1.5 sm:px-2 text-right font-mono font-black text-emerald-400 text-xs sm:text-sm whitespace-nowrap">${item.winPct}%</td>
+                                                </tr>
+                                            `).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        ${!isPlayerFiltered && nemesisTop.length > 0 ? `
+                            <div class="pt-1.5 space-y-2">
+                                <div class="flex items-center justify-between gap-2 px-1">
+                                    <span class="text-[11px] font-black text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+                                        <span>🔥</span> <span>Postrach Hali</span>
+                                    </span>
+                                    <span class="text-[9.5px] font-mono font-bold text-rose-300 bg-rose-950/60 border border-rose-900/60 px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap">TOP ${nemesisTop.length}</span>
+                                </div>
+                                <div class="overflow-x-auto rounded-xl border border-rose-900/50">
+                                    <table class="w-full text-left text-xs text-slate-300">
+                                        <thead class="bg-slate-950 text-slate-400 uppercase font-bold text-[9px] tracking-wider border-b border-rose-900/40">
+                                            <tr>
+                                                <th class="py-2 px-1.5 text-center w-7">#</th>
+                                                <th class="py-2 px-1.5 sm:px-2 text-left">Zawodnik</th>
+                                                <th class="py-2 px-1.5 text-center whitespace-nowrap">Bilans</th>
+                                                <th class="py-2 px-1.5 sm:px-2 text-right font-extrabold text-rose-400 whitespace-nowrap">Ofiary</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-800/60 bg-slate-900/60">
+                                            ${nemesisTop.map((item, idx) => {
+                                                const isMeRow = (item.rival === loggedPlayer);
+                                                return `
+                                                    <tr onclick="openPlayerCardModal(${toInlineArgument(item.rival)})" class="hover:bg-slate-800/50 cursor-pointer transition ${isMeRow ? 'bg-emerald-950/25' : ''}">
+                                                        <td class="py-2 px-1.5 text-center font-bold font-mono text-rose-400">${idx + 1}.</td>
+                                                        <td class="py-2 px-1.5 sm:px-2 min-w-0">
+                                                            <div class="flex items-center gap-1.5 min-w-0">
+                                                                <span class="shrink-0">${getPlayerAvatarHtml(item.rival, 'xs')}</span>
+                                                                <span class="font-bold ${isMeRow ? 'text-emerald-300' : 'text-white'} whitespace-normal break-words leading-tight text-[11.5px] sm:text-xs">${escapeHtml(item.rival)}</span>
+                                                            </div>
+                                                        </td>
+                                                        <td class="py-2 px-1.5 text-center font-mono text-[10.5px] sm:text-[11px] text-slate-300 whitespace-nowrap">
+                                                            <span class="text-emerald-400 font-bold">${item.totalWins}W</span>–<span class="text-rose-400 font-bold">${item.totalAgainst - item.totalWins}L</span>
+                                                            <span class="text-[9.5px] text-slate-500 block leading-tight">${item.winPct}%</span>
+                                                        </td>
+                                                        <td class="py-2 px-1.5 sm:px-2 text-right font-mono font-black text-rose-400 text-xs sm:text-sm whitespace-nowrap">${pluralizePlayers(item.victimsCount)}</td>
+                                                    </tr>
+                                                `;
+                                            }).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        ` : ''}
                     </div>
                 `;
             } else if (currentAdvancedStatsTab === 'clutch') {
