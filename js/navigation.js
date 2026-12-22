@@ -41,7 +41,18 @@
         function startCountdownTicker() {
             if (countdownTimerInterval) clearInterval(countdownTimerInterval);
             updateCountdownDisplay();
-            countdownTimerInterval = setInterval(updateCountdownDisplay, 1000);
+            if (document.visibilityState !== 'hidden') {
+                countdownTimerInterval = setInterval(updateCountdownDisplay, 1000);
+            } else {
+                countdownTimerInterval = null;
+            }
+        }
+
+        function stopCountdownTicker() {
+            if (countdownTimerInterval) {
+                clearInterval(countdownTimerInterval);
+                countdownTimerInterval = null;
+            }
         }
 
         function updateCountdownDisplay() {
@@ -145,23 +156,18 @@
             );
             lastRenderedMatchPhaseKey = phaseKey;
             if (phaseChangedOnSameMatch) {
-                const activeEl = document.activeElement;
-                const isEditingMvp = Boolean(
-                    activeEl &&
-                    (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT' || activeEl.tagName === 'TEXTAREA') &&
-                    activeEl.closest &&
-                    activeEl.closest('#mvpCardSection, #dedicatedMvpModal')
-                );
+                const isEditingIntegratedMvp = (typeof isMvpUserInteracting === 'function') && isMvpUserInteracting('integrated');
+                const isEditingDedicatedMvp = (typeof isMvpUserInteracting === 'function') && isMvpUserInteracting('dedicated');
                 if (!didAutoUnlockRender && currentActiveTab === 'matches') {
                     renderMatchesTab();
-                    if (!isEditingMvp && typeof renderIntegratedMvpCard === 'function') {
+                    if (!isEditingIntegratedMvp && typeof renderIntegratedMvpCard === 'function') {
                         renderIntegratedMvpCard();
                     }
                 } else if (currentActiveTab === 'typer' && typeof renderTyperTab === 'function') {
                     renderTyperTab();
                 }
                 const dedModal = document.getElementById('dedicatedMvpModal');
-                if (dedModal && !dedModal.classList.contains('hidden') && !isEditingMvp && typeof renderDedicatedMvpModal === 'function') {
+                if (dedModal && !dedModal.classList.contains('hidden') && !isEditingDedicatedMvp && typeof renderDedicatedMvpModal === 'function') {
                     renderDedicatedMvpModal();
                 }
             }
@@ -211,15 +217,39 @@
             const matchAdminBar = document.getElementById('matchAdminBarContainer');
             const userGreeting = document.getElementById('headerUserGreeting');
             const navProfileLabel = document.getElementById('navProfileLabel');
+            const headerProfileAvatar = document.getElementById('headerProfileAvatar');
+            const headerProfileBtn = document.getElementById('tab-btn-profile');
 
             if (loggedPlayer) {
                 const rawFirstName = loggedPlayer.trim().split(/\s+/)[0] || 'Profil';
                 if (navProfileLabel) navProfileLabel.innerText = rawFirstName;
+                if (headerProfileAvatar && typeof getPlayerAvatarHtml === 'function') {
+                    headerProfileAvatar.innerHTML = getPlayerAvatarHtml(loggedPlayer, 'sm');
+                }
+                if (headerProfileBtn) {
+                    headerProfileBtn.setAttribute('aria-label', `Profil: ${loggedPlayer}`);
+                    headerProfileBtn.title = `Profil: ${loggedPlayer}`;
+                }
                 if (userGreeting) {
                     userGreeting.innerHTML = `Cześć <strong class="text-white">${escapeHtml(rawFirstName)}</strong>! 👋`;
                 }
+                const hintEl = document.getElementById('navLayoutUpdateHint');
+                if (hintEl) {
+                    try {
+                        if (!localStorage.getItem('siatka_nav5_hint_seen')) {
+                            hintEl.classList.remove('hidden');
+                        }
+                    } catch (e) {}
+                }
             } else {
-                if (navProfileLabel) navProfileLabel.innerText = "Profil";
+                if (navProfileLabel) navProfileLabel.innerText = "Zaloguj";
+                if (headerProfileAvatar) {
+                    headerProfileAvatar.innerHTML = `<span class="relative inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 border border-amber-500/50 text-xs">👤<span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-400"></span></span>`;
+                }
+                if (headerProfileBtn) {
+                    headerProfileBtn.setAttribute('aria-label', 'Profil i logowanie');
+                    headerProfileBtn.title = 'Profil i logowanie';
+                }
                 if (userGreeting) {
                     userGreeting.innerHTML = `👀 Tryb gościa • <button type="button" onclick="openWelcomeGateModal()" class="underline text-amber-300 hover:text-amber-200 font-bold ml-1 cursor-pointer">Zaloguj się</button>`;
                 }
@@ -262,22 +292,230 @@
             }
         }
 
+        let pendingAdminAuthCallback = null;
+        let adminPinModalTriggerEl = null;
+
+        function openAdminPinModal() {
+            const modal = document.getElementById('adminPinModal');
+            const input = document.getElementById('adminPinModalInput');
+            const errEl = document.getElementById('adminPinError');
+            const toggleBtn = document.getElementById('adminPinToggleBtn');
+            if (!modal || !input) return;
+
+            adminPinModalTriggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            input.value = '';
+            input.type = 'password';
+            if (toggleBtn) {
+                toggleBtn.innerText = '👁️';
+                toggleBtn.setAttribute('aria-pressed', 'false');
+            }
+            if (errEl) {
+                errEl.innerText = '';
+                errEl.classList.add('hidden');
+            }
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            setTimeout(() => {
+                try { input.focus(); } catch (e) {}
+            }, 30);
+        }
+
+        function closeAdminPinModal(preserveCallback = false) {
+            const modal = document.getElementById('adminPinModal');
+            const input = document.getElementById('adminPinModalInput');
+            const errEl = document.getElementById('adminPinError');
+            if (modal) modal.classList.add('hidden');
+            if (input) {
+                input.value = '';
+                input.type = 'password';
+            }
+            if (errEl) {
+                errEl.innerText = '';
+                errEl.classList.add('hidden');
+            }
+            if (!preserveCallback) {
+                pendingAdminAuthCallback = null;
+            }
+            const dedModal = document.getElementById('dedicatedMvpModal');
+            const keepScrollLock = Boolean(dedModal && !dedModal.classList.contains('hidden'));
+            if (!keepScrollLock) {
+                document.body.classList.remove('overflow-hidden');
+            }
+            if (!preserveCallback && adminPinModalTriggerEl && typeof adminPinModalTriggerEl.focus === 'function') {
+                try { adminPinModalTriggerEl.focus(); } catch (e) {}
+            }
+            adminPinModalTriggerEl = null;
+        }
+
+        function toggleAdminPinVisibility() {
+            const input = document.getElementById('adminPinModalInput');
+            const toggleBtn = document.getElementById('adminPinToggleBtn');
+            if (!input) return;
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            if (toggleBtn) {
+                toggleBtn.innerText = show ? '🙈' : '👁️';
+                toggleBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+            }
+            try { input.focus(); } catch (e) {}
+        }
+
+        function submitAdminPinModal() {
+            const input = document.getElementById('adminPinModalInput');
+            const errEl = document.getElementById('adminPinError');
+            const pin = input ? String(input.value || '').trim() : '';
+
+            if (verifyAdminPin(pin)) {
+                const cb = pendingAdminAuthCallback;
+                isAdmin = true;
+                try {
+                    localStorage.setItem('siatka_is_admin', 'true');
+                } catch (e) {}
+                closeAdminPinModal(true);
+                pendingAdminAuthCallback = null;
+                updateAdminUI();
+                renderCurrentView();
+                showToast("Zalogowano w trybie Organizatora! 👑");
+                if (typeof cb === 'function') {
+                    cb();
+                }
+            } else {
+                if (errEl) {
+                    errEl.innerText = "Nieprawidłowy Master PIN! Spróbuj ponownie.";
+                    errEl.classList.remove('hidden');
+                }
+                if (input) {
+                    input.select();
+                    try { input.focus(); } catch (e) {}
+                }
+            }
+        }
+
+        // ================= GLOBALNY KONTROLER MODALI (ESCAPE + SCROLL LOCK + FOCUS) & CONFIRM MODAL =================
+        let confirmModalResolver = null;
+        let confirmModalTriggerEl = null;
+        let globalModalControllerBound = false;
+
+        function syncBodyScrollLock() {
+            const hasOpenDialog = Boolean(document.querySelector('[role="dialog"]:not(.hidden)'));
+            const drawerOpen = Boolean(typeof typerIsDrawerOpen !== 'undefined' && typerIsDrawerOpen);
+            if (hasOpenDialog || drawerOpen) {
+                document.body.classList.add('overflow-hidden');
+            } else {
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        function togglePinFieldVisibility(inputId, btnEl) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            if (btnEl) {
+                btnEl.innerText = show ? '🙈' : '👁️';
+                btnEl.setAttribute('aria-pressed', show ? 'true' : 'false');
+            }
+            try { input.focus(); } catch (e) {}
+        }
+
+        function showConfirmModal(options = {}) {
+            const modal = document.getElementById('confirmModal');
+            const titleEl = document.getElementById('confirmModalTitle');
+            const msgEl = document.getElementById('confirmModalMessage');
+            const okBtn = document.getElementById('confirmModalOkBtn');
+            const cancelBtn = document.getElementById('confirmModalCancelBtn');
+            if (!modal || !titleEl || !msgEl || !okBtn || !cancelBtn) {
+                return Promise.resolve(false);
+            }
+            if (confirmModalResolver) {
+                const prev = confirmModalResolver;
+                confirmModalResolver = null;
+                prev(false);
+            }
+            const opts = (typeof options === 'string') ? { message: options } : (options || {});
+            confirmModalTriggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            titleEl.innerText = opts.title || 'Potwierdź akcję';
+            msgEl.innerText = opts.message || 'Czy na pewno chcesz kontynuować?';
+            okBtn.innerText = opts.confirmText || 'Potwierdź';
+            cancelBtn.innerText = opts.cancelText || 'Anuluj';
+
+            if (opts.danger) {
+                okBtn.className = 'flex-1 min-h-[44px] bg-rose-500 hover:bg-rose-400 text-white font-black py-2.5 rounded-xl transition-all duration-150 shadow-md shadow-rose-500/20 active:scale-95 whitespace-nowrap cursor-pointer';
+            } else {
+                okBtn.className = 'flex-1 min-h-[44px] bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 rounded-xl transition-all duration-150 shadow-md shadow-emerald-500/20 active:scale-95 whitespace-nowrap cursor-pointer';
+            }
+
+            modal.classList.remove('hidden');
+            syncBodyScrollLock();
+            setTimeout(() => {
+                try { okBtn.focus(); } catch (e) {}
+            }, 30);
+
+            return new Promise((resolve) => {
+                confirmModalResolver = resolve;
+            });
+        }
+
+        function closeConfirmModal(result = false) {
+            const modal = document.getElementById('confirmModal');
+            if (modal) modal.classList.add('hidden');
+            syncBodyScrollLock();
+            const resolve = confirmModalResolver;
+            confirmModalResolver = null;
+            const trigger = confirmModalTriggerEl;
+            confirmModalTriggerEl = null;
+            if (trigger && typeof trigger.focus === 'function' && document.body.contains(trigger)) {
+                try { trigger.focus(); } catch (e) {}
+            }
+            if (typeof resolve === 'function') {
+                resolve(Boolean(result));
+            }
+        }
+
+        function initGlobalModalController() {
+            if (globalModalControllerBound) return;
+            globalModalControllerBound = true;
+
+            // Automatyczny scroll-lock dla wszystkich [role="dialog"] przy każdej zmianie klasy .hidden
+            if (typeof MutationObserver === 'function') {
+                const observer = new MutationObserver(() => syncBodyScrollLock());
+                document.querySelectorAll('[role="dialog"]').forEach(el => {
+                    observer.observe(el, { attributes: true, attributeFilter: ['class'] });
+                });
+            }
+
+            // Centralne zamykanie klawiszem Escape wg priorytetu z-index (od najwyższego modala)
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                const isOpen = (id) => {
+                    const el = document.getElementById(id);
+                    return Boolean(el && !el.classList.contains('hidden'));
+                };
+                if (isOpen('confirmModal')) { e.preventDefault(); closeConfirmModal(false); return; }
+                if (isOpen('adminPinModal')) { e.preventDefault(); closeAdminPinModal(); return; }
+                if (isOpen('dedicatedMvpModal') && typeof exitDedicatedMvpToApp === 'function') { e.preventDefault(); exitDedicatedMvpToApp(); return; }
+                if (isOpen('avatarLightboxModal') && typeof closeAvatarLightbox === 'function') { e.preventDefault(); closeAvatarLightbox(); return; }
+                if (typeof typerIsDrawerOpen !== 'undefined' && typerIsDrawerOpen && typeof toggleTyperSlipDrawer === 'function') { e.preventDefault(); toggleTyperSlipDrawer(false); return; }
+                if (isOpen('addMonthModal') && typeof closeAddMonthModal === 'function') { e.preventDefault(); closeAddMonthModal(); return; }
+                if (isOpen('accountEditModal') && typeof closeAccountEditModal === 'function') { e.preventDefault(); closeAccountEditModal(); return; }
+                if (isOpen('groupSettingsModal') && typeof closeGroupSettingsModal === 'function') { e.preventDefault(); closeGroupSettingsModal(); return; }
+                if (isOpen('archivedMatchModal') && typeof closeArchivedMatchModal === 'function') { e.preventDefault(); closeArchivedMatchModal(); return; }
+                if (isOpen('playerCardModal') && typeof closePlayerCardModal === 'function') { e.preventDefault(); closePlayerCardModal(); return; }
+                if (isOpen('avatarPickerModal') && typeof closeAvatarPickerModal === 'function') { e.preventDefault(); closeAvatarPickerModal(); return; }
+                if (isOpen('scoreModal') && typeof closeScoreModal === 'function') { e.preventDefault(); closeScoreModal(); return; }
+                if (isOpen('themePickerModal') && typeof closeThemePickerModal === 'function') { e.preventDefault(); closeThemePickerModal(); return; }
+                if (isOpen('guestSignupModal') && typeof closeGuestSignupModal === 'function') { e.preventDefault(); closeGuestSignupModal(); return; }
+            });
+            syncBodyScrollLock();
+        }
+
         function requireAdminAuth(actionCallback) {
             if (isAdmin) {
                 actionCallback();
                 return;
             }
-            const pin = prompt("Wymagane uprawnienia Organizatora. Podaj Master PIN:");
-            if (verifyAdminPin(pin)) {
-                isAdmin = true;
-                localStorage.setItem('siatka_is_admin', 'true');
-                updateAdminUI();
-                renderCurrentView();
-                actionCallback();
-                showToast("Zalogowano w trybie Organizatora! 👑");
-            } else if (pin !== null) {
-                showToast("Nieprawidłowy PIN! 🔒");
-            }
+            pendingAdminAuthCallback = actionCallback;
+            openAdminPinModal();
         }
 
         // ================= NAVIGATION & TAB SWITCHING =================
@@ -290,18 +528,34 @@
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.classList.remove('tab-active', 'text-emerald-400');
                 btn.classList.add('text-slate-400');
+                btn.removeAttribute('aria-current');
             });
 
             const targetSection = document.getElementById(`tab-${tabName}`);
             if (targetSection) targetSection.classList.remove('hidden');
-            
-            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-            if (activeBtn) {
-                activeBtn.classList.remove('text-slate-400');
-                activeBtn.classList.add('tab-active', 'text-emerald-400');
+
+            const profileHeaderBtn = document.getElementById('tab-btn-profile');
+            if (profileHeaderBtn) {
+                if (tabName === 'profile') {
+                    profileHeaderBtn.classList.add('header-profile-active');
+                    profileHeaderBtn.setAttribute('aria-current', 'page');
+                    dismissNavLayoutHint();
+                } else {
+                    profileHeaderBtn.classList.remove('header-profile-active');
+                    profileHeaderBtn.removeAttribute('aria-current');
+                }
             }
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (tabName !== 'profile') {
+                const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+                if (activeBtn) {
+                    activeBtn.classList.remove('text-slate-400');
+                    activeBtn.classList.add('tab-active', 'text-emerald-400');
+                    activeBtn.setAttribute('aria-current', 'page');
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: (typeof getPreferredScrollBehavior === 'function') ? getPreferredScrollBehavior() : 'auto' });
 
             if (tabName !== 'typer') {
                 const miniSlipEl = document.getElementById('stickyMiniSlip');
@@ -310,6 +564,8 @@
                     toggleTyperSlipDrawer(false);
                 }
             }
+
+            if (typeof dirtyTabs !== 'undefined') dirtyTabs.delete(tabName);
 
             if (tabName === 'matches') {
                 renderMatchesTab();
@@ -330,6 +586,28 @@
         function openBadgesLegend() {
             currentHofSubtab = 'badges';
             switchTab('halloffame');
+        }
+
+        function dismissNavLayoutHint() {
+            const hintEl = document.getElementById('navLayoutUpdateHint');
+            if (hintEl) hintEl.classList.add('hidden');
+            try { localStorage.setItem('siatka_nav5_hint_seen', '1'); } catch (e) {}
+        }
+
+        function toggleMicroHelp(panelId, triggerBtn = null) {
+            const panel = document.getElementById(panelId);
+            if (!panel) return;
+            const willOpen = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !willOpen);
+            const btn = triggerBtn || document.querySelector(`[aria-controls="${panelId}"]`);
+            if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        }
+
+        function scrollPageToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: (typeof getPreferredScrollBehavior === 'function') ? getPreferredScrollBehavior() : 'auto'
+            });
         }
 
         function renderMonthSelector() {

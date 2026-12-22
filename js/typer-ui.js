@@ -91,6 +91,9 @@
                 typerBetState = createEmptyTyperBetState();
                 typerTotalPointsTier = 'main';
                 typerTeamPointsTab = 'dark';
+                if (matchChanged && hasSquads && !isLocked && !isCancelled && !userBet && typeof restoreTyperDraftIfValid === 'function') {
+                    restoreTyperDraftIfValid(currentMatch);
+                }
             }
             typerLastSyncedMatchId = currentMatchId;
             typerLastSyncedVoter = voter;
@@ -214,9 +217,9 @@
             } else if (isFinished) {
                 statusBadgeHtml = `<span class="text-[10px] font-mono font-black px-2 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center gap-1 shrink-0 whitespace-nowrap"><span>🏆</span><span>ROZLICZONY</span></span>`;
             } else if (isLocked) {
-                statusBadgeHtml = `<span class="text-[10px] font-mono font-black px-2 py-1 rounded-lg bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center gap-1 shrink-0 whitespace-nowrap"><span>🔒</span><span>LIVE (${lockTimeLabel})</span></span>`;
+                statusBadgeHtml = `<span class="text-[10px] font-mono font-black px-2 py-1 rounded-lg bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center gap-1 shrink-0 whitespace-nowrap"><span>🔒</span><span>LIVE (${escapeHtml(lockTimeLabel)})</span></span>`;
             } else {
-                statusBadgeHtml = `<span class="text-[10px] font-mono font-black px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 shrink-0 whitespace-nowrap animate-pulse"><span>⏰</span><span>DO ${lockTimeLabel}</span></span>`;
+                statusBadgeHtml = `<span class="text-[10px] font-mono font-black px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 shrink-0 whitespace-nowrap animate-pulse"><span>⏰</span><span>DO ${escapeHtml(lockTimeLabel)}</span></span>`;
             }
 
             const heroCardHtml = `
@@ -358,7 +361,7 @@
                             🔒
                         </div>
                         <div>
-                            <h3 class="font-black text-sm text-white uppercase tracking-wider">Typowanie zamknięte (${lockTimeLabel})</h3>
+                            <h3 class="font-black text-sm text-white uppercase tracking-wider">Typowanie zamknięte (${escapeHtml(lockTimeLabel)})</h3>
                             <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto leading-relaxed">
                                 Kupony graczy są tajne na czas meczu i odkryją się od razu po wpisaniu wyniku spotkania.
                             </p>
@@ -396,12 +399,12 @@
                                         🔐 Profil ${escapeHtml(voter)} ma PIN — wpisz 4–6 cyfr:
                                     </label>
                                     <div class="flex items-center gap-2">
-                                        <input type="password" id="typerGuestPinInput" inputmode="numeric" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockTyperGuestWithPin();}" class="flex-1 min-w-0 bg-slate-900 border border-amber-500/60 rounded-xl px-3 py-2 text-xs text-white text-center tracking-widest font-mono focus:outline-none focus:border-amber-400">
-                                        <button type="button" onclick="unlockTyperGuestWithPin()" class="px-3 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs transition active:scale-95 shrink-0 whitespace-nowrap">
+                                        <input type="password" id="typerGuestPinInput" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockTyperGuestWithPin();}" class="flex-1 min-w-0 bg-slate-900 border border-amber-500/60 rounded-xl px-3 py-2 text-xs text-white text-center tracking-widest font-mono focus:outline-none focus:border-amber-400">
+                                        <button type="button" onclick="unlockTyperGuestWithPin()" class="min-h-[40px] px-3 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs transition active:scale-95 shrink-0 whitespace-nowrap">
                                             Odblokuj 🔓
                                         </button>
                                     </div>
-                                    <p id="typerGuestPinError" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-2.5 py-1.5 text-center leading-snug"></p>
+                                    <p id="typerGuestPinError" role="alert" aria-live="assertive" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-2.5 py-1.5 text-center leading-snug"></p>
                                 </div>
                             ` : ''}
                         </div>

@@ -206,12 +206,22 @@
         }
 
         function copyBlikNumber() {
-            const blik = (AppState.settings?.blikPhone || "517 077 482").replace(/\s+/g, '');
+            const raw = getConfiguredBlikPhone();
+            const blik = raw.replace(/\s+/g, '');
+            if (!blik) {
+                showToast('Numer BLIK załaduje się po połączeniu z bazą (LIVE).', { type: 'warning' });
+                return;
+            }
             copyToClipboard(blik, `Skopiowano numer BLIK: ${blik} 📋`);
         }
 
         function copySinglePlayerBlik(playerName, dueAmount) {
-            const phone = (AppState.settings?.blikPhone || "517 077 482").replace(/\s+/g, '');
+            const raw = getConfiguredBlikPhone();
+            const phone = raw.replace(/\s+/g, '');
+            if (!phone) {
+                showToast('Numer BLIK załaduje się po połączeniu z bazą (LIVE).', { type: 'warning' });
+                return;
+            }
             copyToClipboard(phone, `Skopiowano numer BLIK: ${phone} (należność: ${dueAmount.toFixed(2)} zł)`);
         }
 
@@ -227,7 +237,7 @@
             const container = document.getElementById('myBillingCardContainer');
             if (!container) return;
 
-            const phoneDisplay = AppState.settings?.blikPhone || "517 077 482";
+            const phoneDisplay = getConfiguredBlikPhone() || 'Ustaw w bazie';
             const blikButtonHtml = `
                 <button type="button" onclick="copyBlikNumber()" title="Kliknij, aby skopiować numer BLIK" class="billing-blik-btn active:scale-95 w-full sm:w-auto justify-center sm:justify-start px-3.5 py-2 sm:py-1.5 rounded-2xl text-xs font-bold transition-all duration-150 flex items-center flex-wrap gap-x-2 gap-y-1 shadow-sm group shrink-0">
                     <span class="billing-blik-label text-[11px] font-black whitespace-nowrap">📲 BLIK:</span>
@@ -478,7 +488,7 @@
             renderMyBillingHero(playersMap);
 
             const blikDisp = document.getElementById('blikPhoneDisplay');
-            if (blikDisp) blikDisp.innerText = AppState.settings?.blikPhone || "517 077 482";
+            if (blikDisp) blikDisp.innerText = getConfiguredBlikPhone() || 'Ustaw w bazie';
 
             const billingAdminRow = document.getElementById('billingAdminActionsRow');
             if (billingAdminRow) {
@@ -894,7 +904,7 @@
             const monthLabel = (typeof getMonthDisplayLabel === 'function')
                 ? getMonthDisplayLabel(AppState.currentMonth)
                 : AppState.currentMonth;
-            const blikPhone = String(AppState.settings?.blikPhone || "517 077 482");
+            const blikPhone = getConfiguredBlikPhone() || '(brak numeru BLIK w ustawieniach)';
             const msg = `Składki za halę – ${monthLabel} 🏐\n\n` +
                         debtors.map(d => `• ${d.name} – ${d.due.toFixed(2)} zł`).join('\n') +
                         `\n\nBLIK: ${blikPhone}\n` +

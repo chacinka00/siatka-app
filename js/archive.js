@@ -531,7 +531,7 @@
                                     const winCount = info.winners.length;
                                     const voteStr = info.maxVotes > 0 ? pluralizeVotes(info.maxVotes) : '';
 
-                                    let winnersHtml = '<div class="text-[10px] text-slate-600 font-normal mt-1 leading-tight">—</div>';
+                                    let winnersHtml = '<div class="text-[10px] text-slate-400 font-normal mt-1 leading-tight">—</div>';
                                     if (winCount === 1) {
                                         winnersHtml = `
                                             <button type="button" onclick="closeArchivedMatchModal(); openPlayerCardModal(${toInlineArgument(info.winners[0])});" class="text-left text-[10.5px] sm:text-[11px] font-black text-white hover:text-emerald-300 mt-1 leading-tight whitespace-normal break-words transition" title="Otwórz profil: ${escapeHtml(info.winners[0])}">
@@ -712,18 +712,18 @@
                 <div class="flex items-center justify-between pb-2 border-b border-slate-800/80">
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="w-8 h-8 rounded-xl overflow-hidden border border-amber-400/50 bg-slate-950 flex items-center justify-center font-black text-sm shadow-md shrink-0">
-                            <img src="assets/logo.jpg?v=2" alt="Logo WLL" class="w-full h-full object-cover" loading="eager" onerror="this.onerror=null; this.outerHTML='<span>🏐</span>';">
+                            <img src="assets/logo.jpg?v=3" alt="Logo Siatkówka Piątek" class="w-full h-full object-cover" loading="eager" onerror="this.onerror=null; this.outerHTML='<span>🏐</span>';">
                         </span>
                         <div class="min-w-0">
                             <h3 id="archivedMatchModalTitle" class="text-xs sm:text-sm font-black text-white uppercase tracking-wider leading-none">RAPORT MECZOWY</h3>
-                            <p class="text-[11px] font-bold text-amber-300 mt-0.5 leading-none">${formatPolishDateWithDay(targetMatch.date)}</p>
+                            <p class="text-[11px] font-bold text-amber-300 mt-0.5 leading-none">${escapeHtml(formatPolishDateWithDay(targetMatch.date))}</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                         <span class="text-[9.5px] font-bold bg-slate-800 text-slate-300 border border-slate-700 px-2 py-0.5 rounded-full shadow-sm">
                             ${mainSquad.length}/${playingLimit} na boisku${reserves.length > 0 ? ` +${reserves.length}` : ''}
                         </span>
-                        <button type="button" onclick="closeArchivedMatchModal()" aria-label="Zamknij raport" class="text-white hover:text-rose-400 font-black text-base w-9 h-9 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
+                        <button type="button" onclick="closeArchivedMatchModal()" aria-label="Zamknij raport" class="text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
                     </div>
                 </div>
 

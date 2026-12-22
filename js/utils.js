@@ -181,14 +181,12 @@
         }
 
         const LEAGUE_TIMEZONE = 'Europe/Warsaw';
+        let cachedLeagueFullFmt = null;
+        let cachedLeagueDateFmt = null;
 
-        function getAuthoritativeNow() {
-            return new Date(Date.now() + (Number(firebaseServerTimeOffset) || 0));
-        }
-
-        function getLeagueTimeZoneOffsetMs(utcMs) {
-            try {
-                const fmt = new Intl.DateTimeFormat('en-US', {
+        function getLeagueFullDateTimeFormatter() {
+            if (!cachedLeagueFullFmt) {
+                cachedLeagueFullFmt = new Intl.DateTimeFormat('en-US', {
                     timeZone: LEAGUE_TIMEZONE,
                     year: 'numeric',
                     month: '2-digit',
@@ -198,6 +196,63 @@
                     second: '2-digit',
                     hourCycle: 'h23'
                 });
+            }
+            return cachedLeagueFullFmt;
+        }
+
+        function getLeagueDateOnlyFormatter() {
+            if (!cachedLeagueDateFmt) {
+                cachedLeagueDateFmt = new Intl.DateTimeFormat('en-US', {
+                    timeZone: LEAGUE_TIMEZONE,
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                });
+            }
+            return cachedLeagueDateFmt;
+        }
+
+        function prefersReducedMotion() {
+            try {
+                return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function getPreferredScrollBehavior() {
+            return prefersReducedMotion() ? 'auto' : 'smooth';
+        }
+
+        function setButtonLoadingState(btnOrSelector, isLoading, loadingText = '⏳ Zapisywanie...') {
+            const btn = (typeof btnOrSelector === 'string') ? document.querySelector(btnOrSelector) : btnOrSelector;
+            if (!btn) return;
+            if (isLoading) {
+                if (!btn.dataset.origHtml) {
+                    btn.dataset.origHtml = btn.innerHTML;
+                }
+                btn.disabled = true;
+                btn.setAttribute('aria-busy', 'true');
+                btn.classList.add('opacity-70', 'cursor-wait');
+                btn.innerHTML = `<span class="inline-flex items-center justify-center gap-1.5">${escapeHtml(loadingText)}</span>`;
+            } else {
+                btn.disabled = false;
+                btn.removeAttribute('aria-busy');
+                btn.classList.remove('opacity-70', 'cursor-wait');
+                if (btn.dataset.origHtml !== undefined) {
+                    btn.innerHTML = btn.dataset.origHtml;
+                    delete btn.dataset.origHtml;
+                }
+            }
+        }
+
+        function getAuthoritativeNow() {
+            return new Date(Date.now() + (Number(firebaseServerTimeOffset) || 0));
+        }
+
+        function getLeagueTimeZoneOffsetMs(utcMs) {
+            try {
+                const fmt = getLeagueFullDateTimeFormatter();
                 const parts = {};
                 fmt.formatToParts(new Date(utcMs)).forEach(p => {
                     if (p.type !== 'literal') parts[p.type] = parseInt(p.value, 10);
@@ -227,12 +282,7 @@
 
         function getLeagueDateParts(date = getAuthoritativeNow()) {
             try {
-                const fmt = new Intl.DateTimeFormat('en-US', {
-                    timeZone: LEAGUE_TIMEZONE,
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit'
-                });
+                const fmt = getLeagueDateOnlyFormatter();
                 const parts = {};
                 fmt.formatToParts(date).forEach(p => {
                     if (p.type !== 'literal') parts[p.type] = parseInt(p.value, 10);
@@ -683,7 +733,7 @@
             return hasAttendees && Boolean(match.date && match.date < todayStr);
         }
 
-        function confirmSquadChangeWithActiveBets(match, actionLabel = 'Zmiana składów') {
+        async function confirmSquadChangeWithActiveBets(match, actionLabel = 'Zmiana składów') {
             if (!match || !match.predictions || typeof match.predictions !== 'object') return true;
             const betsCount = Object.keys(match.predictions).length;
             if (betsCount === 0) return true;
@@ -691,7 +741,17 @@
             const kuponWord = betsCount === 1
                 ? 'kupon'
                 : ((betsCount % 10 >= 2 && betsCount % 10 <= 4 && !(betsCount % 100 >= 12 && betsCount % 100 <= 14)) ? 'kupony' : 'kuponów');
-            return confirm(`⚠️ Na ten mecz postawiono już ${betsCount} ${kuponWord} w Typerze.\n\n${actionLabel} unieważni/zmieni obecny snapshot kursów przedmeczowych. Kontynuować?`);
+            const message = `Na ten mecz postawiono już ${betsCount} ${kuponWord} w Typerze.\n\n${actionLabel} unieważni obecny snapshot kursów przedmeczowych. Kontynuować?`;
+            if (typeof showConfirmModal === 'function') {
+                return await showConfirmModal({
+                    title: 'Aktywne kupony w Typerze',
+                    message,
+                    confirmText: 'Kontynuuj',
+                    cancelText: 'Anuluj',
+                    danger: true
+                });
+            }
+            return true;
         }
 
         function getValidMatchMvpVotes(match) {
@@ -843,6 +903,7 @@
             const variants = {
                 live: ['LIVE', 'bg-emerald-950 text-emerald-400 border-emerald-800', 'bg-emerald-400'],
                 connecting: ['ŁĄCZENIE', 'bg-sky-950 text-sky-400 border-sky-800', 'bg-sky-400 animate-pulse'],
+                offline: ['OFFLINE', 'bg-rose-950 text-rose-300 border-rose-800', 'bg-rose-400'],
                 local: ['LOKALNIE', 'bg-amber-950 text-amber-300 border-amber-800', 'bg-amber-400'],
                 error: ['BŁĄD SYNC', 'bg-rose-950 text-rose-300 border-rose-800', 'bg-rose-400']
             };
@@ -851,15 +912,75 @@
             badge.className = `text-[9px] font-bold px-1.5 py-0.5 rounded-full border flex items-center gap-1 shrink-0 ${colors}`;
         }
 
-        function showToast(msg) {
+        function inferToastType(msg) {
+            const text = String(msg || '');
+            if (/błąd|nie udało|nieprawidłowy|brak internetu|brak połączenia|nie można|tylko organizator|zablokowane|niepoprawny|🔒/i.test(text)) {
+                return 'error';
+            }
+            if (/chwileczkę|uwaga|składy właśnie|został już|wybierz |podaj |⚠️|⏰/i.test(text)) {
+                return 'warning';
+            }
+            return 'success';
+        }
+
+        let toastActionCallback = null;
+
+        function handleToastActionClick() {
+            const cb = toastActionCallback;
+            toastActionCallback = null;
+            const toast = document.getElementById('toast');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            if (toast) {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('pointer-events-auto');
+            }
+            if (typeof cb === 'function') cb();
+        }
+
+        function showToast(msg, options = {}) {
             const toast = document.getElementById('toast');
             if (!toast) return;
             if (toastTimeout) clearTimeout(toastTimeout);
-            toast.innerText = msg;
+            const opts = (typeof options === 'string') ? { type: options } : (options || {});
+            const type = opts.type || inferToastType(msg);
+            const hasAction = Boolean(opts.actionLabel && typeof opts.onAction === 'function');
+            toastActionCallback = hasAction ? opts.onAction : null;
+
+            const miniSlip = document.getElementById('stickyMiniSlip');
+            const drawer = document.getElementById('fullSlipDrawer');
+            const miniSlipVisible = Boolean(
+                miniSlip &&
+                !miniSlip.classList.contains('hidden') &&
+                !miniSlip.classList.contains('translate-y-36') &&
+                (!drawer || drawer.classList.contains('hidden'))
+            );
+            toast.style.bottom = miniSlipVisible
+                ? 'calc(154px + env(safe-area-inset-bottom, 0px))'
+                : 'calc(88px + env(safe-area-inset-bottom, 0px))';
+
+            toast.classList.remove('app-toast-success', 'app-toast-error', 'app-toast-warning', 'app-toast-info');
+            toast.classList.add(`app-toast-${type}`);
+
+            if (hasAction) {
+                toast.classList.remove('pointer-events-none');
+                toast.classList.add('pointer-events-auto');
+                toast.innerHTML = `<div class="flex items-center justify-between gap-2.5"><span class="whitespace-normal break-words leading-snug text-left flex-1">${escapeHtml(String(msg || ''))}</span><button type="button" onclick="handleToastActionClick()" class="shrink-0 min-h-[36px] px-3 py-1 rounded-lg bg-slate-950/25 hover:bg-slate-950/40 font-black text-xs underline-offset-2 border border-current/25 active:scale-95 transition cursor-pointer whitespace-nowrap">${escapeHtml(opts.actionLabel)}</button></div>`;
+            } else {
+                toast.classList.remove('pointer-events-auto');
+                toast.classList.add('pointer-events-none');
+                toast.innerText = String(msg || '');
+            }
+
             toast.classList.remove('translate-y-20', 'opacity-0');
+            const defaultDuration = hasAction
+                ? 5500
+                : ((type === 'error' || type === 'warning' || String(msg || '').length > 55) ? 3800 : 2600);
+            const duration = Number(opts.duration) > 0 ? Number(opts.duration) : defaultDuration;
             toastTimeout = setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2500);
+                toastActionCallback = null;
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('pointer-events-auto');
+            }, duration);
         }
 
         async function copyToClipboard(text, successMsg = "Skopiowano do schowka!") {
@@ -1230,7 +1351,7 @@
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <span class="text-[10px] font-black uppercase tracking-wider bg-amber-500 text-slate-950 px-2 py-0.5 rounded-md">TWÓJ GŁOS!</span>
-                                        <span class="text-xs font-black text-amber-200 whitespace-normal break-words leading-tight">MVP z piątku (${latest.match.date})</span>
+                                        <span class="text-xs font-black text-amber-200 whitespace-normal break-words leading-tight">MVP z piątku (${escapeHtml(latest.match.date || '')})</span>
                                     </div>
                                     <p class="text-[11px] text-amber-300/90 mt-1 leading-snug flex items-center gap-1.5 flex-wrap">
                                         <span>Grałeś w meczu! Zagłosuj na MVP:</span>
@@ -1243,7 +1364,7 @@
                                     <span>Głosuj</span>
                                     <span>➔</span>
                                 </button>
-                                <button type="button" onclick="dismissRecentMvpBanner('${latest.match.date}')" title="Zamknij" class="text-amber-400/70 hover:text-white p-1 rounded-lg text-xs leading-none transition">✕</button>
+                                <button type="button" onclick="dismissRecentMvpBanner(${toInlineArgument(latest.match.date || '')})" title="Zamknij" aria-label="Zamknij baner MVP" class="text-amber-400/70 hover:text-white p-1 rounded-lg text-xs leading-none transition">✕</button>
                             </div>
                         </div>
                     `;
@@ -1255,7 +1376,7 @@
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <span class="text-[10px] font-black uppercase tracking-wider bg-slate-950 text-sky-300 border border-sky-500/40 px-2 py-0.5 rounded-md">Głosowanie MVP</span>
-                                        <span class="text-xs font-bold text-white whitespace-normal break-words leading-tight">Mecz z piątku (${latest.match.date})</span>
+                                        <span class="text-xs font-bold text-white whitespace-normal break-words leading-tight">Mecz z piątku (${escapeHtml(latest.match.date || '')})</span>
                                     </div>
                                     <p class="text-[11px] text-slate-300 mt-1 leading-snug flex items-center gap-1.5 flex-wrap">
                                         <span>${hasVoted ? '✅ Twój głos jest zapisany.' : ''} Trwa zbieranie głosów:</span>
@@ -1268,7 +1389,7 @@
                                     <span>Zobacz stan</span>
                                     <span>➔</span>
                                 </button>
-                                <button type="button" onclick="dismissRecentMvpBanner('${latest.match.date}')" title="Zamknij" class="text-slate-400 hover:text-white p-1 rounded-lg text-xs leading-none transition">✕</button>
+                                <button type="button" onclick="dismissRecentMvpBanner(${toInlineArgument(latest.match.date || '')})" title="Zamknij" aria-label="Zamknij baner MVP" class="text-slate-400 hover:text-white p-1 rounded-lg text-xs leading-none transition">✕</button>
                             </div>
                         </div>
                     `;
@@ -1288,12 +1409,12 @@
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="text-[10px] font-black uppercase tracking-wider bg-amber-950 text-amber-300 border border-amber-800 px-2 py-0.5 rounded-md">MVP Ostatniego Meczu</span>
-                                    <span class="text-xs font-bold text-white whitespace-nowrap">${latest.match.date}</span>
+                                    <span class="text-xs font-bold text-white whitespace-nowrap">${escapeHtml(latest.match.date || '')}</span>
                                 </div>
                                 <div class="flex items-center gap-1.5 mt-1 flex-wrap">
                                     <span class="text-[11px] text-slate-300">Oficjalny MVP:</span>
                                     <strong class="text-amber-300 font-black text-xs sm:text-sm whitespace-normal break-words">${escapeHtml(winnerDisplay)}</strong>
-                                    ${badgeDetail ? `<span class="text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.2 rounded whitespace-nowrap">${badgeDetail}</span>` : ''}
+                                    ${badgeDetail ? `<span class="text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.2 rounded whitespace-nowrap">${escapeHtml(badgeDetail)}</span>` : ''}
                                 </div>
                             </div>
                         </div>
@@ -1302,7 +1423,7 @@
                                 <span>Wyniki</span>
                                 <span>➔</span>
                             </button>
-                            <button type="button" onclick="dismissRecentMvpBanner('${latest.match.date}')" title="Zamknij" class="text-amber-400/70 hover:text-white p-1 rounded-lg text-xs leading-none transition cursor-pointer">✕</button>
+                            <button type="button" onclick="dismissRecentMvpBanner(${toInlineArgument(latest.match.date || '')})" title="Zamknij" aria-label="Zamknij baner MVP" class="text-amber-400/70 hover:text-white p-1 rounded-lg text-xs leading-none transition cursor-pointer">✕</button>
                         </div>
                     </div>
                 `;
@@ -1322,7 +1443,7 @@
             setTimeout(() => {
                 const target = document.getElementById('matchMvpSubtabContainer') || document.getElementById('integratedMvpCard');
                 if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
+                    target.scrollIntoView({ behavior: getPreferredScrollBehavior() });
                 }
             }, 100);
         }
@@ -1376,7 +1497,7 @@
                     setMatchSubtab('mvp');
                     const target = document.getElementById('matchMvpSubtabContainer') || document.getElementById('integratedMvpCard');
                     if (target) {
-                        target.scrollIntoView({ behavior: 'smooth' });
+                        target.scrollIntoView({ behavior: getPreferredScrollBehavior() });
                     }
                 }, 120);
             } else if (targetTab && ['matches', 'teams', 'typer', 'billing', 'halloffame', 'profile'].includes(targetTab) && !(preserveManualSelection && hasUserManuallySwitchedTab)) {

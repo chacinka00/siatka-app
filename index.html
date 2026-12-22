@@ -2,7 +2,7 @@
 <html lang="pl" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="theme-color" content="#070a12">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,12 +14,13 @@
     <meta property="og:title" content="Siatkówka Piątek 🏐">
     <meta property="og:description" content="Zapisy na mecz, aktualna frekwencja, podział na składy i głosowanie na MVP.">
     <meta property="og:site_name" content="Siatkówka Piątek">
-    <meta property="og:image" content="assets/logo.jpg?v=2">
+    <meta property="og:image" content="assets/logo.jpg?v=3">
     <meta name="description" content="Zapisy na mecz, aktualna frekwencja, podział na składy i głosowanie na MVP 🏐">
     
-    <!-- Favicon & App Icons -->
-    <link rel="icon" type="image/jpeg" href="assets/logo.jpg?v=2">
-    <link rel="apple-touch-icon" href="assets/logo.jpg?v=2">
+    <!-- Favicon & App Icons + PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg?v=3">
+    <link rel="apple-touch-icon" href="assets/logo.jpg?v=3">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,8 +30,8 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Canvas Confetti -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <!-- Canvas Confetti (nieblokujące ładowanie w tle) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     
     <!-- Firebase SDK (Compat) -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -40,10 +41,10 @@
 
 
     <!-- Natychmiastowa inicjalizacja motywu (Zero Flash) i konfiguracja Tailwind -->
-    <script src="js/theme-init.js"></script>
+    <script src="js/theme-init.js?v=3"></script>
 
     <!-- Style aplikacji (4 motywy + Klasyk + komponenty UI) -->
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-slate-950 pb-28">
 
@@ -54,8 +55,7 @@
             <div class="flex items-center justify-between gap-1.5 sm:gap-2 min-w-0">
                 <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
                     <div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl p-0.5 bg-gradient-to-tr from-emerald-500 via-amber-400 to-sky-500 shadow-md shadow-emerald-950/40 shrink-0 flex items-center justify-center">
-                        <img src="assets/logo.jpg?v=2" alt="Logo Siatkówka" class="w-full h-full object-cover rounded-[10px]" loading="eager" onerror="this.onerror=null; this.outerHTML='<span class=\'flex items-center justify-center w-full h-full text-base\'>🏐</span>';">
-                        <span class="absolute -bottom-1 -right-1 text-[8px] bg-slate-950 rounded-full p-0.5 border border-slate-700 leading-none">🏐</span>
+                        <img src="assets/logo.jpg?v=3" alt="Logo Siatkówka Piątek" class="w-full h-full object-cover rounded-[10px]" loading="eager" onerror="this.onerror=null; this.outerHTML='<span class=\'flex items-center justify-center w-full h-full text-base\'>🏐</span>';">
                     </div>
                     <h1 class="font-extrabold text-[13px] sm:text-base tracking-tight text-white truncate">Siatkówka Piątek</h1>
                 </div>
@@ -63,14 +63,18 @@
                 <!-- Month Select & Share Action -->
                 <div class="flex items-center gap-1.5 shrink-0">
                     <div class="relative shrink-0">
-                        <select id="monthSelect" onchange="changeMonth(this.value)" aria-label="Wybierz miesiąc" class="appearance-none bg-slate-950 text-[11px] sm:text-xs font-extrabold tracking-tight text-emerald-400 rounded-xl pl-2.5 pr-6 sm:pl-3 sm:pr-7 py-1.5 border border-slate-700 focus:outline-none focus:border-emerald-400 cursor-pointer shadow-sm active:scale-95 transition whitespace-nowrap">
+                        <select id="monthSelect" onchange="changeMonth(this.value)" aria-label="Wybierz miesiąc" class="appearance-none bg-slate-950 text-[11px] sm:text-xs font-extrabold tracking-tight text-emerald-400 rounded-xl pl-2.5 pr-8 sm:pl-3 sm:pr-9 py-2 min-h-[40px] border border-slate-700 focus:outline-none focus:border-emerald-400 cursor-pointer shadow-sm active:scale-95 transition whitespace-nowrap">
                             <!-- Populated dynamically -->
                         </select>
-                        <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[9px] text-slate-400">▼</span>
+                        <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[9px] text-slate-400">▼</span>
                     </div>
-                    <button type="button" id="headerShareBtn" onclick="copyQuickMatchLink()" title="Kopiuj link do zapisów na Messengera (1-klik)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black w-8 h-8 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1.5 rounded-xl text-xs transition-all duration-150 items-center justify-center gap-1 shadow-md shadow-emerald-500/20 active:scale-95 hidden shrink-0 cursor-pointer whitespace-nowrap">
+                    <button type="button" id="headerShareBtn" onclick="copyQuickMatchLink()" aria-label="Kopiuj link do zapisów na Messengera" title="Kopiuj link do zapisów na Messengera (1-klik)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black min-w-[40px] min-h-[40px] sm:w-auto sm:px-3 sm:py-2 rounded-xl text-xs transition-all duration-150 items-center justify-center gap-1 shadow-md shadow-emerald-500/20 active:scale-95 hidden shrink-0 cursor-pointer whitespace-nowrap">
                         <span>📋</span>
                         <span class="hidden sm:inline text-[11px]">Zapisy</span>
+                    </button>
+                    <button type="button" onclick="switchTab('profile')" id="tab-btn-profile" aria-label="Mój profil i ustawienia" title="Mój profil i ustawienia" class="header-profile-btn relative min-w-[40px] min-h-[40px] px-1.5 sm:px-2.5 py-1 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700/90 flex items-center justify-center gap-1.5 transition-all duration-150 active:scale-95 shrink-0 cursor-pointer shadow-sm">
+                        <span id="headerProfileAvatar" class="flex items-center justify-center shrink-0 text-sm leading-none">👤</span>
+                        <span id="navProfileLabel" class="hidden sm:inline text-[11px] font-extrabold text-slate-200 whitespace-nowrap max-w-[84px] truncate">Profil</span>
                     </button>
                 </div>
             </div>
@@ -98,6 +102,17 @@
     <!-- Main Content Container -->
     <main class="max-w-2xl mx-auto px-3.5 py-3 flex-1 w-full space-y-4">
 
+        <!-- Jednorazowa podpowiedź po zmianie nawigacji (LY3 — pamięć przestrzenna) -->
+        <div id="navLayoutUpdateHint" class="hidden bg-slate-900/95 border border-emerald-500/40 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-md text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="text-base shrink-0">✨</span>
+                <p class="text-[11px] text-slate-200 leading-snug whitespace-normal break-words">
+                    <strong class="text-emerald-400">Nowy układ paska:</strong> Twój Profil, motywy i PIN przeniosły się na awatar w prawym górnym rogu.
+                </p>
+            </div>
+            <button type="button" onclick="dismissNavLayoutHint()" class="shrink-0 min-h-[36px] px-3 py-1 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] transition active:scale-95 cursor-pointer whitespace-nowrap">OK</button>
+        </div>
+
         <!-- ================= TAB 1: ZAPISY, MECZ & ZINTEGROWANE MVP ================= -->
         <section id="tab-matches" class="space-y-3 animate-fade-in">
             
@@ -108,10 +123,10 @@
                     <span class="whitespace-normal break-words leading-tight">Mecz & Zapisy</span>
                 </h2>
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="toggleShowPastMatches()" id="togglePastMatchesBtn" class="hidden text-[11px] font-bold text-slate-300 hover:text-white bg-slate-900/90 hover:bg-slate-800 border border-slate-800 px-2.5 py-1 rounded-xl transition active:scale-95 whitespace-nowrap cursor-pointer">
+                    <button type="button" onclick="toggleShowPastMatches()" id="togglePastMatchesBtn" class="hidden text-[11px] font-bold text-slate-300 hover:text-white bg-slate-900/90 hover:bg-slate-800 border border-slate-800 min-h-[40px] px-3 py-2 rounded-xl transition active:scale-95 whitespace-nowrap cursor-pointer">
                         Pokaż minione
                     </button>
-                    <button type="button" id="adminQuickSettingsBtn" onclick="openGroupSettingsModal()" title="Ustawienia godzin i hali" class="p-1.5 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-amber-400 text-xs font-bold rounded-xl border border-slate-800 transition-all duration-150 active:scale-95 hidden items-center justify-center shadow-sm shrink-0 cursor-pointer">
+                    <button type="button" id="adminQuickSettingsBtn" onclick="openGroupSettingsModal()" aria-label="Ustawienia godzin i hali" title="Ustawienia godzin i hali" class="min-w-[40px] min-h-[40px] p-2 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-amber-400 text-xs font-bold rounded-xl border border-slate-800 transition-all duration-150 active:scale-95 hidden items-center justify-center shadow-sm shrink-0 cursor-pointer">
                         <span>⚙️</span>
                     </button>
                 </div>
@@ -198,18 +213,18 @@
                 </div>
 
                 <!-- Compact 1-Line Typer Strip -->
-                <div id="quickTyperMatchBanner" onclick="switchTab('typer')" class="bg-slate-950/80 border border-slate-800 hover:border-slate-700 rounded-2xl py-2 px-3 flex items-center justify-between gap-2 shadow-sm cursor-pointer active:scale-[0.99] transition">
-                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                <button type="button" id="quickTyperMatchBanner" onclick="switchTab('typer')" class="w-full text-left bg-slate-950/80 border border-slate-800 hover:border-slate-700 rounded-2xl py-2.5 px-3 min-h-[44px] flex items-center justify-between gap-2 shadow-sm cursor-pointer active:scale-[0.99] transition">
+                    <span class="flex items-center gap-2 min-w-0 flex-1">
                         <span class="text-sm shrink-0">🎯</span>
-                        <div class="min-w-0 flex items-center gap-1.5 flex-wrap leading-tight">
+                        <span class="min-w-0 flex items-center gap-1.5 flex-wrap leading-tight">
                             <span id="quickTyperLockStatusBadge" class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700 whitespace-nowrap shrink-0">DO 20:00</span>
                             <span id="quickTyperTeaserText" class="text-[11px] text-slate-300 leading-snug whitespace-normal break-words">Wytypuj wynik</span>
-                        </div>
-                    </div>
+                        </span>
+                    </span>
                     <span id="quickTyperActionBtn" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-xl text-[10.5px] font-bold shrink-0 whitespace-nowrap shadow-sm transition">
                         Typuj ➔
                     </span>
-                </div>
+                </button>
             </div>
 
             <!-- 3 Podkafelki zakładki Mecz: Skład | MVP | Info -->
@@ -317,7 +332,7 @@
                             <span>🗳️</span> Oddaj swój głos (obecni)
                         </h4>
 
-                        <p id="mvpFormError" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-3 py-2 text-center leading-snug"></p>
+                        <p id="mvpFormError" role="alert" aria-live="assertive" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-3 py-2 text-center leading-snug"></p>
                         
                         <div class="space-y-2.5">
                             <div id="voterSelectContainer">
@@ -396,7 +411,7 @@
                             </details>
                         </div>
 
-                        <button type="button" onclick="submitMvpVote()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black py-2.5 rounded-xl text-xs transition active:scale-95 shadow-lg shadow-amber-500/20">
+                        <button type="button" id="integratedMvpSubmitBtn" onclick="submitMvpVote()" class="w-full min-h-[44px] bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black py-2.5 rounded-xl text-xs transition active:scale-95 shadow-lg shadow-amber-500/20">
                             Zatwierdź głos 🌟
                         </button>
                     </div>
@@ -602,7 +617,7 @@
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2 min-w-0">
                                     <div class="w-7 h-7 rounded-lg overflow-hidden border border-amber-400/50 bg-slate-950 flex items-center justify-center text-xs shrink-0 shadow-sm">
-                                        <img src="assets/logo.jpg?v=2" alt="Logo WLL" class="w-full h-full object-cover" loading="eager" onerror="this.onerror=null; this.outerHTML='<span>🏐</span>';">
+                                        <img src="assets/logo.jpg?v=3" alt="Logo Siatkówka Piątek" class="w-full h-full object-cover" loading="eager" onerror="this.onerror=null; this.outerHTML='<span>🏐</span>';">
                                     </div>
                                     <div class="min-w-0">
                                         <h3 class="text-[13px] font-black tracking-tight leading-none matchday-title">Siatkówka Piątek</h3>
@@ -694,9 +709,9 @@
                                     <span id="matchdayFactCategory" class="text-[10.5px] font-black uppercase tracking-wider text-sky-400 whitespace-normal break-words leading-tight">CIEKAWOSTKA STATYSTYCZNA</span>
                                 </div>
                                 <div class="flex items-center gap-1 shrink-0">
-                                    <button type="button" onclick="event.stopPropagation(); cycleMatchdayStatFact(-1);" aria-label="Poprzednia statystyka" class="matchday-action-btn w-6 h-6 rounded-lg border text-[11px] font-black flex items-center justify-center transition active:scale-90 cursor-pointer">‹</button>
+                                    <button type="button" onclick="event.stopPropagation(); cycleMatchdayStatFact(-1);" aria-label="Poprzednia statystyka" class="matchday-action-btn w-9 h-9 rounded-xl border text-sm font-black flex items-center justify-center transition active:scale-90 cursor-pointer">‹</button>
                                     <span id="matchdayFactBadge" class="text-[9.5px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 whitespace-nowrap">1 / 1</span>
-                                    <button type="button" onclick="event.stopPropagation(); cycleMatchdayStatFact(1);" aria-label="Następna statystyka" class="matchday-action-btn w-6 h-6 rounded-lg border text-[11px] font-black flex items-center justify-center transition active:scale-90 cursor-pointer">›</button>
+                                    <button type="button" onclick="event.stopPropagation(); cycleMatchdayStatFact(1);" aria-label="Następna statystyka" class="matchday-action-btn w-9 h-9 rounded-xl border text-sm font-black flex items-center justify-center transition active:scale-90 cursor-pointer">›</button>
                                 </div>
                             </div>
 
@@ -722,21 +737,6 @@
                         </div>
                     </div>
                 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             </div>
         </section>
 
@@ -752,16 +752,30 @@
                     <p class="text-[10.5px] text-slate-400 mt-0.5 leading-tight">AKO Boost +10%, Superkurs +15%, małe pkt, MVP i smaczki</p>
                 </div>
                 <div id="typerHeaderActions" class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="copyTyperShareLink()" title="Kopiuj link do typowania" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white active:scale-95 transition shadow-sm flex items-center gap-1 text-[11px] font-bold">
+                    <button type="button" onclick="toggleMicroHelp('typerQuickHelp', this)" aria-expanded="false" aria-controls="typerQuickHelp" aria-label="Szybka pomoc Typera" title="Jak działa AKO, Single i Anti-Conflict?" class="min-w-[40px] min-h-[40px] rounded-xl bg-slate-900 border border-slate-800 text-amber-400 hover:text-amber-300 active:scale-95 transition shrink-0 shadow-sm text-xs font-black flex items-center justify-center cursor-pointer">
+                        ?
+                    </button>
+                    <button type="button" onclick="copyTyperShareLink()" title="Kopiuj link do typowania" class="min-h-[40px] px-2.5 sm:px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white active:scale-95 transition shadow-sm flex items-center gap-1 text-[11px] font-bold cursor-pointer">
                         <span>📋</span><span class="whitespace-nowrap">Link</span>
                     </button>
-                    <button type="button" onclick="renderTyperTab()" title="Odśwież Typera" class="p-1.5 sm:p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white active:scale-95 transition shrink-0 shadow-sm text-xs">
+                    <button type="button" onclick="renderTyperTab()" aria-label="Odśwież Typera" title="Odśwież Typera" class="min-w-[40px] min-h-[40px] p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white active:scale-95 transition shrink-0 shadow-sm text-xs flex items-center justify-center cursor-pointer">
                         🔄
                     </button>
                 </div>
                 <div id="typerYearFilterBar" class="hidden items-center gap-1 bg-slate-900/90 border border-slate-800/80 p-0.5 rounded-xl text-[10.5px] font-bold shadow-sm shrink-0">
                     <!-- Dynamic year pills (Wszystkie | 2027 | 2026) — taka sama pozycja jak w Rankingu -->
                 </div>
+            </div>
+
+            <!-- Kontekstowa mikro-pomoc Typera -->
+            <div id="typerQuickHelp" class="hidden bg-slate-900/95 border border-amber-500/35 rounded-2xl p-3 space-y-1.5 text-[11px] text-slate-300 leading-snug shadow-md">
+                <div class="font-extrabold text-amber-300 text-xs flex items-center justify-between gap-2">
+                    <span>💡 Jak to działa w skrócie?</span>
+                    <button type="button" onclick="toggleMicroHelp('typerQuickHelp')" aria-label="Zamknij podpowiedź" class="text-slate-400 hover:text-white px-2 py-0.5 text-xs font-bold cursor-pointer">✕</button>
+                </div>
+                <p><strong class="text-white">⚡ AKO:</strong> łączysz typy w jeden kurs (od 3 zdarzeń automatyczny bonus <strong class="text-emerald-400">+10%</strong>; 1 pudło = kupon przegrany).</p>
+                <p><strong class="text-white">🛡️ Single:</strong> każdy wybrany typ rozlicza się osobno (bezpieczniejsza gra).</p>
+                <p><strong class="text-white">🔒 Anti-Conflict:</strong> blokuje sprzeczne pary (np. wygraną gracza w H2H i przeciwną drużynę w meczu).</p>
             </div>
 
             <!-- Segmented Subtabs Bar (Wewnętrzne karty Typera) -->
@@ -896,12 +910,27 @@
                         </div>
                     </div>
 
-                    <!-- Organizer Tool: Copy Debtors to Messenger (Only for Organizer) -->
-                    <div id="billingAdminActionsRow" class="hidden">
-                        <button type="button" onclick="copyDebtorsListMessage()" title="Kopiuj listę nieopłaconych składek na Messengera" class="billing-admin-copy-btn active:scale-95 font-bold px-2.5 sm:px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm text-xs whitespace-nowrap">
-                            <span>📢</span> Kopiuj dłużników
+                    <!-- Organizer Tool & Micro-Help -->
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="toggleMicroHelp('billingQuickHelp', this)" aria-expanded="false" aria-controls="billingQuickHelp" aria-label="Jak dzielimy koszt hali?" title="Jak dzielimy koszt hali?" class="min-w-[40px] min-h-[40px] rounded-xl bg-slate-950/70 border border-slate-700/80 text-emerald-400 hover:text-emerald-300 active:scale-95 transition shrink-0 text-xs font-black flex items-center justify-center cursor-pointer">
+                            ?
                         </button>
+                        <div id="billingAdminActionsRow" class="hidden">
+                            <button type="button" onclick="copyDebtorsListMessage()" title="Kopiuj listę nieopłaconych składek na Messengera" class="billing-admin-copy-btn min-h-[40px] active:scale-95 font-bold px-2.5 sm:px-3 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm text-xs whitespace-nowrap cursor-pointer">
+                                <span>📢</span> Kopiuj dłużników
+                            </button>
+                        </div>
                     </div>
+                </div>
+
+                <!-- Kontekstowa mikro-pomoc Składek -->
+                <div id="billingQuickHelp" class="hidden bg-slate-950/90 border border-emerald-500/35 rounded-2xl p-3 space-y-1 text-[11px] text-slate-300 leading-snug">
+                    <div class="font-extrabold text-emerald-400 text-xs flex items-center justify-between gap-2">
+                        <span>💡 Jak liczymy składkę?</span>
+                        <button type="button" onclick="toggleMicroHelp('billingQuickHelp')" aria-label="Zamknij podpowiedź" class="text-slate-400 hover:text-white px-2 py-0.5 text-xs font-bold cursor-pointer">✕</button>
+                    </div>
+                    <p>Koszt hali każdego rozegranego meczu dzielony jest równo przez liczbę grających uczestników.</p>
+                    <p>Mecze odwołane i bezkosztowe (<strong class="text-amber-300">0 zł</strong>) nie zwiększają składki. Numer BLIK i tytuł przelewu skopiujesz 1 kliknięciem poniżej.</p>
                 </div>
 
                 <!-- Financial Progress Bar -->
@@ -934,7 +963,7 @@
                         <p id="billingPlayersListSubtitle" class="text-[10px] billing-meta-text">Lista obecnych i rozliczenia za ten miesiąc.</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <input id="billingSearchInput" oninput="renderBilling()" type="text" placeholder="Szukaj gracza..." aria-label="Wyszukaj gracza w rozliczeniu" class="w-full sm:w-40 bg-slate-950 border border-slate-700 text-xs px-2.5 py-1.5 rounded-xl text-white focus:outline-none focus:border-emerald-500">
+                        <input id="billingSearchInput" oninput="renderBilling()" type="search" placeholder="Szukaj gracza..." aria-label="Wyszukaj gracza w rozliczeniu" class="w-full sm:w-40 bg-slate-950 border border-slate-700 text-xs px-2.5 py-1.5 rounded-xl text-white focus:outline-none focus:border-emerald-500">
                     </div>
                 </div>
 
@@ -1085,6 +1114,14 @@
                 </div>
             </div>
 
+            <!-- Brak ślepych zaułków (Google UX): szybki powrót na górę długich list -->
+            <div class="pt-1 flex justify-center">
+                <button type="button" onclick="scrollPageToTop()" class="min-h-[44px] px-4 py-2 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs font-bold transition active:scale-95 flex items-center gap-1.5 cursor-pointer shadow-sm">
+                    <span>↑</span>
+                    <span>Wróć na górę</span>
+                </button>
+            </div>
+
         </section>
 
 
@@ -1097,38 +1134,33 @@
 
     </main>
 
-    <!-- ================= FLOATING BOTTOM NAVIGATION BAR ================= -->
+    <!-- ================= FLOATING BOTTOM NAVIGATION BAR (5 przestronnych zakładek) ================= -->
     <nav aria-label="Nawigacja mobilna" class="fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/80 ios-safe-bottom shadow-2xl transition-all">
-        <div class="max-w-md mx-auto px-1 sm:px-2 py-1.5 flex items-center justify-between gap-0.5 sm:gap-1">
+        <div class="max-w-md mx-auto px-1.5 sm:px-2.5 py-1.5 grid grid-cols-5 gap-1">
             
-            <button type="button" onclick="switchTab('matches')" id="tab-btn-matches" class="tab-btn tab-active flex-1 min-w-0 min-h-[48px] py-1 px-0.5 flex flex-col items-center justify-center gap-0.5 text-emerald-400 font-bold transition-all duration-150 active:scale-95">
-                <span class="tab-icon text-base sm:text-lg leading-none shrink-0">📅</span>
-                <span class="tab-text text-[9.5px] sm:text-[10px] tracking-tight leading-none text-center whitespace-nowrap shrink-0">Mecz</span>
+            <button type="button" onclick="switchTab('matches')" id="tab-btn-matches" aria-current="page" class="tab-btn tab-active min-w-0 min-h-[50px] py-1.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-emerald-400 font-bold transition-all duration-150 active:scale-95">
+                <span class="tab-icon text-lg sm:text-xl leading-none shrink-0">📅</span>
+                <span class="tab-text text-[10.5px] sm:text-[11px] tracking-tight leading-none text-center whitespace-nowrap shrink-0">Mecz</span>
             </button>
 
-            <button type="button" onclick="switchTab('teams')" id="tab-btn-teams" class="tab-btn flex-1 min-w-0 min-h-[48px] py-1 px-0.5 flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 font-bold transition-all duration-150 active:scale-95">
-                <span class="tab-icon text-base sm:text-lg leading-none shrink-0">🔀</span>
-                <span class="tab-text text-[9.5px] sm:text-[10px] tracking-tight leading-none text-center whitespace-nowrap shrink-0">Składy</span>
+            <button type="button" onclick="switchTab('teams')" id="tab-btn-teams" class="tab-btn min-w-0 min-h-[50px] py-1.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 font-bold transition-all duration-150 active:scale-95">
+                <span class="tab-icon text-lg sm:text-xl leading-none shrink-0">🔀</span>
+                <span class="tab-text text-[10.5px] sm:text-[11px] tracking-tight leading-none text-center whitespace-nowrap shrink-0">Składy</span>
             </button>
 
-            <button type="button" onclick="switchTab('typer')" id="tab-btn-typer" class="tab-btn flex-1 min-w-0 min-h-[48px] py-1 px-0.5 flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 font-bold transition-all duration-150 active:scale-95 relative">
-                <span class="tab-icon text-base sm:text-lg leading-none shrink-0">🎯</span>
-                <span class="tab-text text-[9.5px] sm:text-[10px] tracking-tight leading-none text-center whitespace-nowrap shrink-0">Typer</span>
+            <button type="button" onclick="switchTab('typer')" id="tab-btn-typer" class="tab-btn min-w-0 min-h-[50px] py-1.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 font-bold transition-all duration-150 active:scale-95 relative">
+                <span class="tab-icon text-lg sm:text-xl leading-none shrink-0">🎯</span>
+                <span class="tab-text text-[10.5px] sm:text-[11px] tracking-tight leading-none text-center whitespace-nowrap shrink-0">Typer</span>
             </button>
 
-            <button type="button" onclick="switchTab('billing')" id="tab-btn-billing" class="tab-btn flex-1 min-w-0 min-h-[48px] py-1 px-0.5 flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 font-bold transition-all duration-150 active:scale-95">
-                <span class="tab-icon text-base sm:text-lg leading-none shrink-0">💰</span>
-                <span class="tab-text text-[9.5px] sm:text-[10px] tracking-tight leading-none text-center whitespace-nowrap shrink-0">Składki</span>
+            <button type="button" onclick="switchTab('billing')" id="tab-btn-billing" class="tab-btn min-w-0 min-h-[50px] py-1.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 font-bold transition-all duration-150 active:scale-95">
+                <span class="tab-icon text-lg sm:text-xl leading-none shrink-0">💰</span>
+                <span class="tab-text text-[10.5px] sm:text-[11px] tracking-tight leading-none text-center whitespace-nowrap shrink-0">Składki</span>
             </button>
 
-            <button type="button" onclick="switchTab('halloffame')" id="tab-btn-halloffame" class="tab-btn flex-1 min-w-0 min-h-[48px] py-1 px-0.5 flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 font-bold transition-all duration-150 active:scale-95">
-                <span class="tab-icon text-base sm:text-lg leading-none shrink-0">👑</span>
-                <span class="tab-text text-[9.5px] sm:text-[10px] tracking-tight leading-none text-center whitespace-nowrap shrink-0">Ranking</span>
-            </button>
-
-            <button type="button" onclick="switchTab('profile')" id="tab-btn-profile" class="tab-btn flex-1 min-w-0 min-h-[48px] py-1 px-0.5 flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 font-bold transition-all duration-150 active:scale-95">
-                <span class="tab-icon text-base sm:text-lg leading-none shrink-0">👤</span>
-                <span id="navProfileLabel" class="tab-text text-[9.5px] sm:text-[10px] tracking-tight leading-none text-center whitespace-nowrap shrink-0 max-w-[58px]">Profil</span>
+            <button type="button" onclick="switchTab('halloffame')" id="tab-btn-halloffame" class="tab-btn min-w-0 min-h-[50px] py-1.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 font-bold transition-all duration-150 active:scale-95">
+                <span class="tab-icon text-lg sm:text-xl leading-none shrink-0">👑</span>
+                <span class="tab-text text-[10.5px] sm:text-[11px] tracking-tight leading-none text-center whitespace-nowrap shrink-0">Ranking</span>
             </button>
 
         </div>
@@ -1138,27 +1170,27 @@
     <!-- TŁO DLA ROZWINIĘTEGO KUPONU (Kliknięcie w tło zamyka kupon) -->
     <div id="typerDrawerBackdrop" onclick="toggleTyperSlipDrawer(false)" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[55] hidden transition-opacity duration-300 opacity-0 pointer-events-none"></div>
 
-    <!-- KOMPAKTOWY MINI-KUPON (Sticky Mini-Slip Bar - Pojawia się TYLKO gdy wybrano typy, unosi się nad dolnym paskiem z-[45]) -->
-    <div id="stickyMiniSlip" style="bottom: calc(80px + env(safe-area-inset-bottom, 0px));" class="fixed left-3 right-3 max-w-lg mx-auto themed-slip border rounded-2xl p-2 px-3 backdrop-blur-md flex items-center justify-between gap-2 transition-all duration-300 transform translate-y-36 z-[45] shadow-2xl pointer-events-auto hidden">
-        <div onclick="toggleTyperSlipDrawer(true)" class="flex items-center gap-2 min-w-0 cursor-pointer flex-1">
-            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-sm flex items-center justify-center shrink-0 shadow-sm">
+    <!-- KOMPAKTOWY PŁYWAJĄCY KUPON (Capsule Mini-Slip - Smukła kapsuła ponad 5-zakładkowym paskiem, z-[45]) -->
+    <div id="stickyMiniSlip" style="bottom: calc(84px + env(safe-area-inset-bottom, 0px));" class="fixed left-3 right-3 max-w-md mx-auto themed-slip border rounded-full py-1.5 pl-2.5 pr-2 backdrop-blur-xl flex items-center justify-between gap-2 transition-all duration-300 transform translate-y-36 z-[45] shadow-2xl pointer-events-auto hidden">
+        <button type="button" onclick="toggleTyperSlipDrawer(true)" aria-label="Rozwiń podgląd kuponu" class="flex items-center gap-2 min-w-0 cursor-pointer flex-1 text-left">
+            <span class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-sm flex items-center justify-center shrink-0 shadow-sm">
                 🎟️
-            </div>
-            <div class="min-w-0 leading-tight">
-                <div class="flex items-center gap-1.5 flex-wrap">
+            </span>
+            <span class="min-w-0 leading-tight block">
+                <span class="flex items-center gap-1.5 flex-wrap">
                     <span class="text-xs font-black text-white whitespace-nowrap" id="miniCountText">Kupon (0)</span>
-                    <span id="miniBoostBadge" class="hidden text-[9.5px] font-black px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 whitespace-nowrap">+10%</span>
-                    <span class="text-[10px] text-amber-400 font-bold whitespace-nowrap">Rozwiń ▲</span>
-                </div>
+                    <span id="miniBoostBadge" class="hidden text-[9.5px] font-black px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 whitespace-nowrap">+10%</span>
+                    <span class="text-[10px] text-amber-400 font-bold whitespace-nowrap">▲</span>
+                </span>
                 <span class="text-[10.5px] font-mono text-amber-300 font-bold block whitespace-nowrap" id="miniOddsText">AKO: 1.00 pkt</span>
-            </div>
-        </div>
+            </span>
+        </button>
 
         <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="toggleTyperSlipDrawer(true)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 active:scale-95 transition-all duration-150 whitespace-nowrap shrink-0">
+            <button type="button" onclick="toggleTyperSlipDrawer(true)" class="min-h-[40px] px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-full border border-slate-700 active:scale-95 transition-all duration-150 whitespace-nowrap shrink-0">
                 Podgląd
             </button>
-            <button type="button" onclick="submitTyperBet()" class="px-3 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs rounded-xl shadow-md active:scale-95 transition-all duration-150 flex items-center gap-1 whitespace-nowrap shrink-0">
+            <button type="button" id="miniSlipSubmitBtn" onclick="submitTyperBet()" class="min-h-[40px] px-3.5 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs rounded-full shadow-md active:scale-95 transition-all duration-150 flex items-center gap-1 whitespace-nowrap shrink-0">
                 <span>Postaw</span>
                 <span>➔</span>
             </button>
@@ -1166,10 +1198,10 @@
     </div>
 
     <!-- ROZWIJANA SZUFLADA KUPONU (Bottom Sheet z-[60] - Ponad dolnym paskiem nawigacji i z bezpiecznym dolnym marginesem) -->
-    <div id="fullSlipDrawer" style="padding-bottom: max(24px, env(safe-area-inset-bottom, 24px));" class="fixed inset-x-0 bottom-0 max-w-lg mx-auto themed-slip border-t border-slate-700/80 rounded-t-3xl shadow-2xl transition-transform duration-300 ease-out transform translate-y-full z-[60] flex flex-col hidden pointer-events-auto">
+    <div id="fullSlipDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" style="padding-bottom: max(24px, env(safe-area-inset-bottom, 24px));" class="fixed inset-x-0 bottom-0 max-w-lg mx-auto themed-slip border-t border-slate-700/80 rounded-t-3xl shadow-2xl transition-transform duration-300 ease-out transform translate-y-full z-[60] flex flex-col hidden pointer-events-auto">
         <!-- Uchwyt i nagłówek -->
         <div class="p-4 pb-2.5 border-b border-slate-800 shrink-0">
-            <div class="w-12 h-1 bg-slate-600/70 rounded-full mx-auto mb-3 cursor-pointer" onclick="toggleTyperSlipDrawer(false)"></div>
+            <button type="button" onclick="toggleTyperSlipDrawer(false)" aria-label="Zamknij szufladę kuponu" class="w-full py-2 -mt-2 mb-1 flex items-center justify-center cursor-pointer"><span class="w-12 h-1.5 bg-slate-600/70 rounded-full block"></span></button>
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="text-base shrink-0">🎫</span>
@@ -1178,15 +1210,15 @@
                 
                 <div class="flex items-center gap-1.5 shrink-0">
                     <div class="flex items-center gap-1 bg-slate-950 p-0.5 rounded-xl border border-slate-800 text-[10px] font-bold">
-                        <button type="button" onclick="setTyperSlipMode('single')" id="btn-mode-single" class="px-2.5 py-1 rounded-lg text-slate-400 transition whitespace-nowrap">
+                        <button type="button" onclick="setTyperSlipMode('single')" id="btn-mode-single" class="min-h-[36px] px-2.5 py-1.5 rounded-lg text-slate-400 transition whitespace-nowrap">
                             Single
                         </button>
-                        <button type="button" onclick="setTyperSlipMode('ako')" id="btn-mode-ako" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-black transition whitespace-nowrap">
+                        <button type="button" onclick="setTyperSlipMode('ako')" id="btn-mode-ako" class="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-black transition whitespace-nowrap">
                             ⚡ AKO
                         </button>
                     </div>
 
-                    <button type="button" onclick="toggleTyperSlipDrawer(false)" class="w-7 h-7 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs active:scale-90 transition shrink-0">
+                    <button type="button" onclick="toggleTyperSlipDrawer(false)" aria-label="Zamknij szufladę kuponu" class="w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white flex items-center justify-center font-black text-base active:scale-90 transition shrink-0 border border-slate-700">
                         ✕
                     </button>
                 </div>
@@ -1211,7 +1243,7 @@
                 </div>
             </div>
 
-            <button type="button" onclick="submitTyperBet()" class="w-full py-3.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-sm rounded-2xl shadow-lg shadow-emerald-500/20 active:scale-98 transition flex items-center justify-center gap-2">
+            <button type="button" id="drawerSlipSubmitBtn" onclick="submitTyperBet()" class="w-full min-h-[48px] py-3.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-sm rounded-2xl shadow-lg shadow-emerald-500/20 active:scale-98 transition flex items-center justify-center gap-2">
                 <span>Postaw kupon</span>
                 <span class="text-base leading-none">➔</span>
             </button>
@@ -1222,7 +1254,7 @@
     <div id="dedicatedMvpModal" role="dialog" aria-modal="true" aria-labelledby="dedicatedMvpModalTitle" onclick="if(event.target === this) exitDedicatedMvpToApp()" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[100] flex items-center justify-center ios-safe-modal-overlay hidden overflow-y-auto">
         <div class="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border border-amber-500/30 rounded-3xl p-4 sm:p-6 max-w-sm w-full space-y-4 shadow-2xl animate-fade-in relative my-auto max-h-[82dvh] sm:max-h-[86dvh] overflow-y-auto">
             <!-- Close button for direct exit to main app -->
-            <button type="button" onclick="exitDedicatedMvpToApp()" aria-label="Zamknij" class="absolute top-4 right-4 text-white hover:text-rose-400 font-black text-sm w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-700 flex items-center justify-center transition cursor-pointer shadow-md z-10">✕</button>
+            <button type="button" onclick="exitDedicatedMvpToApp()" aria-label="Zamknij" class="absolute top-3.5 right-3.5 text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-700 flex items-center justify-center transition cursor-pointer shadow-md z-10">✕</button>
 
             <!-- Header -->
             <div class="text-center space-y-1.5 pb-2 border-b border-slate-800/80">
@@ -1249,7 +1281,7 @@
             
             <div class="text-center space-y-2">
                 <div class="relative w-16 h-16 mx-auto rounded-3xl p-0.5 bg-gradient-to-tr from-emerald-500 via-amber-400 to-sky-500 shadow-xl shadow-emerald-950/50 flex items-center justify-center">
-                    <img src="assets/logo.jpg?v=2" alt="Logo Siatkówka" class="w-full h-full object-cover rounded-[22px]" onerror="this.onerror=null; if(this.parentElement) this.parentElement.innerHTML='<span class=\'text-3xl\'>🏐</span>';">
+                    <img src="assets/logo.jpg?v=3" alt="Logo Siatkówka Piątek" class="w-full h-full object-cover rounded-[22px]" onerror="this.onerror=null; if(this.parentElement) this.parentElement.innerHTML='<span class=\'text-3xl\'>🏐</span>';">
                 </div>
                 <div>
                     <h2 id="welcomeModalTitle" class="text-xl font-black text-white tracking-tight">Siatkówka Piątek 🏐</h2>
@@ -1257,7 +1289,7 @@
                 </div>
             </div>
 
-            <p id="welcomeAuthError" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-3 py-2 text-center leading-snug"></p>
+            <p id="welcomeAuthError" role="alert" aria-live="assertive" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-3 py-2 text-center leading-snug"></p>
 
             <!-- 1. Formularz Logowania z Listy -->
             <form id="welcomeLoginForm" onsubmit="event.preventDefault(); handleWelcomeLogin();" class="space-y-3.5 pt-0.5">
@@ -1274,7 +1306,10 @@
 
                 <div class="space-y-1">
                     <label for="welcomePinInput" id="welcomePinInputLabel" class="block text-xs font-bold text-slate-300">2. Twój 4-cyfrowy PIN:</label>
-                    <input id="welcomePinInput" type="password" maxlength="6" inputmode="numeric" autocomplete="current-password" placeholder="••••" required class="w-full bg-slate-950 border border-slate-700 text-center font-mono text-xl tracking-widest font-black text-emerald-400 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500">
+                    <div class="relative flex items-center">
+                        <input id="welcomePinInput" type="password" maxlength="6" inputmode="numeric" autocomplete="current-password" placeholder="••••" required class="w-full bg-slate-950 border border-slate-700 text-center font-mono text-xl tracking-widest font-black text-emerald-400 rounded-xl pl-11 pr-11 py-2.5 focus:outline-none focus:border-emerald-500">
+                        <button type="button" onclick="togglePinFieldVisibility('welcomePinInput', this)" aria-label="Pokaż lub ukryj PIN" aria-pressed="false" class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-xl text-slate-400 hover:text-white flex items-center justify-center text-sm transition cursor-pointer">👁️</button>
+                    </div>
                     <p id="welcomePinHelpText" class="text-[10px] text-slate-400 leading-snug">Podaj swój PIN lub ustal nowy przy pierwszym wejściu.</p>
                 </div>
 
@@ -1299,12 +1334,15 @@
             <form id="welcomeRegisterForm" onsubmit="event.preventDefault(); handleWelcomeRegister();" class="space-y-3.5 pt-0.5 hidden">
                 <div>
                     <label for="regPlayerName" class="block text-xs font-bold text-slate-300 mb-1">1. Imię i nazwisko:</label>
-                    <input id="regPlayerName" type="text" placeholder="np. Jan Kowalski" required class="w-full bg-slate-950 border border-slate-700 text-xs font-semibold text-white rounded-xl px-3 py-3 focus:outline-none focus:border-emerald-500">
+                    <input id="regPlayerName" type="text" autocomplete="name" maxlength="60" placeholder="np. Jan Kowalski" required class="w-full bg-slate-950 border border-slate-700 text-xs font-semibold text-white rounded-xl px-3 py-3 focus:outline-none focus:border-emerald-500">
                 </div>
 
                 <div class="space-y-1">
                     <label for="regPlayerPin" class="block text-xs font-bold text-slate-300">2. Ustal PIN (4–6 cyfr):</label>
-                    <input id="regPlayerPin" type="password" maxlength="6" inputmode="numeric" autocomplete="new-password" placeholder="••••" required class="w-full bg-slate-950 border border-slate-700 text-center font-mono text-xl tracking-widest font-black text-emerald-400 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500">
+                    <div class="relative flex items-center">
+                        <input id="regPlayerPin" type="password" maxlength="6" inputmode="numeric" autocomplete="new-password" placeholder="••••" required class="w-full bg-slate-950 border border-slate-700 text-center font-mono text-xl tracking-widest font-black text-emerald-400 rounded-xl pl-11 pr-11 py-2.5 focus:outline-none focus:border-emerald-500">
+                        <button type="button" onclick="togglePinFieldVisibility('regPlayerPin', this)" aria-label="Pokaż lub ukryj PIN" aria-pressed="false" class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-xl text-slate-400 hover:text-white flex items-center justify-center text-sm transition cursor-pointer">👁️</button>
+                    </div>
                     <p class="text-[10px] text-slate-400">Do logowania na telefonie.</p>
                 </div>
 
@@ -1329,14 +1367,14 @@
                 <h3 id="guestModalTitle" class="font-extrabold text-white text-sm flex items-center gap-2">
                     <span>👥</span> Dopisz gościa
                 </h3>
-                <button type="button" onclick="closeGuestSignupModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-9 h-9 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
+                <button type="button" onclick="closeGuestSignupModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
             </div>
 
             <p class="text-xs text-slate-400 leading-relaxed">
                 Wybierz znajomego z listy lub wpisz nowe imię:
             </p>
 
-            <p id="guestSignupError" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-3 py-2 text-center leading-snug"></p>
+            <p id="guestSignupError" role="alert" aria-live="assertive" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-3 py-2 text-center leading-snug"></p>
 
             <div class="space-y-3">
                 <div>
@@ -1357,7 +1395,7 @@
 
                 <div>
                     <label for="guestCustomNameInput" class="block text-[11px] text-slate-400 font-semibold mb-1">Wpisz nowe imię / opis:</label>
-                    <input id="guestCustomNameInput" type="text" placeholder="np. Marek (kumpel Kamila)" class="w-full bg-slate-950 border border-slate-700 text-xs rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-emerald-500">
+                    <input id="guestCustomNameInput" type="text" autocomplete="name" maxlength="60" placeholder="np. Marek (kumpel Kamila)" class="w-full bg-slate-950 border border-slate-700 text-xs rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-emerald-500">
                 </div>
             </div>
 
@@ -1384,7 +1422,7 @@
                         <p class="text-[10px] text-slate-400">Zapisze się tylko na Twoim telefonie</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeThemePickerModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-9 h-9 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1">✕</button>
+                <button type="button" onclick="closeThemePickerModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1">✕</button>
             </div>
 
             <!-- Kontener na opcje motywów -->
@@ -1408,7 +1446,7 @@
                     <span class="text-xl">📊</span>
                     <h3 id="scoreModalTitle" class="font-black text-white text-base">Wynik meczu</h3>
                 </div>
-                <button type="button" onclick="closeScoreModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-9 h-9 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
+                <button type="button" onclick="closeScoreModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
             </div>
 
             <p class="text-xs text-slate-400">
@@ -1432,11 +1470,11 @@
                 <!-- Dynamically generated set rows -->
             </div>
 
-            <div class="flex items-center justify-between pt-1">
-                <button type="button" onclick="addExtraSetRow()" id="addSetBtn" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+            <div class="flex items-center justify-between gap-2 pt-1">
+                <button type="button" onclick="addExtraSetRow()" id="addSetBtn" class="min-h-[40px] px-3 py-2 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-800/50 text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition active:scale-95 cursor-pointer">
                     + Dodaj set
                 </button>
-                <button type="button" onclick="removeLastSetRow()" id="removeSetBtn" class="text-xs font-semibold text-rose-400 hover:text-rose-300">
+                <button type="button" onclick="removeLastSetRow()" id="removeSetBtn" class="min-h-[40px] px-3 py-2 rounded-xl bg-rose-950/30 hover:bg-rose-900/40 border border-rose-800/40 text-xs font-semibold text-rose-400 hover:text-rose-300 transition active:scale-95 cursor-pointer">
                     - Usuń set
                 </button>
             </div>
@@ -1447,7 +1485,7 @@
                 <p id="scorePreviewText" class="text-xs font-black text-emerald-300 font-mono">-</p>
             </div>
 
-            <p id="scoreModalError" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-3 py-2 text-center leading-snug"></p>
+            <p id="scoreModalError" role="alert" aria-live="assertive" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-3 py-2 text-center leading-snug"></p>
 
             <!-- Action Buttons -->
             <div class="flex gap-2 pt-2">
@@ -1469,7 +1507,7 @@
                     <span class="text-xl">📷</span>
                     <h3 id="avatarPickerTitle" class="font-black text-white text-base">Zmień awatar / zdjęcie</h3>
                 </div>
-                <button type="button" onclick="closeAvatarPickerModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-9 h-9 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
+                <button type="button" onclick="closeAvatarPickerModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
             </div>
 
             <!-- Current Avatar Preview -->
@@ -1529,7 +1567,7 @@
                         <div id="playerCardTrophiesRow" class="hidden flex flex-wrap items-center gap-1 mt-1.5"></div>
                     </div>
                 </div>
-                <button type="button" onclick="closePlayerCardModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-9 h-9 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -mt-1">✕</button>
+                <button type="button" onclick="closePlayerCardModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -mt-1">✕</button>
             </div>
 
             <!-- Wspólny komponent statystyk gracza (100% spójny z Mój Profil i Rankingiem) -->
@@ -1548,7 +1586,7 @@
         <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 shadow-2xl max-w-sm w-full flex flex-col items-center gap-3 animate-fade-in">
             <div class="w-full flex items-center justify-between gap-2">
                 <h3 id="avatarLightboxTitle" class="font-black text-white text-sm sm:text-base whitespace-normal break-words leading-tight">Zdjęcie gracza</h3>
-                <button type="button" onclick="closeAvatarLightbox()" aria-label="Zamknij podgląd" class="text-white hover:text-rose-400 font-black text-base w-9 h-9 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer">✕</button>
+                <button type="button" onclick="closeAvatarLightbox()" aria-label="Zamknij podgląd" class="text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer">✕</button>
             </div>
             <div class="w-full max-w-[320px] aspect-square rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 shadow-inner">
                 <img id="avatarLightboxImg" src="" alt="Zdjęcie profilowe" class="w-full h-full object-cover select-none">
@@ -1567,11 +1605,11 @@
     </div>
 
     <!-- ================= MODAL: USTAWIENIA GODZIN, HALI I EKIPY ================= -->
-    <div id="groupSettingsModal" role="dialog" aria-modal="true" onclick="if(event.target === this) closeGroupSettingsModal()" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center ios-safe-modal-overlay overflow-y-auto hidden">
+    <div id="groupSettingsModal" role="dialog" aria-modal="true" aria-labelledby="groupSettingsModalTitle" onclick="if(event.target === this) closeGroupSettingsModal()" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center ios-safe-modal-overlay overflow-y-auto hidden">
         <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5 max-w-md w-full space-y-3.5 shadow-2xl animate-fade-in my-auto text-xs max-h-[82dvh] sm:max-h-[86dvh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-                <h3 class="font-black text-sm text-white flex items-center gap-2"><span>⚙️</span> Ustawienia hali</h3>
-                <button type="button" onclick="closeGroupSettingsModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-9 h-9 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
+                <h3 id="groupSettingsModalTitle" class="font-black text-sm text-white flex items-center gap-2"><span>⚙️</span> Ustawienia hali</h3>
+                <button type="button" onclick="closeGroupSettingsModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
             </div>
             <form onsubmit="event.preventDefault(); submitGroupSettings();" class="space-y-3">
                 <!-- Bento Sekcja 1: Czas Gry -->
@@ -1582,15 +1620,15 @@
                     <div class="grid grid-cols-3 gap-2">
                         <div>
                             <label for="editWarmupTimeInput" class="block font-semibold text-slate-400 mb-1 text-[10px]">Rozgrzewka</label>
-                            <input id="editWarmupTimeInput" type="text" placeholder="19:45" required class="w-full bg-slate-900 border border-slate-700 text-emerald-400 font-mono font-bold rounded-xl px-2 py-2 text-center text-xs focus:outline-none focus:border-emerald-500">
+                            <input id="editWarmupTimeInput" type="time" placeholder="19:45" required class="w-full bg-slate-900 border border-slate-700 text-emerald-400 font-mono font-bold rounded-xl px-1.5 py-2 text-center text-xs focus:outline-none focus:border-emerald-500">
                         </div>
                         <div>
                             <label for="editStartTimeInput" class="block font-semibold text-slate-400 mb-1 text-[10px]">Start</label>
-                            <input id="editStartTimeInput" type="text" placeholder="20:00" required class="w-full bg-slate-900 border border-slate-700 text-emerald-400 font-mono font-bold rounded-xl px-2 py-2 text-center text-xs focus:outline-none focus:border-emerald-500">
+                            <input id="editStartTimeInput" type="time" placeholder="20:00" required class="w-full bg-slate-900 border border-slate-700 text-emerald-400 font-mono font-bold rounded-xl px-1.5 py-2 text-center text-xs focus:outline-none focus:border-emerald-500">
                         </div>
                         <div>
                             <label for="editEndTimeInput" class="block font-semibold text-slate-400 mb-1 text-[10px]">Koniec</label>
-                            <input id="editEndTimeInput" type="text" placeholder="21:45" required class="w-full bg-slate-900 border border-slate-700 text-emerald-400 font-mono font-bold rounded-xl px-2 py-2 text-center text-xs focus:outline-none focus:border-emerald-500">
+                            <input id="editEndTimeInput" type="time" placeholder="21:45" required class="w-full bg-slate-900 border border-slate-700 text-emerald-400 font-mono font-bold rounded-xl px-1.5 py-2 text-center text-xs focus:outline-none focus:border-emerald-500">
                         </div>
                     </div>
                 </div>
@@ -1607,11 +1645,11 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
                             <label for="editHallCostInput" class="block font-semibold text-slate-400 mb-1 text-[10px]">Koszt hali (zł)</label>
-                            <input id="editHallCostInput" type="number" min="0" step="any" placeholder="250" required class="w-full bg-slate-900 border border-slate-700 text-white font-mono font-bold rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500">
+                            <input id="editHallCostInput" type="number" inputmode="decimal" min="0" step="any" placeholder="250" required class="w-full bg-slate-900 border border-slate-700 text-white font-mono font-bold rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500">
                         </div>
                         <div>
                             <label for="editBlikPhoneInput" class="block font-semibold text-slate-400 mb-1 text-[10px]">Numer BLIK</label>
-                            <input id="editBlikPhoneInput" type="tel" placeholder="517 077 482" required class="w-full bg-slate-900 border border-slate-700 text-emerald-400 font-mono font-bold rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500">
+                            <input id="editBlikPhoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="np. 500 000 000" required class="w-full bg-slate-900 border border-slate-700 text-emerald-400 font-mono font-bold rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500">
                         </div>
                     </div>
                 </div>
@@ -1634,27 +1672,33 @@
                     </h3>
                     <p id="accountEditModalSubtitle" class="text-[11px] text-slate-400 mt-0.5 whitespace-normal break-words leading-tight"></p>
                 </div>
-                <button type="button" onclick="closeAccountEditModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-9 h-9 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
+                <button type="button" onclick="closeAccountEditModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
             </div>
 
-            <p id="accountEditError" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-3 py-2 text-center leading-snug"></p>
+            <p id="accountEditError" role="alert" aria-live="assertive" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-3 py-2 text-center leading-snug"></p>
 
             <form onsubmit="event.preventDefault(); submitAccountEditModal();" class="space-y-3">
                 <div id="accountEditPinSection" class="space-y-2.5">
                     <div>
                         <label for="accountEditPin1" class="block font-bold text-slate-300 mb-1 text-[11px]">Nowy PIN (4–6 cyfr):</label>
-                        <input id="accountEditPin1" type="password" maxlength="6" inputmode="numeric" autocomplete="new-password" placeholder="••••" class="w-full bg-slate-950 border border-slate-700 text-center font-mono text-lg tracking-widest font-black text-emerald-400 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500">
+                        <div class="relative flex items-center">
+                            <input id="accountEditPin1" type="password" maxlength="6" inputmode="numeric" autocomplete="new-password" placeholder="••••" class="w-full bg-slate-950 border border-slate-700 text-center font-mono text-lg tracking-widest font-black text-emerald-400 rounded-xl pl-11 pr-11 py-2.5 focus:outline-none focus:border-emerald-500">
+                            <button type="button" onclick="togglePinFieldVisibility('accountEditPin1', this)" aria-label="Pokaż lub ukryj nowy PIN" aria-pressed="false" class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-xl text-slate-400 hover:text-white flex items-center justify-center text-sm transition cursor-pointer">👁️</button>
+                        </div>
                     </div>
                     <div>
                         <label for="accountEditPin2" class="block font-bold text-slate-300 mb-1 text-[11px]">Powtórz nowy PIN:</label>
-                        <input id="accountEditPin2" type="password" maxlength="6" inputmode="numeric" autocomplete="new-password" placeholder="••••" class="w-full bg-slate-950 border border-slate-700 text-center font-mono text-lg tracking-widest font-black text-emerald-400 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500">
+                        <div class="relative flex items-center">
+                            <input id="accountEditPin2" type="password" maxlength="6" inputmode="numeric" autocomplete="new-password" placeholder="••••" class="w-full bg-slate-950 border border-slate-700 text-center font-mono text-lg tracking-widest font-black text-emerald-400 rounded-xl pl-11 pr-11 py-2.5 focus:outline-none focus:border-emerald-500">
+                            <button type="button" onclick="togglePinFieldVisibility('accountEditPin2', this)" aria-label="Pokaż lub ukryj powtórzony PIN" aria-pressed="false" class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-xl text-slate-400 hover:text-white flex items-center justify-center text-sm transition cursor-pointer">👁️</button>
+                        </div>
                     </div>
                 </div>
 
                 <div id="accountEditNameSection" class="space-y-2 hidden">
                     <div>
                         <label id="accountEditNameLabel" for="accountEditNameInput" class="block font-bold text-slate-300 mb-1 text-[11px]">Imię i nazwisko:</label>
-                        <input id="accountEditNameInput" type="text" placeholder="np. Jan Kowalski" class="w-full bg-slate-950 border border-slate-700 text-xs font-semibold text-white rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500">
+                        <input id="accountEditNameInput" type="text" autocomplete="name" maxlength="60" placeholder="np. Jan Kowalski" class="w-full bg-slate-950 border border-slate-700 text-xs font-semibold text-white rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500">
                     </div>
                     <p id="accountEditNameHint" class="text-[10.5px] text-slate-400 leading-snug">Zaktualizuje mecze, MVP, wyróżnienia, kupony Typera i składki.</p>
                 </div>
@@ -1677,7 +1721,7 @@
                     </h3>
                     <p class="text-[11px] text-slate-400 mt-0.5 leading-tight">Automatycznie wylicza piątki i pozwala odznaczyć święta</p>
                 </div>
-                <button type="button" onclick="closeAddMonthModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-9 h-9 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
+                <button type="button" onclick="closeAddMonthModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
             </div>
 
             <form onsubmit="event.preventDefault(); submitAddMonth();" class="space-y-3">
@@ -1702,7 +1746,7 @@
                     </div>
                     <div>
                         <label for="addMonthCostInput" class="block font-bold text-slate-300 mb-1 text-[11px]">Domyślny koszt hali (zł)</label>
-                        <input id="addMonthCostInput" type="number" min="0" step="any" placeholder="250" required class="w-full bg-slate-950 border border-slate-700 text-white font-mono font-bold rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500">
+                        <input id="addMonthCostInput" type="number" inputmode="decimal" min="0" step="any" placeholder="250" required class="w-full bg-slate-950 border border-slate-700 text-white font-mono font-bold rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500">
                     </div>
                 </div>
 
@@ -1726,29 +1770,80 @@
         </div>
     </div>
 
+    <!-- ================= MODAL: AUTORYZACJA ORGANIZATORA (MASTER PIN) ================= -->
+    <div id="adminPinModal" role="dialog" aria-modal="true" aria-labelledby="adminPinModalTitle" onclick="if(event.target === this) closeAdminPinModal()" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[110] flex items-center justify-center ios-safe-modal-overlay overflow-y-auto hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5 max-w-sm w-full space-y-3.5 shadow-2xl animate-fade-in my-auto text-xs max-h-[82dvh] sm:max-h-[86dvh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-2.5">
+                <div class="min-w-0">
+                    <h3 id="adminPinModalTitle" class="font-black text-sm text-white flex items-center gap-1.5 leading-tight">
+                        <span>👑</span> Tryb Organizatora
+                    </h3>
+                    <p class="text-[11px] text-slate-400 mt-0.5 leading-tight">Podaj Master PIN, aby odblokować akcje admina</p>
+                </div>
+                <button type="button" onclick="closeAdminPinModal()" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
+            </div>
+
+            <p id="adminPinError" role="alert" aria-live="assertive" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-800/70 rounded-xl px-3 py-2 text-center leading-snug"></p>
+
+            <form onsubmit="event.preventDefault(); submitAdminPinModal();" class="space-y-3">
+                <div>
+                    <label for="adminPinModalInput" class="block font-bold text-slate-300 mb-1 text-[11px]">Master PIN</label>
+                    <div class="relative flex items-center">
+                        <input id="adminPinModalInput" type="password" maxlength="12" inputmode="numeric" autocomplete="current-password" placeholder="••••" required class="w-full bg-slate-950 border border-slate-700 text-center font-mono text-lg tracking-widest font-black text-amber-400 rounded-xl pl-11 pr-11 py-2.5 focus:outline-none focus:border-amber-500">
+                        <button type="button" id="adminPinToggleBtn" onclick="toggleAdminPinVisibility()" aria-label="Pokaż lub ukryj PIN" aria-pressed="false" class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-xl text-slate-400 hover:text-white flex items-center justify-center text-sm transition cursor-pointer">👁️</button>
+                    </div>
+                </div>
+
+                <div class="pt-1 flex gap-2">
+                    <button type="button" onclick="closeAdminPinModal()" class="flex-1 min-h-[44px] bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl transition-all duration-150 active:scale-95 whitespace-nowrap cursor-pointer">Anuluj</button>
+                    <button type="submit" class="flex-1 min-h-[44px] bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-2.5 rounded-xl transition-all duration-150 shadow-md shadow-amber-500/20 active:scale-95 whitespace-nowrap cursor-pointer">Odblokuj 🔓</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: POTWIERDZENIE AKCJI (ZAMIAST NATYWNEGO confirm()) ================= -->
+    <div id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" onclick="if(event.target === this) closeConfirmModal(false)" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[115] flex items-center justify-center ios-safe-modal-overlay overflow-y-auto hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5 max-w-sm w-full space-y-3.5 shadow-2xl animate-fade-in my-auto text-xs max-h-[82dvh] sm:max-h-[86dvh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-2.5">
+                <h3 id="confirmModalTitle" class="font-black text-sm text-white flex items-center gap-1.5 leading-tight pt-1">
+                    Potwierdź akcję
+                </h3>
+                <button type="button" onclick="closeConfirmModal(false)" aria-label="Zamknij" class="text-white hover:text-rose-400 font-black text-base w-11 h-11 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 border border-slate-600/80 flex items-center justify-center transition shrink-0 shadow-lg cursor-pointer -mr-1 -my-1">✕</button>
+            </div>
+
+            <p id="confirmModalMessage" class="text-xs text-slate-300 whitespace-pre-line break-words leading-relaxed"></p>
+
+            <div class="pt-1 flex gap-2">
+                <button type="button" id="confirmModalCancelBtn" onclick="closeConfirmModal(false)" class="flex-1 min-h-[44px] bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl transition-all duration-150 active:scale-95 whitespace-nowrap cursor-pointer">Anuluj</button>
+                <button type="button" id="confirmModalOkBtn" onclick="closeConfirmModal(true)" class="flex-1 min-h-[44px] bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 rounded-xl transition-all duration-150 shadow-md shadow-emerald-500/20 active:scale-95 whitespace-nowrap cursor-pointer">Potwierdź</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification -->
-    <div id="toast" role="status" aria-live="polite" class="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm text-center sm:text-left bg-emerald-500 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs shadow-2xl transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none z-50">
+    <div id="toast" role="status" aria-live="polite" style="bottom: calc(88px + env(safe-area-inset-bottom, 0px));" class="app-toast-success fixed left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm text-center sm:text-left font-bold px-4 py-2.5 rounded-xl text-xs shadow-2xl transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none z-[120]">
         Powiadomienie
     </div>
 
     <!-- APP SCRIPT -->
     <!-- Aplikacja Siatka-App (architektura zero-build, klasyczne skrypty globalne) -->
-    <script src="js/config.js"></script>
-    <script src="js/initial-state.js"></script>
-    <script src="js/state.js"></script>
-    <script src="js/utils.js"></script>
-    <script src="js/store/firebase.js"></script>
-    <script src="js/navigation.js"></script>
-    <script src="js/matches.js"></script>
-    <script src="js/teams.js"></script>
-    <script src="js/typer-engine.js"></script>
-    <script src="js/typer-ui.js"></script>
-    <script src="js/mvp.js"></script>
-    <script src="js/archive.js"></script>
-    <script src="js/billing.js"></script>
-    <script src="js/stats.js"></script>
-    <script src="js/badges-ranking.js"></script>
-    <script src="js/profile-admin.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/config.js?v=3"></script>
+    <script src="js/initial-state.js?v=3"></script>
+    <script src="js/state.js?v=3"></script>
+    <script src="js/utils.js?v=3"></script>
+    <script src="js/store/firebase.js?v=3"></script>
+    <script src="js/navigation.js?v=3"></script>
+    <script src="js/matches.js?v=3"></script>
+    <script src="js/teams.js?v=3"></script>
+    <script src="js/typer-engine.js?v=3"></script>
+    <script src="js/typer-ui.js?v=3"></script>
+    <script src="js/mvp.js?v=3"></script>
+    <script src="js/archive.js?v=3"></script>
+    <script src="js/billing.js?v=3"></script>
+    <script src="js/stats.js?v=3"></script>
+    <script src="js/badges-ranking.js?v=3"></script>
+    <script src="js/profile-admin.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
 </body>
 </html>

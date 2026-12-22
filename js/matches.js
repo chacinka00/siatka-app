@@ -123,7 +123,7 @@
                 document.getElementById('matchDateBadge').innerText = "Brak meczu";
                 if (phaseBadge) phaseBadge.classList.add('hidden');
                 document.getElementById('matchPlayerCount').innerText = "0/12";
-                document.getElementById('mainSquadList').innerHTML = `<div class="p-4 text-center text-xs text-slate-600">Dodaj piątek w zakładce Info.</div>`;
+                document.getElementById('mainSquadList').innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Dodaj piątek w zakładce Info.</div>`;
                 document.getElementById('reserveCardContainer').classList.add('hidden');
                 if (scoreTextEl) scoreTextEl.innerText = "-";
                 if (fastJoinSection) fastJoinSection.innerHTML = '';
@@ -600,12 +600,12 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <button type="button" onclick="removePlayerFromCurrentMatch(${toInlineArgument(loggedPlayer)})" class="text-xs font-bold text-rose-400 hover:text-rose-300 bg-slate-900 border border-slate-700 px-2.5 py-1.5 rounded-xl transition-all duration-150 active:scale-95 shrink-0 whitespace-nowrap cursor-pointer">
+                                    <button type="button" onclick="removePlayerFromCurrentMatch(${toInlineArgument(loggedPlayer)})" class="min-h-[40px] text-xs font-bold text-rose-400 hover:text-rose-300 bg-slate-900 border border-slate-700 px-3 py-2 rounded-xl transition-all duration-150 active:scale-95 shrink-0 whitespace-nowrap cursor-pointer">
                                         Wypisz ✕
                                     </button>
                                 </div>
                             ` : `
-                                <button type="button" onclick="addSpecificPlayerToMatch(${toInlineArgument(loggedPlayer)})" class="w-full bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-black px-3 sm:px-4 py-3 rounded-2xl text-xs sm:text-sm transition-all duration-150 shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 min-w-0 whitespace-nowrap cursor-pointer">
+                                <button type="button" id="fastJoinPrimaryBtn" onclick="addSpecificPlayerToMatch(${toInlineArgument(loggedPlayer)})" class="w-full min-h-[48px] bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-black px-3 sm:px-4 py-3 rounded-2xl text-xs sm:text-sm transition-all duration-150 shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 min-w-0 whitespace-nowrap cursor-pointer">
                                     ${getPlayerAvatarHtml(loggedPlayer, 'xs', 'ring-2 ring-slate-950 shrink-0')}
                                     <span>Zapisz mnie na mecz 🏐</span>
                                 </button>
@@ -645,7 +645,7 @@
                             </div>
 
                             <div class="grid grid-cols-2 gap-2 pt-0.5">
-                                <button type="button" onclick="addPlayerToCurrentMatchFromSelect()" class="bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-black py-2.5 rounded-2xl text-xs transition-all duration-150 shadow-md shadow-emerald-500/20 whitespace-nowrap cursor-pointer">
+                                <button type="button" id="fastJoinSelectBtn" onclick="addPlayerToCurrentMatchFromSelect()" class="min-h-[44px] bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-black py-2.5 rounded-2xl text-xs transition-all duration-150 shadow-md shadow-emerald-500/20 whitespace-nowrap cursor-pointer">
                                     Zapisz 🏐
                                 </button>
                                 <button type="button" onclick="openGuestSignupModal()" class="bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 font-bold py-2.5 rounded-2xl text-xs transition-all duration-150 active:scale-[0.98] whitespace-nowrap cursor-pointer">
@@ -713,7 +713,7 @@
                                     <button type="button" onclick="toggleReservePlayingWithAuth(${i - 12})" title="Przenieś z powrotem na listę rezerwową" class="text-slate-400 hover:text-amber-300 text-[10px] font-bold px-1.5 py-1 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-lg transition-all duration-150 active:scale-95 whitespace-nowrap shrink-0">↩ Rezerwa</button>
                                 ` : ''}
                                 ${canRemove ? `
-                                    <button type="button" onclick="removePlayerFromCurrentMatch(${toInlineArgument(p)})" title="${isMe ? 'Wypisz się z meczu' : 'Usuń z listy (Organizator)'}" class="text-slate-500 hover:text-rose-400 font-bold min-w-[32px] min-h-[32px] flex items-center justify-center transition-all duration-150 active:scale-90 text-sm shrink-0">✕</button>
+                                    <button type="button" onclick="removePlayerFromCurrentMatch(${toInlineArgument(p)})" aria-label="${escapeHtml(isMe ? 'Wypisz się z meczu' : `Usuń gracza ${p} z listy`)}" title="${isMe ? 'Wypisz się z meczu' : 'Usuń z listy (Organizator)'}" class="text-slate-400 hover:text-rose-400 font-bold min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center transition-all duration-150 active:scale-90 text-sm shrink-0 cursor-pointer">✕</button>
                                 ` : `
                                     <div class="w-4 shrink-0"></div>
                                 `}
@@ -803,7 +803,7 @@
                                     </button>
                                 ` : ''}
                                 ${canRemove ? `
-                                    <button type="button" onclick="removePlayerFromCurrentMatch(${toInlineArgument(p)})" title="${isMe ? 'Wypisz się z rezerwy' : 'Usuń z rezerwy (Organizator)'}" class="text-slate-500 hover:text-rose-400 font-bold min-w-[32px] min-h-[32px] flex items-center justify-center transition-all duration-150 active:scale-90 text-sm shrink-0">✕</button>
+                                    <button type="button" onclick="removePlayerFromCurrentMatch(${toInlineArgument(p)})" aria-label="${escapeHtml(isMe ? 'Wypisz się z rezerwy' : `Usuń gracza ${p} z rezerwy`)}" title="${isMe ? 'Wypisz się z rezerwy' : 'Usuń z rezerwy (Organizator)'}" class="text-slate-400 hover:text-rose-400 font-bold min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center transition-all duration-150 active:scale-90 text-sm shrink-0 cursor-pointer">✕</button>
                                 ` : `
                                     <div class="w-4 shrink-0"></div>
                                 `}
@@ -836,14 +836,19 @@
             if (targetSubtab) {
                 currentMatchSubtab = targetSubtab;
             }
-            renderMatchesTab();
-            renderTeamsTab();
-            renderIntegratedMvpCard();
-            updateCountdownDisplay();
-            setMatchSubtab(currentMatchSubtab);
-            if (typeof renderTyperTab === 'function') {
+            if (typeof markAllTabsDirty === 'function') markAllTabsDirty(currentActiveTab);
+            if (currentActiveTab === 'matches') {
+                renderMatchesTab();
+                renderIntegratedMvpCard();
+                setMatchSubtab(currentMatchSubtab);
+            } else if (currentActiveTab === 'teams') {
+                renderTeamsTab();
+            } else if (currentActiveTab === 'typer' && typeof renderTyperTab === 'function') {
                 renderTyperTab();
+            } else {
+                renderCurrentView();
             }
+            updateCountdownDisplay();
         }
 
         function addNewMatchPrompt() {
@@ -937,6 +942,10 @@
 
             let rejectionReason = null;
             let resolvedName = cleanName;
+            if (typeof setButtonLoadingState === 'function') {
+                setButtonLoadingState('#fastJoinPrimaryBtn', true, '⏳ Zapisywanie...');
+                setButtonLoadingState('#fastJoinSelectBtn', true, '⏳ Zapisywanie...');
+            }
             atomicStateTransaction((state) => {
                 rejectionReason = null;
                 resolvedName = cleanName;
@@ -978,11 +987,15 @@
                 return state;
             }, (success, err) => {
                 isMatchActionPending = false;
+                if (typeof setButtonLoadingState === 'function') {
+                    setButtonLoadingState('#fastJoinPrimaryBtn', false);
+                    setButtonLoadingState('#fastJoinSelectBtn', false);
+                }
                 if (success) {
                     renderCurrentView();
-                    showToast(`Zapisano: ${resolvedName} ✅`);
+                    showToast(`Zapisano: ${resolvedName} ✅`, { type: 'success' });
                 } else if (err) {
-                    showToast(`Błąd zapisu: ${err.message || 'spróbuj ponownie'}`);
+                    showToast(`Błąd zapisu: ${err.message || 'spróbuj ponownie'}`, { type: 'error' });
                 } else if (rejectionReason === 'already_signed') {
                     showToast(`${resolvedName} jest już na liście tego meczu.`);
                 } else if (rejectionReason === 'missing_match') {
@@ -1064,7 +1077,7 @@
             closeGuestSignupModal();
         }
 
-        function removePlayerFromCurrentMatch(name) {
+        async function removePlayerFromCurrentMatch(name) {
             if (isMatchActionPending) return;
             const isMe = (name === loggedPlayer);
             if (!isAdmin && !isMe) {
@@ -1082,10 +1095,16 @@
                 return;
             }
 
-            if (!confirm(`Czy na pewno usunąć z listy gracza: ${name}?`)) return;
+            const confirmedRemove = await showConfirmModal({
+                title: (name === loggedPlayer) ? 'Wypisać się z meczu?' : 'Usunąć gracza z listy?',
+                message: `Czy na pewno usunąć z listy gracza: ${name}?`,
+                confirmText: 'Wypisz',
+                danger: true
+            });
+            if (!confirmedRemove) return;
             const affectsPlayingSquad = getMatchPlayingSquad(currentMatch).includes(name)
                 || Boolean(currentMatch.teams && ((currentMatch.teams.dark || []).includes(name) || (currentMatch.teams.light || []).includes(name)));
-            if (affectsPlayingSquad && !confirmSquadChangeWithActiveBets(currentMatch, `Wypisanie gracza ${name}`)) return;
+            if (affectsPlayingSquad && !(await confirmSquadChangeWithActiveBets(currentMatch, `Wypisanie gracza ${name}`))) return;
 
             isMatchActionPending = true;
             let wasInMainSquad = false;
@@ -1140,10 +1159,14 @@
                 isMatchActionPending = false;
                 if (success) {
                     renderCurrentView();
+                    const canUndoSelf = Boolean(currentPhase === 'upcoming' || currentPhase === 'scheduled' || currentPhase === 'locked_future');
+                    const undoOpts = canUndoSelf
+                        ? { type: 'info', duration: 5500, actionLabel: 'Cofnij', onAction: () => addSpecificPlayerToMatch(name) }
+                        : { type: 'info' };
                     if (wasInMainSquad && firstReserve && firstReserve !== name) {
-                        showToast(`Wypisano ${name}. ${firstReserve} awansował(a) do składu głównego! 🏐`);
+                        showToast(`Wypisano ${name}. ${firstReserve} awansował(a) do składu głównego! 🏐`, undoOpts);
                     } else {
-                        showToast(`Wypisano: ${name}`);
+                        showToast(`Wypisano: ${name}`, undoOpts);
                     }
                 } else if (rejectionReason === 'locked_phase') {
                     renderCurrentView();
@@ -1153,14 +1176,20 @@
         }
 
         function clearCurrentMatchSquadWithAuth() {
-            requireAdminAuth(() => {
+            requireAdminAuth(async () => {
                 const targetMonth = AppState.currentMonth;
                 const targetMatchIndex = AppState.currentMatchIndex;
                 const currentMatch = AppState.months[targetMonth]?.matches?.[targetMatchIndex];
                 if (!currentMatch) return;
 
-                if (!confirm(`Czy na pewno wyczyścić cały skład na mecz ${currentMatch.date}? Wszyscy gracze zostaną wypisani.`)) return;
-                if (!confirmSquadChangeWithActiveBets(currentMatch, 'Wyczyszczenie całego składu')) return;
+                const confirmed = await showConfirmModal({
+                    title: 'Wyczyścić cały skład?',
+                    message: `Czy na pewno wyczyścić cały skład na mecz ${currentMatch.date}? Wszyscy gracze zostaną wypisani.`,
+                    confirmText: 'Wyczyść skład',
+                    danger: true
+                });
+                if (!confirmed) return;
+                if (!(await confirmSquadChangeWithActiveBets(currentMatch, 'Wyczyszczenie całego składu'))) return;
 
                 commitProfileCloudMutation((stateObj) => {
                     const m = stateObj.months?.[targetMonth]?.matches?.[targetMatchIndex];
@@ -1254,7 +1283,7 @@
         }
 
         function toggleMatchSignupOverride(enableOverride) {
-            requireAdminAuth(() => {
+            requireAdminAuth(async () => {
                 const targetMonth = AppState.currentMonth;
                 const targetMatchIndex = AppState.currentMatchIndex;
                 const currentMatch = AppState.months[targetMonth]?.matches?.[targetMatchIndex];
@@ -1265,7 +1294,12 @@
                 const confirmMsg = enableOverride
                     ? `Czy na pewno otworzyć zapisy na mecz ${currentMatch.date} wcześniej (przed ${label}) dla wszystkich graczy?`
                     : `Czy przywrócić automatyczną blokadę zapisów na mecz ${currentMatch.date} do ${label}?`;
-                if (!confirm(confirmMsg)) return;
+                const confirmed = await showConfirmModal({
+                    title: enableOverride ? 'Otworzyć zapisy wcześniej?' : 'Przywrócić blokadę zapisów?',
+                    message: confirmMsg,
+                    confirmText: enableOverride ? 'Otwórz teraz' : 'Przywróć blokadę'
+                });
+                if (!confirmed) return;
 
                 commitProfileCloudMutation((stateObj) => {
                     const m = stateObj.months?.[targetMonth]?.matches?.[targetMatchIndex];
@@ -1297,7 +1331,7 @@
         }
 
         function toggleReservePlayingWithAuth(targetCount = null) {
-            requireAdminAuth(() => {
+            requireAdminAuth(async () => {
                 const targetMonth = AppState.currentMonth;
                 const targetMatchIndex = AppState.currentMatchIndex;
                 const currentMatch = AppState.months[targetMonth]?.matches?.[targetMatchIndex];
@@ -1315,7 +1349,7 @@
                     ? Math.max(0, Math.min(availableExtraPreview, targetCount))
                     : (currentExtraPreview > 0 ? 0 : availableExtraPreview);
                 if (nextExtraPreview === currentExtraPreview) return;
-                if (!confirmSquadChangeWithActiveBets(currentMatch, 'Zmiana limitu składu meczowego')) return;
+                if (!(await confirmSquadChangeWithActiveBets(currentMatch, 'Zmiana limitu składu meczowego'))) return;
 
                 let newExtra = 0;
                 commitProfileCloudMutation((stateObj) => {

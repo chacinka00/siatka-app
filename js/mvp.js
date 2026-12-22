@@ -82,7 +82,7 @@
                 if (votesBadge) votesBadge.innerText = "0/0";
                 if (winnerName) winnerName.innerText = "Brak wybranego meczu";
                 if (winnerVotes) winnerVotes.innerText = "";
-                if (resultsList) resultsList.innerHTML = `<div class="p-4 text-center text-xs text-slate-600">Dodaj mecz, aby móc głosować.</div>`;
+                if (resultsList) resultsList.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Dodaj mecz, aby móc głosować.</div>`;
                 if (adminBar) adminBar.classList.add('hidden');
                 return;
             }
@@ -141,7 +141,7 @@
                     votingFormNotice.classList.remove('hidden');
                     votingFormFields.classList.add('hidden');
                 }
-                if (resultsList) resultsList.innerHTML = `<div class="p-4 text-center text-xs text-slate-600">Brak osób w składzie głównym.</div>`;
+                if (resultsList) resultsList.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Brak osób w składzie głównym.</div>`;
                 if (whoVotedList) whoVotedList.innerHTML = `<p class="text-slate-500 italic text-xs">Brak graczy.</p>`;
                 if (whoVotedProgressRatio) whoVotedProgressRatio.innerText = "0/0";
                 if (adminBar) adminBar.classList.add('hidden');
@@ -163,7 +163,7 @@
                             <span class="text-3xl block">⏳</span>
                             <h4 class="font-bold text-xs text-amber-300">Głosowanie MVP oczekuje na zakończenie meczu</h4>
                             <p class="text-[11px] text-slate-400 max-w-xs mx-auto leading-relaxed">
-                                Spotkanie zaplanowane na <strong class="text-white">${currentMatch.date}</strong> ${isToday ? `odbywa się dzisiaj. Głosowanie zostanie odblokowane po zakończeniu gry (o godz. <strong class="text-amber-400 font-mono">${endTimeStr}</strong>)` : `jeszcze się nie odbyło. Głosowanie zostanie odblokowane po meczu`} (lub po wpisaniu wyniku spotkania)!&nbsp;🏐
+                                Spotkanie zaplanowane na <strong class="text-white">${escapeHtml(currentMatch.date || '')}</strong> ${isToday ? `odbywa się dzisiaj. Głosowanie zostanie odblokowane po zakończeniu gry (o godz. <strong class="text-amber-400 font-mono">${escapeHtml(endTimeStr || '')}</strong>)` : `jeszcze się nie odbyło. Głosowanie zostanie odblokowane po meczu`} (lub po wpisaniu wyniku spotkania)!&nbsp;🏐
                             </p>
                         </div>
                     `;
@@ -300,7 +300,7 @@
                     </div>
                     <div id="voterPinPromptContainer" class="${(currentSelectedVal && AppState.player_pins?.[currentSelectedVal]) ? '' : 'hidden'} mt-2 p-2.5 bg-slate-900/90 border border-amber-500/40 rounded-xl space-y-1.5">
                         <label for="mvpVoterPinInput" class="block text-[11px] text-amber-300 font-semibold">🔐 Podaj swój PIN (4–6 cyfr), aby zagłosować:</label>
-                        <input type="password" id="mvpVoterPinInput" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full bg-slate-950 border border-amber-500/60 rounded-lg px-3 py-1.5 text-xs text-white text-center tracking-widest font-mono focus:outline-none focus:border-amber-400">
+                        <input type="password" id="mvpVoterPinInput" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="••••" class="w-full bg-slate-950 border border-amber-500/60 rounded-lg px-3 py-1.5 text-xs text-white text-center tracking-widest font-mono focus:outline-none focus:border-amber-400">
                     </div>
                 `;
             }
@@ -519,7 +519,7 @@
                                         </div>
                                         <div id="mvpRunoffPinContainer" class="hidden p-2.5 bg-slate-950/90 border border-amber-500/40 rounded-xl space-y-1.5">
                                             <label for="mvpRunoffPinInput" class="block text-[11px] text-amber-300 font-semibold">🔐 Podaj swój PIN (4–6 cyfr):</label>
-                                            <input type="password" id="mvpRunoffPinInput" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full bg-slate-900 border border-amber-500/60 rounded-lg px-3 py-1.5 text-xs text-white text-center tracking-widest font-mono focus:outline-none focus:border-amber-400">
+                                            <input type="password" id="mvpRunoffPinInput" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="••••" class="w-full bg-slate-900 border border-amber-500/60 rounded-lg px-3 py-1.5 text-xs text-white text-center tracking-widest font-mono focus:outline-none focus:border-amber-400">
                                         </div>
                                     </div>
                                 ` : ''}
@@ -944,7 +944,7 @@
                                 </div>
                                 <div id="dedRunoffPinContainer" class="hidden p-2.5 bg-slate-900/90 border border-amber-500/40 rounded-xl space-y-1.5">
                                     <label for="dedRunoffPinInput" class="block text-[11px] text-amber-300 font-semibold">🔐 Podaj swój PIN (4–6 cyfr):</label>
-                                    <input type="password" id="dedRunoffPinInput" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full bg-slate-950 border border-amber-500/60 rounded-xl px-3 py-2 text-sm text-white text-center tracking-widest font-mono focus:outline-none focus:border-amber-400">
+                                    <input type="password" id="dedRunoffPinInput" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="••••" class="w-full bg-slate-950 border border-amber-500/60 rounded-xl px-3 py-2 text-sm text-white text-center tracking-widest font-mono focus:outline-none focus:border-amber-400">
                                 </div>
                             </div>
                         ` : `
@@ -1114,7 +1114,7 @@
 
                     <!-- Przycisk oddania głosu -->
                     <div id="dedicatedSubmitSection" class="pt-1">
-                        <button type="button" onclick="submitDedicatedMvpVote()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 active:scale-95 text-slate-950 font-black py-3.5 rounded-2xl text-xs sm:text-sm transition shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2">
+                        <button type="button" id="dedicatedMvpSubmitBtn" onclick="submitDedicatedMvpVote()" class="w-full min-h-[48px] bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 active:scale-95 text-slate-950 font-black py-3.5 rounded-2xl text-xs sm:text-sm transition shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2">
                             <span>Zagłosuj na MVP</span>
                             <span>🌟</span>
                         </button>
@@ -1180,7 +1180,7 @@
             if (nomineeSection) nomineeSection.classList.remove('hidden');
             if (submitSection) {
                 submitSection.innerHTML = `
-                    <button type="button" onclick="submitDedicatedMvpVote()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 active:scale-95 text-slate-950 font-black py-3.5 rounded-2xl text-xs sm:text-sm transition shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2">
+                    <button type="button" id="dedicatedMvpSubmitBtn" onclick="submitDedicatedMvpVote()" class="w-full min-h-[48px] bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 active:scale-95 text-slate-950 font-black py-3.5 rounded-2xl text-xs sm:text-sm transition shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2">
                         <span>Zatwierdź tajny głos na MVP</span>
                         <span>🌟</span>
                     </button>
@@ -1205,7 +1205,7 @@
                         <label for="dedicatedMvpPinInput" class="block text-[11px] text-amber-300 font-semibold">
                             🔐 Profil ${escapeHtml(voterName)} ma PIN — podaj 4–6 cyfr:
                         </label>
-                        <input type="password" id="dedicatedMvpPinInput" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full bg-slate-950 border border-amber-500/60 rounded-xl px-3 py-2 text-sm text-white text-center tracking-widest font-mono focus:outline-none focus:border-amber-400">
+                        <input type="password" id="dedicatedMvpPinInput" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="••••" class="w-full bg-slate-950 border border-amber-500/60 rounded-xl px-3 py-2 text-sm text-white text-center tracking-widest font-mono focus:outline-none focus:border-amber-400">
                     </div>
                 `;
             } else {
@@ -1303,6 +1303,9 @@
             }
 
             isMatchActionPending = true;
+            if (typeof setButtonLoadingState === 'function') {
+                setButtonLoadingState('#dedicatedMvpSubmitBtn', true, '⏳ Zapisywanie głosu...');
+            }
             const targetMonth = info.monthName;
             const targetMatchIndex = info.matchIndex;
             let isNowCompleted = false;
@@ -1353,6 +1356,9 @@
                 return state;
             }, (success) => {
                 isMatchActionPending = false;
+                if (typeof setButtonLoadingState === 'function') {
+                    setButtonLoadingState('#dedicatedMvpSubmitBtn', false);
+                }
                 if (success) {
                     if (shouldSwitchSessionToVoter) {
                         loggedPlayer = voter;
@@ -1365,6 +1371,7 @@
                             localStorage.removeItem('siatka_is_admin');
                         }
                         sessionStorage.removeItem('siatka_guest_mode');
+                        try { localStorage.removeItem('siatka_guest_mode_until'); } catch (e) {}
                         checkUserAuthSession();
                     }
                     if (window.dedicatedMvpMatchInfo && AppState.months?.[targetMonth]?.matches?.[targetMatchIndex]) {
@@ -1375,23 +1382,25 @@
                         showToast('Remis na szczycie! Ruszyła dogrywka o MVP! ⚡👑');
                         renderDedicatedMvpModal();
                     } else if (isNowCompleted) {
-                        if (typeof confetti === 'function') {
+                        if (typeof confetti === 'function' && !(typeof prefersReducedMotion === 'function' && prefersReducedMotion())) {
                             confetti({
                                 particleCount: 110,
                                 spread: 80,
                                 origin: { y: 0.6 },
-                                colors: ['#f59e0b', '#10b981', '#fbbf24', '#38bdf8']
+                                colors: ['#f59e0b', '#10b981', '#fbbf24', '#38bdf8'],
+                                disableForReducedMotion: true
                             });
                         }
                         showToast('Wszyscy zagłosowali! Wyniki MVP zostały ujawnione! 🎉🏆');
                         renderDedicatedMvpModal();
                     } else {
-                        if (typeof confetti === 'function') {
+                        if (typeof confetti === 'function' && !(typeof prefersReducedMotion === 'function' && prefersReducedMotion())) {
                             confetti({
                                 particleCount: 90,
                                 spread: 70,
                                 origin: { y: 0.6 },
-                                colors: ['#f59e0b', '#10b981', '#fbbf24', '#38bdf8']
+                                colors: ['#f59e0b', '#10b981', '#fbbf24', '#38bdf8'],
+                                disableForReducedMotion: true
                             });
                         }
                         const contentArea = document.getElementById('dedicatedMvpContentArea');
@@ -1571,6 +1580,9 @@
             }
 
             isMatchActionPending = true;
+            if (typeof setButtonLoadingState === 'function') {
+                setButtonLoadingState('#integratedMvpSubmitBtn', true, '⏳ Zapisywanie głosu...');
+            }
             const targetMonth = AppState.currentMonth;
             const targetMatchIndex = AppState.currentMatchIndex;
             let isNowCompleted = false;
@@ -1620,6 +1632,9 @@
                 return state;
             }, (success) => {
                 isMatchActionPending = false;
+                if (typeof setButtonLoadingState === 'function') {
+                    setButtonLoadingState('#integratedMvpSubmitBtn', false);
+                }
                 if (success) {
                     if (shouldSwitchSessionToVoter) {
                         loggedPlayer = voter;
@@ -1632,27 +1647,30 @@
                             localStorage.removeItem('siatka_is_admin');
                         }
                         sessionStorage.removeItem('siatka_guest_mode');
+                        try { localStorage.removeItem('siatka_guest_mode_until'); } catch (e) {}
                         checkUserAuthSession();
                     }
                     if (startedTieBreak) {
                         showToast('Remis na szczycie! Ruszyła dogrywka o MVP! ⚡👑');
                     } else if (isNowCompleted) {
-                        if (typeof confetti === 'function') {
+                        if (typeof confetti === 'function' && !(typeof prefersReducedMotion === 'function' && prefersReducedMotion())) {
                             confetti({
                                 particleCount: 120,
                                 spread: 80,
                                 origin: { y: 0.6 },
-                                colors: ['#f59e0b', '#10b981', '#fbbf24', '#38bdf8']
+                                colors: ['#f59e0b', '#10b981', '#fbbf24', '#38bdf8'],
+                                disableForReducedMotion: true
                             });
                         }
                         showToast(`Wszyscy zagłosowali! Wyniki MVP zostały ujawnione! 🎉🏆`);
                     } else {
-                        if (typeof confetti === 'function') {
+                        if (typeof confetti === 'function' && !(typeof prefersReducedMotion === 'function' && prefersReducedMotion())) {
                             confetti({
                                 particleCount: 40,
                                 spread: 50,
                                 origin: { y: 0.7 },
-                                colors: ['#10b981', '#ffffff']
+                                colors: ['#10b981', '#ffffff'],
+                                disableForReducedMotion: true
                             });
                         }
                         showToast(`Głos zapisany tajnie! (${totalVotes}/${attendeesCount}) 🔒`);
@@ -1818,14 +1836,16 @@
                             localStorage.removeItem('siatka_is_admin');
                         }
                         sessionStorage.removeItem('siatka_guest_mode');
+                        try { localStorage.removeItem('siatka_guest_mode_until'); } catch (e) {}
                         checkUserAuthSession();
                     }
-                    if (typeof confetti === 'function') {
+                    if (typeof confetti === 'function' && !(typeof prefersReducedMotion === 'function' && prefersReducedMotion())) {
                         confetti({
                             particleCount: tbDoneNow ? 120 : 80,
                             spread: 75,
                             origin: { y: 0.6 },
-                            colors: ['#f59e0b', '#10b981', '#38bdf8']
+                            colors: ['#f59e0b', '#10b981', '#38bdf8'],
+                            disableForReducedMotion: true
                         });
                     }
                     showToast(tbDoneNow
@@ -1854,7 +1874,7 @@
         }
 
         function toggleMvpFinalizeWithAuth() {
-            requireAdminAuth(() => {
+            requireAdminAuth(async () => {
                 const targetMonth = AppState.currentMonth;
                 const targetMatchIndex = AppState.currentMatchIndex;
                 const currentMatch = AppState.months?.[targetMonth]?.matches?.[targetMatchIndex];
@@ -1875,11 +1895,23 @@
                     mode = 'reopen_runoff';
                 } else if (totalVotesCast < attendees.length) {
                     if (hasRunoff) {
-                        if (!confirm(`⚠️ Wznowienie 1. rundy usunie dotychczasową dogrywkę (oddane głosy: ${runoff.votesCast}/${runoff.eligibleVoters.length}), aby przeliczyć wyniki na nowo. Kontynuować?`)) return;
+                        const confirmedReopen = await showConfirmModal({
+                            title: 'Wznowić 1. rundę MVP?',
+                            message: `Wznowienie 1. rundy usunie dotychczasową dogrywkę (oddane głosy: ${runoff.votesCast}/${runoff.eligibleVoters.length}), aby przeliczyć wyniki na nowo. Kontynuować?`,
+                            confirmText: 'Wznów 1. rundę',
+                            danger: true
+                        });
+                        if (!confirmedReopen) return;
                     }
                     mode = 'reopen_main';
                 } else {
-                    if (!confirm("⚠️ Czy na pewno całkowicie zresetować głosy na ten mecz i otworzyć głosowanie od nowa?")) return;
+                    const confirmedReset = await showConfirmModal({
+                        title: 'Zresetować głosy MVP?',
+                        message: "Czy na pewno całkowicie zresetować głosy na ten mecz i otworzyć głosowanie od nowa?",
+                        confirmText: 'Resetuj głosy',
+                        danger: true
+                    });
+                    if (!confirmedReset) return;
                     mode = 'reset';
                 }
 
@@ -1903,7 +1935,6 @@
                     } else if (mode === 'reset') {
                         m.votes = {};
                         if (m.specialVotes) m.specialVotes = {};
-                        if (m.votesWomen) m.votesWomen = {};
                         if (m.mvpTieBreak) delete m.mvpTieBreak;
                         m.mvpClosed = false;
                     }
@@ -1917,12 +1948,13 @@
                             if (openedTieBreak) {
                                 showToast("Remis na szczycie — uruchomiono dogrywkę MVP! ⚡");
                             } else {
-                                if (typeof confetti === 'function') {
+                                if (typeof confetti === 'function' && !(typeof prefersReducedMotion === 'function' && prefersReducedMotion())) {
                                     confetti({
                                         particleCount: 120,
                                         spread: 80,
                                         origin: { y: 0.6 },
-                                        colors: ['#f59e0b', '#10b981', '#fbbf24', '#38bdf8']
+                                        colors: ['#f59e0b', '#10b981', '#fbbf24', '#38bdf8'],
+                                        disableForReducedMotion: true
                                     });
                                 }
                                 showToast("Odkryto wyniki MVP dla wszystkich! 👑");

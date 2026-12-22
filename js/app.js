@@ -8,6 +8,7 @@
         // bez nadpisywania ręcznie wybranego miesiąca i bez przerywania rozliczeń na zakładce Składki
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'hidden') {
+                if (typeof stopCountdownTicker === 'function') stopCountdownTicker();
                 if (tabHiddenAtMs === null) {
                     tabHiddenAtMs = Date.now();
                     tabHiddenDateKey = getLocalDateKey();
@@ -15,6 +16,7 @@
                 return;
             }
             if (document.visibilityState === 'visible') {
+                if (typeof startCountdownTicker === 'function') startCountdownTicker();
                 const hiddenDurationMs = tabHiddenAtMs !== null ? (Date.now() - tabHiddenAtMs) : 0;
                 const hiddenDateKey = tabHiddenDateKey;
                 tabHiddenAtMs = null;
@@ -44,5 +46,34 @@
             }
         });
 
+        // ================= GLOBALNY BEZPIECZNIK BŁĘDÓW =================
+        let lastGlobalErrorToastMs = 0;
+        function notifyUnexpectedRuntimeError(err) {
+            console.error('Nieoczekiwany błąd aplikacji:', err);
+            const now = Date.now();
+            if (now - lastGlobalErrorToastMs > 6000 && typeof showToast === 'function') {
+                lastGlobalErrorToastMs = now;
+                showToast('Wystąpił nieoczekiwany błąd. Jeśli widok nie odpowiada, odśwież stronę.', { type: 'error', duration: 4500 });
+            }
+        }
+        window.addEventListener('error', (event) => {
+            if (event && event.error) notifyUnexpectedRuntimeError(event.error);
+        });
+        window.addEventListener('unhandledrejection', (event) => {
+            if (event && event.reason) notifyUnexpectedRuntimeError(event.reason);
+        });
+
+        // ================= PWA SERVICE WORKER (TYLKO HTTPS / LOCALHOST — ZERO WPŁYWU NA file://) =================
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch((swErr) => {
+                    console.info('Service Worker pominięty:', swErr);
+                });
+            });
+        }
+
         // ================= APPLICATION BOOTSTRAP =================
+        if (typeof initGlobalModalController === 'function') {
+            initGlobalModalController();
+        }
         initApp();

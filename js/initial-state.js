@@ -130,7 +130,7 @@
                           "Zuzanna Rostkowska":  3
                       },
     "settings":  {
-                     "blikPhone":  "517 077 482",
+                     "blikPhone":  "",
                      "gameEndTime":  "21:45",
                      "hallAddress":  "ul. Myśliborska 25 (hala)",
                      "hallCost":  250,

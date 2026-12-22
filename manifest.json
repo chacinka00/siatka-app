@@ -1,0 +1,37 @@
+{
+  "name": "Siatkówka Piątek",
+  "short_name": "Siatkówka",
+  "description": "Zapisy na piątkowy mecz, składy 6v6, Liga Typerów, głosowanie MVP, składki BLIK i ranking.",
+  "lang": "pl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070a12",
+  "theme_color": "#070a12",
+  "icons": [
+    {
+      "src": "assets/logo.jpg?v=3",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mecz i Zapisy",
+      "short_name": "Mecz",
+      "url": "./index.html?tab=matches"
+    },
+    {
+      "name": "Liga Typerów",
+      "short_name": "Typer",
+      "url": "./index.html?tab=typer"
+    },
+    {
+      "name": "Składki BLIK",
+      "short_name": "Składki",
+      "url": "./index.html?tab=billing"
+    }
+  ]
+}

@@ -1734,10 +1734,74 @@
             syncTyperBetUI();
         }
 
+        const TYPER_DRAFT_STORAGE_KEY = 'siatka_typer_draft_v1';
+
+        function saveTyperDraftToStorage() {
+            try {
+                const monthData = AppState.months?.[AppState.currentMonth];
+                const currentMatch = monthData?.matches?.[AppState.currentMatchIndex];
+                if (!currentMatch || !currentMatch.date || isMatchBettingLocked(currentMatch)) {
+                    localStorage.removeItem(TYPER_DRAFT_STORAGE_KEY);
+                    return;
+                }
+                const items = getTyperBetItems(typerBetState);
+                if (items.length === 0) {
+                    localStorage.removeItem(TYPER_DRAFT_STORAGE_KEY);
+                    return;
+                }
+                const teamsSig = currentRenderedTyperMarkets?.teamsSig || getMatchTeamsSignature(currentMatch, true);
+                const payload = {
+                    date: currentMatch.date,
+                    teamsSig,
+                    mode: typerSlipMode,
+                    betState: typerBetState,
+                    updatedAt: Date.now()
+                };
+                localStorage.setItem(TYPER_DRAFT_STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {}
+        }
+
+        function clearTyperDraftFromStorage() {
+            try {
+                localStorage.removeItem(TYPER_DRAFT_STORAGE_KEY);
+            } catch (e) {}
+        }
+
+        function restoreTyperDraftIfValid(match) {
+            if (!match || !match.date) return false;
+            try {
+                const raw = localStorage.getItem(TYPER_DRAFT_STORAGE_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (!parsed || parsed.date !== match.date) return false;
+                if (!parsed.updatedAt || (Date.now() - Number(parsed.updatedAt)) > 72 * 60 * 60 * 1000) {
+                    localStorage.removeItem(TYPER_DRAFT_STORAGE_KEY);
+                    return false;
+                }
+                const currentSig = currentRenderedTyperMarkets?.teamsSig || getMatchTeamsSignature(match, true);
+                if (parsed.teamsSig && currentSig && parsed.teamsSig !== currentSig) {
+                    localStorage.removeItem(TYPER_DRAFT_STORAGE_KEY);
+                    return false;
+                }
+                if (parsed.betState && typeof parsed.betState === 'object') {
+                    const base = createEmptyTyperBetState();
+                    typerBetState = {
+                        ...base,
+                        ...parsed.betState,
+                        specials: (parsed.betState.specials && typeof parsed.betState.specials === 'object') ? parsed.betState.specials : {}
+                    };
+                    typerSlipMode = parsed.mode === 'single' ? 'single' : 'ako';
+                    enforceTyperAntiConflict();
+                    return getTyperBetItems(typerBetState).length > 0;
+                }
+            } catch (e) {}
+            return false;
+        }
+
         function scrollToTyperCoupon() {
             const target = document.getElementById('typerLiveCouponSection');
             if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                target.scrollIntoView({ behavior: (typeof getPreferredScrollBehavior === 'function') ? getPreferredScrollBehavior() : 'auto', block: 'center' });
             }
         }
 
@@ -1766,12 +1830,19 @@
                 }
             }
             renderTyperSlip();
+            saveTyperDraftToStorage();
         }
+
+        let typerDrawerAnimTimeout = null;
 
         function toggleTyperSlipDrawer(forceState) {
             const drawer = document.getElementById('fullSlipDrawer');
             const backdrop = document.getElementById('typerDrawerBackdrop');
             if (!drawer) return;
+            if (typerDrawerAnimTimeout) {
+                clearTimeout(typerDrawerAnimTimeout);
+                typerDrawerAnimTimeout = null;
+            }
             if (typeof forceState === 'boolean') {
                 typerIsDrawerOpen = forceState;
             } else {
@@ -1783,19 +1854,26 @@
                     backdrop.classList.remove('hidden');
                     backdrop.classList.remove('pointer-events-none');
                 }
-                setTimeout(() => {
+                if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
+                typerDrawerAnimTimeout = setTimeout(() => {
+                    typerDrawerAnimTimeout = null;
+                    if (!typerIsDrawerOpen) return;
                     drawer.classList.remove('translate-y-full');
                     if (backdrop) backdrop.classList.remove('opacity-0');
                 }, 20);
             } else {
                 drawer.classList.add('translate-y-full');
                 if (backdrop) backdrop.classList.add('opacity-0');
-                setTimeout(() => {
+                if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
+                typerDrawerAnimTimeout = setTimeout(() => {
+                    typerDrawerAnimTimeout = null;
+                    if (typerIsDrawerOpen) return;
                     drawer.classList.add('hidden');
                     if (backdrop) {
                         backdrop.classList.add('hidden');
                         backdrop.classList.add('pointer-events-none');
                     }
+                    if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
                 }, 300);
             }
         }
@@ -2333,7 +2411,7 @@
             const slipItemsMarkup = items.map(it => `
                 <div class="flex items-center justify-between gap-2 themed-slip-item p-2.5 px-3 rounded-2xl border bg-slate-950/70 border-slate-800/80 transition shadow-sm">
                     <div class="flex items-center gap-2 min-w-0">
-                        <button type="button" onclick="removeTyperItem(${toInlineArgument(it.key)})" class="w-6 h-6 rounded-lg bg-rose-950/60 hover:bg-rose-900 text-rose-400 hover:text-white font-black text-xs flex items-center justify-center shrink-0 border border-rose-800/40 transition active:scale-90" title="Usuń ten typ">✕</button>
+                        <button type="button" onclick="removeTyperItem(${toInlineArgument(it.key)})" aria-label="Usuń ten typ z kuponu" class="w-9 h-9 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-400 hover:text-white font-black text-xs flex items-center justify-center shrink-0 border border-rose-800/40 transition active:scale-90 cursor-pointer" title="Usuń ten typ">✕</button>
                         <span class="font-bold text-xs text-white whitespace-normal break-words leading-tight">${escapeHtml(it.label)}</span>
                     </div>
                     <span class="font-mono text-amber-400 font-black text-xs shrink-0 px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-800 whitespace-nowrap">${it.isSuperkurs ? '🔥 ' : ''}${Number(it.odds).toFixed(2)}</span>
@@ -2418,6 +2496,9 @@
             if (drawerListEl) {
                 drawerListEl.innerHTML = slipItemsMarkup;
             }
+            if (hasSquadsNow && !isLocked && !hasActiveBetNotEditing) {
+                saveTyperDraftToStorage();
+            }
         }
 
         function onTyperVoterChanged(voterName) {
@@ -2442,7 +2523,7 @@
                 setInlineAuthError('typerGuestPinError', `Profil ${voter} ma PIN — wpisz 4–6 cyfr powyżej.`);
                 showToast(`🔐 Profil ${voter} wymaga kodu PIN!`);
                 if (typerIsDrawerOpen) toggleTyperSlipDrawer(false);
-                pinEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                pinEl?.scrollIntoView({ behavior: (typeof getPreferredScrollBehavior === 'function') ? getPreferredScrollBehavior() : 'auto', block: 'center' });
                 setTimeout(() => pinEl?.focus(), 180);
                 return false;
             }
@@ -2452,7 +2533,7 @@
                 setInlineAuthError('typerGuestPinError', `Nieprawidłowy kod PIN dla gracza ${voter}.`);
                 showToast(`🔒 Nieprawidłowy kod PIN dla ${voter}!`);
                 if (typerIsDrawerOpen) toggleTyperSlipDrawer(false);
-                pinEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                pinEl?.scrollIntoView({ behavior: (typeof getPreferredScrollBehavior === 'function') ? getPreferredScrollBehavior() : 'auto', block: 'center' });
                 setTimeout(() => pinEl?.focus(), 180);
                 return false;
             }
@@ -2468,6 +2549,7 @@
                     localStorage.removeItem('siatka_is_admin');
                 }
                 sessionStorage.removeItem('siatka_guest_mode');
+                try { localStorage.removeItem('siatka_guest_mode_until'); } catch (e) {}
                 checkUserAuthSession();
             }
             return true;
@@ -2588,13 +2670,14 @@
             renderTyperTab();
             const target = document.getElementById('typerOptionsSection');
             if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                target.scrollIntoView({ behavior: (typeof getPreferredScrollBehavior === 'function') ? getPreferredScrollBehavior() : 'auto', block: 'start' });
             }
         }
 
         function cancelTyperChange() {
             typerIsChanging = false;
             typerBetState = createEmptyTyperBetState();
+            clearTyperDraftFromStorage();
             typerTotalPointsTier = 'main';
             typerTeamPointsTab = 'dark';
             renderTyperTab();
@@ -2683,17 +2766,25 @@
             const finishUi = () => {
                 typerIsChanging = false;
                 typerBetState = createEmptyTyperBetState();
+                clearTyperDraftFromStorage();
                 typerTotalPointsTier = 'main';
                 typerTeamPointsTab = 'dark';
                 if (typerIsDrawerOpen) toggleTyperSlipDrawer(false);
+                if (typeof markAllTabsDirty === 'function') markAllTabsDirty('typer');
                 renderTyperTab();
-                renderMatchesTab();
-                if (typeof renderProfileTab === 'function') renderProfileTab();
                 if (isModifying) {
-                    showToast(`🎯 Zaktualizowano kupon (${itemsCountLabel}, ${payoutToastStr})!`);
+                    showToast(`🎯 Zaktualizowano kupon (${itemsCountLabel}, ${payoutToastStr})!`, { type: 'success' });
                 } else {
-                    showToast(`🎯 Postawiono ${modeLabel} dla ${voter} (${itemsCountLabel}, ${payoutToastStr})!`);
+                    showToast(`🎯 Postawiono ${modeLabel} dla ${voter} (${itemsCountLabel}, ${payoutToastStr})!`, { type: 'success' });
                 }
+            };
+
+            const setTyperSubmitButtonsBusy = (busy) => {
+                ['#btnLiveSubmitSlip', '#miniSlipSubmitBtn', '#drawerSlipSubmitBtn'].forEach(sel => {
+                    if (typeof setButtonLoadingState === 'function') {
+                        setButtonLoadingState(sel, busy, '⏳ Zapisywanie...');
+                    }
+                });
             };
 
             if (canUseCloudTx) {
@@ -2703,6 +2794,7 @@
                 let betRejectedLocked = false;
                 let betRejectedTeamsChanged = false;
                 isTyperActionPending = true;
+                setTyperSubmitButtonsBusy(true);
                 atomicStateTransaction((remoteState) => {
                     betRejectedLocked = false;
                     betRejectedTeamsChanged = false;
@@ -2731,21 +2823,24 @@
                     return remoteState;
                 }, (success) => {
                     isTyperActionPending = false;
+                    setTyperSubmitButtonsBusy(false);
                     if (success) {
                         finishUi();
                     } else if (betRejectedLocked) {
                         typerIsChanging = false;
+                        clearTyperDraftFromStorage();
                         if (typerIsDrawerOpen) toggleTyperSlipDrawer(false);
                         renderTyperTab();
-                        showToast(`⏰ Typowanie na ten mecz zostało już zablokowane (${getMatchBettingLockTimeLabel()})!`);
+                        showToast(`⏰ Typowanie na ten mecz zostało już zablokowane (${getMatchBettingLockTimeLabel()})!`, { type: 'warning' });
                     } else if (betRejectedTeamsChanged) {
                         typerIsChanging = false;
                         typerBetState = createEmptyTyperBetState();
+                        clearTyperDraftFromStorage();
                         if (typerIsDrawerOpen) toggleTyperSlipDrawer(false);
                         renderTyperTab();
-                        showToast("Składy właśnie się zmieniły — kursy zostały odświeżone! Wybierz typy ponownie 🔄");
+                        showToast("Składy właśnie się zmieniły — kursy zostały odświeżone! Wybierz typy ponownie 🔄", { type: 'warning' });
                     } else {
-                        showToast("Nie udało się zapisać kuponu w chmurze. Sprawdź połączenie i spróbuj ponownie.");
+                        showToast("Nie udało się zapisać kuponu w chmurze. Sprawdź połączenie i spróbuj ponownie.", { type: 'error' });
                     }
                 });
             } else if (!db) {
@@ -2756,7 +2851,7 @@
             }
         }
 
-        function removeTyperBet(playerName) {
+        async function removeTyperBet(playerName) {
             if (isTyperActionPending) return;
             const targetMonth = AppState.currentMonth;
             const targetMatchIdx = AppState.currentMatchIndex;
@@ -2765,25 +2860,33 @@
             if (!currentMatch || !currentMatch.predictions || !currentMatch.predictions[playerName]) return;
 
             if (isMatchBettingLocked(currentMatch)) {
-                showToast(`⏰ Nie można wycofać kuponu — typowanie zamknięte o ${getMatchBettingLockTimeLabel()}.`);
+                showToast(`⏰ Nie można wycofać kuponu — typowanie zamknięte o ${getMatchBettingLockTimeLabel()}.`, { type: 'warning' });
                 renderTyperTab();
                 return;
             }
             const canUseCloudTx = Boolean(db && isOnlineSync && hasLoadedRemoteState && typeof atomicStateTransaction === 'function');
             if (db && !canUseCloudTx) {
-                showToast("Brak połączenia z bazą — poczekaj na diodę LIVE i spróbuj ponownie.");
+                showToast(navigator.onLine === false
+                    ? "Brak internetu — nie można wycofać kuponu."
+                    : "Brak połączenia z bazą — poczekaj na diodę LIVE i spróbuj ponownie.", { type: 'error' });
                 return;
             }
             if (!verifyTyperGuestPinIfNeeded(playerName)) return;
-            if (!confirm(`Czy na pewno wycofać kupon gracza ${playerName} na ten mecz?`)) return;
+            const confirmed = await showConfirmModal({
+                title: 'Wycofaj kupon',
+                message: `Czy na pewno wycofać kupon gracza ${playerName} na ten mecz?`,
+                confirmText: 'Wycofaj',
+                danger: true
+            });
+            if (!confirmed) return;
 
             const finishRemove = () => {
                 typerIsChanging = false;
                 typerBetState = createEmptyTyperBetState();
+                clearTyperDraftFromStorage();
+                if (typeof markAllTabsDirty === 'function') markAllTabsDirty('typer');
                 renderTyperTab();
-                renderMatchesTab();
-                if (typeof renderProfileTab === 'function') renderProfileTab();
-                showToast(`Wycofano kupon dla ${playerName}.`);
+                showToast(`Wycofano kupon dla ${playerName}.`, { type: 'info' });
             };
 
             if (canUseCloudTx) {

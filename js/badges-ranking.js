@@ -1409,12 +1409,11 @@
         }
 
         function isPhotoAvatarValue(val) {
-            return typeof val === 'string' && (
-                val.startsWith('data:image') ||
-                val.startsWith('assets/') ||
-                val.startsWith('./assets/') ||
-                val.startsWith('http://') ||
-                val.startsWith('https://')
+            if (typeof val !== 'string') return false;
+            const trimmed = val.trim();
+            return (
+                /^data:image\/(png|jpeg|jpg|webp);base64,[a-z0-9+/=\s]+$/i.test(trimmed) ||
+                /^(?:\.\/)?assets\/avatars\/[a-z0-9._-]+$/i.test(trimmed)
             );
         }
 
@@ -1440,7 +1439,7 @@
             }
 
             if (isPhotoAvatarValue(avatarVal)) {
-                return `<img src="${escapeHtml(avatarVal)}" alt="${escapeHtml(playerName)}" class="${sizeClass} ${imgRadius} object-cover ${borderClass} shadow-sm shrink-0 select-none ${extraClasses}">`;
+                return `<img src="${escapeHtml(avatarVal)}" alt="${escapeHtml(playerName)}" loading="lazy" decoding="async" class="${sizeClass} ${imgRadius} object-cover ${borderClass} shadow-sm shrink-0 select-none ${extraClasses}">`;
             }
 
             if (avatarVal && typeof avatarVal === 'string' && !isPhotoAvatarValue(avatarVal)) {
@@ -1451,7 +1450,7 @@
             // Domyślne: Inicjały
             const initials = playerName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
             const bgGradient = isOrganizer ? 'bg-gradient-to-tr from-amber-600 to-rose-600' : 'bg-gradient-to-tr from-slate-800 to-slate-700';
-            return `<div class="${sizeClass} ${imgRadius} flex items-center justify-center ${bgGradient} text-white font-black ${textSize} border ${borderClass} select-none shrink-0 shadow-sm leading-none ${extraClasses}"><span>${initials}</span></div>`;
+            return `<div class="${sizeClass} ${imgRadius} flex items-center justify-center ${bgGradient} text-white font-black ${textSize} border ${borderClass} select-none shrink-0 shadow-sm leading-none ${extraClasses}"><span>${escapeHtml(initials)}</span></div>`;
         }
 
         const AVATAR_PRESETS = ['🏐', '👑', '🔥', '⚡', '🦁', '🐺', '🦅', '🦈', '🚀', '🎯', '🥷', '🦾', '🏆', '⭐', '💣', '🥇', '💥', '🛡️'];
@@ -2345,7 +2344,7 @@
                 requestAnimationFrame(() => {
                     const targetEl = document.getElementById('modalPlayerBadgesSection');
                     if (targetEl && typeof targetEl.scrollIntoView === 'function') {
-                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        targetEl.scrollIntoView({ behavior: (typeof getPreferredScrollBehavior === 'function') ? getPreferredScrollBehavior() : 'auto', block: 'start' });
                     }
                 });
             }

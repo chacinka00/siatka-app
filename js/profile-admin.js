@@ -48,7 +48,10 @@
 
                             <div id="pinInputGroup" class="space-y-1">
                                 <label for="loginPinInput" id="pinInputLabel" class="block text-xs font-bold text-slate-300">2. Twój 4-cyfrowy PIN:</label>
-                                <input id="loginPinInput" type="password" maxlength="6" inputmode="numeric" autocomplete="current-password" placeholder="••••" required class="w-full bg-slate-950 border border-slate-700 text-center font-mono text-lg tracking-widest font-black text-emerald-400 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500">
+                                <div class="relative flex items-center">
+                                    <input id="loginPinInput" type="password" maxlength="6" inputmode="numeric" autocomplete="current-password" placeholder="••••" required class="w-full bg-slate-950 border border-slate-700 text-center font-mono text-lg tracking-widest font-black text-emerald-400 rounded-xl pl-11 pr-11 py-2.5 focus:outline-none focus:border-emerald-500">
+                                    <button type="button" onclick="togglePinFieldVisibility('loginPinInput', this)" aria-label="Pokaż lub ukryj PIN" aria-pressed="false" class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-xl text-slate-400 hover:text-white flex items-center justify-center text-sm transition cursor-pointer">👁️</button>
+                                </div>
                                 <p id="pinHelpText" class="text-[10px] text-slate-400 leading-snug">Podaj swój PIN lub ustal nowy przy pierwszym wejściu.</p>
                             </div>
 
@@ -183,7 +186,7 @@
                                 <span class="text-2xl shrink-0">${needsRunoffVote ? '⚔️' : '🗳️'}</span>
                                 <div class="min-w-0">
                                     <span class="text-[10px] font-black uppercase tracking-wider bg-amber-500 text-slate-950 px-2 py-0.5 rounded-md inline-block">${needsRunoffVote ? 'Dogrywka MVP!' : 'Głosowanie MVP!'}</span>
-                                    <p class="text-xs font-bold text-white whitespace-normal break-words leading-tight mt-0.5">Mecz ${latestMatch.date}</p>
+                                    <p class="text-xs font-bold text-white whitespace-normal break-words leading-tight mt-0.5">Mecz ${escapeHtml(latestMatch.date || '')}</p>
                                     <p class="text-[11px] text-amber-200/90 mt-0.5 leading-snug">${needsRunoffVote ? 'Remis w głosowaniu — oddaj decydujący głos!' : 'Grałeś w meczu — oddaj swój głos!'}</p>
                                 </div>
                             </div>
@@ -325,15 +328,15 @@
                             <div class="bg-slate-900/90 border border-slate-800/90 rounded-xl p-2.5 space-y-1.5 text-xs text-slate-300">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-slate-400 shrink-0">⏰ Zbiórka / gra</span>
-                                    <strong class="text-emerald-400 font-mono font-bold text-right whitespace-nowrap">${escapeHtml(AppState.settings?.warmupTime || "19:45")} • ${escapeHtml(AppState.settings?.startTime || "20:00")}–${escapeHtml(AppState.settings?.gameEndTime || "21:45")}</strong>
+                                    <strong class="text-emerald-400 font-mono font-bold text-right whitespace-nowrap">${escapeHtml(AppState.settings?.warmupTime || DEFAULT_SETTINGS.warmupTime)} • ${escapeHtml(AppState.settings?.startTime || DEFAULT_SETTINGS.startTime)}–${escapeHtml(AppState.settings?.gameEndTime || DEFAULT_SETTINGS.gameEndTime)}</strong>
                                 </div>
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-slate-400 shrink-0">📍 Hala</span>
-                                    <strong class="text-slate-200 text-right whitespace-normal break-words leading-tight">${escapeHtml(AppState.settings?.hallAddress || "ul. Myśliborska 25 (hala)")}</strong>
+                                    <strong class="text-slate-200 text-right whitespace-normal break-words leading-tight">${escapeHtml(AppState.settings?.hallAddress || DEFAULT_SETTINGS.hallAddress)}</strong>
                                 </div>
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-slate-400 shrink-0">📲 BLIK</span>
-                                    <strong class="text-emerald-400 font-mono font-bold whitespace-nowrap">${escapeHtml(AppState.settings?.blikPhone || "517 077 482")}</strong>
+                                    <strong class="text-emerald-400 font-mono font-bold whitespace-nowrap">${escapeHtml(getConfiguredBlikPhone() || 'Nie ustawiono')}</strong>
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -374,7 +377,7 @@
                             </summary>
                             <div class="p-3 pt-0 space-y-2.5 border-t border-slate-800/60 mt-1">
                                 <div class="space-y-1.5 pt-2">
-                                    <input type="text" id="playerSkillsSearch" value="${escapeHtml(lastSkillsSearchQuery)}" oninput="lastSkillsSearchQuery = this.value; renderPlayerSkillsGrid()" placeholder="🔍 Szukaj gracza..." class="w-full bg-slate-900/90 border border-slate-800 focus:border-amber-400 text-xs text-slate-100 placeholder-slate-500 rounded-xl px-3 py-2 focus:outline-none transition">
+                                    <input type="search" id="playerSkillsSearch" aria-label="Szukaj gracza" value="${escapeHtml(lastSkillsSearchQuery)}" oninput="lastSkillsSearchQuery = this.value; renderPlayerSkillsGrid()" placeholder="🔍 Szukaj gracza..." class="w-full bg-slate-900/90 border border-slate-800 focus:border-amber-400 text-xs text-slate-100 placeholder-slate-500 rounded-xl px-3 py-2 focus:outline-none transition">
                                     <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[9.5px] text-slate-400 px-2 py-1 bg-slate-900/40 rounded-lg border border-slate-800/50">
                                         <span class="font-semibold">1★ Start</span>
                                         <span class="text-slate-600">•</span>
@@ -486,10 +489,12 @@
 
         // ================= ATOMIC PROFILE / ADMIN CLOUD HELPER =================
         function commitProfileCloudMutation(mutatorFn, options = {}) {
-            const { requireCloud = true, offlineFallback = true, onDone = null } = options;
+            const { requireCloud = true, offlineFallback = !db, onDone = null } = options;
 
             if (db && !hasLoadedRemoteState && requireCloud) {
-                showToast('Łączenie z bazą... poczekaj sekundę na diodę LIVE ⏳');
+                showToast(navigator.onLine === false
+                    ? 'Brak internetu — zmiana nie została zapisana w chmurze.'
+                    : 'Łączenie z bazą... poczekaj sekundę na diodę LIVE ⏳', { type: navigator.onLine === false ? 'error' : 'warning' });
                 if (onDone) onDone(false, 'waiting_cloud');
                 return false;
             }
@@ -510,7 +515,9 @@
             }
 
             if (!offlineFallback) {
-                showToast('Brak połączenia z chmurą — spróbuj ponownie za chwilę.');
+                showToast(navigator.onLine === false
+                    ? 'Brak internetu — zmiana nie została zapisana w chmurze.'
+                    : 'Brak połączenia z chmurą — poczekaj na diodę LIVE i spróbuj ponownie.', { type: 'error' });
                 if (onDone) onDone(false, 'offline');
                 return false;
             }
@@ -716,6 +723,7 @@
                 localStorage.removeItem('siatka_is_admin');
             }
             sessionStorage.removeItem('siatka_guest_mode');
+            try { localStorage.removeItem('siatka_guest_mode_until'); } catch (e) {}
             checkUserAuthSession();
             closeWelcomeGateModal();
             renderCurrentView();
@@ -792,11 +800,24 @@
             executePlayerLogin(select?.value, pinInput?.value, 'welcomeAuthError');
         }
 
+        const GUEST_MODE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 dni bez ponownej bramki dla gościa
+
+        function isPersistentGuestActive() {
+            if (sessionStorage.getItem('siatka_guest_mode') === 'true') return true;
+            try {
+                const until = Number(localStorage.getItem('siatka_guest_mode_until') || 0);
+                if (until > Date.now()) return true;
+                if (until > 0) localStorage.removeItem('siatka_guest_mode_until');
+            } catch (e) {}
+            return false;
+        }
+
         function continueAsGuest() {
             sessionStorage.setItem('siatka_guest_mode', 'true');
+            try { localStorage.setItem('siatka_guest_mode_until', String(Date.now() + GUEST_MODE_TTL_MS)); } catch (e) {}
             closeWelcomeGateModal();
             renderCurrentView();
-            showToast("Przeglądasz jako gość 👀");
+            showToast("Przeglądasz jako gość 👀", { type: 'info' });
         }
 
         function checkWelcomeGate() {
@@ -811,7 +832,7 @@
                 closeWelcomeGateModal();
                 return;
             }
-            const isGuest = sessionStorage.getItem('siatka_guest_mode') === 'true';
+            const isGuest = isPersistentGuestActive();
             if (!loggedPlayer && !isGuest) {
                 openWelcomeGateModal({ preserveInput: true });
             } else {
@@ -840,17 +861,24 @@
             executePlayerLogin(select?.value, pinInput?.value, 'profileAuthError');
         }
 
-        function logoutPlayerAccount() {
-            if (!confirm("Wylogować się z tego telefonu?")) return;
+        async function logoutPlayerAccount() {
+            const confirmed = await showConfirmModal({
+                title: 'Wylogować z profilu?',
+                message: "Wylogować się z tego telefonu?",
+                confirmText: 'Wyloguj',
+                danger: true
+            });
+            if (!confirmed) return;
             loggedPlayer = '';
             isAdmin = false;
             localStorage.removeItem('siatka_active_player');
             localStorage.removeItem('siatka_is_admin');
             sessionStorage.removeItem('siatka_guest_mode');
+            try { localStorage.removeItem('siatka_guest_mode_until'); } catch (e) {}
             checkUserAuthSession();
             renderCurrentView();
             openWelcomeGateModal();
-            showToast("Wylogowano z profilu.");
+            showToast("Wylogowano z profilu.", { type: 'info' });
         }
 
         // ================= MODAL EDYCJI KONTA (PIN / IMIĘ / ADMIN EDYCJA) =================
@@ -1378,7 +1406,7 @@
         }
 
         function resetSelectedPlayerPin() {
-            requireAdminAuth(() => {
+            requireAdminAuth(async () => {
                 const select = document.getElementById('resetPinPlayerSelect');
                 const targetName = select ? select.value : '';
                 if (!targetName) {
@@ -1386,7 +1414,13 @@
                     return;
                 }
 
-                if (!confirm(`Zresetować PIN dla: ${targetName}? Przy następnym wejściu ustali nowy.`)) return;
+                const confirmed = await showConfirmModal({
+                    title: 'Zresetować PIN gracza?',
+                    message: `Zresetować PIN dla: ${targetName}? Przy następnym wejściu ustali nowy.`,
+                    confirmText: 'Resetuj PIN',
+                    danger: true
+                });
+                if (!confirmed) return;
 
                 commitProfileCloudMutation((stateObj) => {
                     if (stateObj.player_pins && stateObj.player_pins[targetName] !== undefined) {
@@ -1616,8 +1650,14 @@
         }
 
         function removePlayerFromDirectory(name) {
-            requireAdminAuth(() => {
-                if (!confirm(`Usunąć "${name}" z aktywnej bazy graczy?\n\nHistoria meczów, składy i archiwalne składki pozostaną zachowane.`)) return;
+            requireAdminAuth(async () => {
+                const confirmed = await showConfirmModal({
+                    title: 'Usunąć gracza z bazy?',
+                    message: `Usunąć "${name}" z aktywnej bazy graczy?\n\nHistoria meczów, składy i archiwalne składki pozostaną zachowane.`,
+                    confirmText: 'Usuń z bazy',
+                    danger: true
+                });
+                if (!confirmed) return;
                 commitProfileCloudMutation((stateObj) => {
                     stateObj.all_players = (stateObj.all_players || []).filter(p => p !== name);
                     if (stateObj.player_skills && stateObj.player_skills[name] !== undefined) {
@@ -1660,7 +1700,7 @@
                 const file = event.target.files[0];
                 if (!file) return;
                 const reader = new FileReader();
-                reader.onload = e => {
+                reader.onload = async (e) => {
                     try {
                         const parsed = JSON.parse(e.target.result);
                         const isValidBackup = Boolean(
@@ -1675,7 +1715,13 @@
                         if (isValidBackup) {
                             const monthsCount = Object.keys(parsed.months).length;
                             const playersCount = parsed.all_players.length;
-                            if (!confirm(`Zaimportować bazę danych i nadpisać stan w chmurze?\n\n• Miesiące: ${monthsCount}\n• Gracze: ${playersCount}`)) {
+                            const confirmed = await showConfirmModal({
+                                title: 'Zaimportować bazę JSON?',
+                                message: `Zaimportować bazę danych i nadpisać stan w chmurze?\n\n• Miesiące: ${monthsCount}\n• Gracze: ${playersCount}`,
+                                confirmText: 'Importuj i nadpisz',
+                                danger: true
+                            });
+                            if (!confirmed) {
                                 return;
                             }
                             AppState = parsed;
@@ -1700,16 +1746,23 @@
         }
 
         function resetToInitialDataWithAuth() {
-            requireAdminAuth(() => {
-                if (!confirm("Przywrócić bazę początkową? Nadpisze to bieżący stan w chmurze.")) return;
+            requireAdminAuth(async () => {
+                const confirmed = await showConfirmModal({
+                    title: 'Przywrócić bazę początkową?',
+                    message: "Przywrócić bazę początkową? Nadpisze to bieżący stan w chmurze.",
+                    confirmText: 'Przywróć',
+                    danger: true
+                });
+                if (!confirmed) return;
+                const prevBlikPhone = getConfiguredBlikPhone();
                 AppState = JSON.parse(JSON.stringify(INITIAL_STATE));
                 AppState.settings = {
-                    warmupTime: INITIAL_STATE.settings?.warmupTime || "19:45",
-                    startTime: INITIAL_STATE.settings?.startTime || "20:00",
-                    gameEndTime: INITIAL_STATE.settings?.gameEndTime || "21:45",
-                    hallAddress: INITIAL_STATE.settings?.hallAddress || "ul. Myśliborska 25 (hala)",
-                    hallCost: INITIAL_STATE.settings?.hallCost ?? 250,
-                    blikPhone: INITIAL_STATE.settings?.blikPhone || "517 077 482"
+                    warmupTime: INITIAL_STATE.settings?.warmupTime || DEFAULT_SETTINGS.warmupTime,
+                    startTime: INITIAL_STATE.settings?.startTime || DEFAULT_SETTINGS.startTime,
+                    gameEndTime: INITIAL_STATE.settings?.gameEndTime || DEFAULT_SETTINGS.gameEndTime,
+                    hallAddress: INITIAL_STATE.settings?.hallAddress || DEFAULT_SETTINGS.hallAddress,
+                    hallCost: INITIAL_STATE.settings?.hallCost ?? DEFAULT_SETTINGS.hallCost,
+                    blikPhone: INITIAL_STATE.settings?.blikPhone || prevBlikPhone || DEFAULT_SETTINGS.blikPhone
                 };
                 ensureValidState();
                 hasInitiallySelectedMonth = false;
@@ -1721,7 +1774,7 @@
             });
         }
 
-        function checkEmergencyLocalStorageBackup() {
+        async function checkEmergencyLocalStorageBackup() {
             const raw = localStorage.getItem('siatka_master_app_state');
             if (!raw) {
                 showToast("Brak zapisanej kopii w pamięci tej przeglądarki.");
@@ -1752,7 +1805,13 @@
                             `• Meczów z danymi: ${totalMatchesWithData}\n` +
                             `${recentLines}\n\n` +
                             `Przywrócić tę kopię i wysłać do chmury Firebase?`;
-                if (confirm(msg)) {
+                const confirmed = await showConfirmModal({
+                    title: 'Odzyskać kopię z telefonu?',
+                    message: msg,
+                    confirmText: 'Przywróć do chmury',
+                    danger: true
+                });
+                if (confirmed) {
                     AppState = parsed;
                     ensureValidState(true);
                     hasLoadedRemoteState = true;
@@ -1862,19 +1921,19 @@
                             </span>
                         </div>
 
-                        <div class="flex items-center justify-center gap-3">
+                        <div class="flex items-center justify-center gap-2 sm:gap-3">
                             <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="changeSetPoint(${idx}, 'A', -1)" class="w-7 h-7 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black rounded-lg text-sm transition">-</button>
-                                <input type="number" inputmode="numeric" value="${s.scoreA}" oninput="updateDirectSetPoint(${idx}, 'A', this.value)" class="w-12 h-9 bg-slate-900 border border-slate-700 rounded-xl text-center font-black font-mono text-sm text-white focus:outline-none focus:border-emerald-500">
-                                <button type="button" onclick="changeSetPoint(${idx}, 'A', 1)" class="w-7 h-7 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black rounded-lg text-sm transition">+</button>
+                                <button type="button" onclick="changeSetPoint(${idx}, 'A', -1)" aria-label="Odejmij punkt gospodarzom w secie ${idx + 1}" class="w-10 h-10 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black rounded-xl text-base transition cursor-pointer">-</button>
+                                <input type="number" inputmode="numeric" aria-label="Punkty gospodarzy w secie ${idx + 1}" value="${s.scoreA}" oninput="updateDirectSetPoint(${idx}, 'A', this.value)" class="w-12 h-10 bg-slate-900 border border-slate-700 rounded-xl text-center font-black font-mono text-sm text-white focus:outline-none focus:border-emerald-500">
+                                <button type="button" onclick="changeSetPoint(${idx}, 'A', 1)" aria-label="Dodaj punkt gospodarzom w secie ${idx + 1}" class="w-10 h-10 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black rounded-xl text-base transition cursor-pointer">+</button>
                             </div>
 
-                            <span class="font-black text-slate-600 text-base">:</span>
+                            <span class="font-black text-slate-400 text-base">:</span>
 
                             <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="changeSetPoint(${idx}, 'B', -1)" class="w-7 h-7 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black rounded-lg text-sm transition">-</button>
-                                <input type="number" inputmode="numeric" value="${s.scoreB}" oninput="updateDirectSetPoint(${idx}, 'B', this.value)" class="w-12 h-9 bg-slate-900 border border-slate-700 rounded-xl text-center font-black font-mono text-sm text-white focus:outline-none focus:border-emerald-500">
-                                <button type="button" onclick="changeSetPoint(${idx}, 'B', 1)" class="w-7 h-7 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black rounded-lg text-sm transition">+</button>
+                                <button type="button" onclick="changeSetPoint(${idx}, 'B', -1)" aria-label="Odejmij punkt gościom w secie ${idx + 1}" class="w-10 h-10 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black rounded-xl text-base transition cursor-pointer">-</button>
+                                <input type="number" inputmode="numeric" aria-label="Punkty gości w secie ${idx + 1}" value="${s.scoreB}" oninput="updateDirectSetPoint(${idx}, 'B', this.value)" class="w-12 h-10 bg-slate-900 border border-slate-700 rounded-xl text-center font-black font-mono text-sm text-white focus:outline-none focus:border-emerald-500">
+                                <button type="button" onclick="changeSetPoint(${idx}, 'B', 1)" aria-label="Dodaj punkt gościom w secie ${idx + 1}" class="w-10 h-10 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black rounded-xl text-base transition cursor-pointer">+</button>
                             </div>
                         </div>
 
@@ -2017,12 +2076,18 @@
             });
         }
 
-        function clearMatchScore() {
+        async function clearMatchScore() {
             if (!isAdmin) {
                 showToast('Tylko Organizator może usuwać wynik meczu! 🔒');
                 return;
             }
-            if (!confirm("Czy na pewno wyczyścić wynik tego meczu?")) return;
+            const confirmed = await showConfirmModal({
+                title: 'Wyczyścić wynik meczu?',
+                message: "Czy na pewno wyczyścić wynik tego meczu?",
+                confirmText: 'Wyczyść wynik',
+                danger: true
+            });
+            if (!confirmed) return;
             const targetMonth = AppState.currentMonth;
             const targetMatchIndex = AppState.currentMatchIndex;
             if (!AppState.months?.[targetMonth]?.matches?.[targetMatchIndex]) return;
@@ -2236,12 +2301,12 @@
                 const costInput = document.getElementById('editHallCostInput');
                 const blikInput = document.getElementById('editBlikPhoneInput');
 
-                if (warmupInput) warmupInput.value = s.warmupTime || "19:45";
-                if (startInput) startInput.value = s.startTime || "20:00";
-                if (endInput) endInput.value = s.gameEndTime || "21:45";
-                if (hallInput) hallInput.value = s.hallAddress || "ul. Myśliborska 25 (hala)";
+                if (warmupInput) warmupInput.value = s.warmupTime || DEFAULT_SETTINGS.warmupTime;
+                if (startInput) startInput.value = s.startTime || DEFAULT_SETTINGS.startTime;
+                if (endInput) endInput.value = s.gameEndTime || DEFAULT_SETTINGS.gameEndTime;
+                if (hallInput) hallInput.value = s.hallAddress || DEFAULT_SETTINGS.hallAddress;
                 if (costInput) costInput.value = getDefaultHallCost();
-                if (blikInput) blikInput.value = s.blikPhone || "517 077 482";
+                if (blikInput) blikInput.value = getConfiguredBlikPhone();
 
                 modal.classList.remove('hidden');
             });
@@ -2251,7 +2316,7 @@
             document.getElementById('groupSettingsModal')?.classList.add('hidden');
         }
 
-        function submitGroupSettings() {
+        async function submitGroupSettings() {
             if (!isAdmin) {
                 showToast("Tylko Organizator może zmieniać ustawienia! 🔒");
                 return;
@@ -2280,15 +2345,15 @@
             const warmupTime = pWarm.formatted;
             const startTime = pStart.formatted;
             const gameEndTime = pEnd.formatted;
-            const hallAddress = (document.getElementById('editHallAddressInput')?.value || "ul. Myśliborska 25 (hala)").trim();
+            const hallAddress = (document.getElementById('editHallAddressInput')?.value || DEFAULT_SETTINGS.hallAddress).trim();
             const rawHallCost = String(document.getElementById('editHallCostInput')?.value ?? '').trim();
-            const parsedHallCost = rawHallCost === '' ? 250 : parseMoneyInput(rawHallCost);
+            const parsedHallCost = rawHallCost === '' ? DEFAULT_SETTINGS.hallCost : parseMoneyInput(rawHallCost);
             if (parsedHallCost === null) {
-                showToast("Wpisz poprawną, nieujemną stawkę hali (np. 250 lub 0).");
+                showToast("Wpisz poprawną, nieujemną stawkę hali (np. 250 lub 0).", { type: 'warning' });
                 return;
             }
             const hallCost = parsedHallCost;
-            const blikPhone = (document.getElementById('editBlikPhoneInput')?.value || "517 077 482").trim();
+            const blikPhone = (document.getElementById('editBlikPhoneInput')?.value || getConfiguredBlikPhone()).trim();
 
             const oldHallCost = getDefaultHallCost(AppState);
             const todayStr = getLocalDateKey();
@@ -2310,7 +2375,12 @@
                 });
                 if (affectedCount > 0) {
                     const confirmMsg = `Zmieniasz domyślny koszt hali z ${oldHallCost} zł na ${hallCost} zł.\n\nZaktualizowana zostanie stawka dla ${pluralizeMatches(affectedCount)} (przyszłe, nieodbyte mecze z dotychczasową stawką domyślną).\nRozegrane mecze oraz mecze z własną ceną pozostaną bez zmian. Zapisać?`;
-                    if (!confirm(confirmMsg)) return;
+                    const confirmed = await showConfirmModal({
+                        title: 'Zmiana kosztu hali',
+                        message: confirmMsg,
+                        confirmText: 'Zapisz stawkę'
+                    });
+                    if (!confirmed) return;
                 }
             }
 

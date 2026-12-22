@@ -23,12 +23,22 @@
             } catch (renderErr) {
                 console.error("Błąd wstępnego renderowania widoku:", renderErr);
             }
-            setSyncStatus('connecting');
+            setSyncStatus(navigator.onLine === false ? 'offline' : 'connecting');
+
+            window.addEventListener('offline', () => {
+                isOnlineSync = false;
+                setSyncStatus('offline');
+            });
+            window.addEventListener('online', () => {
+                if (!isOnlineSync) {
+                    setSyncStatus('connecting');
+                }
+            });
 
             // Fallback timeout na wypadek braku odpowiedzi z sieci (np. słaby zasięg / offline)
             setTimeout(() => {
                 if (!hasLoadedRemoteState) {
-                    if (!isOnlineSync) setSyncStatus('local');
+                    if (!isOnlineSync) setSyncStatus(navigator.onLine === false ? 'offline' : 'local');
                     renderCurrentView(true);
                 }
             }, 4500);
@@ -50,11 +60,11 @@
                     db.ref('.info/connected').off('value');
                     db.ref('.info/connected').on('value', snapshot => {
                         isOnlineSync = snapshot.val() === true;
-                        setSyncStatus(isOnlineSync ? 'live' : 'local');
+                        setSyncStatus(isOnlineSync ? 'live' : (navigator.onLine === false ? 'offline' : 'local'));
                     }, error => {
                         console.warn('.info/connected listener error:', error);
                         isOnlineSync = false;
-                        setSyncStatus('local');
+                        setSyncStatus(navigator.onLine === false ? 'offline' : 'local');
                     });
 
                     db.ref('.info/serverTimeOffset').off('value');
@@ -96,6 +106,7 @@
                                 }
                             }
                             ensureValidState(true);
+                            saveLocalStateCache(AppState);
                             checkUserAuthSession();
                             if (!hasLoadedRemoteState) {
                                 if (!shouldPreserveMonth) {
@@ -277,11 +288,11 @@
                 AppState.settings = {};
             }
             AppState.settings.hallCost = getDefaultHallCost(AppState);
-            if (!AppState.settings.blikPhone) AppState.settings.blikPhone = "517 077 482";
-            if (!AppState.settings.warmupTime) AppState.settings.warmupTime = "19:45";
-            if (!AppState.settings.startTime) AppState.settings.startTime = "20:00";
-            if (!AppState.settings.gameEndTime) AppState.settings.gameEndTime = "21:45";
-            if (!AppState.settings.hallAddress) AppState.settings.hallAddress = "ul. Myśliborska 25 (hala)";
+            if (typeof AppState.settings.blikPhone !== 'string') AppState.settings.blikPhone = DEFAULT_SETTINGS.blikPhone;
+            if (!AppState.settings.warmupTime) AppState.settings.warmupTime = DEFAULT_SETTINGS.warmupTime;
+            if (!AppState.settings.startTime) AppState.settings.startTime = DEFAULT_SETTINGS.startTime;
+            if (!AppState.settings.gameEndTime) AppState.settings.gameEndTime = DEFAULT_SETTINGS.gameEndTime;
+            if (!AppState.settings.hallAddress) AppState.settings.hallAddress = DEFAULT_SETTINGS.hallAddress;
 
             if (!AppState.player_skills || typeof AppState.player_skills !== 'object') {
                 AppState.player_skills = {};
@@ -307,13 +318,36 @@
             }
         }
 
+        function saveLocalStateCache(stateObj) {
+            if (!stateObj || typeof stateObj !== 'object') return false;
+            try {
+                localStorage.setItem('siatka_master_app_state', JSON.stringify(stateObj));
+                return true;
+            } catch (e) {
+                // Fallback przy QuotaExceededError (np. dużo awatarów base64) — zachowaj kluczowy stan bez ciężkich zdjęć data:image
+                try {
+                    const slimAvatars = {};
+                    if (stateObj.player_avatars && typeof stateObj.player_avatars === 'object') {
+                        Object.keys(stateObj.player_avatars).forEach(k => {
+                            const v = stateObj.player_avatars[k];
+                            if (typeof v === 'string' && !v.startsWith('data:image')) {
+                                slimAvatars[k] = v;
+                            }
+                        });
+                    }
+                    const slimState = { ...stateObj, player_avatars: slimAvatars };
+                    localStorage.setItem('siatka_master_app_state', JSON.stringify(slimState));
+                    return true;
+                } catch (slimErr) {
+                    console.warn('LocalStorage cache save error:', slimErr);
+                    return false;
+                }
+            }
+        }
+
         function syncState() {
             ensureValidState();
-            try {
-                localStorage.setItem('siatka_master_app_state', JSON.stringify(AppState));
-            } catch(e) {
-                console.warn('LocalStorage error:', e);
-            }
+            saveLocalStateCache(AppState);
             if (db) {
                 if (!hasLoadedRemoteState || !isOnlineSync) {
                     console.warn('Sync pominięty: brak załadowanego stanu zdalnego lub brak aktywnego połączenia online. Pomijanie nadpisania chmury.');
@@ -360,9 +394,7 @@
                                 }
                                 ensureValidState(true);
                             }
-                            try {
-                                localStorage.setItem('siatka_master_app_state', JSON.stringify(AppState));
-                            } catch(e) {}
+                            saveLocalStateCache(AppState);
                             renderCurrentView();
                             if (onDone) onDone(true, null);
                         }
@@ -374,14 +406,25 @@
                 }
             } else {
                 console.warn('atomicStateTransaction odrzucone: brak połączenia z bazą.');
-                showToast('Chwileczkę, trwa łączenie z chmurą... Spróbuj za sekundę.');
-                if (onDone) onDone(false, new Error('Brak połączenia z chmurą'));
+                if (navigator.onLine === false) {
+                    showToast('Brak internetu — zmiana nie została zapisana. Sprawdź zasięg.', { type: 'error' });
+                } else {
+                    showToast('Chwileczkę, trwa łączenie z chmurą... Spróbuj za sekundę.', { type: 'warning' });
+                }
+                if (onDone) onDone(false, new Error(navigator.onLine === false ? 'Brak połączenia z internetem' : 'Brak połączenia z chmurą'));
             }
         }
 
         let currentActiveTab = 'matches';
+        const dirtyTabs = new Set(['matches', 'teams', 'typer', 'billing', 'halloffame', 'profile']);
         let isMatchActionPending = false;
         let activePlayerCardName = null;
+
+        function markAllTabsDirty(exceptTab = null) {
+            ['matches', 'teams', 'typer', 'billing', 'halloffame', 'profile'].forEach(t => {
+                if (t !== exceptTab) dirtyTabs.add(t);
+            });
+        }
 
         function isProfileUserInteracting() {
             const tabEl = document.getElementById('tab-profile');
@@ -449,39 +492,33 @@
         function renderCurrentView(forceAll = false) {
             updateAdminUI();
             renderMonthSelector();
-            if (forceAll) {
+            // Leniwe renderowanie: nieaktywne zakładki oznaczamy jako nieaktualne (renderują się przy przełączeniu w switchTab)
+            markAllTabsDirty(currentActiveTab);
+            dirtyTabs.delete(currentActiveTab);
+
+            if (currentActiveTab === 'matches') {
                 renderMatchesTab();
+                if (forceAll || !isMvpUserInteracting('integrated')) {
+                    renderIntegratedMvpCard();
+                }
+            } else if (currentActiveTab === 'teams') {
                 renderTeamsTab();
-                renderTyperTab();
-                renderIntegratedMvpCard();
+            } else if (currentActiveTab === 'typer') {
+                const curTyperMatch = AppState.months?.[AppState.currentMonth]?.matches?.[AppState.currentMatchIndex];
+                const typerMustRefresh = forceAll || !curTyperMatch || Boolean(curTyperMatch.isCancelled) || Boolean(curTyperMatch.score) || (typeof isMatchBettingLocked === 'function' && isMatchBettingLocked(curTyperMatch));
+                const typerTeamsChanged = Boolean(curTyperMatch && typeof currentRenderedTyperMarkets !== 'undefined' && currentRenderedTyperMarkets && typeof doesSnapshotMatchCurrentTeams === 'function' && !doesSnapshotMatchCurrentTeams(curTyperMatch, currentRenderedTyperMarkets));
+                if (typerMustRefresh || typerTeamsChanged || !isTyperUserInteracting()) {
+                    renderTyperTab();
+                }
+            } else if (currentActiveTab === 'billing') {
                 renderBilling();
+            } else if (currentActiveTab === 'halloffame') {
                 renderHallOfFame();
-                renderProfileTab();
-            } else {
-                if (currentActiveTab === 'matches') {
-                    renderMatchesTab();
-                    if (!isMvpUserInteracting('integrated')) {
-                        renderIntegratedMvpCard();
-                    }
-                } else if (currentActiveTab === 'teams') {
-                    renderTeamsTab();
-                } else if (currentActiveTab === 'typer') {
-                    const curTyperMatch = AppState.months?.[AppState.currentMonth]?.matches?.[AppState.currentMatchIndex];
-                    const typerMustRefresh = !curTyperMatch || Boolean(curTyperMatch.isCancelled) || Boolean(curTyperMatch.score) || (typeof isMatchBettingLocked === 'function' && isMatchBettingLocked(curTyperMatch));
-                    const typerTeamsChanged = Boolean(curTyperMatch && typeof currentRenderedTyperMarkets !== 'undefined' && currentRenderedTyperMarkets && typeof doesSnapshotMatchCurrentTeams === 'function' && !doesSnapshotMatchCurrentTeams(curTyperMatch, currentRenderedTyperMarkets));
-                    if (typerMustRefresh || typerTeamsChanged || !isTyperUserInteracting()) {
-                        renderTyperTab();
-                    }
-                } else if (currentActiveTab === 'billing') {
-                    renderBilling();
-                } else if (currentActiveTab === 'halloffame') {
-                    renderHallOfFame();
-                } else if (currentActiveTab === 'profile') {
-                    if (Date.now() - lastSkillUpdateTime < 3000 || isProfileUserInteracting()) {
-                        // Ochrona przed resetem wpisów i skakaniem widoku przy live-syncu z Firebase
-                    } else {
-                        renderProfileTab();
-                    }
+            } else if (currentActiveTab === 'profile') {
+                if (!forceAll && (Date.now() - lastSkillUpdateTime < 3000 || isProfileUserInteracting())) {
+                    // Ochrona przed resetem wpisów i skakaniem widoku przy live-syncu z Firebase
+                } else {
+                    renderProfileTab();
                 }
             }
             updateCountdownDisplay();

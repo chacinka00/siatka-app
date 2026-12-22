@@ -25,7 +25,22 @@
             '12-26': '2. dzień Świąt'
         };
         const ORGANIZER_NAME = "Michał Chaciński";
-        const APP_ICON = "assets/logo.jpg?v=2";
+        const APP_ICON = "assets/logo.jpg?v=3";
+
+        // Single Source of Truth dla domyślnych ustawień grupy (prawdziwy numer BLIK pochodzi z Firebase RTDB)
+        const DEFAULT_SETTINGS = Object.freeze({
+            hallCost: 250,
+            blikPhone: "",
+            warmupTime: "19:45",
+            startTime: "20:00",
+            gameEndTime: "21:45",
+            hallAddress: "ul. Myśliborska 25 (hala)"
+        });
+
+        function getConfiguredBlikPhone(stateObj = null) {
+            const src = stateObj || (typeof AppState !== 'undefined' ? AppState : null);
+            return String(src?.settings?.blikPhone || DEFAULT_SETTINGS.blikPhone || '').trim();
+        }
 
         // ================= SECURE PIN CRYPTOGRAPHY & HELPERS =================
         const PIN_SALT = "siatka_pin_salt_v1_";

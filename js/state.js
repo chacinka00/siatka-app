@@ -4,7 +4,7 @@
             player_pins: {},
             months: {},
             base_games: {},
-            settings: { hallCost: 250, blikPhone: "517 077 482" },
+            settings: { ...DEFAULT_SETTINGS },
             player_skills: {},
             currentMonth: (typeof POLISH_MONTHS !== 'undefined' ? POLISH_MONTHS[new Date().getMonth()] : 'Listopad') || 'Listopad',
             currentMatchIndex: 0

@@ -40,7 +40,7 @@
             return currentMatch.teams;
         }
 
-        function assignPlayerToTeam(playerName, targetTeamKey) {
+        async function assignPlayerToTeam(playerName, targetTeamKey) {
             if (!isAdmin) {
                 showToast("Tylko Organizator może zarządzać składami! 🔒");
                 return;
@@ -55,7 +55,7 @@
                 showToast("Gracz musi znajdować się w składzie głównym tego meczu.");
                 return;
             }
-            if (!confirmSquadChangeWithActiveBets(currentMatch, `Przypisanie gracza ${playerName}`)) return;
+            if (!(await confirmSquadChangeWithActiveBets(currentMatch, `Przypisanie gracza ${playerName}`))) return;
 
             let rejectMsg = '';
             let teamTitle = targetTeamKey === 'dark' ? 'Drużyna Ciemna' : 'Drużyna Jasna';
@@ -111,7 +111,7 @@
             assignPlayerToTeam(playerName, targetKey);
         }
 
-        function unassignPlayerFromTeams(playerName) {
+        async function unassignPlayerFromTeams(playerName) {
             if (!isAdmin) {
                 showToast("Tylko Organizator może zarządzać składami! 🔒");
                 return;
@@ -120,7 +120,7 @@
             const targetMatchIndex = AppState.currentMatchIndex;
             const currentMatch = AppState.months[targetMonth]?.matches?.[targetMatchIndex];
             if (!currentMatch || !currentMatch.teams) return;
-            if (!confirmSquadChangeWithActiveBets(currentMatch, `Usunięcie gracza ${playerName} z drużyny`)) return;
+            if (!(await confirmSquadChangeWithActiveBets(currentMatch, `Usunięcie gracza ${playerName} z drużyny`))) return;
 
             commitProfileCloudMutation((stateObj) => {
                 const m = stateObj.months?.[targetMonth]?.matches?.[targetMatchIndex];
@@ -209,7 +209,7 @@
             return pairWeights;
         }
 
-        function generateRandomTeams() {
+        async function generateRandomTeams() {
             if (!isAdmin) {
                 showToast("Tylko Organizator może losować składy! 🔒");
                 return;
@@ -223,7 +223,7 @@
                 showToast("Potrzebujesz min. 2 graczy w składzie głównym do losowania.");
                 return;
             }
-            if (!confirmSquadChangeWithActiveBets(currentMatch, 'Wylosowanie nowych składów')) return;
+            if (!(await confirmSquadChangeWithActiveBets(currentMatch, 'Wylosowanie nowych składów'))) return;
 
             const skills = AppState.player_skills || {};
             const p1 = "Kuba Parszewski";
@@ -485,7 +485,7 @@
             });
         }
 
-        function clearCurrentMatchTeams() {
+        async function clearCurrentMatchTeams() {
             if (!isAdmin) {
                 showToast("Tylko Organizator może resetować składy! 🔒");
                 return;
@@ -497,8 +497,14 @@
                 return showToast("Składy są już puste.");
             }
 
-            if (!confirm("Czy na pewno zresetować podział na drużyny? Wszyscy gracze wrócą do puli nieprzypisanych.")) return;
-            if (!confirmSquadChangeWithActiveBets(currentMatch, 'Zresetowanie podziału drużyn')) return;
+            const confirmed = await showConfirmModal({
+                title: 'Zresetować podział drużyn?',
+                message: "Czy na pewno zresetować podział na drużyny? Wszyscy gracze wrócą do puli nieprzypisanych.",
+                confirmText: 'Resetuj składy',
+                danger: true
+            });
+            if (!confirmed) return;
+            if (!(await confirmSquadChangeWithActiveBets(currentMatch, 'Zresetowanie podziału drużyn'))) return;
             commitProfileCloudMutation((stateObj) => {
                 const m = stateObj.months?.[targetMonth]?.matches?.[targetMatchIndex];
                 if (!m) return false;
@@ -532,18 +538,13 @@
             const darkAddContainer = document.getElementById('teamDarkAddContainer');
             const lightAddContainer = document.getElementById('teamLightAddContainer');
 
-            const courtDarkGrid = document.getElementById('courtDarkPlayersGrid');
-            const courtLightGrid = document.getElementById('courtLightPlayersGrid');
-            const courtDarkTitle = document.getElementById('courtDarkTitle');
-            const courtLightTitle = document.getElementById('courtLightTitle');
-
             if (!darkListEl || !lightListEl) return;
 
             if (!currentMatch) {
                 if (darkCountEl) darkCountEl.innerText = "0/6";
                 if (lightCountEl) lightCountEl.innerText = "0/6";
-                darkListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-600">Dodaj mecz, aby móc zarządzać składami.</div>`;
-                lightListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-600">Dodaj mecz, aby móc zarządzać składami.</div>`;
+                darkListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Dodaj mecz, aby móc zarządzać składami.</div>`;
+                lightListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Dodaj mecz, aby móc zarządzać składami.</div>`;
                 if (unassignedCard) unassignedCard.classList.add('hidden');
                 return;
             }
@@ -573,8 +574,6 @@
 
             if (darkNameDisplay) darkNameDisplay.innerText = darkName;
             if (lightNameDisplay) lightNameDisplay.innerText = lightName;
-            if (courtDarkTitle) courtDarkTitle.innerText = `⬛ ${darkName}`;
-            if (courtLightTitle) courtLightTitle.innerText = `⬜ ${lightName}`;
 
             if (darkCountEl) darkCountEl.innerText = `${dark.length}/${maxPerTeam}`;
             if (lightCountEl) lightCountEl.innerText = `${light.length}/${maxPerTeam}`;
@@ -658,7 +657,7 @@
 
             // 2. Render Team Dark List
             if (dark.length === 0) {
-                darkListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-600">Brak graczy. ${isAdmin ? 'Przypisz ręcznie powyżej lub kliknij „🎲 Losuj”.' : 'Organizator nie przydzielił jeszcze składów.'}</div>`;
+                darkListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Brak graczy. ${isAdmin ? 'Przypisz ręcznie powyżej lub kliknij „🎲 Losuj”.' : 'Organizator nie przydzielił jeszcze składów.'}</div>`;
             } else {
                 darkListEl.innerHTML = dark.map((p, i) => {
                     const isMe = (p === loggedPlayer);
@@ -674,7 +673,7 @@
                                 <button type="button" onclick="movePlayerToOtherTeam(${toInlineArgument(p)}, 'dark')" title="Przenieś do Drużyny Jasnej (${escapeHtml(lightName)})" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 font-semibold text-[10px] rounded-lg transition-all duration-150 active:scale-95 flex items-center gap-1 whitespace-nowrap shrink-0">
                                     <span>⇄</span><span>Przenieś</span>
                                 </button>
-                                <button type="button" onclick="unassignPlayerFromTeams(${toInlineArgument(p)})" title="Wypisz do nieprzypisanych" class="px-1.5 py-1 bg-slate-800 hover:bg-rose-950 text-slate-400 hover:text-rose-400 border border-slate-700 font-bold text-[10px] rounded-lg transition-all duration-150 active:scale-95 whitespace-nowrap shrink-0">
+                                <button type="button" onclick="unassignPlayerFromTeams(${toInlineArgument(p)})" aria-label="Wypisz gracza z drużyny" title="Wypisz do nieprzypisanych" class="min-w-[36px] min-h-[36px] px-2 py-1 bg-slate-800 hover:bg-rose-950 text-slate-300 hover:text-rose-400 border border-slate-700 font-bold text-xs rounded-lg transition-all duration-150 active:scale-95 whitespace-nowrap shrink-0 flex items-center justify-center">
                                     ✕
                                 </button>
                             </div>
@@ -689,7 +688,7 @@
                 if (isAdmin && dark.length < maxPerTeam && unassigned.length > 0) {
                     darkAddContainer.innerHTML = `
                         <div class="relative">
-                            <select onchange="if(this.value){ assignPlayerToTeam(this.value, 'dark'); this.value=''; }" class="w-full appearance-none bg-slate-900 border border-dashed border-slate-700 hover:border-indigo-500 text-slate-300 text-xs font-semibold rounded-xl pl-3 pr-9 py-2 focus:outline-none cursor-pointer">
+                            <select aria-label="Przypisz gracza do Drużyny Ciemnej" onchange="if(this.value){ assignPlayerToTeam(this.value, 'dark'); this.value=''; }" class="w-full appearance-none bg-slate-900 border border-dashed border-slate-700 hover:border-indigo-500 text-slate-300 text-xs font-semibold rounded-xl pl-3 pr-9 py-2 focus:outline-none cursor-pointer">
                                 <option value="">+ Przypisz gracza do Ciemnych...</option>
                                 ${unassigned.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('')}
                             </select>
@@ -703,7 +702,7 @@
 
             // 3. Render Team Light List
             if (light.length === 0) {
-                lightListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-600">Brak graczy. ${isAdmin ? 'Przypisz ręcznie powyżej lub kliknij „🎲 Losuj”.' : 'Organizator nie przydzielił jeszcze składów.'}</div>`;
+                lightListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Brak graczy. ${isAdmin ? 'Przypisz ręcznie powyżej lub kliknij „🎲 Losuj”.' : 'Organizator nie przydzielił jeszcze składów.'}</div>`;
             } else {
                 lightListEl.innerHTML = light.map((p, i) => {
                     const isMe = (p === loggedPlayer);
@@ -719,7 +718,7 @@
                                 <button type="button" onclick="movePlayerToOtherTeam(${toInlineArgument(p)}, 'light')" title="Przenieś do Drużyny Ciemnej (${escapeHtml(darkName)})" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 font-semibold text-[10px] rounded-lg transition-all duration-150 active:scale-95 flex items-center gap-1 whitespace-nowrap shrink-0">
                                     <span>⇄</span><span>Przenieś</span>
                                 </button>
-                                <button type="button" onclick="unassignPlayerFromTeams(${toInlineArgument(p)})" title="Wypisz do nieprzypisanych" class="px-1.5 py-1 bg-slate-800 hover:bg-rose-950 text-slate-400 hover:text-rose-400 border border-slate-700 font-bold text-[10px] rounded-lg transition-all duration-150 active:scale-95 whitespace-nowrap shrink-0">
+                                <button type="button" onclick="unassignPlayerFromTeams(${toInlineArgument(p)})" aria-label="Wypisz gracza z drużyny" title="Wypisz do nieprzypisanych" class="min-w-[36px] min-h-[36px] px-2 py-1 bg-slate-800 hover:bg-rose-950 text-slate-300 hover:text-rose-400 border border-slate-700 font-bold text-xs rounded-lg transition-all duration-150 active:scale-95 whitespace-nowrap shrink-0 flex items-center justify-center">
                                     ✕
                                 </button>
                             </div>
@@ -1642,7 +1641,7 @@
             renderMatchdayFact(dark, light, currentMatch, oddsObj);
         }
 
-        function swapMatchTeamsColors() {
+        async function swapMatchTeamsColors() {
             if (!isAdmin) {
                 showToast("Tylko Organizator może zamieniać kolory drużyn! 🔒");
                 return;
@@ -1651,7 +1650,7 @@
             const targetMatchIndex = AppState.currentMatchIndex;
             const currentMatch = AppState.months?.[targetMonth]?.matches?.[targetMatchIndex];
             if (!currentMatch) return;
-            if (!confirmSquadChangeWithActiveBets(currentMatch, 'Zamiana kolorów drużyn')) return;
+            if (!(await confirmSquadChangeWithActiveBets(currentMatch, 'Zamiana kolorów drużyn'))) return;
 
             commitProfileCloudMutation((stateObj) => {
                 const m = stateObj.months?.[targetMonth]?.matches?.[targetMatchIndex];
@@ -1790,7 +1789,7 @@
                         darkHtml += `
                             <div class="player-chip-dark rounded-xl px-2 py-1 min-h-[36px] flex items-center gap-1.5 ${isMe ? 'ring-2 ring-sky-400' : ''}">
                                 <div class="player-avatar w-5 h-5 rounded-full flex items-center justify-center text-[8.5px] font-black shrink-0">
-                                    ${getMatchdayInitials(p)}
+                                    ${escapeHtml(getMatchdayInitials(p))}
                                 </div>
                                 ${nameContent}
                             </div>
@@ -1832,7 +1831,7 @@
                         lightHtml += `
                             <div class="player-chip-light rounded-xl px-2 py-1 min-h-[36px] flex items-center gap-1.5 ${isMe ? 'ring-2 ring-sky-500' : ''}">
                                 <div class="player-avatar w-5 h-5 rounded-full flex items-center justify-center text-[8.5px] font-black shrink-0">
-                                    ${getMatchdayInitials(p)}
+                                    ${escapeHtml(getMatchdayInitials(p))}
                                 </div>
                                 ${nameContent}
                             </div>
